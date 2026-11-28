@@ -7,6 +7,8 @@ import type {
   Sector,
   SectorState,
   SourceInfo,
+  RelationshipEvidencePayload,
+  TopologyGraph,
 } from "@/api/types";
 
 async function getJson<T>(path: string): Promise<ApiEnvelope<T>> {
@@ -57,4 +59,16 @@ export function fetchFreshness() {
 
 export function fetchSources() {
   return getJson<SourceInfo[]>("/api/v1/sources");
+}
+
+export function fetchTopology(sectorId: string, scope: DatasetScope) {
+  const q = new URLSearchParams({ sector_id: sectorId, scope });
+  return getJson<TopologyGraph>(`/api/v1/topology?${q}`);
+}
+
+export function fetchRelationshipEvidence(relationshipId: string, scope: DatasetScope) {
+  const q = new URLSearchParams({ scope });
+  return getJson<RelationshipEvidencePayload>(
+    `/api/v1/relationships/${relationshipId}/evidence?${q}`,
+  );
 }

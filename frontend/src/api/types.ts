@@ -68,3 +68,53 @@ export type SourceInfo = {
   coverage_status?: string;
   url?: string;
 };
+
+export type TopologyNode = {
+  id: string;
+  kind: string;
+  label_bg: string;
+  label_en?: string;
+  indicator_id?: string;
+  indicator_label_bg?: string;
+  role: "focal" | "neighbor";
+};
+
+export type TopologyEdge = {
+  id: string;
+  type: string;
+  status: string;
+  scenario_supported: boolean;
+  weight: number | null;
+  weight_unit: string | null;
+  source_node_id: string;
+  target_node_id: string;
+  description_bg: string;
+  description_en: string;
+};
+
+export type TopologyGraph = {
+  focal: TopologyNode | null;
+  nodes: TopologyNode[];
+  edges: TopologyEdge[];
+};
+
+export type RelationshipEvidence = {
+  id: string;
+  relationship_id: string;
+  stance: string;
+  excerpt_en: string;
+  excerpt_bg?: string;
+  source_locator?: { url: string; label?: string };
+};
+
+export type RelationshipEvidencePayload = {
+  relationship: {
+    id: string;
+    type: string;
+    description_bg: string;
+    description_en: string;
+    scenario_supported: boolean;
+    weight: number | null;
+  };
+  evidence: RelationshipEvidence[];
+};

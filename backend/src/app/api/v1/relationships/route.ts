@@ -13,11 +13,11 @@ export async function GET(request: Request) {
   if (!scopeResult.success) {
     return apiError("INVALID_INPUT", "Invalid scope; use LIVE or DEMO", 400, id);
   }
+  const sectorId = url.searchParams.get("sector_id") ?? undefined;
   const db = await requireMongo(id);
   if (db instanceof Response) {
     return db;
   }
-  const sectorId = url.searchParams.get("sector_id") ?? undefined;
   const rows = await listRelationships(db, {
     datasetScope: scopeResult.data,
     sectorId,

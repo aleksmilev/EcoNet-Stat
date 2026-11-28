@@ -6,25 +6,37 @@ import { getRelationshipById, listRelationshipEvidence } from "@/repositories/re
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
 
-export async function GET(
-  request: Request,
-  context: { params: Promise<{ id: string }> },
-) {
-  const id = requestId();
-  const { id: relationshipId } = await context.params;
+type Params = { params: Promise<{ id: string }> };
+
+export async function GET(request: Request, { params }: Params) {
+  const requestTraceId = requestId();
+  const { id: relationshipId } = await params;
   const url = new URL(request.url);
   const scopeResult = scopeSchema.safeParse(url.searchParams.get("scope") ?? undefined);
   if (!scopeResult.success) {
-    return apiError("INVALID_INPUT", "Invalid scope; use LIVE or DEMO", 400, id);
+    return apiError("INVALID_INPUT", "Invalid scope; use LIVE or DEMO", 400, requestTraceId);
   }
-  const db = await requireMongo(id);
+  const db = await requireMongo(requestTraceId);
   if (db instanceof Response) {
     return db;
   }
-  const rel = await getRelationshipById(db, relationshipId, scopeResult.data);
-  if (!rel) {
-    return apiError("NOT_FOUND", `Relationship ${relationshipId} not found`, 404, id);
+  const relationship = await getRelationshipById(db, relationshipId, scopeResult.data);
+  if (!relationship) {
+    return apiError("NOT_FOUND", `Unknown relationship ${relationshipId}`, 404, requestTraceId);
   }
   const evidence = await listRelationshipEvidence(db, relationshipId, scopeResult.data);
-  return apiOk({ relationship: rel, evidence }, apiMeta(scopeResult.data, id));
+  return apiOk(
+    {
+      relationship: {
+        id: relationship.id,
+        type: relationship.type,
+        description_bg: relationship.description_bg,
+        description_en: relationship.description_en,
+        scenario_supported: relationship.scenario_supported,
+        weight: relationship.weight,
+      },
+      evidence,
+    },
+    apiMeta(scopeResult.data, requestTraceId),
+  );
 }
