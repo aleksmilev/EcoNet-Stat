@@ -61,6 +61,23 @@ Path A is the first LIVE collection target in Phase 05. Path B remains registere
 
 ---
 
+## Phase 09 — HTML table (fixture-backed)
+
+| Field | Value |
+|---|---|
+| Source id | `html-demo-price-table` |
+| Adapter | `html_table` (direct HTTPS; no Firecrawl in Compose) |
+| Coverage | `indicative_only`, `enabled: false` |
+| Dataset scope | `DEMO` only — do not treat as LIVE |
+| Fixture | `worker/tests/fixtures/html/sample_price_table.html` |
+| Live URL | `https://www.eea.europa.eu/...` (placeholder; live fetch optional, may 404) |
+| Firecrawl | **DISABLED** — stub only; requires `FIRECRAWL_ENABLED` + base URL + request cap to enable (not deployed) |
+| Config | [`config/sources/html-demo-price-table.json`](../../config/sources/html-demo-price-table.json) |
+
+**Retention:** HTML body is not stored in Mongo; `source_documents` keep hash + short text excerpt only.
+
+---
+
 ## Retrieval method (Phase 02)
 
 Smoke checks: HTTPS GET to Eurostat dissemination API (no API key). Adapters and schedulers are Phase 05+.

@@ -5,7 +5,7 @@ from typing import Any
 
 from pymongo.database import Database
 
-from econet_worker.collectors import eurostat_jsonstat
+from econet_worker.collectors import eurostat_jsonstat, firecrawl, html_table
 from econet_worker.collectors.base import CollectionResult
 from econet_worker.collectors.sources import get_source_config
 from econet_worker.db.repos.source_documents import SourceDocumentRepository
@@ -29,6 +29,10 @@ def _collect(source: dict[str, Any]) -> CollectionResult:
     adapter = source.get("adapter")
     if adapter == "eurostat_jsonstat" and source["dataset_id"] == "NRG_PC_205":
         return eurostat_jsonstat.collect_source_config(source)
+    if adapter == "html_table":
+        return html_table.collect_source_config(source)
+    if adapter == "firecrawl":
+        return firecrawl.collect_source_config(source)
     msg = f"no collector for adapter {adapter!r}"
     raise RuntimeError(msg)
 
@@ -37,6 +41,10 @@ def _parse(result: CollectionResult, source: dict[str, Any]) -> list[Observation
     adapter = source.get("adapter")
     if adapter == "eurostat_jsonstat" and source["dataset_id"] == "NRG_PC_205":
         return eurostat_jsonstat.parse_nrg_pc_205(result, source)
+    if adapter == "html_table":
+        return html_table.parse_html_table(result, source)
+    if adapter == "firecrawl":
+        return firecrawl.parse_firecrawl(result, source)
     msg = f"no parser for adapter {adapter!r}"
     raise RuntimeError(msg)
 
@@ -44,10 +52,14 @@ def _parse(result: CollectionResult, source: dict[str, Any]) -> list[Observation
 def _persist_source_document(db: Database, result: CollectionResult, source: dict[str, Any]) -> str:
     doc_id = f"{source['id']}:{result.content_hash[:16]}"
     excerpt = None
-    values = result.payload.get("value") or {}
-    if values:
-        first = next(iter(values.values()))
-        excerpt = f"json-stat value sample: {first}"
+    if source.get("adapter") == "html_table":
+        text = result.payload.get("text") or ""
+        excerpt = text[:200] if text else "html table fetch"
+    else:
+        values = result.payload.get("value") or {}
+        if values:
+            first = next(iter(values.values()))
+            excerpt = f"json-stat value sample: {first}"
     repo = SourceDocumentRepository(db)
     repo.insert_metadata(
         {

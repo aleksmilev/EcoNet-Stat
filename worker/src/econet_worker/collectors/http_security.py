@@ -44,14 +44,14 @@ def assert_url_allowed(url: str, allowed_hosts: list[str]) -> None:
         raise HttpSecurityError(msg)
 
 
-def fetch_json(
+def fetch_bytes(
     url: str,
     *,
     allowed_hosts: list[str],
     params: dict[str, str] | None,
     timeout_seconds: float,
     max_bytes: int,
-) -> tuple[dict, int, dict[str, str]]:
+) -> tuple[bytes, int, dict[str, str]]:
     assert_url_allowed(url, allowed_hosts)
 
     with httpx.Client(timeout=timeout_seconds, follow_redirects=False) as client:
@@ -76,9 +76,33 @@ def fetch_json(
             msg = f"response exceeds max_bytes {max_bytes}"
             raise HttpSecurityError(msg)
 
-        payload = response.json()
-        if not isinstance(payload, dict):
-            msg = "expected JSON object"
-            raise HttpSecurityError(msg)
         headers = {k.lower(): v for k, v in response.headers.items()}
-        return payload, response.status_code, headers
+        return content, response.status_code, headers
+
+
+def fetch_json(
+    url: str,
+    *,
+    allowed_hosts: list[str],
+    params: dict[str, str] | None,
+    timeout_seconds: float,
+    max_bytes: int,
+) -> tuple[dict, int, dict[str, str]]:
+    import json
+
+    content, status_code, headers = fetch_bytes(
+        url,
+        allowed_hosts=allowed_hosts,
+        params=params,
+        timeout_seconds=timeout_seconds,
+        max_bytes=max_bytes,
+    )
+    try:
+        payload = json.loads(content.decode("utf-8"))
+    except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+        msg = "expected JSON object"
+        raise HttpSecurityError(msg) from exc
+    if not isinstance(payload, dict):
+        msg = "expected JSON object"
+        raise HttpSecurityError(msg)
+    return payload, status_code, headers
