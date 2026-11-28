@@ -1,23 +1,28 @@
 # EcoNet Stat — Development Workflow
 
 **Audience:** project owner + Cursor AI agent  
-**Environment:** local development only (Docker Compose / local services)  
-**Authority:** [`/plans/00-master-project-plan.md`](../plans/00-master-project-plan.md)  
-**UX reference:** [`/demo-v1.html`](../demo-v1.html) (do not modify)
+**Environment:** local Docker Compose only (hackathon demo; production intentionally blank)  
+**Deadline:** Sunday, 29 November 2026, 13:00 Europe/Sofia  
+**Product requirements:** [`/plans/00-master-project-plan.md`](../plans/00-master-project-plan.md)  
+**Implementation plan:** [`/plans/01-master-project-plan.md`](../plans/01-master-project-plan.md)  
+**UX reference:** [`/demo-v1.html`](../demo-v1.html) (do not modify)  
+**AI disclosure:** [`/AI-USAGE.md`](../AI-USAGE.md) and [`/ai-audit/`](../ai-audit/)
 
-This document defines how we implement EcoNet Stat phase by phase. It complements the master plan; it does not replace it.
+This document defines the collaboration loop for sequential implementation. Where the implementation master plan narrows or overrides the product master plan for the hackathon, follow the implementation plan.
 
 ---
 
 ## 1. Principles
 
 1. One phase at a time — never implement later phases speculatively.
-2. Plan before code — every phase gets an approved plan file under `/plans`.
-3. Local first — during development, the stack runs on the local machine (Compose + services). No production deployment until Phase 18.
-4. Verify before commit — the owner reviews results; commit only when asked.
-5. Preserve the prototype — `/demo-v1.html` stays unchanged at the repository root.
-6. Scientific integrity — no fabricated statistics, no missing→zero, no public Gemini/scraper calls from the browser.
-7. Auditability — each Cursor session ends with an AI audit entry under `/ai-audit` when the owner requests it.
+2. Plan before code — every numbered phase gets an approved plan file under `/plans` (e.g. `01-project-foundation.md`). Do not confuse these with `01-master-project-plan.md`.
+3. Local only — Linux Docker Compose on one host; npm for JS apps; uv for Python; commit lockfiles. No production hosting setup.
+4. Owner owns Git — Cursor never commits, pushes, merges, or rewrites history. It may suggest a commit message when asked.
+5. Prefer a complete small vertical slice over unfinished breadth. Use `COMPLETED`, `PARTIAL`, `BLOCKED`, or `DEFERRED` honestly.
+6. Preserve `/demo-v1.html` unchanged. Keep its visual design; replace hardcoded data, optimizer and unsupported formulas.
+7. LIVE vs DEMO isolation is mandatory — synthetic history is presentation-only and must never leak into LIVE.
+8. Scientific integrity — no fabricated LIVE statistics; missing ≠ zero; browser/API never call Gemini or scrapers on user requests.
+9. Auditability — record substantive Cursor interactions in `/AI-USAGE.md` and/or `/ai-audit/` when the owner requests it.
 
 ---
 
@@ -25,8 +30,8 @@ This document defines how we implement EcoNet Stat phase by phase. It complement
 
 | Role | Responsibility |
 |---|---|
-| **Owner** | Chooses the next phase, reviews the generated plan, runs/checks results, approves commits, requests the session AI audit |
-| **Cursor agent** | Reads master plan + completed phase plans, drafts the next phase plan, implements only after approval (when asked), proposes commit messages, writes the session AI audit |
+| **Owner** | Chooses the next phase, reviews plans and code, runs local tests, commits and pushes personally, requests commit messages and AI audit entries |
+| **Cursor agent** | Reads both master plans + completed phase plans, drafts the next phase plan, implements only after approval, runs checks, suggests commit messages, writes AI audit entries — **no Git write operations** |
 
 ---
 
@@ -37,9 +42,10 @@ Owner: "Start Phase NN"
         │
         ▼
 Agent:  Read /plans/00-master-project-plan.md
-        Read all completed /plans/*.md
-        Inspect current repository state
-        Draft /plans/NN-*.md (Section 30 template)
+        Read /plans/01-master-project-plan.md (overrides for hackathon)
+        Read existing /plans/*.md (completed phase plans especially)
+        Inspect current repository (+ /demo-v1.html for frontend phases)
+        Draft /plans/NN-<functionality>.md (Section 30 template from 00)
         Present plan for approval — no application code yet
         │
         ▼
@@ -48,100 +54,90 @@ Owner:  Review plan → approve or request changes
         ▼
 Agent:  Implement only that approved phase (when owner says so)
         Run local tests / acceptance checks
-        Report results, limitations, blockers
+        Report results, limitations, blockers; update phase status
         │
         ▼
-Owner:  Verify locally; if OK → request git commit message
+Owner:  Verify locally; if OK → request a git commit message
         │
         ▼
-Agent:  Stage relevant files + commit with the agreed message
-        (push only if owner explicitly asks)
+Agent:  Suggest a why-focused commit message only
+        (Owner stages, commits and pushes)
         │
         ▼
-        Update phase plan status / checklist when verified
         Ready for next phase
 ```
 
 ### 3.1 Start of a phase
 
-When the owner says to start a specific step/phase, the agent must:
+When the owner starts a phase, the agent must:
 
-1. Read [`/plans/00-master-project-plan.md`](../plans/00-master-project-plan.md) for that phase’s objective, scope and acceptance criteria.
-2. Read every existing plan under [`/plans`](../plans) (especially completed ones) so work builds on verified prior results.
-3. Inspect the current repository — do not assume files from the roadmap already exist.
-4. For frontend-related phases, also inspect `/demo-v1.html` in full.
-5. Generate a detailed implementation plan using the Section 30 template from the master plan.
-6. Save it as `/plans/NN-<name>.md` and **stop for approval** before writing application code (unless the owner already approved implementation in the same request).
+1. Read both master plans; apply Section 13 of `01-master-project-plan.md` for hackathon gates and deferrals.
+2. Read every existing plan under `/plans`, especially completed ones.
+3. Inspect the real repository — do not assume roadmap files exist.
+4. For frontend phases, inspect `/demo-v1.html` in full.
+5. Create `/plans/NN-<functionality>.md` using the Section 30 template from `00-master-project-plan.md`.
+6. Stop for approval before application code (unless already approved in the same request).
+
+Filename note: `01-master-project-plan.md` is the implementation companion. Phase 01’s plan file is `01-project-foundation.md`.
 
 ### 3.2 Plan contents (required)
 
-Each phase plan must include:
-
-- Status (`NOT_STARTED` / `IN_PROGRESS` / `BLOCKED` / `COMPLETED`)
-- Objective, references, current repository state
+- Status (`NOT_STARTED` / `IN_PROGRESS` / `BLOCKED` / `PARTIAL` / `DEFERRED` / `COMPLETED`)
+- Objective, references (both master plans), current repository state
 - Dependencies, scope, out of scope
-- Architecture/decisions, data/API contracts
-- Exact files to create/modify
-- Implementation tasks (checkboxes)
-- Testing strategy and acceptance criteria
+- Architecture/decisions, data/API contracts (including `dataset_scope`)
+- Exact files to create/modify; pinned versions where known
+- Implementation tasks, tests, acceptance criteria
 - Security, risks, rollback
-- Local run instructions for that phase’s deliverables
+- Local Compose / CLI commands for that phase
+- Verification results after implementation (actual commands and outcomes)
 
 ### 3.3 Implementation
 
-- Implement **only** the approved phase.
-- Prefer pinned dependencies and lockfiles.
-- Keep services runnable locally (`docker compose` / documented npm/python commands).
-- Do not add scraping, Gemini, modelling, or dashboard features before their phase.
-- Record blockers honestly; never invent data to pass a milestone.
+- Implement only the approved phase; timebox optional Firecrawl/Gemini work.
+- Pin dependencies; use `npm ci` and `uv sync --locked` once locks exist.
+- Core demo must start without Gemini/Firecrawl keys (`DISABLED`, not mocked success).
+- Record blockers; never invent LIVE observations or claim mock success as live integration.
+- Prefer `PARTIAL`/`DEFERRED` with reason over fake completion.
 
 ### 3.4 Owner verification
 
-The owner runs the local stack and checks acceptance criteria. Typical checks:
+Typical checks:
 
-- Services start with the documented local command(s)
-- Health endpoints / smoke tests pass
-- Phase tests, lint and typecheck pass
-- No secrets committed; `/demo-v1.html` unchanged when required
+- Documented local Compose startup works; no public MongoDB; no secrets in Git
+- Health/readiness and phase tests pass
+- LIVE and DEMO remain isolated; missing stays null
+- `/demo-v1.html` unchanged; no optimizer in production UI
 
-If something fails, the owner reports it; the agent fixes within the same phase scope.
+### 3.5 Git (owner only)
 
-### 3.5 Git commit
-
-Only after the owner confirms the phase looks good and asks for a commit:
-
-1. Agent proposes a concise commit message (why-focused).
-2. Agent stages relevant files and creates the commit when instructed.
-3. Do not push unless the owner explicitly requests it.
-4. Do not commit secrets (`.env`, API keys, credentials).
+1. Owner asks for a commit message after review.
+2. Agent suggests a concise why-focused message.
+3. Owner stages, commits and pushes.
+4. Never commit `.env`, API keys or credentials.
 
 ### 3.6 End of session — AI audit
 
-When the owner asks for the session AI audit:
+When asked:
 
-1. Read existing files under [`/ai-audit`](../ai-audit) for format and numbering.
-2. Add a new Markdown file (or append, if the owner specifies) that lists:
-   - every user prompt from this session
-   - a short summary of the agent’s response/action for each prompt
-3. Keep summaries factual; do not dump full transcripts or secrets.
+1. Read `/AI-USAGE.md` and existing `/ai-audit/` files for format.
+2. Add or update an entry listing each user prompt with a short response/action summary, affected files, and human review/test status.
+3. No secrets in logged prompts.
 
-Suggested naming: `ai-audit/YYYY-MM-DD-<short-topic>.md` (or continue the existing naming style in that folder).
+Suggested naming under `/ai-audit/`: continue the numbered style (`04-<topic>.md`, …). Keep `/AI-USAGE.md` as the index.
 
 ---
 
 ## 4. Local development environment
 
-Until Phase 18, treat the project as **local-only**:
-
 | Expectation | Detail |
 |---|---|
-| Runtime | Docker Compose for MongoDB and service wiring; frontend/backend/worker as defined per phase |
-| Secrets | `.env` locally from `.env.example` placeholders — never commit real keys |
-| Public access | Not required; bind to localhost as appropriate |
-| Data | Fixtures + verified public datasets only; isolate synthetic data |
-| Smoke test | Documented one-command (or short sequence) start in README / phase plan |
-
-Production HTTPS, Nginx hardening, remote deploy and public hardening belong to Phase 18 only.
+| Runtime | `compose.yaml`: frontend `:5173`, backend private `3000`, MongoDB private, worker no inbound; optional Firecrawl profile |
+| Tooling | Independent npm apps; Python uv; pinned runtimes — no floating `latest` |
+| Secrets | `.env` from `.env.example`; zero AI/Firecrawl caps = disabled |
+| Data | LIVE = verified current official BG data; DEMO = labelled synthetic history only |
+| Retention | Metadata/excerpts/locators only — no full scraped bodies in MongoDB |
+| Production | Intentionally blank (Phase 18 = local hardening / documentation only) |
 
 ---
 
@@ -149,44 +145,49 @@ Production HTTPS, Nginx hardening, remote deploy and public hardening belong to 
 
 | Reference | Authority |
 |---|---|
-| `/plans/00-master-project-plan.md` | Product requirements, architecture, methodology, roadmap |
+| `/plans/01-master-project-plan.md` | Hackathon implementation decisions and explicit overrides |
+| `/plans/00-master-project-plan.md` | Product requirements, architecture, methodology, 18-phase roadmap |
 | `/demo-v1.html` | Visual identity and interaction patterns (not scientific truth) |
-| `/plans/NN-*.md` | Approved tasks for the current phase |
-| `/docs/decisions/` | Approved ADRs / spec changes |
+| `/plans/NN-<functionality>.md` | Approved tasks for the current phase |
+| `/docs/decisions/` | Approved ADRs |
 | `/contracts/` | Versioned schemas and fixtures |
-| `/docs/development-workflow.md` | This collaboration and local-dev process |
+| `/docs/development-workflow.md` | This collaboration process |
 
-If the prototype conflicts with the master plan: keep the design where possible, implement the scientifically correct behavior.
+If the prototype conflicts with the specs: keep the design where possible; implement scientifically correct behavior. If `01` explicitly narrows `00` for the hackathon, follow `01`.
 
 ---
 
 ## 6. What not to do
 
-- Generate all 18 phase plans or the whole app in one session
-- Implement future-phase features “while we’re here”
-- Modify, move, rename, delete, bundle or deploy `/demo-v1.html` as production UI
-- Fabricate economic observations, relationships or scenario results
-- Call Gemini or scrapers from the public frontend/API request path
-- Commit without owner request
-- Claim a phase complete without running the relevant checks
+- Implement all 18 phases or the whole app in one session
+- Confuse `01-master-project-plan.md` with `01-project-foundation.md`
+- Modify or deploy `/demo-v1.html` as production UI
+- Fabricate LIVE data; mix LIVE and DEMO; use DEMO to fit LIVE coefficients
+- Persist full source response bodies; backfill real historical LIVE series
+- Call Gemini/scrapers from ordinary frontend/API requests
+- Commit, push, merge or rewrite Git history from Cursor
+- Claim a phase complete without verified checks, or mock success as live
 
 ---
 
-## 7. Quick owner prompts (cheat sheet)
+## 7. Quick owner prompts
 
 | Intent | Example prompt |
 |---|---|
-| Start planning a phase | `Start Phase 01 — Project Foundation. Plan only.` |
+| Start planning | `Start Phase 01 — Project Foundation. Plan only.` |
 | Approve and implement | `Plan approved. Implement Phase 01.` |
-| After local check | `Looks good. Give me a git commit message and commit.` |
-| End of session | `Add an AI audit md for this session under /ai-audit.` |
+| After local check | `Looks good. Suggest a git commit message.` |
+| End of session | `Update AI-USAGE / ai-audit for this session.` |
+
+First Plan-mode prompt for Phase 01 is also in Section 15 of [`01-master-project-plan.md`](../plans/01-master-project-plan.md).
 
 ---
 
 ## 8. Related files
 
-- Master plan: `/plans/00-master-project-plan.md`
-- Phase plans: `/plans/01-*.md` … `/plans/18-*.md`
+- Product master: `/plans/00-master-project-plan.md`
+- Implementation master: `/plans/01-master-project-plan.md`
+- Phase plans: `/plans/01-project-foundation.md` … `/plans/18-production-deployment.md`
 - Cursor rules: `/.cursor/rules/`
-- AI audit log: `/ai-audit/`
+- AI disclosure: `/AI-USAGE.md`, `/ai-audit/`
 - Prototype: `/demo-v1.html`

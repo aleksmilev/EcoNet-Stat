@@ -1,0 +1,30 @@
+# EcoNet Stat — AI Usage Disclosure
+
+**Project:** EcoNet Stat  
+**Purpose:** Disclose generative-AI assistance used for design, planning and implementation.  
+**Rule:** Keep secrets out of logged prompts. Prefer verbatim user prompts and short response summaries.
+
+Detailed chronological logs live under [`ai-audit/`](ai-audit/). Append new session entries there (or update this index) when the owner requests an audit update.
+
+## Index of audit logs
+
+| File | Scope |
+|---|---|
+| [`ai-audit/01-general-design.md`](ai-audit/01-general-design.md) | Early prototype / hackathon theme design (Gemini-era audit) |
+| [`ai-audit/02-project-plan.md`](ai-audit/02-project-plan.md) | Architecture and `/plans/00-master-project-plan.md` drafting |
+| [`ai-audit/03-implementation-plan.md`](ai-audit/03-implementation-plan.md) | Questionnaire answers and `/plans/01-master-project-plan.md` finalization |
+
+## Entry template (for new sessions)
+
+```markdown
+### YYYY-MM-DD — Cursor / ChatGPT — Phase NN / topic
+- Prompt: <verbatim request>
+- Response summary: <what AI proposed or produced>
+- Files affected: <paths>
+- Human review / tests: <actual outcomes, or pending>
+- Limitations / changes by owner: <details>
+```
+
+## Status
+
+No application services have been implemented yet under this disclosure set. Planning documents and workflow rules are AI-assisted; the owner reviews, tests, commits and pushes.

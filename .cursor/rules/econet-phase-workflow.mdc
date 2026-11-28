@@ -1,5 +1,5 @@
 ---
-description: Phase plan → approve → implement → verify → commit → AI audit workflow
+description: Dual-plan phase loop; owner-only Git; AI disclosure
 alwaysApply: true
 ---
 
@@ -7,14 +7,14 @@ alwaysApply: true
 
 When the owner starts a phase:
 
-1. Read `/plans/00-master-project-plan.md` for that phase.
-2. Read existing `/plans/*.md` (completed plans especially).
+1. Read `/plans/00-master-project-plan.md` and `/plans/01-master-project-plan.md` (Section 13 gates).
+2. Read existing `/plans/*.md` — do not confuse `01-master-project-plan.md` with `01-project-foundation.md`.
 3. Inspect the real repo; for frontend phases also read `/demo-v1.html`.
-4. Write `/plans/NN-*.md` using the master plan Section 30 template.
+4. Write `/plans/NN-<functionality>.md` using the Section 30 template from `00`.
 5. Stop for plan approval before application code (unless already approved).
 
-After implementation: run phase checks, report results/blockers, update plan status only when verified.
+After implementation: run phase checks; record actual results; use `COMPLETED` / `PARTIAL` / `BLOCKED` / `DEFERRED` honestly.
 
-Git: commit only when the owner asks; propose a why-focused message; do not push unless asked.
+Git: never commit/push/merge/rewrite history. When asked, suggest a why-focused commit message only — the owner commits and pushes.
 
-Session end: when asked, add an AI audit Markdown under `/ai-audit` listing each user prompt with a short response/action summary, matching existing audit style.
+AI disclosure: when asked, update `/AI-USAGE.md` and/or `/ai-audit/` with each user prompt, short response/action summary, affected files, and human review/test status. No secrets in logs.

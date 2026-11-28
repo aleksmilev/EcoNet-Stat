@@ -6,9 +6,12 @@
 **Public interface:** Bulgarian  
 **Development environment:** Cursor AI  
 **Canonical location:** `/plans/00-master-project-plan.md`  
-**Authoritative frontend design reference:** `/demo-v1.html`
+**Authoritative frontend design reference:** `/demo-v1.html`  
+**Hackathon implementation companion:** `/plans/01-master-project-plan.md`  
+**Collaboration workflow:** `/docs/development-workflow.md`  
+**AI disclosure:** `/AI-USAGE.md`
 
-> Paths beginning with `/` in this document are relative to the repository root, not the operating system root. This document describes the intended architecture, not the current state of the repository. Inspect the repository before planning. The source coverage, vendor compatibility, costs and model reliability must be verified during the relevant phases. Example data and models are illustrative unless explicitly identified as verified.
+> Paths beginning with `/` in this document are relative to the repository root, not the operating system root. This document describes the intended architecture, not the current state of the repository. Inspect the repository before planning. The source coverage, vendor compatibility, costs and model reliability must be verified during the relevant phases. Example data and models are illustrative unless explicitly identified as verified. For the hackathon deadline and owner-decision overrides (LIVE/DEMO isolation, current-only collection, local Compose only, owner-only Git), follow `/plans/01-master-project-plan.md` where it explicitly narrows this specification.
 
 ## 1. Purpose of this document
 
@@ -20,9 +23,11 @@ Authority hierarchy:
 
 | Reference | Authority |
 |---|---|
+| `/plans/01-master-project-plan.md` | Hackathon implementation decisions and explicit overrides of this document |
 | `/plans/00-master-project-plan.md` | Product requirements, architecture, methodology and roadmap |
 | `/demo-v1.html` | Existing frontend visual identity, layout and interaction patterns |
-| `/plans/NN-functionality.md` | Approved implementation tasks for the current phase |
+| `/plans/NN-functionality.md` | Approved implementation tasks for the current phase (e.g. `01-project-foundation.md`; not `01-master-project-plan.md`) |
+| `/docs/development-workflow.md` | Collaboration loop, local-dev process, owner-only Git |
 | `/docs/decisions/` | Approved architecture decisions and changes to this specification |
 | `/contracts/` | Machine-readable, versioned interfaces and shared test fixtures |
 | MongoDB and approved data/model records | Published economic observations, evidence and analytical models |
@@ -130,6 +135,7 @@ econet-stat/
 ├── demo-v1.html                    # Authoritative UX/design reference; do not modify
 ├── plans/
 │   ├── 00-master-project-plan.md
+│   ├── 01-master-project-plan.md      # hackathon implementation companion
 │   ├── 01-project-foundation.md
 │   ├── 02-sector-indicator-registry.md
 │   ├── 03-database-architecture.md
@@ -883,7 +889,7 @@ Automatic economic optimization, autonomous policy decisions, unsupported causal
 
 ### 29.1 Before planning
 
-Read this document, inspect the actual repository and relevant completed phase plans, tests, contracts and ADRs. Verify prerequisites, existing code and unresolved issues. Do not assume files/functions from the roadmap exist. In any frontend-related phase, inspect `/demo-v1.html` before making design decisions.
+Read this document and `/plans/01-master-project-plan.md`, inspect the actual repository and relevant completed phase plans, tests, contracts and ADRs. Verify prerequisites, existing code and unresolved issues. Do not assume files/functions from the roadmap exist. In any frontend-related phase, inspect `/demo-v1.html` before making design decisions. Cursor must not commit, push, merge or rewrite Git history; the owner requests a commit message after review and performs Git operations personally.
 
 ### 29.2 Before implementation
 
@@ -1006,11 +1012,11 @@ Success is not measured by the number of generated equations or by proving all r
 
 ## Appendix A — First Cursor Plan-mode prompt
 
-Copy the following prompt into Cursor after placing this file in `/plans` and keeping `/demo-v1.html` in the repository root:
+Prefer the Phase 01 prompt in Section 15 of `/plans/01-master-project-plan.md` (owner decisions and hackathon overrides). Equivalent short form:
 
-> Read @plans/00-master-project-plan.md in its entirety. It is the authoritative EcoNet Stat project specification. Inspect the current repository, including @demo-v1.html, and preserve the prototype unchanged. Focus exclusively on Phase 01 — Project Foundation. Create a detailed implementation plan following Section 30, including verified current repository state, compatible pinned technologies, exact files, configuration, implementation tasks, tests, security requirements, risks, rollback and acceptance criteria. Save the plan to `/plans/01-project-foundation.md`. Do not implement application code or future phases. Flag unresolved decisions or incompatibilities. Present the plan for my approval before implementation.
+> Read @plans/00-master-project-plan.md and @plans/01-master-project-plan.md completely. Inspect the repository, including @demo-v1.html and @AI-USAGE.md. Where `01` explicitly overrides `00` for the hackathon, follow `01`. No Git commits or pushes. Focus exclusively on Phase 01 — Project Foundation. Create `/plans/01-project-foundation.md` using Section 30 of `00`. Do not implement application code yet. Present the plan for approval.
 
-After approval, instruct Cursor to implement that exact phase plan, execute the tests and record actual verification results. Repeat for Phase 02 and subsequent phases in order. Keep the master plan and approved ADRs as persistent context.
+After approval, instruct Cursor to implement that exact phase plan, execute the tests and record actual verification results. The owner reviews, commits and pushes. Repeat for subsequent phases in order.
 
 ## Appendix B — Verification status and assumptions
 
