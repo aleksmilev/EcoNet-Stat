@@ -64,3 +64,21 @@ Path A is the first LIVE collection target in Phase 05. Path B remains registere
 ## Retrieval method (Phase 02)
 
 Smoke checks: HTTPS GET to Eurostat dissemination API (no API key). Adapters and schedulers are Phase 05+.
+
+---
+
+## Phase 05 LIVE collection (`eurostat-nrg_pc_205`)
+
+| Field | Value |
+|---|---|
+| Worker CLI | `docker compose exec worker uv run python -m econet_worker collect --source eurostat-nrg_pc_205` |
+| Config | `enabled: true`, `coverage_status: verified` |
+| MVP slice | Band `MWH20-499`, tax `I_TAX`, currency `EUR`, SIEC `E7000`, `lastTimePeriod=1` |
+| Parsed unit | API `EUR/kWh` → registry `EUR_per_MWh` via Phase 04 conversion |
+| Activity id | `nace_rev2_C` (national non-household price band — **not** a NACE sector total) |
+| Provenance | `source_documents` stores SHA-256 + excerpt only (no raw JSON body) |
+| Fixture | `contracts/fixtures/eurostat_nrg_pc_205_response.json` |
+
+**Live check (2026-11-28):** filtered request returned `0.1890` EUR/kWh for `2026-S1` BG (`collect --force` during bring-up).
+
+Path B (`eurostat-env_ac_pefasu`) remains `enabled: false`; `collect` refuses blocked sources.

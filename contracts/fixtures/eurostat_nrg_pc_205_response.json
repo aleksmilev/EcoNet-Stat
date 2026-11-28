@@ -1,0 +1,54 @@
+{
+  "version": "2.0",
+  "class": "dataset",
+  "label": "Electricity prices for non-household consumers - bi-annual data",
+  "updated": "2026-10-19T11:00:00+0200",
+  "value": { "0": 0.1890 },
+  "id": ["freq", "siec", "nrg_cons", "unit", "tax", "currency", "geo", "time"],
+  "size": [1, 1, 1, 1, 1, 1, 1, 1],
+  "dimension": {
+    "freq": {
+      "category": {
+        "index": { "S": 0 }
+      }
+    },
+    "siec": {
+      "category": {
+        "index": { "E7000": 0 }
+      }
+    },
+    "nrg_cons": {
+      "category": {
+        "index": { "MWH20-499": 0 }
+      }
+    },
+    "unit": {
+      "category": {
+        "index": { "KWH": 0 }
+      }
+    },
+    "tax": {
+      "category": {
+        "index": { "I_TAX": 0 }
+      }
+    },
+    "currency": {
+      "category": {
+        "index": { "EUR": 0 }
+      }
+    },
+    "geo": {
+      "category": {
+        "index": { "BG": 0 }
+      }
+    },
+    "time": {
+      "category": {
+        "index": { "2026-S1": 0 }
+      }
+    }
+  },
+  "extension": {
+    "id": "NRG_PC_205"
+  }
+}

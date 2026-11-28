@@ -1,6 +1,6 @@
 {
   "id": "eurostat-nrg_pc_205",
-  "enabled": false,
+  "enabled": true,
   "provider": "eurostat",
   "adapter": "eurostat_jsonstat",
   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_pc_205",

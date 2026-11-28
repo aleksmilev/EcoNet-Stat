@@ -42,6 +42,8 @@ docker compose up -d mongodb mongodb-init backend worker
 docker compose exec worker uv run python -m econet_worker init-db
 docker compose exec worker uv run python -m econet_worker seed-registries
 docker compose exec worker uv run python -m econet_worker seed-demo
+docker compose exec worker uv run python -m econet_worker sources
+docker compose exec worker uv run python -m econet_worker collect --source eurostat-nrg_pc_205
 ```
 
 ### Registry validation (Phase 02+)
