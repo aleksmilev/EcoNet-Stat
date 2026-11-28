@@ -1,0 +1,13 @@
+---
+description: EcoNet Stat core authority, integrity and local-dev constraints
+alwaysApply: true
+---
+
+# EcoNet Stat — Core Rules
+
+- Authority: `/plans/00-master-project-plan.md` then approved `/plans/NN-*.md` and `/docs/decisions/`. Collaboration process: `/docs/development-workflow.md`.
+- UX reference: `/demo-v1.html` — never modify, move, rename, delete, bundle or deploy it as production UI. Production frontend lives under `/frontend`.
+- Local development only until Phase 18: Docker Compose / localhost; no production hardening early.
+- Scientific integrity: no fabricated stats; missing ≠ zero; AI proposes, validation/approval publishes; browser never calls Gemini or scrapers.
+- One phase at a time. Do not implement future phases or deferred features (optimizer, multi-hop graphs, Redis/Kafka/Neo4j, accounts) without an approved ADR.
+- Secrets only via env / `.env.example` placeholders — never commit real keys or expose them to Vite public env.

@@ -1,0 +1,20 @@
+---
+description: Phase plan → approve → implement → verify → commit → AI audit workflow
+alwaysApply: true
+---
+
+# EcoNet Stat — Phase Workflow
+
+When the owner starts a phase:
+
+1. Read `/plans/00-master-project-plan.md` for that phase.
+2. Read existing `/plans/*.md` (completed plans especially).
+3. Inspect the real repo; for frontend phases also read `/demo-v1.html`.
+4. Write `/plans/NN-*.md` using the master plan Section 30 template.
+5. Stop for plan approval before application code (unless already approved).
+
+After implementation: run phase checks, report results/blockers, update plan status only when verified.
+
+Git: commit only when the owner asks; propose a why-focused message; do not push unless asked.
+
+Session end: when asked, add an AI audit Markdown under `/ai-audit` listing each user prompt with a short response/action summary, matching existing audit style.
