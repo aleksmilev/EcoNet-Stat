@@ -1,0 +1,116 @@
+{
+  "version": 1,
+  "activities": [
+    {
+      "id": "nace_rev2_A",
+      "label_bg": "Селско, горско и рибно стопанство",
+      "label_en": "Agriculture, forestry and fishing",
+      "kind": "official_activity",
+      "nace_rev2_code": "A",
+      "nace_rev2_section": "A",
+      "display_order": 1,
+      "enabled": true,
+      "coverage_status": "indicative_only"
+    },
+    {
+      "id": "nace_rev2_H52",
+      "label_bg": "Складиране и спомагателна транспортна дейност",
+      "label_en": "Warehousing and support activities for transportation",
+      "kind": "official_activity",
+      "nace_rev2_code": "H52",
+      "nace_rev2_section": "H",
+      "display_order": 2,
+      "enabled": true,
+      "coverage_status": "indicative_only"
+    },
+    {
+      "id": "nace_rev2_F",
+      "label_bg": "Строителство",
+      "label_en": "Construction",
+      "kind": "official_activity",
+      "nace_rev2_code": "F",
+      "nace_rev2_section": "F",
+      "display_order": 3,
+      "enabled": true,
+      "coverage_status": "indicative_only"
+    },
+    {
+      "id": "nace_rev2_I55",
+      "label_bg": "Доставяне на настаняване",
+      "label_en": "Accommodation",
+      "kind": "official_activity",
+      "nace_rev2_code": "I55",
+      "nace_rev2_section": "I",
+      "display_order": 4,
+      "enabled": true,
+      "coverage_status": "indicative_only"
+    },
+    {
+      "id": "nace_rev2_Q86",
+      "label_bg": "Здравеопазване",
+      "label_en": "Human health activities",
+      "kind": "official_activity",
+      "nace_rev2_code": "Q86",
+      "nace_rev2_section": "Q",
+      "display_order": 5,
+      "enabled": true,
+      "coverage_status": "indicative_only"
+    },
+    {
+      "id": "nace_rev2_G47",
+      "label_bg": "Търговия на дребно",
+      "label_en": "Retail trade",
+      "kind": "official_activity",
+      "nace_rev2_code": "G47",
+      "nace_rev2_section": "G",
+      "display_order": 6,
+      "enabled": true,
+      "coverage_status": "indicative_only"
+    },
+    {
+      "id": "nace_rev2_H49",
+      "label_bg": "Сухопътен и канален транспорт",
+      "label_en": "Land transport and transport via pipelines",
+      "kind": "official_activity",
+      "nace_rev2_code": "H49",
+      "nace_rev2_section": "H",
+      "display_order": 7,
+      "enabled": true,
+      "coverage_status": "indicative_only"
+    },
+    {
+      "id": "nace_rev2_H53",
+      "label_bg": "Пощенски и куриерски дейности",
+      "label_en": "Postal and courier activities",
+      "kind": "official_activity",
+      "nace_rev2_code": "H53",
+      "nace_rev2_section": "H",
+      "display_order": 8,
+      "enabled": true,
+      "coverage_status": "indicative_only"
+    },
+    {
+      "id": "nace_rev2_C",
+      "label_bg": "Преработваща промишленост",
+      "label_en": "Manufacturing",
+      "kind": "official_activity",
+      "nace_rev2_code": "C",
+      "nace_rev2_section": "C",
+      "description_en": "MVP slice for Phase 05 electricity price; consumption path blocked on PEFA electricity for BG in latest period.",
+      "display_order": 9,
+      "enabled": true,
+      "coverage_status": "partial"
+    },
+    {
+      "id": "nace_rev2_D35",
+      "label_bg": "Енергийно снабдяване",
+      "label_en": "Electricity, gas, steam and air conditioning supply",
+      "kind": "official_activity",
+      "nace_rev2_code": "D35",
+      "nace_rev2_section": "D",
+      "display_order": 10,
+      "enabled": true,
+      "coverage_status": "indicative_only"
+    }
+  ]
+}

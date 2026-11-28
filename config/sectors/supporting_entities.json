@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "sectors": [
+    {
+      "id": "energy_supply",
+      "label_bg": "Енергийна снабдяване",
+      "label_en": "Energy supply",
+      "kind": "supporting",
+      "category": "infrastructure",
+      "description_bg": "Поддържащ възел за енергийни потоци; не е секторна карта.",
+      "description_en": "Supporting node for energy flows; not a sector card.",
+      "display_order": 101,
+      "enabled": true,
+      "coverage_status": "unverified",
+      "never_sum_to_national": true
+    },
+    {
+      "id": "water_supply",
+      "label_bg": "Водоснабдяване",
+      "label_en": "Water supply",
+      "kind": "supporting",
+      "category": "infrastructure",
+      "display_order": 102,
+      "enabled": true,
+      "coverage_status": "unverified",
+      "never_sum_to_national": true
+    },
+    {
+      "id": "wastewater",
+      "label_bg": "Пречистване на отпадни води",
+      "label_en": "Wastewater treatment",
+      "kind": "supporting",
+      "category": "infrastructure",
+      "display_order": 103,
+      "enabled": true,
+      "coverage_status": "unverified",
+      "never_sum_to_national": true
+    },
+    {
+      "id": "waste_recycling",
+      "label_bg": "Отпадъци и рециклиране",
+      "label_en": "Waste and recycling",
+      "kind": "supporting",
+      "category": "infrastructure",
+      "display_order": 104,
+      "enabled": true,
+      "coverage_status": "unverified",
+      "never_sum_to_national": true
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "id": "eurostat-nrg_pc_205",
+  "enabled": false,
+  "provider": "eurostat",
+  "adapter": "eurostat_jsonstat",
+  "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_pc_205",
+  "allowed_hosts": ["ec.europa.eu"],
+  "params": { "geo": "BG", "lang": "en", "format": "JSON", "lastTimePeriod": "1" },
+  "dataset_id": "NRG_PC_205",
+  "frequency": "semi_annual",
+  "schedule": { "cron": "0 9 * * 1", "timezone": "Europe/Sofia" },
+  "timeout_seconds": 30,
+  "max_bytes": 5242880,
+  "max_attempts": 3,
+  "source_priority": 100,
+  "license_note": "Eurostat dissemination; verify reuse policy before LIVE publication.",
+  "parser_version": "1",
+  "coverage_status": "verified",
+  "notes_en": "MVP LIVE path for electricity_price. API unit is EUR/kWh (KWH); normalize to EUR/MWh in Phase 04.",
+  "indicator_mappings": [
+    {
+      "indicator_id": "electricity_price",
+      "dataset_id": "NRG_PC_205",
+      "dimension_map": {
+        "geo": "BG",
+        "unit": "KWH",
+        "siec": "E7000"
+      },
+      "target_unit_id": "EUR_per_MWh",
+      "conversion_id": "EUR_per_kWh_to_EUR_per_MWh"
+    }
+  ]
+}

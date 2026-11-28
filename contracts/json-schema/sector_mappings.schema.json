@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://econet-stat.local/schemas/sector_mappings.json",
+  "title": "Presentation sector to economic activity mappings",
+  "type": "object",
+  "required": ["version", "mappings"],
+  "properties": {
+    "version": { "type": "integer", "minimum": 1 },
+    "mappings": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/mapping" }
+    }
+  },
+  "$defs": {
+    "mapping": {
+      "type": "object",
+      "required": [
+        "id",
+        "presentation_sector_id",
+        "economic_activity_id",
+        "mapping_strength",
+        "overlap_allowed",
+        "never_sum_to_national",
+        "coverage_status"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z][a-zA-Z0-9_]*$" },
+        "presentation_sector_id": { "type": "string" },
+        "economic_activity_id": { "type": "string" },
+        "mapping_strength": {
+          "type": "string",
+          "enum": ["primary", "secondary", "indicative"]
+        },
+        "overlap_allowed": { "type": "boolean" },
+        "never_sum_to_national": { "type": "boolean" },
+        "partial_coverage": { "type": "boolean" },
+        "no_official_equivalence": { "type": "boolean" },
+        "notes_bg": { "type": "string" },
+        "notes_en": { "type": "string" },
+        "coverage_status": {
+          "type": "string",
+          "enum": ["verified", "partial", "unverified", "blocked", "indicative_only"]
+        }
+      }
+    }
+  }
+}

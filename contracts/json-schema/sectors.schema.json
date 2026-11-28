@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://econet-stat.local/schemas/sectors.json",
+  "title": "Presentation or supporting sector registry",
+  "type": "object",
+  "required": ["version", "sectors"],
+  "properties": {
+    "version": { "type": "integer", "minimum": 1 },
+    "sectors": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/sector" }
+    }
+  },
+  "$defs": {
+    "sector": {
+      "type": "object",
+      "required": [
+        "id",
+        "label_bg",
+        "label_en",
+        "kind",
+        "category",
+        "display_order",
+        "enabled",
+        "coverage_status"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+        "label_bg": { "type": "string", "minLength": 1 },
+        "label_en": { "type": "string", "minLength": 1 },
+        "kind": { "type": "string", "enum": ["presentation", "supporting"] },
+        "category": { "type": "string", "minLength": 1 },
+        "description_bg": { "type": "string" },
+        "description_en": { "type": "string" },
+        "display_order": { "type": "integer", "minimum": 0 },
+        "enabled": { "type": "boolean" },
+        "prototype_code": { "type": "string" },
+        "coverage_status": {
+          "type": "string",
+          "enum": ["verified", "partial", "unverified", "blocked", "indicative_only"]
+        },
+        "no_official_equivalence": { "type": "boolean" },
+        "never_sum_to_national": { "type": "boolean" },
+        "classification_system": { "type": "string" },
+        "classification_version": { "type": "string" }
+      }
+    }
+  }
+}

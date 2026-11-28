@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://econet-stat.local/schemas/units.json",
+  "title": "Units and conversions",
+  "type": "object",
+  "required": ["version", "units", "conversions"],
+  "properties": {
+    "version": { "type": "integer", "minimum": 1 },
+    "units": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/unit" }
+    },
+    "conversions": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/conversion" }
+    }
+  },
+  "$defs": {
+    "unit": {
+      "type": "object",
+      "required": ["id", "symbol", "dimension", "label_en"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string" },
+        "symbol": { "type": "string" },
+        "dimension": { "type": "string" },
+        "label_en": { "type": "string" },
+        "label_bg": { "type": "string" }
+      }
+    },
+    "conversion": {
+      "type": "object",
+      "required": ["from_unit_id", "to_unit_id", "factor", "notes"],
+      "additionalProperties": false,
+      "properties": {
+        "from_unit_id": { "type": "string" },
+        "to_unit_id": { "type": "string" },
+        "factor": { "type": "number", "exclusiveMinimum": 0 },
+        "offset": { "type": "number" },
+        "notes": { "type": "string" }
+      }
+    }
+  }
+}

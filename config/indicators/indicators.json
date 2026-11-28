@@ -1,0 +1,125 @@
+{
+  "version": 1,
+  "indicators": [
+    {
+      "id": "electricity_consumption",
+      "label_bg": "Потребление на електроенергия",
+      "label_en": "Electricity consumption",
+      "meaning_bg": "Крайно или документирано потребление на електроенергия в подходящ енергиен граница.",
+      "meaning_en": "Final or documented electricity use at an explicitly stated energy boundary.",
+      "unit_id": "MWh",
+      "display_unit_id": "MWh",
+      "aggregation_type": "flow",
+      "priority": "P0",
+      "coverage_status": "blocked",
+      "permitted_frequencies": ["annual", "semi_annual", "monthly"],
+      "permitted_geos": ["BG"],
+      "dimensions_schema": {
+        "energy_boundary": {
+          "description_en": "final | use | transformation",
+          "description_bg": "крайно | използване | трансформация",
+          "required": true
+        }
+      },
+      "value_bounds": { "min": 0 },
+      "source_ids": ["eurostat-env_ac_pefasu"]
+    },
+    {
+      "id": "electricity_price",
+      "label_bg": "Цена на електроенергия",
+      "label_en": "Electricity price",
+      "meaning_bg": "Пазарна/фактурирана цена за небитови потребители с ясно посочена такса и диапазон.",
+      "meaning_en": "Non-household invoiced electricity price with explicit tax band and consumption band.",
+      "unit_id": "EUR_per_MWh",
+      "display_unit_id": "EUR_per_MWh",
+      "aggregation_type": "rate",
+      "priority": "P0",
+      "coverage_status": "verified",
+      "permitted_frequencies": ["semi_annual"],
+      "permitted_geos": ["BG"],
+      "dimensions_schema": {
+        "nrg_cons": {
+          "description_en": "Eurostat consumption band e.g. MWH20-499",
+          "required": true
+        },
+        "tax": {
+          "description_en": "X_TAX | X_VAT | I_TAX",
+          "required": true
+        },
+        "currency": {
+          "description_en": "EUR | PPS | NAC",
+          "required": true
+        }
+      },
+      "source_ids": ["eurostat-nrg_pc_205"],
+      "not_interchangeable_with": ["energy_expenditure"]
+    },
+    {
+      "id": "energy_expenditure",
+      "label_bg": "Разход за енергия",
+      "label_en": "Energy expenditure",
+      "meaning_bg": "Паричен разход за енергия за период; отделен от цената на единична енергия.",
+      "meaning_en": "Monetary energy spend over a period; distinct from unit energy price.",
+      "unit_id": "EUR",
+      "aggregation_type": "flow",
+      "priority": "P0",
+      "coverage_status": "unverified",
+      "permitted_frequencies": ["annual", "semi_annual"],
+      "permitted_geos": ["BG"],
+      "dimensions_schema": {
+        "price_basis": {
+          "description_en": "nominal | constant_price",
+          "required": true
+        }
+      },
+      "source_ids": []
+    },
+    {
+      "id": "energy_final",
+      "label_bg": "Крайна енергия",
+      "label_en": "Final energy",
+      "meaning_bg": "Крайна енергия по съпоставима балансова дефиниция.",
+      "meaning_en": "Final energy at a compatible balance definition.",
+      "unit_id": "MWh",
+      "aggregation_type": "flow",
+      "priority": "P0",
+      "coverage_status": "unverified",
+      "permitted_frequencies": ["annual"],
+      "permitted_geos": ["BG"],
+      "dimensions_schema": {
+        "energy_boundary": { "description_en": "final", "required": true }
+      },
+      "source_ids": []
+    },
+    {
+      "id": "co2_direct",
+      "label_bg": "Директни CO2 емисии",
+      "label_en": "Direct CO2 emissions",
+      "meaning_bg": "Директни CO2 емисии; не се заменя с GHG.",
+      "meaning_en": "Direct CO2 emissions; not interchangeable with GHG.",
+      "unit_id": "t_CO2",
+      "aggregation_type": "flow",
+      "priority": "P0",
+      "coverage_status": "unverified",
+      "permitted_frequencies": ["annual"],
+      "permitted_geos": ["BG"],
+      "dimensions_schema": {},
+      "not_interchangeable_with": ["ghg_direct"]
+    },
+    {
+      "id": "ghg_direct",
+      "label_bg": "Директни GHG емисии",
+      "label_en": "Direct GHG emissions",
+      "meaning_bg": "Директни емисии CO2e по документирана методология.",
+      "meaning_en": "Direct GHG CO2e under documented methodology.",
+      "unit_id": "t_CO2e",
+      "aggregation_type": "flow",
+      "priority": "P0",
+      "coverage_status": "unverified",
+      "permitted_frequencies": ["annual"],
+      "permitted_geos": ["BG"],
+      "dimensions_schema": {},
+      "not_interchangeable_with": ["co2_direct"]
+    }
+  ]
+}

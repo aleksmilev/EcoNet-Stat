@@ -1,0 +1,106 @@
+{
+  "version": 1,
+  "mappings": [
+    {
+      "id": "map_agri_nace_A",
+      "presentation_sector_id": "agri",
+      "economic_activity_id": "nace_rev2_A",
+      "mapping_strength": "primary",
+      "overlap_allowed": true,
+      "never_sum_to_national": true,
+      "partial_coverage": true,
+      "no_official_equivalence": true,
+      "notes_en": "Presentation label is broader than agriculture NACE A.",
+      "coverage_status": "indicative_only"
+    },
+    {
+      "id": "map_logistics_H52",
+      "presentation_sector_id": "logistics",
+      "economic_activity_id": "nace_rev2_H52",
+      "mapping_strength": "indicative",
+      "overlap_allowed": true,
+      "never_sum_to_national": true,
+      "partial_coverage": true,
+      "no_official_equivalence": true,
+      "notes_en": "Cold-chain subset often unavailable in official data.",
+      "coverage_status": "partial"
+    },
+    {
+      "id": "map_construction_F",
+      "presentation_sector_id": "construction",
+      "economic_activity_id": "nace_rev2_F",
+      "mapping_strength": "primary",
+      "overlap_allowed": false,
+      "never_sum_to_national": true,
+      "partial_coverage": true,
+      "coverage_status": "indicative_only"
+    },
+    {
+      "id": "map_hospitality_I55",
+      "presentation_sector_id": "hospitality",
+      "economic_activity_id": "nace_rev2_I55",
+      "mapping_strength": "secondary",
+      "overlap_allowed": true,
+      "never_sum_to_national": true,
+      "partial_coverage": true,
+      "no_official_equivalence": true,
+      "coverage_status": "partial"
+    },
+    {
+      "id": "map_hospitality_Q86",
+      "presentation_sector_id": "hospitality",
+      "economic_activity_id": "nace_rev2_Q86",
+      "mapping_strength": "secondary",
+      "overlap_allowed": true,
+      "never_sum_to_national": true,
+      "partial_coverage": true,
+      "no_official_equivalence": true,
+      "coverage_status": "partial"
+    },
+    {
+      "id": "map_retail_G47",
+      "presentation_sector_id": "retail",
+      "economic_activity_id": "nace_rev2_G47",
+      "mapping_strength": "indicative",
+      "overlap_allowed": true,
+      "never_sum_to_national": true,
+      "partial_coverage": true,
+      "no_official_equivalence": true,
+      "notes_en": "Supermarkets are not a separate official industry.",
+      "coverage_status": "partial"
+    },
+    {
+      "id": "map_transport_H49",
+      "presentation_sector_id": "transport",
+      "economic_activity_id": "nace_rev2_H49",
+      "mapping_strength": "indicative",
+      "overlap_allowed": true,
+      "never_sum_to_national": true,
+      "partial_coverage": true,
+      "no_official_equivalence": true,
+      "coverage_status": "partial"
+    },
+    {
+      "id": "map_transport_H53",
+      "presentation_sector_id": "transport",
+      "economic_activity_id": "nace_rev2_H53",
+      "mapping_strength": "secondary",
+      "overlap_allowed": true,
+      "never_sum_to_national": true,
+      "partial_coverage": true,
+      "no_official_equivalence": true,
+      "coverage_status": "partial"
+    },
+    {
+      "id": "map_manufacturing_C",
+      "presentation_sector_id": "manufacturing",
+      "economic_activity_id": "nace_rev2_C",
+      "mapping_strength": "primary",
+      "overlap_allowed": false,
+      "never_sum_to_national": true,
+      "partial_coverage": false,
+      "notes_en": "Preferred MVP vertical slice; consumption series blocked on ENV_AC_PEFASU electricity row for BG 2024.",
+      "coverage_status": "partial"
+    }
+  ]
+}

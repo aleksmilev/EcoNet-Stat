@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "missing_reasons": [
+    { "id": "NOT_REPORTED", "label_en": "Not reported by source", "label_bg": "Неотчетено от източника" },
+    { "id": "NOT_APPLICABLE", "label_en": "Not applicable", "label_bg": "Не е приложимо" },
+    { "id": "CONFIDENTIAL", "label_en": "Confidential", "label_bg": "Поверително" },
+    { "id": "INVALID", "label_en": "Invalid", "label_bg": "Невалидно" },
+    { "id": "NOT_YET_PUBLISHED", "label_en": "Not yet published", "label_bg": "Още не е публикувано" },
+    { "id": "UNAVAILABLE", "label_en": "Unavailable", "label_bg": "Неналично" }
+  ]
+}

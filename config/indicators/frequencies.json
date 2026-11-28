@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "frequencies": [
+    { "id": "hourly", "label_en": "Hourly", "label_bg": "Почасово", "period_encoding": "instant" },
+    { "id": "daily", "label_en": "Daily", "label_bg": "Дневно", "period_encoding": "start_end_exclusive" },
+    { "id": "monthly", "label_en": "Monthly", "label_bg": "Месечно", "period_encoding": "start_end_exclusive" },
+    { "id": "quarterly", "label_en": "Quarterly", "label_bg": "Тримесечно", "period_encoding": "start_end_exclusive" },
+    { "id": "semi_annual", "label_en": "Semi-annual", "label_bg": "Полугодишно", "period_encoding": "start_end_exclusive" },
+    { "id": "annual", "label_en": "Annual", "label_bg": "Годишно", "period_encoding": "start_end_exclusive" },
+    { "id": "irregular", "label_en": "Irregular", "label_bg": "Нередовно", "period_encoding": "start_end_exclusive" }
+  ]
+}

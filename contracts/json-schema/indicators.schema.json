@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://econet-stat.local/schemas/indicators.json",
+  "title": "Indicator definitions",
+  "type": "object",
+  "required": ["version", "indicators"],
+  "properties": {
+    "version": { "type": "integer", "minimum": 1 },
+    "indicators": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/indicator" }
+    }
+  },
+  "$defs": {
+    "indicator": {
+      "type": "object",
+      "required": [
+        "id",
+        "label_bg",
+        "label_en",
+        "meaning_bg",
+        "meaning_en",
+        "unit_id",
+        "aggregation_type",
+        "priority",
+        "coverage_status",
+        "permitted_frequencies",
+        "permitted_geos",
+        "dimensions_schema"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+        "label_bg": { "type": "string" },
+        "label_en": { "type": "string" },
+        "meaning_bg": { "type": "string" },
+        "meaning_en": { "type": "string" },
+        "unit_id": { "type": "string" },
+        "display_unit_id": { "type": "string" },
+        "aggregation_type": {
+          "type": "string",
+          "enum": ["flow", "stock", "rate", "index"]
+        },
+        "priority": { "type": "string", "enum": ["P0", "P1", "P2"] },
+        "coverage_status": {
+          "type": "string",
+          "enum": ["verified", "partial", "unverified", "blocked", "indicative_only"]
+        },
+        "permitted_frequencies": {
+          "type": "array",
+          "items": { "type": "string" },
+          "minItems": 1
+        },
+        "permitted_geos": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^[A-Z]{2}$" },
+          "minItems": 1
+        },
+        "dimensions_schema": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "required": ["description_en"],
+            "properties": {
+              "description_en": { "type": "string" },
+              "description_bg": { "type": "string" },
+              "required": { "type": "boolean" }
+            }
+          }
+        },
+        "value_bounds": {
+          "type": "object",
+          "properties": {
+            "min": { "type": "number" },
+            "max": { "type": "number" }
+          }
+        },
+        "source_ids": { "type": "array", "items": { "type": "string" } },
+        "not_interchangeable_with": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}

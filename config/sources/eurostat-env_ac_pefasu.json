@@ -1,0 +1,40 @@
+{
+  "id": "eurostat-env_ac_pefasu",
+  "enabled": false,
+  "provider": "eurostat",
+  "adapter": "eurostat_jsonstat",
+  "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_ac_pefasu",
+  "allowed_hosts": ["ec.europa.eu"],
+  "params": {
+    "geo": "BG",
+    "lang": "en",
+    "format": "JSON",
+    "lastTimePeriod": "1",
+    "nace_r2": "C"
+  },
+  "dataset_id": "ENV_AC_PEFASU",
+  "frequency": "annual",
+  "schedule": { "cron": "0 9 * * 1", "timezone": "Europe/Sofia" },
+  "timeout_seconds": 30,
+  "max_bytes": 5242880,
+  "max_attempts": 3,
+  "source_priority": 90,
+  "license_note": "Eurostat PEFA; verify row availability before enabling.",
+  "parser_version": "1",
+  "coverage_status": "blocked",
+  "notes_en": "Electricity product P26 (prod_nrg) positions have no data for BG NACE C in 2024 slice checked 2026-11-28; do not invent consumption.",
+  "indicator_mappings": [
+    {
+      "indicator_id": "electricity_consumption",
+      "dataset_id": "ENV_AC_PEFASU",
+      "dimension_map": {
+        "nace_r2": "C",
+        "stk_flow": "USE_END",
+        "prod_nrg": "P26",
+        "unit": "TJ"
+      },
+      "target_unit_id": "MWh",
+      "conversion_id": "TJ_to_MWh"
+    }
+  ]
+}

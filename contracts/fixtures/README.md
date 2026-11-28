@@ -1,0 +1,1 @@
+Golden JSON fragments for contract tests. Full registries live under `/config/`.

@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://econet-stat.local/schemas/common.json",
+  "title": "EcoNet Stat common defs",
+  "$defs": {
+    "registryVersion": {
+      "type": "object",
+      "required": ["version"],
+      "properties": {
+        "version": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "sectorKind": {
+      "type": "string",
+      "enum": ["presentation", "supporting", "official_activity"]
+    },
+    "datasetScope": {
+      "type": "string",
+      "enum": ["LIVE", "DEMO"]
+    },
+    "missingReason": {
+      "type": "string",
+      "enum": [
+        "NOT_REPORTED",
+        "NOT_APPLICABLE",
+        "CONFIDENTIAL",
+        "INVALID",
+        "NOT_YET_PUBLISHED",
+        "UNAVAILABLE"
+      ]
+    },
+    "coverageStatus": {
+      "type": "string",
+      "enum": ["verified", "partial", "unverified", "blocked", "indicative_only"]
+    },
+    "aggregationType": {
+      "type": "string",
+      "enum": ["flow", "stock", "rate", "index"]
+    }
+  }
+}

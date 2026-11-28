@@ -1,0 +1,66 @@
+# Source coverage matrix (Bulgaria)
+
+Checked during Phase 02. This file records **metadata and gaps only** — no full API response bodies.
+
+## Legend
+
+| Status | Meaning |
+|---|---|
+| verified | Smoke request returned usable values for planned mapping |
+| blocked | API reachable but required slice missing (`m` / empty) |
+| unverified | Registered but not smoke-tested this phase |
+
+## MVP vertical slice (Phase 05 target)
+
+| Path | Source | Indicator | Presentation / activity | Status |
+|---|---|---|---|---|
+| A | `eurostat-nrg_pc_205` | `electricity_price` | National / non-household bands | **verified** |
+| B | `eurostat-env_ac_pefasu` | `electricity_consumption` | `manufacturing` → `nace_rev2_C` | **blocked** |
+
+Path A is the first LIVE collection target in Phase 05. Path B remains registered with `enabled: false` until an alternative dataset is verified.
+
+---
+
+## `NRG_PC_205` — electricity prices (non-household)
+
+| Field | Value |
+|---|---|
+| Checked (UTC) | 2026-11-28 |
+| Endpoint | `https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_pc_205` |
+| Params | `geo=BG&lang=en&format=JSON&lastTimePeriod=1` |
+| Latest period (BG) | `2026-S1` (half-yearly) |
+| Unit in API | `KWH` (EUR/kWh in value index) |
+| Display unit (registry) | `EUR/MWh` via conversion ×1000 |
+| Dimensions used | `nrg_cons` (consumption band), `tax`, `currency`, `geo`, `time` |
+| Dataset updated (API) | 2026-10-19 |
+| Licence | Eurostat dissemination — verify reuse before LIVE publish |
+| Config | [`config/sources/eurostat-nrg_pc_205.json`](../../config/sources/eurostat-nrg_pc_205.json) |
+
+**Sample excerpt (EUR/kWh, tax included, band MWH20-499, `2026-S1`):** value index `44` → `0.1644` EUR/kWh (from sparse JSON-stat `value` map; not a national sector total).
+
+**Limitations:** Price bands are not sector-specific NACE splits; do not map directly to presentation cards without explicit dimension policy in Phase 05.
+
+---
+
+## `ENV_AC_PEFASU` — energy supply and use by NACE Rev. 2
+
+| Field | Value |
+|---|---|
+| Checked (UTC) | 2026-11-28 |
+| Endpoint | `https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_ac_pefasu` |
+| Params | `geo=BG&lang=en&format=JSON&lastTimePeriod=1&nace_r2=C` |
+| Latest period (BG, slice) | `2024` (annual) |
+| Unit in API | `TJ` |
+| Target indicator | `electricity_consumption` via `prod_nrg=P26`, `stk_flow=USE_END` |
+| Dataset updated (API) | 2025-12-15 |
+| Config | [`config/sources/eurostat-env_ac_pefasu.json`](../../config/sources/eurostat-env_ac_pefasu.json) |
+
+**Result:** API returned structure with `value: {}` and status flag `m` (missing) on index positions including electricity product `P26`. **No usable electricity consumption value** for manufacturing (`NACE C`) in this slice.
+
+**Phase 05 note:** Search alternate Eurostat energy-final datasets for sector electricity before enabling consumption mapping; do not backfill or interpolate.
+
+---
+
+## Retrieval method (Phase 02)
+
+Smoke checks: HTTPS GET to Eurostat dissemination API (no API key). Adapters and schedulers are Phase 05+.

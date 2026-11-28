@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "units": [
+    { "id": "MWh", "symbol": "MWh", "dimension": "energy", "label_en": "Megawatt-hour", "label_bg": "Мегаватчас" },
+    { "id": "kWh", "symbol": "kWh", "dimension": "energy", "label_en": "Kilowatt-hour", "label_bg": "Киловатчас" },
+    { "id": "GWh", "symbol": "GWh", "dimension": "energy", "label_en": "Gigawatt-hour", "label_bg": "Гигаватчас" },
+    { "id": "TJ", "symbol": "TJ", "dimension": "energy", "label_en": "Terajoule", "label_bg": "Тераджоул" },
+    { "id": "EUR", "symbol": "EUR", "dimension": "currency", "label_en": "Euro", "label_bg": "Евро" },
+    { "id": "EUR_per_kWh", "symbol": "EUR/kWh", "dimension": "price", "label_en": "Euro per kilowatt-hour" },
+    { "id": "EUR_per_MWh", "symbol": "EUR/MWh", "dimension": "price", "label_en": "Euro per megawatt-hour" },
+    { "id": "t_CO2", "symbol": "t CO2", "dimension": "mass", "label_en": "Tonnes CO2" },
+    { "id": "t_CO2e", "symbol": "t CO2e", "dimension": "mass", "label_en": "Tonnes CO2 equivalent" },
+    { "id": "kg_CO2e_per_MWh", "symbol": "kg CO2e/MWh", "dimension": "emission_factor", "label_en": "kg CO2e per MWh" }
+  ],
+  "conversions": [
+    { "from_unit_id": "kWh", "to_unit_id": "MWh", "factor": 0.001, "notes": "1 kWh = 0.001 MWh" },
+    { "from_unit_id": "GWh", "to_unit_id": "MWh", "factor": 1000, "notes": "1 GWh = 1000 MWh" },
+    { "from_unit_id": "TJ", "to_unit_id": "MWh", "factor": 277.7777777778, "notes": "TJ to MWh using 1 TJ = 1e6/3.6 MJ" },
+    { "from_unit_id": "EUR_per_kWh", "to_unit_id": "EUR_per_MWh", "factor": 1000, "notes": "Price per MWh = 1000 × EUR/kWh" }
+  ]
+}

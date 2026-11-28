@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://econet-stat.local/schemas/source.json",
+  "title": "Source subscription config",
+  "type": "object",
+  "required": [
+    "id",
+    "enabled",
+    "provider",
+    "adapter",
+    "allowed_hosts",
+    "dataset_id",
+    "frequency",
+    "timeout_seconds",
+    "max_bytes",
+    "max_attempts",
+    "parser_version",
+    "indicator_mappings"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "id": { "type": "string" },
+    "enabled": { "type": "boolean" },
+    "provider": { "type": "string" },
+    "adapter": { "type": "string" },
+    "url": { "type": "string" },
+    "allowed_hosts": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1
+    },
+    "params": { "type": "object" },
+    "dataset_id": { "type": "string" },
+    "indicator_mappings": { "type": "array" },
+    "frequency": { "type": "string" },
+    "schedule": { "type": "object" },
+    "timeout_seconds": { "type": "integer", "minimum": 1 },
+    "max_bytes": { "type": "integer", "minimum": 1 },
+    "max_attempts": { "type": "integer", "minimum": 1 },
+    "source_priority": { "type": "integer" },
+    "license_note": { "type": "string" },
+    "parser_version": { "type": "string" },
+    "coverage_status": { "type": "string" },
+    "notes_en": { "type": "string" }
+  }
+}

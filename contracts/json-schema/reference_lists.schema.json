@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://econet-stat.local/schemas/reference_lists.json",
+  "title": "Small reference lists (frequencies, missing, geography)",
+  "type": "object",
+  "required": ["version"],
+  "properties": {
+    "version": { "type": "integer", "minimum": 1 },
+    "frequencies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "label_en"],
+        "properties": {
+          "id": { "type": "string" },
+          "label_en": { "type": "string" },
+          "label_bg": { "type": "string" },
+          "period_encoding": { "type": "string" }
+        }
+      }
+    },
+    "missing_reasons": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "label_en"],
+        "properties": {
+          "id": { "type": "string" },
+          "label_en": { "type": "string" },
+          "label_bg": { "type": "string" }
+        }
+      }
+    },
+    "geographies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "label_en", "enabled"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[A-Z]{2}$" },
+          "label_en": { "type": "string" },
+          "label_bg": { "type": "string" },
+          "enabled": { "type": "boolean" }
+        }
+      }
+    }
+  }
+}

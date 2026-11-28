@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://econet-stat.local/schemas/economic_activities.json",
+  "title": "Economic activities (NACE-based)",
+  "type": "object",
+  "required": ["version", "activities"],
+  "properties": {
+    "version": { "type": "integer", "minimum": 1 },
+    "activities": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/activity" }
+    }
+  },
+  "$defs": {
+    "activity": {
+      "type": "object",
+      "required": [
+        "id",
+        "label_bg",
+        "label_en",
+        "kind",
+        "nace_rev2_code",
+        "display_order",
+        "enabled",
+        "coverage_status"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z][a-zA-Z0-9_]*$" },
+        "label_bg": { "type": "string" },
+        "label_en": { "type": "string" },
+        "kind": { "const": "official_activity" },
+        "nace_rev2_code": { "type": "string", "minLength": 1 },
+        "nace_rev2_section": { "type": "string" },
+        "description_bg": { "type": "string" },
+        "description_en": { "type": "string" },
+        "display_order": { "type": "integer", "minimum": 0 },
+        "enabled": { "type": "boolean" },
+        "coverage_status": {
+          "type": "string",
+          "enum": ["verified", "partial", "unverified", "blocked", "indicative_only"]
+        }
+      }
+    }
+  }
+}

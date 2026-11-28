@@ -3,6 +3,7 @@ import sys
 
 from econet_worker.log_util import log
 from econet_worker.mongo import ping_mongo
+from econet_worker.registry.validate import validate_registries
 
 
 def cmd_idle() -> int:
@@ -12,6 +13,16 @@ def cmd_idle() -> int:
     while True:
         time.sleep(300)
     return 0  # unreachable
+
+
+def cmd_registry_validate() -> int:
+    outcome = validate_registries()
+    if outcome.ok:
+        log("info", "registry validation ok")
+        return 0
+    for err in outcome.errors:
+        log("error", "registry validation failed", detail=err)
+    return 1
 
 
 def cmd_health() -> int:
@@ -27,6 +38,9 @@ def build_parser() -> argparse.ArgumentParser:
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("health", help="Verify MongoDB connectivity")
     sub.add_parser("idle", help="Keep worker container running (Phase 01)")
+    registry = sub.add_parser("registry", help="Registry commands")
+    registry_sub = registry.add_subparsers(dest="registry_command", required=True)
+    registry_sub.add_parser("validate", help="Validate config/ against JSON Schema")
     return parser
 
 
@@ -38,6 +52,8 @@ def main(argv: list[str] | None = None) -> int:
         return cmd_health()
     if args.command == "idle":
         return cmd_idle()
+    if args.command == "registry" and args.registry_command == "validate":
+        return cmd_registry_validate()
 
     parser.error(f"unknown command: {args.command}")
     return 2

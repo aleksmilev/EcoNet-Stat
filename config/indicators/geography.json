@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "geographies": [
+    {
+      "id": "BG",
+      "label_en": "Bulgaria",
+      "label_bg": "България",
+      "enabled": true
+    }
+  ]
+}
