@@ -28,4 +28,6 @@ Detailed chronological logs live under [`ai-audit/`](ai-audit/). Append new sess
 
 ## Status
 
-No application services have been implemented yet under this disclosure set. Planning documents, workflow rules and dual-plan alignment are AI-assisted; the owner reviews, tests, commits and pushes.
+Phase 10 adds optional **Google Gemini** extraction in the worker (`econet_worker extract`). Live calls are owner-gated via `.env` caps; CI uses mock clients only.
+
+Planning documents, workflow rules and dual-plan alignment are AI-assisted; the owner reviews, tests, commits and pushes.

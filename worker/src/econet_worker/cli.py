@@ -47,6 +47,17 @@ def cmd_sources_list() -> int:
     return 0
 
 
+def cmd_extract(source_id: str) -> int:
+    db = get_db()
+    run_migrations(db)
+    try:
+        run_collect(db, source_id, extract_mode=True, dry_run=False)
+    except RuntimeError as exc:
+        log("error", "extract failed", detail=str(exc))
+        return 1
+    return 0
+
+
 def cmd_collect(source_id: str, force: bool) -> int:
     db = get_db()
     run_migrations(db)
@@ -136,6 +147,8 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="Collect verified sources even if enabled=false",
     )
+    extract = sub.add_parser("extract", help="Workflow A Gemini extraction (indicative sources)")
+    extract.add_argument("--source", required=True, help="Source id from config/sources/")
     jobs = sub.add_parser("jobs", help="Job queue commands")
     jobs_sub = jobs.add_subparsers(dest="jobs_command", required=True)
     jobs_list = jobs_sub.add_parser("list", help="List recent jobs")
@@ -174,6 +187,8 @@ def main(argv: list[str] | None = None) -> int:
         return cmd_sources_list()
     if args.command == "collect":
         return cmd_collect(args.source, args.force)
+    if args.command == "extract":
+        return cmd_extract(args.source)
     if args.command == "jobs" and args.jobs_command == "list":
         return cmd_jobs_list(args.status)
     if args.command == "jobs" and args.jobs_command == "replay":

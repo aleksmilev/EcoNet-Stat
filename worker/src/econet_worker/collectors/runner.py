@@ -5,7 +5,7 @@ from typing import Any
 
 from pymongo.database import Database
 
-from econet_worker.collectors import eurostat_jsonstat, firecrawl, html_table
+from econet_worker.collectors import eurostat_jsonstat, firecrawl, gemini_extract, html_table
 from econet_worker.collectors.base import CollectionResult
 from econet_worker.collectors.sources import get_source_config
 from econet_worker.db.repos.source_documents import SourceDocumentRepository
@@ -31,18 +31,28 @@ def _collect(source: dict[str, Any]) -> CollectionResult:
         return eurostat_jsonstat.collect_source_config(source)
     if adapter == "html_table":
         return html_table.collect_source_config(source)
+    if adapter == "gemini_extract":
+        return gemini_extract.collect_source_config(source)
     if adapter == "firecrawl":
         return firecrawl.collect_source_config(source)
     msg = f"no collector for adapter {adapter!r}"
     raise RuntimeError(msg)
 
 
-def _parse(result: CollectionResult, source: dict[str, Any]) -> list[ObservationCandidate]:
+def _parse(
+    db: Database,
+    result: CollectionResult,
+    source: dict[str, Any],
+) -> list[ObservationCandidate]:
     adapter = source.get("adapter")
     if adapter == "eurostat_jsonstat" and source["dataset_id"] == "NRG_PC_205":
         return eurostat_jsonstat.parse_nrg_pc_205(result, source)
     if adapter == "html_table":
+        if source.get("gemini_fallback"):
+            return gemini_extract.parse_html_with_gemini_fallback(db, result, source)
         return html_table.parse_html_table(result, source)
+    if adapter == "gemini_extract":
+        return gemini_extract.parse_with_workflow_a(db, result, source)
     if adapter == "firecrawl":
         return firecrawl.parse_firecrawl(result, source)
     msg = f"no parser for adapter {adapter!r}"
@@ -52,7 +62,7 @@ def _parse(result: CollectionResult, source: dict[str, Any]) -> list[Observation
 def _persist_source_document(db: Database, result: CollectionResult, source: dict[str, Any]) -> str:
     doc_id = f"{source['id']}:{result.content_hash[:16]}"
     excerpt = None
-    if source.get("adapter") == "html_table":
+    if source.get("adapter") in {"html_table", "gemini_extract"}:
         text = result.payload.get("text") or ""
         excerpt = text[:200] if text else "html table fetch"
     else:
@@ -83,21 +93,25 @@ def run_collect(
     *,
     force: bool = False,
     dry_run: bool = False,
+    extract_mode: bool = False,
 ) -> CollectSummary:
     source = get_source_config(source_id)
     coverage = source.get("coverage_status", "unverified")
     if coverage == "blocked":
         msg = f"source {source_id} is blocked"
         raise RuntimeError(msg)
-    if not source.get("enabled") and not force:
+    if not source.get("enabled") and not force and not extract_mode:
         msg = f"source {source_id} is disabled (use --force for verified sources)"
         raise RuntimeError(msg)
-    if force and coverage != "verified":
+    if force and coverage != "verified" and not extract_mode:
         msg = f"--force only allowed for verified sources, not {coverage!r}"
+        raise RuntimeError(msg)
+    if extract_mode and source.get("adapter") not in {"gemini_extract", "html_table"}:
+        msg = "extract only for gemini_extract or html_table sources"
         raise RuntimeError(msg)
 
     result = _collect(source)
-    candidates = _parse(result, source)
+    candidates = _parse(db, result, source)
     if dry_run:
         return CollectSummary(
             source_id=source_id,

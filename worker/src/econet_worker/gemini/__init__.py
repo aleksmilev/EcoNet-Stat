@@ -1,0 +1,1 @@
+"""Workflow A — Gemini information extraction (fail-closed by default)."""

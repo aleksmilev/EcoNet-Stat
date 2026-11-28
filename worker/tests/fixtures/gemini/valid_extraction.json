@@ -1,0 +1,17 @@
+{
+  "observations": [
+    {
+      "indicator_id": "electricity_price",
+      "activity_id": "nace_rev2_C",
+      "geo": "BG",
+      "reference_period": "2026-S1",
+      "original_value_text": "210.50",
+      "original_unit": "EUR/MWh",
+      "dimensions": {},
+      "evidence_locator": { "segment_id": "s1", "row": "2026-S1", "column": "210.50" },
+      "evidence_excerpt": "210.50",
+      "warnings": []
+    }
+  ],
+  "abstentions": []
+}

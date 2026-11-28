@@ -30,6 +30,11 @@ def _indicators_by_id() -> dict[str, dict[str, Any]]:
 
 
 def validate_semantics(doc: dict[str, Any]) -> None:
+    flags = list(doc.get("quality_flags") or [])
+    if "ai_evidence_mismatch" in flags:
+        msg = "AI evidence excerpt did not match source segment"
+        raise ValidationError(QuarantineReason.SEMANTIC, msg)
+
     indicators = _indicators_by_id()
     indicator_id = doc["indicator_id"]
     if indicator_id not in indicators:

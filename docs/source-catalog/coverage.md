@@ -78,6 +78,22 @@ Path A is the first LIVE collection target in Phase 05. Path B remains registere
 
 ---
 
+## Phase 10 — Gemini Workflow A (extraction)
+
+| Field | Value |
+|---|---|
+| Source id | `html-gemini-extract-demo` |
+| Adapter | `gemini_extract` (HTTPS fetch + Gemini A parse) |
+| Coverage | `indicative_only`, `enabled: false` |
+| Default | **Gemini DISABLED** until `GEMINI_ENABLED`, key, model, and positive caps |
+| CLI | `econet_worker extract --source html-gemini-extract-demo` |
+| Audit | `ai_runs` collection (no full prompts/sources stored) |
+| Config | [`config/sources/html-gemini-extract-demo.json`](../../config/sources/html-gemini-extract-demo.json) |
+
+Eurostat and deterministic `html_table` (without `gemini_fallback`) never call Gemini.
+
+---
+
 ## Retrieval method (Phase 02)
 
 Smoke checks: HTTPS GET to Eurostat dissemination API (no API key). Adapters and schedulers are Phase 05+.

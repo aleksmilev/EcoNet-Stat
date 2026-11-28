@@ -6,6 +6,7 @@ readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
     "apscheduler>=3.10.4,<4",
+    "google-genai>=1.0.0",
     "httpx>=0.28.0,<1",
     "jsonschema>=4.23.0,<5",
     "pydantic>=2.10.0,<3",
@@ -33,4 +34,7 @@ target-version = "py312"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-markers = ["integration: live Eurostat network (optional)"]
+markers = [
+    "integration: live Eurostat network (optional)",
+    "gemini_live: live Gemini API (requires key and caps)",
+]
