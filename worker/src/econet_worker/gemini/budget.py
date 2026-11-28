@@ -55,12 +55,13 @@ def record_ai_run(
     output_tokens: int | None = None,
     estimated_cost_usd: float = ESTIMATED_USD_PER_REQUEST,
     detail: str | None = None,
+    workflow: str = "extraction_a",
 ) -> None:
     db["ai_runs"].insert_one(
         {
             "run_id": run_id,
             "source_id": source_id,
-            "workflow": "extraction_a",
+            "workflow": workflow,
             "model": model,
             "prompt_version": prompt_version,
             "schema_version": schema_version,

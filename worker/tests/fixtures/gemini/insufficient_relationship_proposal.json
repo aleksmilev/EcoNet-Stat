@@ -1,0 +1,6 @@
+{
+  "action": "INSUFFICIENT_DATA",
+  "ai_verdict": "INSUFFICIENT_EVIDENCE",
+  "rationale": "LIVE sample too thin for association or model update.",
+  "limitations": ["Current-only collection policy."]
+}

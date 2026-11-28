@@ -15,6 +15,7 @@ from econet_worker.jobs.scheduler import _enqueue_enabled_sources, build_schedul
 from econet_worker.log_util import log
 from econet_worker.mongo import ping_mongo
 from econet_worker.registry.validate import validate_registries
+from econet_worker.gemini.workflow_b import propose_relationship
 from econet_worker.statistics.run import analyze_association
 from econet_worker.statistics.series_ref import SeriesRef
 
@@ -174,6 +175,9 @@ def build_parser() -> argparse.ArgumentParser:
     analyze.add_argument("--entity-b", required=True)
     analyze.add_argument("--indicator-b", required=True)
     analyze.add_argument("--method", default="pearson", choices=["pearson", "spearman"])
+    propose = sub.add_parser("propose-relationship", help="Workflow B relationship proposal (LIVE only)")
+    propose.add_argument("--relationship-id", required=True)
+    propose.add_argument("--scope", default="LIVE", choices=["LIVE", "DEMO"])
     return parser
 
 
@@ -194,6 +198,16 @@ def main(argv: list[str] | None = None) -> int:
         db = get_db()
         run_migrations(db)
         seed_relationships(db)
+        return 0
+    if args.command == "propose-relationship":
+        db = get_db()
+        run_migrations(db)
+        try:
+            result = propose_relationship(db, relationship_id=args.relationship_id, dataset_scope=args.scope)
+        except ValueError as exc:
+            log("error", "propose-relationship failed", detail=str(exc))
+            return 1
+        print(json.dumps(result, indent=2, default=str))
         return 0
     if args.command == "analyze-association":
         db = get_db()

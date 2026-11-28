@@ -4,6 +4,8 @@ import os
 
 PROMPT_VERSION = "workflow_a_v1"
 SCHEMA_VERSION = "workflow_a_schema_v1"
+PROMPT_VERSION_B = "workflow_b_v1"
+SCHEMA_VERSION_B = "workflow_b_schema_v1"
 
 
 def _env_bool(name: str, default: str = "false") -> bool:
@@ -50,3 +52,21 @@ def gemini_disabled_reason() -> str:
     if float(cfg["monthly_budget_usd"]) <= 0:
         return "GEMINI_MONTHLY_BUDGET_USD is zero"
     return "Gemini disabled"
+
+
+def gemini_relationship_model() -> str:
+    return os.environ.get("GEMINI_RELATIONSHIP_MODEL", "").strip()
+
+
+def gemini_relationship_enabled() -> bool:
+    if not gemini_enabled():
+        return False
+    return bool(gemini_relationship_model())
+
+
+def gemini_relationship_disabled_reason() -> str:
+    if not gemini_enabled():
+        return gemini_disabled_reason()
+    if not gemini_relationship_model():
+        return "GEMINI_RELATIONSHIP_MODEL missing"
+    return ""

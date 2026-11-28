@@ -1,0 +1,19 @@
+{
+  "action": "KEEP",
+  "ai_verdict": "INSUFFICIENT_EVIDENCE",
+  "relationship_type": "COST_TRANSMISSION",
+  "source": {
+    "entity_kind": "supporting_sector",
+    "entity_id": "energy_supply",
+    "indicator_id": "electricity_price"
+  },
+  "target": {
+    "entity_kind": "economic_activity",
+    "entity_id": "nace_rev2_C",
+    "indicator_id": "energy_expenditure"
+  },
+  "evidence_ids": ["live_evidence_1"],
+  "assumptions": ["Documented cost link only."],
+  "limitations": ["Not causal; insufficient LIVE history for model."],
+  "rationale": "Maintain documented qualitative link."
+}
