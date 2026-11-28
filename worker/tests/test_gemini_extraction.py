@@ -10,10 +10,10 @@ import pytest
 from econet_worker.collectors.base import CollectionResult
 from econet_worker.collectors.sources import get_source_config
 from econet_worker.db.migrations.runner import run_migrations
+from econet_worker.gemini import workflow_a
 from econet_worker.gemini.client import MockExtractionClient, set_extraction_client
 from econet_worker.gemini.config import gemini_enabled
 from econet_worker.gemini.schema import ExtractionResponse
-from econet_worker.gemini import workflow_a
 from econet_worker.normalization.pipeline import ingest_candidate
 from econet_worker.validation.outcomes import IngestOutcome
 
@@ -104,3 +104,37 @@ def test_live_gemini_smoke(mongo_db, gemini_env_enabled) -> None:
         workflow_a.extract_candidates(mongo_db, source, _html_result())
     except RuntimeError as exc:
         pytest.skip(f"live Gemini unavailable: {exc}")
+
+def _obs(**overrides):
+    from econet_worker.gemini.schema import ExtractedObservation
+
+    base = _load_gemini_fixture("valid_extraction.json").observations[0].model_dump()
+    base.update(overrides)
+    return ExtractedObservation.model_validate(base)
+
+
+@pytest.mark.parametrize(
+    ("overrides", "reason"),
+    [
+        ({}, None),
+        # Excerpt present in source but the claimed number is not in it (old substring hole).
+        ({"original_value_text": "999", "evidence_excerpt": "2026"}, "value_not_in_excerpt"),
+        # "210.5" is a prefix of "210.50" in the source but not a standalone number match.
+        ({"original_value_text": "210", "evidence_excerpt": "210.50"}, "value_not_in_excerpt"),
+        ({"reference_period": "2026-S2"}, "period_not_near_value"),
+        ({"original_unit": "GWh"}, "unit_not_in_source"),
+        ({"original_unit": None}, "unit_missing"),
+        ({"indicator_id": "electricity_consumption"}, "indicator_not_in_source_mapping"),
+        ({"activity_id": "nace_rev2_F"}, "activity_not_in_source_mapping"),
+        ({"geo": "RO"}, "geo_mismatch"),
+    ],
+)
+def test_verify_extraction_requires_full_association(overrides, reason) -> None:
+    from econet_worker.gemini.evidence import verify_extraction
+
+    source = get_source_config("html-gemini-extract-demo")
+    segment = _fixture_html()
+    got = verify_extraction(
+        segment, _obs(**overrides), mapping=source["indicator_mappings"][0], expected_geo="BG"
+    )
+    assert got == reason

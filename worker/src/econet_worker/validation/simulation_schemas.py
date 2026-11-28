@@ -43,7 +43,7 @@ class SimulationProfileCandidate(BaseModel):
     sync_labels: dict[str, str]
     default_params: SectorParamsModel
     default_focus: str = "edge-1"
-    source_id: str = "simulation-gemini"
+    source_id: str = "owner_cli"
     evidence_locator: EvidenceLocatorModel | None = None
     evidence_excerpt: str | None = None
 
@@ -72,7 +72,7 @@ class NeighborEffectCandidate(BaseModel):
     good_footer: str
     bad_footer: str
     formula: str
-    source_id: str = "simulation-gemini"
+    source_id: str = "owner_cli"
     evidence_locator: EvidenceLocatorModel | None = None
     evidence_excerpt: str | None = None
 
@@ -98,7 +98,7 @@ class PresetCandidate(BaseModel):
     summary: str
     params: SectorParamsModel
     tags: list[str] = Field(default_factory=list)
-    source_id: str = "simulation-gemini"
+    source_id: str = "owner_cli"
     evidence_locator: EvidenceLocatorModel | None = None
     evidence_excerpt: str | None = None
 
@@ -115,7 +115,7 @@ class HourlyTemplateCandidate(BaseModel):
     kind: Literal["presentation_template"] = "presentation_template"
     min_load: float = 12
     hours: list[dict[str, Any]]
-    source_id: str = "simulation-gemini"
+    source_id: str = "owner_cli"
     evidence_locator: EvidenceLocatorModel | None = None
     evidence_excerpt: str | None = None
 

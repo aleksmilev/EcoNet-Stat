@@ -3,7 +3,7 @@ from __future__ import annotations
 import math
 from typing import Any
 
-from econet_worker.models.ast import AstValidationError, validate_ast
+from econet_worker.models.ast import validate_ast
 
 
 class EvaluationError(ValueError):

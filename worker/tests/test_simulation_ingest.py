@@ -51,3 +51,34 @@ def test_gemini_neighbor_quarantine_without_evidence(mongo_db):
     assert outcome == IngestOutcome.QUARANTINED
     q = mongo_db["observation_quarantine"].find_one({"candidate_kind": "simulation"})
     assert q is not None
+
+
+def test_gemini_candidate_never_overwrites_registry(mongo_db):
+    """Even with a valid excerpt, AI-proposed numbers must not replace curated DEMO rows."""
+    run_migrations(mongo_db)
+    curated = PresetCandidate(
+        id="agri-preset-curated",
+        sector_id="agri",
+        badge="Curated",
+        status_type="good",
+        title="Curated",
+        summary="Summary",
+        params=SectorParamsModel(energyCut=10, costCut=10, co2Cut=10, sync=80),
+        tags=["t"],
+        source_id="config",
+    )
+    assert ingest_simulation_candidate(mongo_db, curated) == IngestOutcome.VALIDATED
+    ai = curated.model_copy(
+        update={
+            "params": SectorParamsModel(energyCut=50, costCut=50, co2Cut=50, sync=0),
+            "source_id": "simulation-gemini",
+            "evidence_excerpt": "some exact excerpt",
+        }
+    )
+    assert ingest_simulation_candidate(mongo_db, ai) == IngestOutcome.QUARANTINED
+    doc = mongo_db["simulation_presets"].find_one({"id": "agri-preset-curated"})
+    assert doc["params"]["sync"] == 80
+    assert doc["source_id"] == "config"
+    # Two quarantine rows in a row must not collide on the unique ``id`` index.
+    assert ingest_simulation_candidate(mongo_db, ai) == IngestOutcome.QUARANTINED
+    assert mongo_db["observation_quarantine"].count_documents({"candidate_kind": "simulation"}) == 2

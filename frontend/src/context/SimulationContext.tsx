@@ -123,14 +123,25 @@ export function SimulationProvider({ children }: { children: ReactNode }) {
     }
   }, [sectorDetailQuery.data, sectorById]);
 
+  // Keep the previous result visible while params change within the same sector
+  // (avoids blanking the workspace on every slider move), but never show another
+  // sector's numbers after a sector switch.
+  const keepWithinSector = useCallback(
+    <T,>(prev: T | undefined, prevQuery: { queryKey: readonly unknown[] } | undefined) =>
+      prevQuery?.queryKey[1] === activeSectorId ? prev : undefined,
+    [activeSectorId],
+  );
+
   const evalQuery = useQuery({
     queryKey: ["simulation-evaluate", activeSectorId, debouncedParams],
+    placeholderData: keepWithinSector,
     queryFn: ({ signal }) => postSimulationEvaluate(activeSectorId!, debouncedParams, signal),
     enabled: Boolean(activeSectorId),
   });
 
   const annualQuery = useQuery({
     queryKey: ["simulation-evaluate-annual", activeSectorId, debouncedParams],
+    placeholderData: keepWithinSector,
     queryFn: ({ signal }) =>
       postSimulationEvaluateAnnual(activeSectorId!, debouncedParams, signal),
     enabled: Boolean(activeSectorId),
@@ -138,6 +149,7 @@ export function SimulationProvider({ children }: { children: ReactNode }) {
 
   const hourlyQuery = useQuery({
     queryKey: ["simulation-hourly", activeSectorId, debouncedParams],
+    placeholderData: keepWithinSector,
     queryFn: ({ signal }) => fetchSimulationHourly(activeSectorId!, debouncedParams, signal),
     enabled: Boolean(activeSectorId),
   });
@@ -154,7 +166,9 @@ export function SimulationProvider({ children }: { children: ReactNode }) {
       const sector = sectorById.get(sectorId) ?? sectorDetailQuery.data?.data;
       setActiveSectorId(sectorId);
       setActivePresetId(null);
-      setParams(sector ? { ...sector.defaultParams } : { ...DEFAULT });
+      const next = sector ? { ...sector.defaultParams } : { ...DEFAULT };
+      setParams(next);
+      setDebouncedParams(next);
       setSelectedElementId(sector?.defaultFocus ?? null);
     },
     [sectorById, sectorDetailQuery.data],
@@ -164,6 +178,7 @@ export function SimulationProvider({ children }: { children: ReactNode }) {
     (sectorId: string, next: SectorParams, presetId: string) => {
       setActiveSectorId(sectorId);
       setParams({ ...next });
+      setDebouncedParams({ ...next });
       setActivePresetId(presetId);
       const sector = sectorById.get(sectorId);
       setSelectedElementId(sector?.defaultFocus ?? null);

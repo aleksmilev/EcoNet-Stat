@@ -42,7 +42,8 @@ def test_parse_html_fixture_rows() -> None:
     assert candidates[0].value == pytest.approx(210.5)
     assert candidates[0].period.start == "2026-01-01"
     assert candidates[1].value is None
-    assert candidates[1].missing_reason == "source_reported_missing"
+    assert candidates[1].missing_reason == "NOT_REPORTED"
+    assert candidates[1].original.value_text == "—"
     assert "html_missing_cell" in candidates[1].quality_flags
 
 
@@ -97,3 +98,21 @@ def test_eurostat_still_json_only_path() -> None:
 
 def test_source_config_registered() -> None:
     assert get_source_config("html-demo-price-table")["adapter"] == "html_table"
+
+def test_html_cell_parsing_uses_locale_and_registered_reasons() -> None:
+    assert html_table._parse_float_or_missing("1 234,5", "bg") == (1234.5, None, "reported")
+    assert html_table._parse_float_or_missing("-", "en") == (None, "NOT_REPORTED", "missing")
+    assert html_table._parse_float_or_missing("", "en") == (None, "NOT_REPORTED", "missing")
+    # Ambiguous text is left unparsed so the pipeline quarantines it rather than guessing.
+    assert html_table._parse_float_or_missing("1.234,5", "en") == (None, None, "reported")
+
+
+def test_ingest_html_missing_cell_published_as_null(mongo_db) -> None:
+    run_migrations(mongo_db)
+    source = get_source_config("html-demo-price-table")
+    candidate = html_table.parse_html_table(_html_result(), source)[1]
+    outcome = ingest_candidate(mongo_db, candidate)
+    assert outcome.outcome in (IngestOutcome.VALIDATED, IngestOutcome.VALIDATED_WITH_WARNING)
+    assert outcome.observation is not None
+    assert outcome.observation["value"] is None
+    assert outcome.observation["missing_reason"] == "NOT_REPORTED"

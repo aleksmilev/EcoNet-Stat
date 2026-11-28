@@ -49,4 +49,13 @@ describe("simulationSchemas", () => {
       expect(parsed.data).toEqual({ energyCut: 10, costCut: 0, co2Cut: 5, sync: 40 });
     }
   });
+
+  it.each([
+    { energyCut: -5, costCut: 0, co2Cut: 0, sync: 50 },
+    { energyCut: 51, costCut: 0, co2Cut: 0, sync: 50 },
+    { energyCut: 10, costCut: 0, co2Cut: 0, sync: 250 },
+    { energyCut: 10, costCut: 0, co2Cut: 0, sync: -20 },
+  ])("rejects out-of-range params %o", (params) => {
+    expect(sectorParamsSchema.safeParse(params).success).toBe(false);
+  });
 });

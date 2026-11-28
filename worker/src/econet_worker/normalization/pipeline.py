@@ -61,7 +61,7 @@ def normalize_candidate(candidate: ObservationCandidate) -> dict[str, Any]:
     value_text = original.get("value_text")
     original_unit_raw = original.get("unit")
 
-    if value is None and value_text:
+    if value is None and value_text and doc.get("missing_reason") is None:
         parsed = parse_numeric_text(value_text, candidate.number_locale)
         if original_unit_raw:
             from_unit = resolve_unit_id(original_unit_raw, known_units)

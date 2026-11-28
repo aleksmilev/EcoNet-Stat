@@ -44,6 +44,15 @@ def test_quarantine_unknown_unit(mongo_db) -> None:
     assert mongo_db["observation_quarantine"].count_documents({}) >= 1
 
 
+def test_repeated_quarantine_does_not_collide(mongo_db) -> None:
+    """Regression: unique index on observation_quarantine.id used to reject the 2nd row."""
+    run_migrations(mongo_db)
+    candidate = _fixture("candidate_quarantine_unknown_unit.json")
+    results = [ingest_candidate(mongo_db, candidate) for _ in range(3)]
+    assert all(r.outcome == IngestOutcome.QUARANTINED for r in results)
+    assert mongo_db["observation_quarantine"].count_documents({}) == 3
+
+
 def test_missing_not_zero(mongo_db) -> None:
     run_migrations(mongo_db)
     candidate = _fixture("candidate_missing_with_reason.json")

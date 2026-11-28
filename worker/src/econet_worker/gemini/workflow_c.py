@@ -5,12 +5,18 @@ import json
 import uuid
 from typing import Any
 
+from pydantic import ValidationError
 from pymongo.database import Database
 
 from econet_worker.collectors.base import CollectionResult
 from econet_worker.gemini.budget import assert_budget_available, record_ai_run
 from econet_worker.gemini.client_c import get_simulation_client
-from econet_worker.gemini.config import PROMPT_VERSION, SCHEMA_VERSION, gemini_disabled_reason, gemini_enabled
+from econet_worker.gemini.config import (
+    PROMPT_VERSION,
+    SCHEMA_VERSION,
+    gemini_disabled_reason,
+    gemini_enabled,
+)
 from econet_worker.gemini.evidence import evidence_excerpt_matches, injection_in_response
 from econet_worker.log_util import log
 from econet_worker.normalization.simulation_ingest import ingest_simulation_candidate
@@ -73,107 +79,122 @@ def propose_simulation_registry(
     counts = {"validated": 0, "quarantined": 0, "skipped": 0}
 
     for prop in parsed.neighbor_effects:
-        if injection_in_response(segment, prop.evidence_excerpt) or not evidence_excerpt_matches(
-            segment,
-            prop.evidence_excerpt,
-        ):
+        try:
+            if injection_in_response(segment, prop.evidence_excerpt) or not evidence_excerpt_matches(
+                segment,
+                prop.evidence_excerpt,
+            ):
+                counts["quarantined"] += 1
+                if not dry_run:
+                    ingest_simulation_candidate(
+                        db,
+                        NeighborEffectCandidate(
+                            sector_id=prop.sector_id,
+                            neighbor_id=prop.neighbor_id,
+                            code=prop.code,
+                            title=prop.title,
+                            scope=prop.scope,
+                            spill=MetricTripleModel(**prop.spill),
+                            benefit=MetricTripleModel(**prop.benefit),
+                            good_footer=prop.good_footer,
+                            bad_footer=prop.bad_footer,
+                            formula=prop.formula,
+                            source_id="simulation-gemini",
+                            evidence_excerpt=None,
+                        ),
+                    )
+                continue
+            cand = NeighborEffectCandidate(
+                sector_id=prop.sector_id,
+                neighbor_id=prop.neighbor_id,
+                code=prop.code,
+                title=prop.title,
+                scope=prop.scope,
+                spill=MetricTripleModel(**prop.spill),
+                benefit=MetricTripleModel(**prop.benefit),
+                good_footer=prop.good_footer,
+                bad_footer=prop.bad_footer,
+                formula=prop.formula,
+                source_id="simulation-gemini",
+                evidence_excerpt=prop.evidence_excerpt,
+            )
+            if dry_run:
+                counts["skipped"] += 1
+                continue
+            outcome = ingest_simulation_candidate(db, cand)
+            if outcome == IngestOutcome.QUARANTINED:
+                counts["quarantined"] += 1
+            else:
+                counts["validated"] += 1
+        except (ValidationError, TypeError, ValueError) as exc:
+            # Malformed AI output must not abort the run after budget was reserved.
             counts["quarantined"] += 1
-            if not dry_run:
-                ingest_simulation_candidate(
-                    db,
-                    NeighborEffectCandidate(
-                        sector_id=prop.sector_id,
-                        neighbor_id=prop.neighbor_id,
-                        code=prop.code,
-                        title=prop.title,
-                        scope=prop.scope,
-                        spill=MetricTripleModel(**prop.spill),
-                        benefit=MetricTripleModel(**prop.benefit),
-                        good_footer=prop.good_footer,
-                        bad_footer=prop.bad_footer,
-                        formula=prop.formula,
-                        source_id="simulation-gemini",
-                        evidence_excerpt=None,
-                    ),
-                )
-            continue
-        cand = NeighborEffectCandidate(
-            sector_id=prop.sector_id,
-            neighbor_id=prop.neighbor_id,
-            code=prop.code,
-            title=prop.title,
-            scope=prop.scope,
-            spill=MetricTripleModel(**prop.spill),
-            benefit=MetricTripleModel(**prop.benefit),
-            good_footer=prop.good_footer,
-            bad_footer=prop.bad_footer,
-            formula=prop.formula,
-            source_id="simulation-gemini",
-            evidence_excerpt=prop.evidence_excerpt,
-        )
-        if dry_run:
-            counts["skipped"] += 1
-            continue
-        outcome = ingest_simulation_candidate(db, cand)
-        if outcome == IngestOutcome.QUARANTINED:
-            counts["quarantined"] += 1
-        else:
-            counts["validated"] += 1
+            log("warn", "workflow C proposal rejected", detail=str(exc)[:200])
 
     for prop in parsed.presets:
-        if injection_in_response(segment, prop.evidence_excerpt) or not evidence_excerpt_matches(
-            segment,
-            prop.evidence_excerpt,
-        ):
+        try:
+            if injection_in_response(segment, prop.evidence_excerpt) or not evidence_excerpt_matches(
+                segment,
+                prop.evidence_excerpt,
+            ):
+                counts["quarantined"] += 1
+                continue
+            cand = PresetCandidate(
+                id=prop.id,
+                sector_id=prop.sector_id,
+                badge=prop.badge,
+                status_type=prop.status_type,
+                title=prop.title,
+                summary=prop.summary,
+                params=SectorParamsModel(**prop.params),
+                tags=prop.tags,
+                source_id="simulation-gemini",
+                evidence_excerpt=prop.evidence_excerpt,
+            )
+            if dry_run:
+                counts["skipped"] += 1
+                continue
+            outcome = ingest_simulation_candidate(db, cand)
+            if outcome == IngestOutcome.QUARANTINED:
+                counts["quarantined"] += 1
+            else:
+                counts["validated"] += 1
+        except (ValidationError, TypeError, ValueError) as exc:
+            # Malformed AI output must not abort the run after budget was reserved.
             counts["quarantined"] += 1
-            continue
-        cand = PresetCandidate(
-            id=prop.id,
-            sector_id=prop.sector_id,
-            badge=prop.badge,
-            status_type=prop.status_type,
-            title=prop.title,
-            summary=prop.summary,
-            params=SectorParamsModel(**prop.params),
-            tags=prop.tags,
-            source_id="simulation-gemini",
-            evidence_excerpt=prop.evidence_excerpt,
-        )
-        if dry_run:
-            counts["skipped"] += 1
-            continue
-        outcome = ingest_simulation_candidate(db, cand)
-        if outcome == IngestOutcome.QUARANTINED:
-            counts["quarantined"] += 1
-        else:
-            counts["validated"] += 1
+            log("warn", "workflow C proposal rejected", detail=str(exc)[:200])
 
     for prop in parsed.hourly_templates:
-        if prop.kind != "presentation_template":
+        try:
+            if prop.kind != "presentation_template":
+                counts["quarantined"] += 1
+                continue
+            if injection_in_response(segment, prop.evidence_excerpt) or not evidence_excerpt_matches(
+                segment,
+                prop.evidence_excerpt,
+            ):
+                counts["quarantined"] += 1
+                continue
+            cand = HourlyTemplateCandidate(
+                sector_id=prop.sector_id,
+                kind="presentation_template",
+                min_load=prop.min_load,
+                hours=prop.hours,
+                source_id="simulation-gemini",
+                evidence_excerpt=prop.evidence_excerpt,
+            )
+            if dry_run:
+                counts["skipped"] += 1
+                continue
+            outcome = ingest_simulation_candidate(db, cand)
+            if outcome == IngestOutcome.QUARANTINED:
+                counts["quarantined"] += 1
+            else:
+                counts["validated"] += 1
+        except (ValidationError, TypeError, ValueError) as exc:
+            # Malformed AI output must not abort the run after budget was reserved.
             counts["quarantined"] += 1
-            continue
-        if injection_in_response(segment, prop.evidence_excerpt) or not evidence_excerpt_matches(
-            segment,
-            prop.evidence_excerpt,
-        ):
-            counts["quarantined"] += 1
-            continue
-        cand = HourlyTemplateCandidate(
-            sector_id=prop.sector_id,
-            kind="presentation_template",
-            min_load=prop.min_load,
-            hours=prop.hours,
-            source_id="simulation-gemini",
-            evidence_excerpt=prop.evidence_excerpt,
-        )
-        if dry_run:
-            counts["skipped"] += 1
-            continue
-        outcome = ingest_simulation_candidate(db, cand)
-        if outcome == IngestOutcome.QUARANTINED:
-            counts["quarantined"] += 1
-        else:
-            counts["validated"] += 1
+            log("warn", "workflow C proposal rejected", detail=str(exc)[:200])
 
     co2_proposals = [p.model_dump() for p in parsed.co2_intensities]
 

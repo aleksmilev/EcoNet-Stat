@@ -4,12 +4,13 @@ import hashlib
 import re
 from datetime import UTC, datetime
 from html.parser import HTMLParser
-from typing import Any
+from typing import Any, Literal
 
 import httpx
 
 from econet_worker.collectors.base import CollectionResult
 from econet_worker.collectors.http_security import HttpSecurityError, fetch_bytes
+from econet_worker.normalization.parse_number import ParseNumberError, parse_numeric_text
 from econet_worker.validation.schemas import (
     ObservationCandidate,
     OriginalValueModel,
@@ -113,14 +114,26 @@ def _select_rows(
     return rows[data_row_start:]
 
 
-def _parse_float_or_missing(raw: str) -> tuple[float | None, str | None, str]:
-    cleaned = raw.replace("\u2014", "-").replace("—", "-").strip()
-    if not cleaned or cleaned in {"-", "n/a", "N/A", "..."}:
-        return None, "source_reported_missing", "missing"
+_MISSING_MARKERS = {"", "-", "n/a", "N/A", "...", ":"}
+
+
+def _parse_float_or_missing(
+    raw: str, locale: Literal["bg", "en"]
+) -> tuple[float | None, str | None, str]:
+    """Return (value, missing_reason, value_type) for one table cell.
+
+    Missing markers map to the registered ``NOT_REPORTED`` reason (never zero).
+    Numbers go through the shared locale-aware parser; a cell that cannot be
+    parsed unambiguously returns ``(None, None, "reported")`` so the normalization
+    pipeline re-parses the original text and quarantines it instead of guessing.
+    """
+    cleaned = raw.replace("\u2014", "-").replace("\u2013", "-").replace("\xa0", " ").strip()
+    if cleaned in _MISSING_MARKERS:
+        return None, "NOT_REPORTED", "missing"
     try:
-        return float(cleaned.replace(",", ".")), None, "reported"
-    except ValueError:
-        return None, "unparseable_value", "missing"
+        return parse_numeric_text(cleaned, locale), None, "reported"
+    except ParseNumberError:
+        return None, None, "reported"
 
 
 def collect_source_config(source: dict[str, Any]) -> CollectionResult:
@@ -163,6 +176,10 @@ def parse_html_table(
     data_row_start = int(parse_cfg.get("data_row_start_index", 1))
     period_col = int(parse_cfg.get("period_column", 0))
     value_col = int(parse_cfg.get("value_column", 1))
+    number_locale = parse_cfg.get("number_locale", "en")
+    if number_locale not in {"bg", "en"}:
+        msg = "invalid html_parse.number_locale"
+        raise ValueError(msg)
     scope = source.get("default_dataset_scope", "DEMO")
     if scope not in {"LIVE", "DEMO"}:
         msg = "invalid default_dataset_scope"
@@ -199,7 +216,7 @@ def parse_html_table(
                     unit=mapping.get("target_unit_id", "EUR_per_MWh"),
                     original=OriginalValueModel(),
                     value_type="missing",
-                    missing_reason="incomplete_table_row",
+                    missing_reason="UNAVAILABLE",
                     quality_flags=["html_incomplete"],
                     source_id=source["id"],
                     dataset_id=mapping.get("dataset_id", source["id"]),
@@ -214,7 +231,7 @@ def parse_html_table(
             continue
 
         period = _period_from_code(row[period_col])
-        value, missing_reason, value_type = _parse_float_or_missing(row[value_col])
+        value, missing_reason, value_type = _parse_float_or_missing(row[value_col], number_locale)
         flags: list[str] = []
         if value_type == "missing" and missing_reason:
             flags.append("html_missing_cell")
@@ -229,9 +246,10 @@ def parse_html_table(
                 value=value,
                 unit=mapping.get("target_unit_id", "EUR_per_MWh"),
                 original=OriginalValueModel(
-                    value_text=row[value_col] if value is None else str(value),
+                    value_text=row[value_col],
                     unit=mapping.get("target_unit_id"),
                 ),
+                number_locale=number_locale,
                 value_type=value_type,
                 missing_reason=missing_reason,
                 quality_flags=flags,

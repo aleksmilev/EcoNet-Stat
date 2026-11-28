@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from datetime import UTC, datetime
 from typing import Any
+from uuid import uuid4
 
 from pymongo.database import Database
 from pymongo.errors import DuplicateKeyError
@@ -79,13 +80,19 @@ class QuarantineRepository:
     def __init__(self, db: Database) -> None:
         self._coll = db["observation_quarantine"]
 
-    def insert(self, doc: dict[str, Any]) -> None:
+    @staticmethod
+    def _prepare(doc: dict[str, Any]) -> dict[str, Any]:
         payload = dict(doc)
         payload.setdefault("rejected_at", datetime.now(UTC))
-        self._coll.insert_one(payload)
+        # observation_quarantine has a unique index on ``id`` (migration 001). Without an
+        # explicit value every row would collide on null after the first insert.
+        payload.setdefault("id", f"q_{uuid4().hex}")
+        return payload
+
+    def insert(self, doc: dict[str, Any]) -> None:
+        self._coll.insert_one(self._prepare(doc))
 
     def insert_returning_id(self, doc: dict[str, Any]) -> str:
-        payload = dict(doc)
-        payload.setdefault("rejected_at", datetime.now(UTC))
+        payload = self._prepare(doc)
         result = self._coll.insert_one(payload)
         return str(result.inserted_id)

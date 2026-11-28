@@ -32,9 +32,7 @@ def gemini_enabled() -> bool:
         return False
     if int(cfg["max_requests_per_day"]) <= 0:
         return False
-    if float(cfg["monthly_budget_usd"]) <= 0:
-        return False
-    return True
+    return float(cfg["monthly_budget_usd"]) > 0
 
 
 def gemini_disabled_reason() -> str:

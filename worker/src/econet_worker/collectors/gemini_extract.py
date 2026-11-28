@@ -6,8 +6,7 @@ from pymongo.database import Database
 
 from econet_worker.collectors import html_table
 from econet_worker.collectors.base import CollectionResult
-from econet_worker.gemini import workflow_a
-from econet_worker.gemini import workflow_c
+from econet_worker.gemini import workflow_a, workflow_c
 from econet_worker.log_util import log
 from econet_worker.validation.schemas import ObservationCandidate
 

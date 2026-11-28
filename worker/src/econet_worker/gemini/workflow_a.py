@@ -10,8 +10,13 @@ from econet_worker.collectors.base import CollectionResult
 from econet_worker.collectors.html_table import _period_from_code
 from econet_worker.gemini.budget import assert_budget_available, record_ai_run
 from econet_worker.gemini.client import get_extraction_client
-from econet_worker.gemini.config import PROMPT_VERSION, SCHEMA_VERSION, gemini_disabled_reason, gemini_enabled
-from econet_worker.gemini.evidence import evidence_excerpt_matches, injection_in_response
+from econet_worker.gemini.config import (
+    PROMPT_VERSION,
+    SCHEMA_VERSION,
+    gemini_disabled_reason,
+    gemini_enabled,
+)
+from econet_worker.gemini.evidence import injection_in_response, verify_extraction
 from econet_worker.gemini.schema import ExtractedObservation
 from econet_worker.log_util import log
 from econet_worker.validation.schemas import (
@@ -44,6 +49,7 @@ def _to_candidate(
     result: CollectionResult,
     scope: str,
     evidence_ok: bool,
+    evidence_failure: str | None = None,
 ) -> ObservationCandidate:
     retrieved = result.retrieved_at.isoformat().replace("+00:00", "Z")
     mapping = source["indicator_mappings"][0]
@@ -55,6 +61,8 @@ def _to_candidate(
     original_unit = obs.original_unit
     if not evidence_ok:
         flags.append("ai_evidence_mismatch")
+        if evidence_failure:
+            flags.append(f"ai_evidence:{evidence_failure}")
         missing_reason = "INVALID"
         value_type = "missing"
         original_text = None
@@ -131,20 +139,24 @@ def extract_candidates(
 
     scope = source.get("default_dataset_scope", "DEMO")
     candidates: list[ObservationCandidate] = []
+    mapping = source["indicator_mappings"][0]
+    expected_geo = source.get("geo", "BG")
     for obs in response.observations:
-        if injection_in_response(segment, obs.evidence_excerpt):
-            evidence_ok = False
+        failure: str | None
+        if injection_in_response(segment, obs.evidence_excerpt) or (
+            obs.original_value_text and injection_in_response(segment, obs.original_value_text)
+        ):
+            failure = "injection_suspected"
         else:
-            evidence_ok = evidence_excerpt_matches(segment, obs.evidence_excerpt)
-        if obs.original_value_text and injection_in_response(segment, obs.original_value_text):
-            evidence_ok = False
+            failure = verify_extraction(segment, obs, mapping=mapping, expected_geo=expected_geo)
         candidates.append(
             _to_candidate(
                 obs,
                 source=source,
                 result=result,
                 scope=scope,
-                evidence_ok=evidence_ok,
+                evidence_ok=failure is None,
+                evidence_failure=failure,
             ),
         )
 

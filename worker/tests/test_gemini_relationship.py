@@ -1,15 +1,14 @@
 from __future__ import annotations
 
 import json
-from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
 
 from econet_worker.db.migrations.runner import run_migrations
+from econet_worker.gemini import workflow_b
 from econet_worker.gemini.client_b import MockRelationshipClient, set_relationship_client
 from econet_worker.gemini.schema_b import RelationshipProposalResponse
-from econet_worker.gemini import workflow_b
 
 
 def _load(name: str) -> RelationshipProposalResponse:

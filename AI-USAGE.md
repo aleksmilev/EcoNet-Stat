@@ -17,6 +17,7 @@ Detailed chronological logs live under [`ai-audit/`](ai-audit/). Append new sess
 | [`ai-audit/05-implementation-rev-1.md`](ai-audit/05-implementation-rev-1.md) | Cursor sessions: Phases 01–18 hackathon implementation (rev 1) |
 | [`ai-audit/06-implementation-rev-2.md`](ai-audit/06-implementation-rev-2.md) | Cursor sessions: DEMO presentation seed, demo-v1 React parity, dynamic simulation registry (rev 2) |
 | [`ai-audit/07-implementation-rev-3.md`](ai-audit/07-implementation-rev-3.md) | Cursor sessions: demo-ready audit remediation (simulation honesty, UX, worker leases, smoke/CI) (rev 3) |
+| [`ai-audit/08-implementation-rev-4.md`](ai-audit/08-implementation-rev-4.md) | Claude Code sessions: full-project logical review and fixes for critical findings (demo UX, env pass-through, quarantine, HTML parser, Gemini evidence verification, Workflow C gating) (rev 4) |
 
 ## Entry template (for new sessions)
 
@@ -40,3 +41,5 @@ Phase 18 localhost hardening is recorded in [`ai-audit/05-implementation-rev-1.m
 Presentation DEMO seed, demo-v1 React parity, and the DB-backed simulation pipeline are recorded in [`ai-audit/06-implementation-rev-2.md`](ai-audit/06-implementation-rev-2.md).
 
 Demo-ready audit remediation (P0–P4) is recorded in [`ai-audit/07-implementation-rev-3.md`](ai-audit/07-implementation-rev-3.md).
+
+Full-project logical review and critical-issue fixes are recorded in [`ai-audit/08-implementation-rev-4.md`](ai-audit/08-implementation-rev-4.md).

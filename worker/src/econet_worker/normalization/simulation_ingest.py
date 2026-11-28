@@ -16,6 +16,8 @@ from econet_worker.validation.simulation_schemas import (
     SimulationProfileCandidate,
 )
 
+AI_SOURCE_PREFIX = "simulation-gemini"
+
 
 def _quarantine(
     db: Database,
@@ -37,8 +39,24 @@ def _quarantine(
 
 
 def ingest_simulation_candidate(db: Database, candidate: SimulationCandidate) -> IngestOutcome:
-    """Validate and upsert a simulation-registry candidate (idempotent by scope+id)."""
+    """Validate and upsert a simulation-registry candidate (idempotent by scope+id).
+
+    AI-originated candidates (``source_id`` starting with ``simulation-gemini``) are never
+    published: the registry is served directly to the UI, and Gemini must not supply
+    numerical coefficients (plan 01 §8.2). They are kept in quarantine for owner review
+    and can only reach the registry via reviewed config + ``seed-simulation``.
+    """
     now = datetime.now(UTC)
+    if candidate.source_id.startswith(AI_SOURCE_PREFIX):
+        detail = "AI-proposed simulation values require owner review; not published"
+        _quarantine(
+            db,
+            candidate=candidate.model_dump(mode="json"),
+            reason=QuarantineReason.SEMANTIC,
+            detail=detail,
+        )
+        log("info", "simulation AI proposal held for review", kind=type(candidate).__name__)
+        return IngestOutcome.QUARANTINED
     try:
         if isinstance(candidate, SimulationProfileCandidate):
             if candidate.dataset_scope != "DEMO":

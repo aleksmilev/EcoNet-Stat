@@ -3,7 +3,6 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Literal
 
-
 EntityKind = Literal["economic_activity", "supporting_sector", "presentation_sector"]
 
 

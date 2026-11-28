@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass
 from typing import Any, Literal
 
@@ -46,7 +47,7 @@ def _finite_value(obs: dict[str, Any]) -> float | None:
         f = float(val)
     except (TypeError, ValueError):
         return None
-    if f != f:  # NaN
+    if not math.isfinite(f):  # NaN / ±inf are not usable sample values
         return None
     return f
 

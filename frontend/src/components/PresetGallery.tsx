@@ -115,7 +115,9 @@ export function PresetGallery({
                     key={preset.id}
                     type="button"
                     onClick={() => {
-                      if (variant === "catalog") {
+                      // Presets of another sector open that sector's workspace;
+                      // applying them in place would mix two sectors on one page.
+                      if (variant === "catalog" || sector.id !== activeSectorId) {
                         navigate(`/sectors/${sector.id}`, {
                           state: { presetId: preset.id, params: preset.params },
                         });
