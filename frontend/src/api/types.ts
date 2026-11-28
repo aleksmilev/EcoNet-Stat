@@ -118,3 +118,96 @@ export type RelationshipEvidencePayload = {
   };
   evidence: RelationshipEvidence[];
 };
+
+export type ScenarioTemplate = {
+  id: string;
+  label_bg: string;
+  label_en: string;
+  intervention_type: string;
+  indicator_id: string;
+  relationship_id: string;
+  model_id: string;
+  change_pct_min: number;
+  change_pct_max: number;
+  assumptions_en: string[];
+};
+
+export type ScenarioTemplatesPayload = {
+  templates: ScenarioTemplate[];
+  reason: string | null;
+};
+
+export type ScenarioEffectStatus = "SUPPORTED" | "UNKNOWN";
+
+export type ScenarioEffect = {
+  node_id: string;
+  indicator_id: string;
+  unit: string;
+  baseline: number | null;
+  scenario: number | null;
+  delta: number | null;
+  status: ScenarioEffectStatus;
+};
+
+export type ScenarioEvaluateRequest = {
+  dataset_scope: DatasetScope;
+  geo?: string;
+  sector_id: string;
+  indicator_id: string;
+  baseline_period: string;
+  intervention_type: string;
+  change_pct: number;
+};
+
+export type ScenarioManifest = {
+  dataset_scope: DatasetScope;
+  sector_id?: string;
+  intervention_type?: string;
+  change_pct?: number;
+  model_id?: string;
+  model_version?: number;
+  engine_version?: string;
+  baseline_source?: string;
+  synthetic: boolean;
+  manifest_id?: string;
+};
+
+export type ScenarioEvaluateSupported = {
+  coverage_status: "SUPPORTED";
+  outcome: "NO_CHANGE_SUPPORTED" | "NET_REDUCTION_SUPPORTED";
+  baseline: {
+    electricity_consumption_mwh: number;
+    electricity_price_eur_per_mwh: number;
+    energy_expenditure_eur: number;
+  };
+  scenario: {
+    electricity_consumption_mwh: number;
+    electricity_price_eur_per_mwh: number;
+    energy_expenditure_eur: number;
+  };
+  deltas: {
+    electricity_consumption_mwh: number;
+    energy_expenditure_eur: number;
+  };
+  effects: ScenarioEffect[];
+  assumptions: string[];
+  limitations: string[];
+  manifest: ScenarioManifest;
+};
+
+export type ScenarioEvaluateInsufficient = {
+  coverage_status: "INSUFFICIENT_EVIDENCE";
+  reason: string;
+  effects: [];
+  assumptions: [];
+  limitations: [];
+  manifest: ScenarioManifest;
+};
+
+export type ScenarioEvaluatePayload = ScenarioEvaluateSupported | ScenarioEvaluateInsufficient;
+
+export function isScenarioSupported(
+  payload: ScenarioEvaluatePayload,
+): payload is ScenarioEvaluateSupported {
+  return payload.coverage_status === "SUPPORTED";
+}

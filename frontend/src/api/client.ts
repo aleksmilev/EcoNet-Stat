@@ -4,6 +4,9 @@ import type {
   DatasetScope,
   FreshnessEntry,
   Observation,
+  ScenarioEvaluateRequest,
+  ScenarioEvaluatePayload,
+  ScenarioTemplatesPayload,
   Sector,
   SectorState,
   SourceInfo,
@@ -11,14 +14,32 @@ import type {
   TopologyGraph,
 } from "@/api/types";
 
-async function getJson<T>(path: string): Promise<ApiEnvelope<T>> {
-  const res = await fetch(path);
+async function readEnvelope<T>(res: Response): Promise<ApiEnvelope<T>> {
   const body = await res.json();
   if (!res.ok) {
     const err = body as { error?: { message?: string } };
     throw new Error(err.error?.message ?? `HTTP ${res.status}`);
   }
   return body as ApiEnvelope<T>;
+}
+
+async function getJson<T>(path: string): Promise<ApiEnvelope<T>> {
+  const res = await fetch(path);
+  return readEnvelope<T>(res);
+}
+
+async function postJson<T>(
+  path: string,
+  payload: unknown,
+  init?: { signal?: AbortSignal },
+): Promise<ApiEnvelope<T>> {
+  const res = await fetch(path, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+    signal: init?.signal,
+  });
+  return readEnvelope<T>(res);
 }
 
 export function fetchSectors() {
@@ -71,4 +92,13 @@ export function fetchRelationshipEvidence(relationshipId: string, scope: Dataset
   return getJson<RelationshipEvidencePayload>(
     `/api/v1/relationships/${relationshipId}/evidence?${q}`,
   );
+}
+
+export function fetchScenarioTemplates(scope: DatasetScope, sectorId: string) {
+  const q = new URLSearchParams({ scope, sector_id: sectorId });
+  return getJson<ScenarioTemplatesPayload>(`/api/v1/scenarios/templates?${q}`);
+}
+
+export function evaluateScenario(body: ScenarioEvaluateRequest, signal?: AbortSignal) {
+  return postJson<ScenarioEvaluatePayload>("/api/v1/scenarios/evaluate", body, { signal });
 }

@@ -59,10 +59,12 @@ export function TopologyGraph({
   graph,
   selectedEdgeId,
   onSelectEdge,
+  effectByNodeId,
 }: {
   graph: TopologyGraph;
   selectedEdgeId: string | null;
   onSelectEdge: (edge: TopologyEdge | null) => void;
+  effectByNodeId?: Record<string, "SUPPORTED" | "UNKNOWN">;
 }) {
   const svgRef = useRef<SVGSVGElement>(null);
   const listId = useId();
@@ -100,6 +102,17 @@ export function TopologyGraph({
       const pos = positions.get(node.id);
       if (!pos) continue;
       const isFocal = node.role === "focal";
+      const effectStatus = effectByNodeId?.[node.id];
+      const stroke =
+        effectStatus === "SUPPORTED"
+          ? "#047857"
+          : effectStatus === "UNKNOWN"
+            ? "#a16207"
+            : isFocal
+              ? "#059669"
+              : "#d4d4d8";
+      const strokeWidth =
+        effectStatus === "SUPPORTED" ? 2.5 : effectStatus === "UNKNOWN" ? 2 : isFocal ? 2 : 1;
       const g = root
         .append("g")
         .attr("transform", `translate(${pos.x - NODE_W / 2},${pos.y - NODE_H / 2})`);
@@ -108,9 +121,9 @@ export function TopologyGraph({
         .attr("width", NODE_W)
         .attr("height", NODE_H)
         .attr("rx", 8)
-        .attr("fill", isFocal ? "#ecfdf5" : "#fafafa")
-        .attr("stroke", isFocal ? "#059669" : "#d4d4d8")
-        .attr("stroke-width", isFocal ? 2 : 1);
+        .attr("fill", isFocal ? "#ecfdf5" : effectStatus === "UNKNOWN" ? "#fffbeb" : "#fafafa")
+        .attr("stroke", stroke)
+        .attr("stroke-width", strokeWidth);
 
       g.append("text")
         .attr("x", NODE_W / 2)
@@ -131,7 +144,7 @@ export function TopologyGraph({
           .text(node.indicator_label_bg);
       }
     }
-  }, [graph, positions, selectedEdgeId, onSelectEdge]);
+  }, [graph, positions, selectedEdgeId, onSelectEdge, effectByNodeId]);
 
   return (
     <div className="space-y-4">

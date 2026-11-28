@@ -11,9 +11,8 @@ import {
 import type { TopologyEdge } from "@/api/types";
 import { HistoricalChart } from "@/components/HistoricalChart";
 import { KpiStrip } from "@/components/KpiStrip";
-import { RelationshipInspector } from "@/components/RelationshipInspector";
+import { ScenarioExplorer } from "@/components/ScenarioExplorer";
 import { SourceDetails } from "@/components/SourceDetails";
-import { TopologyGraph } from "@/components/TopologyGraph";
 import { useScope } from "@/hooks/useScope";
 import { formatCategory, formatCoverageStatus } from "@/lib/format";
 
@@ -114,33 +113,14 @@ export function SectorWorkspace() {
 
           <SourceDetails observations={observations} />
 
-          <section aria-labelledby="topology-heading" className="mb-8 mt-10">
-            <h2 id="topology-heading" className="mb-2 font-display text-lg font-semibold">
-              Топология
-            </h2>
-            <p className="mb-4 max-w-3xl text-sm text-ink-secondary">
-              Структурни връзки между сектори и икономически дейности — само от API, без симулирани
-              ефекти.
-            </p>
-            {topologyQuery.isLoading ? (
-              <p className="text-sm text-ink-muted">Зареждане на топология…</p>
-            ) : topology && topology.edges.length === 0 ? (
-              <div className="rounded-xl border border-dashed border-zinc-300 bg-white p-6 text-sm text-ink-muted">
-                {scope === "LIVE"
-                  ? "Няма публикувани структурни връзки за този сектор в LIVE обхват."
-                  : "Няма DEMO връзки за този сектор."}
-              </div>
-            ) : topology ? (
-              <div className="grid gap-6 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)]">
-                <TopologyGraph
-                  graph={topology}
-                  selectedEdgeId={selectedEdge?.id ?? null}
-                  onSelectEdge={(edge) => setSelectedEdge(edge)}
-                />
-                <RelationshipInspector edge={selectedEdge} scope={scope} />
-              </div>
-            ) : null}
-          </section>
+          <ScenarioExplorer
+            sectorId={sectorId}
+            scope={scope}
+            topology={topology}
+            topologyLoading={topologyQuery.isLoading}
+            selectedEdge={selectedEdge}
+            onSelectEdge={(edge) => setSelectedEdge(edge)}
+          />
         </>
       ) : null}
     </div>
