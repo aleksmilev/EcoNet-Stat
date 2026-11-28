@@ -31,6 +31,7 @@ type Horizon = "annual" | "monthly";
 type SimulationContextValue = {
   sectors: SectorView[];
   sectorsLoading: boolean;
+  sectorsError: string | null;
   getSector: (id: string) => SectorView | undefined;
   params: SectorParams;
   setParams: (p: SectorParams) => void;
@@ -56,6 +57,11 @@ type SimulationContextValue = {
   annual: AnnualMonthlyResult | null;
   hourly: HourlyPoint[] | null;
   evaluationPending: boolean;
+  evaluationError: string | null;
+  annualError: string | null;
+  annualPending: boolean;
+  hourlyError: string | null;
+  hourlyPending: boolean;
   activeSectorId: string | null;
   setActiveSectorId: (id: string | null) => void;
 };
@@ -83,7 +89,10 @@ export function SimulationProvider({ children }: { children: ReactNode }) {
     staleTime: 60_000,
   });
 
-  const sectors = sectorsQuery.data?.data ?? [];
+  const sectors = useMemo(
+    () => sectorsQuery.data?.data ?? [],
+    [sectorsQuery.data?.data],
+  );
   const sectorById = useMemo(() => {
     const map = new Map<string, SectorView>();
     for (const s of sectors) map.set(s.id, s);
@@ -118,7 +127,6 @@ export function SimulationProvider({ children }: { children: ReactNode }) {
     queryKey: ["simulation-evaluate", activeSectorId, debouncedParams],
     queryFn: ({ signal }) => postSimulationEvaluate(activeSectorId!, debouncedParams, signal),
     enabled: Boolean(activeSectorId),
-    placeholderData: (prev) => prev,
   });
 
   const annualQuery = useQuery({
@@ -126,15 +134,15 @@ export function SimulationProvider({ children }: { children: ReactNode }) {
     queryFn: ({ signal }) =>
       postSimulationEvaluateAnnual(activeSectorId!, debouncedParams, signal),
     enabled: Boolean(activeSectorId),
-    placeholderData: (prev) => prev,
   });
 
   const hourlyQuery = useQuery({
     queryKey: ["simulation-hourly", activeSectorId, debouncedParams],
     queryFn: ({ signal }) => fetchSimulationHourly(activeSectorId!, debouncedParams, signal),
     enabled: Boolean(activeSectorId),
-    placeholderData: (prev) => prev,
   });
+
+  const errMsg = (err: unknown) => (err instanceof Error ? err.message : "Грешка при заявка");
 
   const patchParam = useCallback((key: keyof SectorParams, value: number) => {
     setActivePresetId(null);
@@ -169,6 +177,7 @@ export function SimulationProvider({ children }: { children: ReactNode }) {
     () => ({
       sectors,
       sectorsLoading: sectorsQuery.isLoading,
+      sectorsError: sectorsQuery.isError ? errMsg(sectorsQuery.error) : null,
       getSector: (id: string) =>
         sectorById.get(id) ??
         (sectorDetailQuery.data?.data?.id === id ? sectorDetailQuery.data.data : undefined),
@@ -194,14 +203,20 @@ export function SimulationProvider({ children }: { children: ReactNode }) {
       evaluation: evalQuery.data?.data ?? null,
       annual: annualQuery.data?.data ?? null,
       hourly: hourlyQuery.data?.data ?? null,
-      evaluationPending:
-        evalQuery.isFetching || annualQuery.isFetching || hourlyQuery.isFetching,
+      evaluationPending: evalQuery.isFetching,
+      evaluationError: evalQuery.isError ? errMsg(evalQuery.error) : null,
+      annualError: annualQuery.isError ? errMsg(annualQuery.error) : null,
+      annualPending: annualQuery.isFetching,
+      hourlyError: hourlyQuery.isError ? errMsg(hourlyQuery.error) : null,
+      hourlyPending: hourlyQuery.isFetching,
       activeSectorId,
       setActiveSectorId,
     }),
     [
       sectors,
       sectorsQuery.isLoading,
+      sectorsQuery.isError,
+      sectorsQuery.error,
       sectorById,
       sectorDetailQuery.data,
       params,
@@ -218,10 +233,16 @@ export function SimulationProvider({ children }: { children: ReactNode }) {
       selectedMonthIdx,
       evalQuery.data,
       evalQuery.isFetching,
+      evalQuery.isError,
+      evalQuery.error,
       annualQuery.data,
       annualQuery.isFetching,
+      annualQuery.isError,
+      annualQuery.error,
       hourlyQuery.data,
       hourlyQuery.isFetching,
+      hourlyQuery.isError,
+      hourlyQuery.error,
       activeSectorId,
     ],
   );
@@ -229,6 +250,7 @@ export function SimulationProvider({ children }: { children: ReactNode }) {
   return <SimulationContext.Provider value={value}>{children}</SimulationContext.Provider>;
 }
 
+// eslint-disable-next-line react-refresh/only-export-components -- hook colocated with provider
 export function useSimulation() {
   const ctx = useContext(SimulationContext);
   if (!ctx) throw new Error("useSimulation requires SimulationProvider");

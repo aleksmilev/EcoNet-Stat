@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import os
 from zoneinfo import ZoneInfo
 
 from apscheduler.schedulers.background import BackgroundScheduler
@@ -10,7 +11,15 @@ from econet_worker.jobs.repository import JobRepository, SchedulerStateRepositor
 from econet_worker.log_util import log
 
 
+def collection_enabled() -> bool:
+    raw = os.environ.get("COLLECTION_ENABLED", "true").strip().lower()
+    return raw in {"1", "true", "yes", "on"}
+
+
 def _enqueue_enabled_sources(db: Database) -> None:
+    if not collection_enabled():
+        log("info", "collection disabled; skip enqueue")
+        return
     if SchedulerStateRepository(db).is_paused():
         return
     repo = JobRepository(db)
@@ -25,6 +34,8 @@ def _enqueue_enabled_sources(db: Database) -> None:
 
 
 def _tick_source(db: Database, source_id: str) -> None:
+    if not collection_enabled():
+        return
     if SchedulerStateRepository(db).is_paused():
         return
     job_id = JobRepository(db).enqueue_collect_coalesced(source_id)

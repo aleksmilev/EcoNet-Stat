@@ -29,6 +29,14 @@ export async function POST(request: Request) {
   if (!parsed.success) {
     return apiError("INVALID_INPUT", "Invalid scenario payload", 400, traceId);
   }
+  if (parsed.data.dataset_scope === "LIVE") {
+    return apiError(
+      "INVALID_INPUT",
+      "LIVE scenario evaluate is not available yet; use dataset_scope=DEMO",
+      400,
+      traceId,
+    );
+  }
   const db = await requireMongo(traceId);
   if (db instanceof Response) {
     return db;

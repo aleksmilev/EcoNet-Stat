@@ -33,17 +33,32 @@ def seed_relationships(db: Database) -> dict[str, int]:
             "registry_version": version,
             "seeded_at": now,
         }
-        db["relationships"].replace_one({"id": doc["id"]}, payload, upsert=True)
+        scope = doc.get("dataset_scope", "DEMO")
+        db["relationships"].replace_one(
+            {"id": doc["id"], "dataset_scope": scope},
+            payload,
+            upsert=True,
+        )
         counts["relationships"] += 1
 
     for doc in data.get("evidence", []):
         payload = {**doc, "registry_version": version, "seeded_at": now}
-        db["relationship_evidence"].replace_one({"id": doc["id"]}, payload, upsert=True)
+        scope = doc.get("dataset_scope", "DEMO")
+        db["relationship_evidence"].replace_one(
+            {"id": doc["id"], "dataset_scope": scope},
+            payload,
+            upsert=True,
+        )
         counts["relationship_evidence"] += 1
 
     for doc in data.get("measurements", []):
         payload = {**doc, "registry_version": version, "seeded_at": now}
-        db["relationship_measurements"].replace_one({"id": doc["id"]}, payload, upsert=True)
+        scope = doc.get("dataset_scope", "DEMO")
+        db["relationship_measurements"].replace_one(
+            {"id": doc["id"], "dataset_scope": scope},
+            payload,
+            upsert=True,
+        )
         counts["relationship_measurements"] += 1
 
     db["audit_events"].insert_one(

@@ -16,6 +16,7 @@ Detailed chronological logs live under [`ai-audit/`](ai-audit/). Append new sess
 | [`ai-audit/04-cursor-workflow-alignment.md`](ai-audit/04-cursor-workflow-alignment.md) | Cursor session: workflow rules, doc alignment with implementation master plan |
 | [`ai-audit/05-implementation-rev-1.md`](ai-audit/05-implementation-rev-1.md) | Cursor sessions: Phases 01–18 hackathon implementation (rev 1) |
 | [`ai-audit/06-implementation-rev-2.md`](ai-audit/06-implementation-rev-2.md) | Cursor sessions: DEMO presentation seed, demo-v1 React parity, dynamic simulation registry (rev 2) |
+| [`ai-audit/07-implementation-rev-3.md`](ai-audit/07-implementation-rev-3.md) | Cursor sessions: demo-ready audit remediation (simulation honesty, UX, worker leases, smoke/CI) (rev 3) |
 
 ## Entry template (for new sessions)
 
@@ -37,3 +38,5 @@ Planning documents, workflow rules and dual-plan alignment are AI-assisted; the 
 Phase 18 localhost hardening is recorded in [`ai-audit/05-implementation-rev-1.md`](ai-audit/05-implementation-rev-1.md) (public deploy **DEFERRED**).
 
 Presentation DEMO seed, demo-v1 React parity, and the DB-backed simulation pipeline are recorded in [`ai-audit/06-implementation-rev-2.md`](ai-audit/06-implementation-rev-2.md).
+
+Demo-ready audit remediation (P0–P4) is recorded in [`ai-audit/07-implementation-rev-3.md`](ai-audit/07-implementation-rev-3.md).

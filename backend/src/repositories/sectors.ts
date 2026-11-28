@@ -27,5 +27,5 @@ export async function listPresentationSectors(db: Db): Promise<SectorDoc[]> {
 export async function getSectorById(db: Db, id: string): Promise<SectorDoc | null> {
   return db
     .collection<SectorDoc>("sectors")
-    .findOne({ id, kind: "presentation" }, { projection: { _id: 0 } });
+    .findOne({ id, kind: "presentation", enabled: true }, { projection: { _id: 0 } });
 }

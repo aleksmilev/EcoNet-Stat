@@ -131,7 +131,7 @@ npm run test:e2e
 
 - Frontend container runs **Vite dev**, not a production static build.
 - No TLS, Nginx, or public rate limiting at the edge.
-- Gemini/Firecrawl off by default; worker scheduler still runs when `COLLECTION_ENABLED=true`.
+- Gemini/Firecrawl off by default. Worker scheduler enqueues collects only when `COLLECTION_ENABLED=true` (wired in `jobs/scheduler.py`); set `false` to silence Eurostat job noise.
 - Resource limits: use host Docker settings if the machine is constrained; no enforced Compose caps in core profile.
 
 ## Resource guidance (informal)

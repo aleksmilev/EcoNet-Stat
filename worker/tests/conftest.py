@@ -16,6 +16,9 @@ def _use_test_database() -> None:
 
 @pytest.fixture()
 def mongo_db():
+    if not os.environ.get("MONGODB_WORKER_URI"):
+        pytest.skip("MONGODB_WORKER_URI not configured — Mongo integration tests skipped")
+
     from econet_worker.db.connection import get_db
     from econet_worker.db.migrations.runner import run_migrations
 

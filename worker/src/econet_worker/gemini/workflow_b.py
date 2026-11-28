@@ -6,7 +6,12 @@ from typing import Any, Literal
 
 from pymongo.database import Database
 
-from econet_worker.gemini.budget import ESTIMATED_USD_PER_REQUEST, assert_budget_available, record_ai_run
+from econet_worker.gemini import client_b as client_b_mod
+from econet_worker.gemini.budget import (
+    ESTIMATED_USD_PER_REQUEST,
+    assert_budget_available,
+    record_ai_run,
+)
 from econet_worker.gemini.client_b import get_relationship_client
 from econet_worker.gemini.config import (
     PROMPT_VERSION_B,
@@ -42,12 +47,21 @@ def propose_relationship(
         return out
 
     use_live = gemini_relationship_enabled()
+    # Test overrides may run without live Gemini; production with Gemini off is dry-run.
+    has_override = client_b_mod._override_client is not None
+    if not use_live and not has_override:
+        reason = gemini_relationship_disabled_reason() or "gemini_disabled"
+        log("info", "relationship B dry-run; no LIVE proposal persisted", reason=reason)
+        return {
+            "proposal_id": None,
+            "skipped": True,
+            "dry_run": True,
+            "reason": reason,
+            "context_hash": context_hash,
+        }
+
     if use_live:
         assert_budget_available(db)
-    elif gemini_relationship_disabled_reason() and not get_relationship_client().__class__.__name__.startswith(
-        "Mock"
-    ):
-        log("info", "relationship B mock", reason=gemini_relationship_disabled_reason())
 
     run_id = str(uuid.uuid4())
     model = gemini_relationship_model() if use_live else "mock-relationship"
@@ -70,6 +84,7 @@ def propose_relationship(
             observation_count=0,
             detail=str(exc)[:200],
             workflow="relationship_b",
+            estimated_cost_usd=0.0,
         )
         raise
 

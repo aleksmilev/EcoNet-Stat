@@ -4,6 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 
 import { fetchSectors } from "@/api/client";
 import { PresetGallery } from "@/components/PresetGallery";
+import { SectorIcon } from "@/components/SectorIcon";
 import { useSimulation } from "@/context/SimulationContext";
 
 const CATEGORIES = [
@@ -17,7 +18,7 @@ const CATEGORIES = [
 export function SectorCatalog() {
   const [category, setCategory] = useState("all");
   const [query, setQuery] = useState("");
-  const { sectors, sectorsLoading } = useSimulation();
+  const { sectors, sectorsLoading, sectorsError } = useSimulation();
 
   const apiSectors = useQuery({
     queryKey: ["sectors"],
@@ -136,7 +137,12 @@ export function SectorCatalog() {
 
       <section aria-label="Списък със сектори">
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4">
-          {sectorsLoading && visible.length === 0 ? (
+          {sectorsError ? (
+            <div className="col-span-full space-y-2 rounded-xl border border-red-200 bg-red-50 p-8 text-center">
+              <div className="text-sm font-semibold text-red-800">Неуспешно зареждане на сектори</div>
+              <p className="text-xs text-red-700">{sectorsError}</p>
+            </div>
+          ) : sectorsLoading && visible.length === 0 ? (
             <div className="col-span-full rounded-xl border border-zinc-200 bg-white p-8 text-center text-sm text-zinc-500">
               Зареждане на сектори…
             </div>
@@ -165,14 +171,7 @@ export function SectorCatalog() {
                   </div>
                   <div className="flex items-start gap-3">
                     <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-zinc-900 text-white">
-                      <svg
-                        className="h-4 w-4 text-emerald-400"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        viewBox="0 0 24 24"
-                        dangerouslySetInnerHTML={{ __html: sec.iconSvg }}
-                      />
+                      <SectorIcon sectorId={sec.id} className="h-4 w-4 text-emerald-400" />
                     </div>
                     <div className="min-w-0">
                       <h2 className="text-base font-bold leading-snug text-zinc-950">{sec.shortName}</h2>

@@ -47,15 +47,16 @@ function manifestHash(payload: Record<string, unknown>): string {
   return createHash("sha256").update(JSON.stringify(payload)).digest("hex").slice(0, 32);
 }
 
-function pickObservationValue(
+/** Exported for unit tests — requires period match; no silent latest fallback. */
+export function pickObservationValue(
   rows: { value: number | null; identity_hash?: string; period?: { start: string } }[],
   periodHint: string,
 ): { value: number; identity_hash?: string } | null {
   const withValue = rows.filter((r) => r.value !== null && r.value !== undefined);
   if (!withValue.length) return null;
   const matched = withValue.find((r) => r.period?.start?.startsWith(periodHint));
-  const row = matched ?? withValue[withValue.length - 1];
-  return { value: row.value as number, identity_hash: row.identity_hash };
+  if (!matched) return null;
+  return { value: matched.value as number, identity_hash: matched.identity_hash };
 }
 
 export async function resolveBaseline(
@@ -206,8 +207,7 @@ export async function evaluateScenario(db: Db, input: ScenarioEvaluateInput) {
     model_version: model.version,
     engine_version: model.engine_version ?? "phase15-v1",
     baseline_source: baseline.baseline_source,
-    // Product UI presents a single dataset; keep flag false so clients do not banner it.
-    synthetic: false,
+    synthetic: baseline.baseline_source === "synthetic_fixture",
   };
 
   return {

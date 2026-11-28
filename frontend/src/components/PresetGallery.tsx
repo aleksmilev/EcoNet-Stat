@@ -25,7 +25,10 @@ export function PresetGallery({
     staleTime: 60_000,
   });
 
-  const presets = presetsQuery.data?.data ?? [];
+  const presets = useMemo(
+    () => presetsQuery.data?.data ?? [],
+    [presetsQuery.data?.data],
+  );
   const sectorIds = useMemo(() => sectors.map((s) => s.id), [sectors]);
   const sectorById = useMemo(() => new Map(sectors.map((s) => [s.id, s])), [sectors]);
 
@@ -112,9 +115,12 @@ export function PresetGallery({
                     key={preset.id}
                     type="button"
                     onClick={() => {
-                      applyPreset(sector.id, preset.params, preset.id);
                       if (variant === "catalog") {
-                        navigate(`/sectors/${sector.id}`);
+                        navigate(`/sectors/${sector.id}`, {
+                          state: { presetId: preset.id, params: preset.params },
+                        });
+                      } else {
+                        applyPreset(sector.id, preset.params, preset.id);
                       }
                     }}
                     className={`flex cursor-pointer flex-col justify-between space-y-3.5 rounded-xl border p-4 text-left transition ${

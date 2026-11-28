@@ -45,7 +45,11 @@ class LiveExtractionClient:
         cfg = gemini_config()
         from google import genai
 
-        client = genai.Client(api_key=str(cfg["api_key"]))
+        # Timeout below default job lease (120s) so hung calls do not strand RUNNING jobs.
+        client = genai.Client(
+            api_key=str(cfg["api_key"]),
+            http_options={"timeout": 90_000},
+        )
         prompt = _build_prompt(segment, source)
         response = client.models.generate_content(
             model=str(cfg["model"]),

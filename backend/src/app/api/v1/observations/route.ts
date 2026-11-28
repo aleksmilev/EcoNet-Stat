@@ -27,6 +27,9 @@ export async function GET(request: Request) {
   if (sectorId) {
     const mappings = await listMappingsForSector(db, sectorId);
     activityIds = mappings.map((m) => m.economic_activity_id);
+    if (activityIds.length === 0) {
+      return apiOk([], apiMeta(scopeResult.data, id));
+    }
   }
   const indicatorId = url.searchParams.get("indicator_id") ?? undefined;
   const rows = await queryPublishedObservations(db, {

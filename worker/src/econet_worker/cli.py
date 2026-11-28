@@ -11,8 +11,19 @@ from econet_worker.db.migrations.runner import run_migrations
 from econet_worker.db.seed_demo import seed_demo_observations
 from econet_worker.db.seed_relationships import seed_relationships
 from econet_worker.db.seed_simulation import seed_simulation
+from econet_worker.gemini.workflow_b import propose_relationship
 from econet_worker.jobs.loop import run_claim_loop
+from econet_worker.jobs.repository import JobRepository, SchedulerStateRepository
+from econet_worker.jobs.scheduler import _enqueue_enabled_sources, build_scheduler
+from econet_worker.log_util import log
+from econet_worker.models.ast import validate_ast
+from econet_worker.models.lifecycle import rollback_model_pointer
+from econet_worker.models.seed import get_model, seed_models
+from econet_worker.mongo import ping_mongo
 from econet_worker.normalization.simulation_ingest import ingest_simulation_candidate
+from econet_worker.registry.validate import validate_registries
+from econet_worker.statistics.run import analyze_association
+from econet_worker.statistics.series_ref import SeriesRef
 from econet_worker.validation.outcomes import IngestOutcome
 from econet_worker.validation.simulation_schemas import (
     HourlyTemplateCandidate,
@@ -20,18 +31,6 @@ from econet_worker.validation.simulation_schemas import (
     PresetCandidate,
     SimulationProfileCandidate,
 )
-from econet_worker.jobs.repository import JobRepository, SchedulerStateRepository
-from econet_worker.jobs.scheduler import _enqueue_enabled_sources, build_scheduler
-from econet_worker.log_util import log
-from econet_worker.mongo import ping_mongo
-from econet_worker.registry.validate import validate_registries
-from econet_worker.gemini.workflow_b import propose_relationship
-from econet_worker.models.ast import validate_ast
-from econet_worker.models.eval import evaluate_ast
-from econet_worker.models.lifecycle import rollback_model_pointer
-from econet_worker.models.seed import get_model, seed_models
-from econet_worker.statistics.run import analyze_association
-from econet_worker.statistics.series_ref import SeriesRef
 
 
 def cmd_idle() -> int:
@@ -257,6 +256,12 @@ def main(argv: list[str] | None = None) -> int:
         log("info", "model AST ok", id=args.id)
         return 0
     if args.command == "rollback-model":
+        if args.scope == "LIVE":
+            log(
+                "error",
+                "rollback-model refuses LIVE scope; DEMO only without explicit allow",
+            )
+            return 1
         db = get_db()
         run_migrations(db)
         ok = rollback_model_pointer(

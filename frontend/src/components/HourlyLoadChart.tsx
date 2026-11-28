@@ -7,9 +7,19 @@ type Props = {
   sectorId: string;
   shortName?: string;
   series: HourlyPoint[] | null;
+  isError?: boolean;
+  isLoading?: boolean;
+  errorMessage?: string | null;
 };
 
-export function HourlyLoadChart({ sectorId, shortName, series }: Props) {
+export function HourlyLoadChart({
+  sectorId,
+  shortName,
+  series,
+  isError = false,
+  isLoading = false,
+  errorMessage = null,
+}: Props) {
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -159,10 +169,18 @@ export function HourlyLoadChart({ sectorId, shortName, series }: Props) {
     };
   }, [sectorId, series]);
 
+  if (isError) {
+    return (
+      <div className="relative flex min-h-[225px] w-full items-center justify-center px-4 text-center text-xs text-red-600">
+        {errorMessage ?? "Неуспешно зареждане на товаров профил"}
+      </div>
+    );
+  }
+
   if (!series || series.length === 0) {
     return (
       <div className="relative flex min-h-[225px] w-full items-center justify-center text-xs text-zinc-400">
-        Зареждане на товаров профил…
+        {isLoading ? "Зареждане на товаров профил…" : "Няма данни за товаров профил"}
       </div>
     );
   }

@@ -105,6 +105,7 @@ export function ScenarioExplorer({
         if (!shouldApplyEvaluateResult(token, requestTokenRef.current)) {
           return;
         }
+        setEvaluateResult(null);
         setEvaluateError(err instanceof Error ? err.message : "Грешка при оценка");
       } finally {
         if (shouldApplyEvaluateResult(token, requestTokenRef.current)) {
@@ -122,10 +123,13 @@ export function ScenarioExplorer({
   }, [evaluateResult]);
 
   useEffect(() => {
+    setActiveTemplate(null);
+    setChangePct(0);
     setEvaluateResult(null);
     setEvaluateError(null);
     hasResultRef.current = false;
     setStale(false);
+    abortRef.current?.abort();
   }, [scope, sectorId]);
 
   useEffect(() => {

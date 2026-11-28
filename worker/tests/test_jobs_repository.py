@@ -37,10 +37,32 @@ def test_lease_expiry_reclaim(mongo_db) -> None:
         {"job_id": claimed["job_id"]},
         {"$set": {"lease_until": past}},
     )
+    attempt_before = int(claimed["attempt"])
     reclaimed = repo.claim_next("worker-b")
     assert reclaimed is not None
     assert reclaimed["job_id"] == claimed["job_id"]
     assert reclaimed["lease_owner"] == "worker-b"
+    assert int(reclaimed["attempt"]) == attempt_before
+    assert int(reclaimed.get("reclaim_count", 0)) >= 1
+
+
+def test_complete_frees_coalesce_slot(mongo_db) -> None:
+    run_migrations(mongo_db)
+    repo = JobRepository(mongo_db)
+    first = repo.enqueue_collect_coalesced("eurostat-nrg_pc_205")
+    assert first is not None
+    job = repo.claim_next("worker-a")
+    assert job is not None
+    assert repo.complete(job, "worker-a")
+    second = repo.enqueue_collect_coalesced("eurostat-nrg_pc_205")
+    assert second is not None
+
+
+def test_collection_disabled_skips_enqueue(mongo_db, monkeypatch) -> None:
+    run_migrations(mongo_db)
+    monkeypatch.setenv("COLLECTION_ENABLED", "false")
+    _enqueue_enabled_sources(mongo_db)
+    assert mongo_db["collection_jobs"].count_documents({}) == 0
 
 
 def test_stale_fence_rejects_complete(mongo_db) -> None:

@@ -33,12 +33,13 @@ cp .env.example .env
 docker compose up --build -d
 docker compose ps
 curl -fsS http://127.0.0.1:5173/api/v1/health/ready
-curl -fsS 'http://127.0.0.1:5173/api/v1/observations?scope=LIVE&limit=5'
-curl -fsS 'http://127.0.0.1:5173/api/v1/observations?scope=DEMO&limit=5'
+curl -fsS 'http://127.0.0.1:5173/api/v1/simulation/sectors?scope=DEMO'
 docker compose exec worker uv run python -m econet_worker health
 ```
 
 `mongodb-init` runs once to initiate `rs0` and create application users. Restart it if init failed after MongoDB became healthy: `docker compose up mongodb-init`.
+
+The product UI is **fixed to DEMO** (no LIVE/DEMO toggle). Observation APIs still accept `scope=LIVE|DEMO` for data work.
 
 ### Database init (Phase 03+)
 
@@ -46,12 +47,15 @@ docker compose exec worker uv run python -m econet_worker health
 docker compose up -d mongodb mongodb-init backend worker
 docker compose exec worker uv run python -m econet_worker init-db
 ./scripts/seed-all.sh
-# or: docker compose exec worker uv run python -m econet_worker seed-registries
-#     docker compose exec worker uv run python -m econet_worker seed-demo
-docker compose exec worker uv run python -m econet_worker seed-relationships
-docker compose exec worker uv run python -m econet_worker seed-models
+# or manually:
+# docker compose exec worker uv run python -m econet_worker seed-registries
+# docker compose exec worker uv run python -m econet_worker seed-demo
+# docker compose exec worker uv run python -m econet_worker seed-relationships
+# docker compose exec worker uv run python -m econet_worker seed-models
+# docker compose exec worker uv run python -m econet_worker seed-simulation
 docker compose exec worker uv run python -m econet_worker sources
-docker compose exec worker uv run python -m econet_worker collect --source eurostat-nrg_pc_205
+# Optional LIVE collect (requires COLLECTION_ENABLED=true and network):
+# docker compose exec worker uv run python -m econet_worker collect --source eurostat-nrg_pc_205
 ```
 
 Worker container runs `econet_worker run` (scheduler + job loop). Manual ops:
@@ -85,17 +89,17 @@ Production hosting is **intentionally blank** (hackathon). Use localhost hardeni
 ./scripts/smoke-local.sh
 ```
 
-Details: [`docs/local-ops-runbook.md`](docs/local-ops-runbook.md). After seeds, browser: `http://127.0.0.1:5173/?scope=DEMO` → manufacturing scenario.
+Details: [`docs/local-ops-runbook.md`](docs/local-ops-runbook.md). After seeds, browser: `http://127.0.0.1:5173/` → manufacturing simulation workspace.
 
-Frontend E2E (stack up + seeds):
+Frontend E2E (stack up + seeds; not run in CI):
 
 ```bash
 cd frontend && npx playwright install chromium && npm run test:e2e
 ```
 
-Gemini/Firecrawl remain disabled until configured (zero caps in `.env` = `DISABLED`).
+Gemini/Firecrawl remain disabled until configured (zero caps in `.env` = `DISABLED`). Set `COLLECTION_ENABLED=false` to stop the worker scheduler from enqueueing collects.
 
-LIVE = verified current official BG data; DEMO = labelled synthetic presentation data only (later phases).
+LIVE = verified current official BG data (API/worker); DEMO = presentation simulation + synthetic fixtures (product UI).
 
 Owner reviews, tests, commits and pushes; Cursor may suggest commit messages only.
 

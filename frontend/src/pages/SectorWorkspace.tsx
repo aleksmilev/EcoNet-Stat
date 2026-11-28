@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { Navigate, useParams } from "react-router-dom";
+import { Navigate, useLocation, useNavigate, useParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 
 import { fetchSectorState, fetchTopology } from "@/api/client";
@@ -12,6 +12,11 @@ import { useSimulation } from "@/context/SimulationContext";
 import { APP_DATASET_SCOPE } from "@/context/ScopeProvider";
 import { formatSigned as fmt, statusNarrative, valClass } from "@/lib/simFormat";
 import type { SectorParams } from "@/lib/simulationTypes";
+
+export type WorkspacePresetNavState = {
+  presetId?: string;
+  params?: SectorParams;
+};
 
 const SLIDERS: {
   key: keyof SectorParams;
@@ -46,6 +51,8 @@ function pillarTone(clean: boolean) {
 export function SectorWorkspace() {
   const { id } = useParams<{ id: string }>();
   const sectorId = id ?? "";
+  const location = useLocation();
+  const navigate = useNavigate();
 
   const simApi = useSimulation();
   const {
@@ -54,6 +61,7 @@ export function SectorWorkspace() {
     params,
     patchParam,
     resetParams,
+    applyPreset,
     selectedElementId,
     setSelectedElementId,
     barMetric,
@@ -69,6 +77,12 @@ export function SectorWorkspace() {
     evaluation: sim,
     annual: am,
     hourly,
+    evaluationPending,
+    evaluationError,
+    annualError,
+    annualPending,
+    hourlyError,
+    hourlyPending,
     setActiveSectorId,
   } = simApi;
 
@@ -77,9 +91,15 @@ export function SectorWorkspace() {
   useEffect(() => {
     if (!sectorId) return;
     setActiveSectorId(sectorId);
-    resetParams(sectorId);
     setAnnualOpen(false);
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- reset once per sector route
+    const nav = (location.state ?? null) as WorkspacePresetNavState | null;
+    if (nav?.presetId && nav.params) {
+      applyPreset(sectorId, nav.params, nav.presetId);
+      navigate(location.pathname, { replace: true, state: {} });
+    } else {
+      resetParams(sectorId);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- apply once per sector route
   }, [sectorId]);
 
   const narrative = sim ? statusNarrative(sim) : null;
@@ -105,7 +125,16 @@ export function SectorWorkspace() {
     return <Navigate to="/" replace />;
   }
 
-  if (!sector || !sim || !am || !narrative) {
+  if (evaluationError && !sim) {
+    return (
+      <main className="mx-auto flex w-full max-w-[1360px] flex-grow flex-col items-center justify-center gap-2 px-4 py-16 text-center">
+        <p className="text-sm font-semibold text-red-700">Неуспешно зареждане на симулацията</p>
+        <p className="text-xs text-zinc-500">{evaluationError}</p>
+      </main>
+    );
+  }
+
+  if (!sector || !sim || !narrative) {
     return (
       <main className="mx-auto flex w-full max-w-[1360px] flex-grow items-center justify-center px-4 py-16 text-sm text-zinc-500">
         Зареждане на симулацията…
@@ -268,6 +297,16 @@ export function SectorWorkspace() {
             </div>
           </div>
 
+          {annualError && !am ? (
+            <p className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-700">
+              Неуспешно зареждане на годишните данни: {annualError}
+            </p>
+          ) : null}
+          {annualPending && !am ? (
+            <p className="text-xs text-zinc-500">Зареждане на годишни данни…</p>
+          ) : null}
+          {!am ? null : (
+          <>
           <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
             {(
               [
@@ -350,6 +389,8 @@ export function SectorWorkspace() {
               }}
             />
           </div>
+          </>
+          )}
         </section>
       ) : null}
 
@@ -571,7 +612,17 @@ export function SectorWorkspace() {
                 </span>
               </div>
             </div>
-            <HourlyLoadChart sectorId={sector.id} shortName={sector.shortName} series={hourly} />
+            <HourlyLoadChart
+              sectorId={sector.id}
+              shortName={sector.shortName}
+              series={hourly}
+              isError={Boolean(hourlyError)}
+              isLoading={hourlyPending && !hourly}
+              errorMessage={hourlyError}
+            />
+            {evaluationPending ? (
+              <p className="mt-2 text-[11px] text-zinc-400">Обновяване на симулацията…</p>
+            ) : null}
             <div className="mt-3 flex items-center justify-between border-t border-zinc-100 pt-3 text-xs text-zinc-500">
               <span>
                 Пикова мощност: <strong className="font-mono-num text-zinc-900">{peak} kW</strong>

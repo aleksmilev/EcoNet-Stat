@@ -10,9 +10,8 @@ export function ScopeProvider({ children }: { children: React.ReactNode }) {
   const value = useMemo(
     () => ({
       scope: APP_DATASET_SCOPE,
-      setScope: (_next: DatasetScope) => {
-        /* Mode switch removed — dataset is fixed for the product UI. */
-      },
+      // Mode switch removed — dataset is fixed for the product UI.
+      setScope: () => undefined,
     }),
     [],
   );

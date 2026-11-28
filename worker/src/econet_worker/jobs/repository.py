@@ -98,20 +98,12 @@ class JobRepository:
     def claim_next(self, worker_id: str) -> dict[str, Any] | None:
         now = datetime.now(UTC)
         lease_until = now + timedelta(seconds=LEASE_SECONDS)
-        eligible = {
-            "$or": [
-                {
-                    "status": {"$in": [JobStatus.PENDING.value, JobStatus.RETRY_SCHEDULED.value]},
-                    "run_after": {"$lte": now},
-                },
-                {
-                    "status": JobStatus.RUNNING.value,
-                    "lease_until": {"$lt": now},
-                },
-            ],
-        }
-        return self._coll.find_one_and_update(
-            eligible,
+        # Fresh / retry claims increment attempt.
+        claimed = self._coll.find_one_and_update(
+            {
+                "status": {"$in": [JobStatus.PENDING.value, JobStatus.RETRY_SCHEDULED.value]},
+                "run_after": {"$lte": now},
+            },
             {
                 "$set": {
                     "status": JobStatus.RUNNING.value,
@@ -124,9 +116,45 @@ class JobRepository:
             sort=[("priority", -1), ("run_after", 1)],
             return_document=ReturnDocument.AFTER,
         )
+        if claimed:
+            return claimed
+        # Expired lease reclaim does not burn an attempt.
+        return self._coll.find_one_and_update(
+            {
+                "status": JobStatus.RUNNING.value,
+                "lease_until": {"$lt": now},
+            },
+            {
+                "$set": {
+                    "status": JobStatus.RUNNING.value,
+                    "lease_owner": worker_id,
+                    "lease_until": lease_until,
+                    "updated_at": now,
+                },
+                "$inc": {"fencing_token": 1, "reclaim_count": 1},
+            },
+            sort=[("priority", -1), ("run_after", 1)],
+            return_document=ReturnDocument.AFTER,
+        )
+
+    def renew_lease(self, job: dict[str, Any], worker_id: str) -> bool:
+        now = datetime.now(UTC)
+        lease_until = now + timedelta(seconds=LEASE_SECONDS)
+        result = self._coll.update_one(
+            {
+                "job_id": job["job_id"],
+                "lease_owner": worker_id,
+                "fencing_token": job["fencing_token"],
+                "status": JobStatus.RUNNING.value,
+            },
+            {"$set": {"lease_until": lease_until, "updated_at": now}},
+        )
+        return result.modified_count == 1
 
     def complete(self, job: dict[str, Any], worker_id: str) -> bool:
         now = datetime.now(UTC)
+        # Free hour-coalesce idempotency slot so another collect can enqueue same hour.
+        done_key = f"{job.get('idempotency_key', job['job_id'])}:done:{job['job_id']}"
         result = self._coll.update_one(
             {
                 "job_id": job["job_id"],
@@ -137,6 +165,7 @@ class JobRepository:
             {
                 "$set": {
                     "status": JobStatus.COMPLETED.value,
+                    "idempotency_key": done_key,
                     "lease_owner": None,
                     "lease_until": None,
                     "updated_at": now,

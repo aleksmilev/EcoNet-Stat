@@ -121,6 +121,83 @@ paths:
   /api/v1/scenarios/evaluate:
     post:
       summary: Evaluate bounded scenario (stateless)
+  /api/v1/simulation/sectors:
+    get:
+      summary: DEMO simulation sector packs (profiles + neighbors)
+      parameters:
+        - name: scope
+          in: query
+          schema:
+            type: string
+            enum: [DEMO]
+            default: DEMO
+  /api/v1/simulation/sectors/{id}:
+    get:
+      summary: Single DEMO simulation sector pack
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: scope
+          in: query
+          schema:
+            type: string
+            enum: [DEMO]
+            default: DEMO
+  /api/v1/simulation/presets:
+    get:
+      summary: DEMO simulation presets
+      parameters:
+        - name: scope
+          in: query
+          schema:
+            type: string
+            enum: [DEMO]
+            default: DEMO
+        - name: sector_id
+          in: query
+          schema:
+            type: string
+  /api/v1/simulation/evaluate:
+    post:
+      summary: Evaluate DEMO sector simulation (stateless)
+  /api/v1/simulation/evaluate-annual:
+    post:
+      summary: Evaluate DEMO annual/monthly simulation (stateless)
+  /api/v1/simulation/hourly:
+    get:
+      summary: DEMO hourly load profile for sector params
+      parameters:
+        - name: scope
+          in: query
+          schema:
+            type: string
+            enum: [DEMO]
+            default: DEMO
+        - name: sector_id
+          in: query
+          required: true
+          schema:
+            type: string
+        - name: energyCut
+          in: query
+          schema:
+            type: number
+        - name: costCut
+          in: query
+          schema:
+            type: number
+        - name: co2Cut
+          in: query
+          schema:
+            type: number
+        - name: sync
+          in: query
+          schema:
+            type: number
+
   /api/v1/models/{id}:
     get:
       summary: Approved relationship model definition

@@ -1,7 +1,8 @@
 from __future__ import annotations
 
-from datetime import UTC, datetime, timedelta
+from datetime import UTC, datetime
 
+from pymongo import ReturnDocument
 from pymongo.database import Database
 
 from econet_worker.gemini.config import gemini_config
@@ -19,23 +20,41 @@ def _day_start() -> datetime:
 
 
 def assert_budget_available(db: Database) -> None:
+    """Reserve one billable daily slot atomically, then check monthly USD spend."""
     cfg = gemini_config()
     max_req = int(cfg["max_requests_per_day"])
     budget = float(cfg["monthly_budget_usd"])
-    since = _day_start()
-    coll = db["ai_runs"]
-    count = coll.count_documents({"created_at": {"$gte": since}})
-    if count >= max_req:
+    day_id = _day_start().strftime("%Y-%m-%d")
+
+    db["ai_budget_daily"].update_one(
+        {"_id": day_id},
+        {"$setOnInsert": {"count": 0, "created_at": datetime.now(UTC)}},
+        upsert=True,
+    )
+    reserved = db["ai_budget_daily"].find_one_and_update(
+        {"_id": day_id, "count": {"$lt": max_req}},
+        {"$inc": {"count": 1}},
+        return_document=ReturnDocument.AFTER,
+    )
+    if reserved is None:
         msg = f"daily Gemini request cap reached ({max_req})"
         raise BudgetExceededError(msg)
+
+    coll = db["ai_runs"]
     month_start = datetime.now(UTC).replace(day=1, hour=0, minute=0, second=0, microsecond=0)
     pipeline = [
-        {"$match": {"created_at": {"$gte": month_start}}},
+        {
+            "$match": {
+                "created_at": {"$gte": month_start},
+                "estimated_cost_usd": {"$gt": 0},
+            },
+        },
         {"$group": {"_id": None, "total": {"$sum": "$estimated_cost_usd"}}},
     ]
     rows = list(coll.aggregate(pipeline))
     spent = float(rows[0]["total"]) if rows else 0.0
     if spent + ESTIMATED_USD_PER_REQUEST > budget:
+        db["ai_budget_daily"].update_one({"_id": day_id}, {"$inc": {"count": -1}})
         msg = f"monthly Gemini budget exceeded ({budget} USD)"
         raise BudgetExceededError(msg)
 

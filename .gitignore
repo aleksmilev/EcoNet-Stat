@@ -34,3 +34,7 @@ Thumbs.db
 coverage/
 htmlcov/
 .nyc_output/
+frontend/test-results/
+frontend/playwright-report/
+playwright-report/
+_local/

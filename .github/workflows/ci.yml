@@ -50,4 +50,9 @@ jobs:
       - uses: astral-sh/setup-uv@v5
       - run: uv sync --locked --extra dev
       - run: uv run ruff check src tests
+      - run: uv run python -m econet_worker registry validate
+      # Integration tests that need Mongo skip when MONGODB_WORKER_URI is unset.
       - run: uv run pytest
+        env:
+          # Unit/registry path only; mongo fixtures skip without a URI.
+          PYTEST_ADDOPTS: "-q"
