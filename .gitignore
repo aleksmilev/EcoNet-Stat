@@ -1,0 +1,36 @@
+# Dependencies
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Build
+dist/
+build/
+.next/
+out/
+
+# Environment and secrets
+.env
+.env.local
+.env.*.local
+
+# Logs and OS
+*.log
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+*.swp
+
+# MongoDB local key regeneration (committed dev keyfile is local-only)
+# infrastructure/mongodb/mongodb-keyfile is committed for reproducible local rs0
+
+# Test / coverage
+coverage/
+htmlcov/
+.nyc_output/

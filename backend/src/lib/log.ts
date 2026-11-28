@@ -1,0 +1,20 @@
+type LogLevel = "debug" | "info" | "warn" | "error";
+
+export function log(
+  level: LogLevel,
+  msg: string,
+  fields: Record<string, unknown> = {},
+): void {
+  const line = JSON.stringify({
+    service: "backend",
+    level,
+    msg,
+    ts: new Date().toISOString(),
+    ...fields,
+  });
+  if (level === "error") {
+    console.error(line);
+  } else {
+    console.log(line);
+  }
+}

@@ -1,0 +1,130 @@
+name: econet-stat
+
+services:
+  mongodb:
+    build:
+      context: ./infrastructure/mongodb
+      dockerfile: Dockerfile
+    image: econet-stat-mongodb:9.0.8
+    restart: unless-stopped
+    networks:
+      - econet_internal
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_INITDB_ROOT_USERNAME}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_INITDB_ROOT_PASSWORD}
+    command:
+      - mongod
+      - --replSet
+      - rs0
+      - --bind_ip_all
+      - --keyFile
+      - /etc/mongodb-keyfile
+    volumes:
+      - mongodb_data:/data/db
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "mongosh -u $$MONGO_INITDB_ROOT_USERNAME -p $$MONGO_INITDB_ROOT_PASSWORD --authenticationDatabase admin --quiet --eval 'db.adminCommand({ ping: 1 })' || exit 1",
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 15s
+
+  mongodb-init:
+    image: mongo:9.0.8
+    networks:
+      - econet_internal
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    environment:
+      MONGODB_HOST: mongodb
+      MONGODB_PORT: "27017"
+      MONGODB_REPLICA_SET: rs0
+      MONGODB_DATABASE: ${MONGODB_DATABASE}
+      MONGODB_BACKEND_USER: ${MONGODB_BACKEND_USER}
+      MONGODB_BACKEND_PASSWORD: ${MONGODB_BACKEND_PASSWORD}
+      MONGODB_WORKER_USER: ${MONGODB_WORKER_USER}
+      MONGODB_WORKER_PASSWORD: ${MONGODB_WORKER_PASSWORD}
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_INITDB_ROOT_USERNAME}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_INITDB_ROOT_PASSWORD}
+    volumes:
+      - ./infrastructure/mongodb/init.sh:/init/init.sh:ro
+      - ./infrastructure/mongodb/init-rs-and-users.js:/init/init-rs-and-users.js:ro
+    entrypoint: ["/bin/sh", "/init/init.sh"]
+    restart: "no"
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    networks:
+      - econet_internal
+    environment:
+      APP_ENV: ${APP_ENV:-development}
+      MONGODB_DATABASE: ${MONGODB_DATABASE}
+      MONGODB_BACKEND_URI: ${MONGODB_BACKEND_URI}
+      NODE_ENV: production
+      HOSTNAME: 0.0.0.0
+      PORT: "3000"
+    depends_on:
+      mongodb-init:
+        condition: service_completed_successfully
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "wget -qO- http://127.0.0.1:3000/api/v1/health/ready || exit 1",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+
+  worker:
+    build:
+      context: ./worker
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    networks:
+      - econet_internal
+    environment:
+      APP_ENV: ${APP_ENV:-development}
+      MONGODB_DATABASE: ${MONGODB_DATABASE}
+      MONGODB_WORKER_URI: ${MONGODB_WORKER_URI}
+      GEMINI_ENABLED: ${GEMINI_ENABLED:-false}
+      FIRECRAWL_ENABLED: ${FIRECRAWL_ENABLED:-false}
+    depends_on:
+      mongodb-init:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "uv", "run", "python", "-m", "econet_worker", "health"]
+      interval: 15s
+      timeout: 10s
+      retries: 8
+      start_period: 20s
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    networks:
+      - econet_internal
+    ports:
+      - "127.0.0.1:5173:5173"
+    environment:
+      VITE_API_PROXY_TARGET: http://backend:3000
+    depends_on:
+      backend:
+        condition: service_healthy
+
+networks:
+  econet_internal:
+    driver: bridge
+
+volumes:
+  mongodb_data:

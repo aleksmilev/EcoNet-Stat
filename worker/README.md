@@ -1,0 +1,8 @@
+# EcoNet Stat worker
+
+Python worker (uv). Phase 01 provides MongoDB health check only.
+
+```bash
+uv sync --locked
+uv run python -m econet_worker health
+```
