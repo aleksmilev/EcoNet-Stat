@@ -13,6 +13,7 @@ Detailed chronological logs live under [`ai-audit/`](ai-audit/). Append new sess
 | [`ai-audit/01-general-design.md`](ai-audit/01-general-design.md) | Early prototype / hackathon theme design (Gemini-era audit) |
 | [`ai-audit/02-project-plan.md`](ai-audit/02-project-plan.md) | Architecture and `/plans/00-master-project-plan.md` drafting |
 | [`ai-audit/03-implementation-plan.md`](ai-audit/03-implementation-plan.md) | Questionnaire answers and `/plans/01-master-project-plan.md` finalization |
+| [`ai-audit/04-cursor-workflow-alignment.md`](ai-audit/04-cursor-workflow-alignment.md) | Cursor session: workflow rules, doc alignment with implementation master plan |
 
 ## Entry template (for new sessions)
 
@@ -27,4 +28,4 @@ Detailed chronological logs live under [`ai-audit/`](ai-audit/). Append new sess
 
 ## Status
 
-No application services have been implemented yet under this disclosure set. Planning documents and workflow rules are AI-assisted; the owner reviews, tests, commits and pushes.
+No application services have been implemented yet under this disclosure set. Planning documents, workflow rules and dual-plan alignment are AI-assisted; the owner reviews, tests, commits and pushes.
