@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "models": [
+    {
+      "id": "demo_expenditure_identity_v1",
+      "version": 1,
+      "dataset_scope": "DEMO",
+      "relationship_id": "demo_accounting_identity_note",
+      "status": "approved",
+      "model_type": "accounting_identity",
+      "template": "electricity_expenditure_v1",
+      "engine_version": "phase15-v1",
+      "inputs": [
+        { "id": "E", "unit": "MWh", "indicator_id": "electricity_consumption", "entity_id": "nace_rev2_C" },
+        { "id": "P", "unit": "EUR_per_MWh", "indicator_id": "electricity_price", "entity_id": "energy_supply" }
+      ],
+      "expression": {
+        "op": "multiply",
+        "args": [{ "var": "E" }, { "var": "P" }]
+      },
+      "output_unit": "EUR",
+      "approval": "config_reviewed",
+      "assumptions_en": ["Constant effective price P.", "Final electricity consumption boundary for E."],
+      "limitations_en": ["Accounting identity for DEMO only; not a causal elasticity."]
+    }
+  ]
+}

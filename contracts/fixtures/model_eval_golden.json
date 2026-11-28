@@ -1,0 +1,9 @@
+{
+  "description": "Golden E×P expenditure identity (companion plan §9.3 illustrative fixture)",
+  "expression": {
+    "op": "multiply",
+    "args": [{ "var": "E" }, { "var": "P" }]
+  },
+  "bindings": { "E": 1000, "P": 150 },
+  "expected": 150000
+}

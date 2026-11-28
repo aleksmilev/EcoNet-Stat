@@ -2,7 +2,7 @@ openapi: 3.0.3
 info:
   title: EcoNet Stat API
   version: 0.1.0
-  description: Phase 07–13 read-only endpoints (implemented only).
+  description: Phase 07–15 endpoints (implemented only).
 paths:
   /api/v1/health:
     get:
@@ -103,6 +103,24 @@ paths:
             type: string
             enum: [LIVE, DEMO]
             default: LIVE
+  /api/v1/models/{id}:
+    get:
+      summary: Approved relationship model definition
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: scope
+          in: query
+          schema:
+            type: string
+            enum: [LIVE, DEMO]
+            default: LIVE
+  /api/v1/models/evaluate:
+    post:
+      summary: Evaluate an approved model with numeric bindings (no arbitrary AST)
   /api/v1/analysis/runs:
     get:
       summary: Statistical analysis run history for scope

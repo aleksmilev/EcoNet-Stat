@@ -16,6 +16,10 @@ from econet_worker.log_util import log
 from econet_worker.mongo import ping_mongo
 from econet_worker.registry.validate import validate_registries
 from econet_worker.gemini.workflow_b import propose_relationship
+from econet_worker.models.ast import validate_ast
+from econet_worker.models.eval import evaluate_ast
+from econet_worker.models.lifecycle import rollback_model_pointer
+from econet_worker.models.seed import get_model, seed_models
 from econet_worker.statistics.run import analyze_association
 from econet_worker.statistics.series_ref import SeriesRef
 
@@ -178,6 +182,15 @@ def build_parser() -> argparse.ArgumentParser:
     propose = sub.add_parser("propose-relationship", help="Workflow B relationship proposal (LIVE only)")
     propose.add_argument("--relationship-id", required=True)
     propose.add_argument("--scope", default="LIVE", choices=["LIVE", "DEMO"])
+    sub.add_parser("seed-models", help="Upsert DEMO relationship models from config/models/")
+    validate_model = sub.add_parser("validate-model", help="Validate stored model AST")
+    validate_model.add_argument("--id", required=True)
+    validate_model.add_argument("--scope", default="DEMO", choices=["LIVE", "DEMO"])
+    rollback = sub.add_parser("rollback-model", help="Rollback active model pointer")
+    rollback.add_argument("--relationship-id", required=True)
+    rollback.add_argument("--model-id", required=True)
+    rollback.add_argument("--to-version", type=int, required=True)
+    rollback.add_argument("--scope", default="DEMO", choices=["LIVE", "DEMO"])
     return parser
 
 
@@ -199,6 +212,33 @@ def main(argv: list[str] | None = None) -> int:
         run_migrations(db)
         seed_relationships(db)
         return 0
+    if args.command == "seed-models":
+        db = get_db()
+        run_migrations(db)
+        seed_models(db)
+        return 0
+    if args.command == "validate-model":
+        db = get_db()
+        run_migrations(db)
+        model = get_model(db, args.id, dataset_scope=args.scope)
+        if not model:
+            log("error", "model not found or not approved", id=args.id)
+            return 1
+        allowed = {row["id"] for row in model.get("inputs", [])}
+        validate_ast(model["expression"], allowed_vars=allowed)
+        log("info", "model AST ok", id=args.id)
+        return 0
+    if args.command == "rollback-model":
+        db = get_db()
+        run_migrations(db)
+        ok = rollback_model_pointer(
+            db,
+            relationship_id=args.relationship_id,
+            dataset_scope=args.scope,
+            model_id=args.model_id,
+            version=args.to_version,
+        )
+        return 0 if ok else 1
     if args.command == "propose-relationship":
         db = get_db()
         run_migrations(db)

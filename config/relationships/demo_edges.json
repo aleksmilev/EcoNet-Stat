@@ -56,7 +56,7 @@
       "dataset_scope": "DEMO",
       "type": "STRUCTURAL_ECONOMIC_FLOW",
       "status": "DOCUMENTED",
-      "scenario_supported": false,
+      "scenario_supported": true,
       "direction": "directed",
       "weight": null,
       "weight_unit": null,
