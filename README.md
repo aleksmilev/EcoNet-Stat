@@ -41,6 +41,7 @@ docker compose exec worker uv run python -m econet_worker health
 docker compose up -d mongodb mongodb-init backend worker
 docker compose exec worker uv run python -m econet_worker init-db
 docker compose exec worker uv run python -m econet_worker seed-registries
+docker compose exec worker uv run python -m econet_worker seed-demo
 ```
 
 ### Registry validation (Phase 02+)

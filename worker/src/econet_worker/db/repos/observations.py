@@ -83,3 +83,9 @@ class QuarantineRepository:
         payload = dict(doc)
         payload.setdefault("rejected_at", datetime.now(UTC))
         self._coll.insert_one(payload)
+
+    def insert_returning_id(self, doc: dict[str, Any]) -> str:
+        payload = dict(doc)
+        payload.setdefault("rejected_at", datetime.now(UTC))
+        result = self._coll.insert_one(payload)
+        return str(result.inserted_id)

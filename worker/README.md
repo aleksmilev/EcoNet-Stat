@@ -8,4 +8,5 @@ uv run python -m econet_worker health
 uv run python -m econet_worker registry validate
 uv run python -m econet_worker init-db
 uv run python -m econet_worker seed-registries
+uv run python -m econet_worker seed-demo
 ```

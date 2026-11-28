@@ -1,0 +1,33 @@
+{
+  "dataset_scope": "DEMO",
+  "activity_id": "nace_rev2_C",
+  "indicator_id": "electricity_price",
+  "geo": "BG",
+  "period": {
+    "start": "2025-01-01",
+    "end_exclusive": "2025-07-01",
+    "frequency": "semi_annual"
+  },
+  "dimensions": {
+    "nrg_cons": "MWH20-499",
+    "tax": "I_TAX",
+    "currency": "EUR"
+  },
+  "value": null,
+  "unit": "EUR_per_MWh",
+  "original": {
+    "value_text": "10",
+    "unit": "USD_per_gallon"
+  },
+  "value_type": "reported",
+  "missing_reason": null,
+  "quality_flags": [],
+  "source_id": "demo-fixture",
+  "dataset_id": "DEMO_BAD_UNIT",
+  "source_document_id": "demo-doc-bad",
+  "source_locator": {
+    "url": "https://example.invalid/demo/bad-unit"
+  },
+  "retrieved_at": "2026-11-28T12:00:00Z",
+  "number_locale": "en"
+}
