@@ -59,6 +59,8 @@ Path A is the first LIVE collection target in Phase 05. Path B remains registere
 
 **Phase 05 note:** Search alternate Eurostat energy-final datasets for sector electricity before enabling consumption mapping; do not backfill or interpolate.
 
+**DEMO presentation:** Until PEFA (or an alternate LIVE feed) unblocks, `contracts/fixtures/demo_presentation_catalog.json` remains the consumption source. Annual `co2_direct` DEMO series are derived as consumption × intensity factors in that catalog (presentation-scale, not official NACE CO₂).
+
 ---
 
 ## Phase 09 — HTML table (fixture-backed)

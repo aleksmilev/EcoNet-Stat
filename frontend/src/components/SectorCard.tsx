@@ -3,11 +3,10 @@ import { Link } from "react-router-dom";
 import type { Sector } from "@/api/types";
 import { formatCoverageStatus } from "@/lib/format";
 
-export function SectorCard({ sector, scope }: { sector: Sector; scope: string }) {
-  const q = scope === "DEMO" ? "?scope=DEMO" : "";
+export function SectorCard({ sector }: { sector: Sector }) {
   return (
     <Link
-      to={`/sectors/${sector.id}${q}`}
+      to={`/sectors/${sector.id}`}
       className="block rounded-xl border border-zinc-200 bg-white p-5 shadow-sm transition hover:border-emerald-200 hover:shadow-md"
     >
       <h2 className="font-display text-lg font-semibold text-ink-primary">{sector.label_bg}</h2>

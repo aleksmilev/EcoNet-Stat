@@ -14,6 +14,7 @@ export default {
       fontFamily: {
         sans: ["Inter", "system-ui", "sans-serif"],
         display: ["Plus Jakarta Sans", "Inter", "sans-serif"],
+        code: ["JetBrains Mono", "ui-monospace", "monospace"],
       },
     },
   },

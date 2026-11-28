@@ -1,0 +1,1422 @@
+{
+  "version": 1,
+  "dataset_scope": "DEMO",
+  "templates": [
+    {
+      "id": "hourly_agri",
+      "sector_id": "agri",
+      "dataset_scope": "DEMO",
+      "kind": "presentation_template",
+      "min_load": 12,
+      "hours": [
+        {
+          "hour": 0,
+          "tariff": 50,
+          "intercept": 42,
+          "energy_delta": -12,
+          "sync_delta": 0
+        },
+        {
+          "hour": 1,
+          "tariff": 50,
+          "intercept": 42,
+          "energy_delta": -12,
+          "sync_delta": 0
+        },
+        {
+          "hour": 2,
+          "tariff": 50,
+          "intercept": 42,
+          "energy_delta": -12,
+          "sync_delta": 0
+        },
+        {
+          "hour": 3,
+          "tariff": 50,
+          "intercept": 42,
+          "energy_delta": -12,
+          "sync_delta": 0
+        },
+        {
+          "hour": 4,
+          "tariff": 50,
+          "intercept": 42,
+          "energy_delta": -12,
+          "sync_delta": 36
+        },
+        {
+          "hour": 5,
+          "tariff": 50,
+          "intercept": 42,
+          "energy_delta": -12,
+          "sync_delta": 36
+        },
+        {
+          "hour": 6,
+          "tariff": 50,
+          "intercept": 42,
+          "energy_delta": -12,
+          "sync_delta": 36
+        },
+        {
+          "hour": 7,
+          "tariff": 50,
+          "intercept": 42,
+          "energy_delta": -12,
+          "sync_delta": 36
+        },
+        {
+          "hour": 8,
+          "tariff": 50,
+          "intercept": 42,
+          "energy_delta": -12,
+          "sync_delta": 0
+        },
+        {
+          "hour": 9,
+          "tariff": 50,
+          "intercept": 42,
+          "energy_delta": -12,
+          "sync_delta": 0
+        },
+        {
+          "hour": 10,
+          "tariff": 50,
+          "intercept": 42,
+          "energy_delta": -12,
+          "sync_delta": 0
+        },
+        {
+          "hour": 11,
+          "tariff": 50,
+          "intercept": 42,
+          "energy_delta": -12,
+          "sync_delta": 0
+        },
+        {
+          "hour": 12,
+          "tariff": 28,
+          "intercept": 107,
+          "energy_delta": -12,
+          "sync_delta": -65
+        },
+        {
+          "hour": 13,
+          "tariff": 28,
+          "intercept": 107,
+          "energy_delta": -12,
+          "sync_delta": -65
+        },
+        {
+          "hour": 14,
+          "tariff": 28,
+          "intercept": 107,
+          "energy_delta": -12,
+          "sync_delta": -65
+        },
+        {
+          "hour": 15,
+          "tariff": 28,
+          "intercept": 107,
+          "energy_delta": -12,
+          "sync_delta": -65
+        },
+        {
+          "hour": 16,
+          "tariff": 50,
+          "intercept": 42,
+          "energy_delta": -12,
+          "sync_delta": 0
+        },
+        {
+          "hour": 17,
+          "tariff": 50,
+          "intercept": 42,
+          "energy_delta": -12,
+          "sync_delta": 0
+        },
+        {
+          "hour": 18,
+          "tariff": 95,
+          "intercept": 90,
+          "energy_delta": -12,
+          "sync_delta": -48
+        },
+        {
+          "hour": 19,
+          "tariff": 95,
+          "intercept": 90,
+          "energy_delta": -12,
+          "sync_delta": -48
+        },
+        {
+          "hour": 20,
+          "tariff": 95,
+          "intercept": 90,
+          "energy_delta": -12,
+          "sync_delta": -48
+        },
+        {
+          "hour": 21,
+          "tariff": 95,
+          "intercept": 90,
+          "energy_delta": -12,
+          "sync_delta": -48
+        },
+        {
+          "hour": 22,
+          "tariff": 50,
+          "intercept": 42,
+          "energy_delta": -12,
+          "sync_delta": 0
+        },
+        {
+          "hour": 23,
+          "tariff": 50,
+          "intercept": 42,
+          "energy_delta": -12,
+          "sync_delta": 0
+        }
+      ]
+    },
+    {
+      "id": "hourly_logistics",
+      "sector_id": "logistics",
+      "dataset_scope": "DEMO",
+      "kind": "presentation_template",
+      "min_load": 12,
+      "hours": [
+        {
+          "hour": 0,
+          "tariff": 58,
+          "intercept": 56,
+          "energy_delta": -16,
+          "sync_delta": 0
+        },
+        {
+          "hour": 1,
+          "tariff": 30,
+          "intercept": 56,
+          "energy_delta": -16,
+          "sync_delta": 30
+        },
+        {
+          "hour": 2,
+          "tariff": 30,
+          "intercept": 56,
+          "energy_delta": -16,
+          "sync_delta": 30
+        },
+        {
+          "hour": 3,
+          "tariff": 30,
+          "intercept": 56,
+          "energy_delta": -16,
+          "sync_delta": 30
+        },
+        {
+          "hour": 4,
+          "tariff": 30,
+          "intercept": 56,
+          "energy_delta": -16,
+          "sync_delta": 30
+        },
+        {
+          "hour": 5,
+          "tariff": 30,
+          "intercept": 56,
+          "energy_delta": -16,
+          "sync_delta": 30
+        },
+        {
+          "hour": 6,
+          "tariff": 58,
+          "intercept": 56,
+          "energy_delta": -16,
+          "sync_delta": 0
+        },
+        {
+          "hour": 7,
+          "tariff": 58,
+          "intercept": 56,
+          "energy_delta": -16,
+          "sync_delta": 0
+        },
+        {
+          "hour": 8,
+          "tariff": 58,
+          "intercept": 56,
+          "energy_delta": -16,
+          "sync_delta": 0
+        },
+        {
+          "hour": 9,
+          "tariff": 58,
+          "intercept": 56,
+          "energy_delta": -16,
+          "sync_delta": 0
+        },
+        {
+          "hour": 10,
+          "tariff": 58,
+          "intercept": 56,
+          "energy_delta": -16,
+          "sync_delta": 0
+        },
+        {
+          "hour": 11,
+          "tariff": 58,
+          "intercept": 56,
+          "energy_delta": -16,
+          "sync_delta": 0
+        },
+        {
+          "hour": 12,
+          "tariff": 58,
+          "intercept": 56,
+          "energy_delta": -16,
+          "sync_delta": 0
+        },
+        {
+          "hour": 13,
+          "tariff": 58,
+          "intercept": 56,
+          "energy_delta": -16,
+          "sync_delta": 0
+        },
+        {
+          "hour": 14,
+          "tariff": 58,
+          "intercept": 56,
+          "energy_delta": -16,
+          "sync_delta": 0
+        },
+        {
+          "hour": 15,
+          "tariff": 58,
+          "intercept": 56,
+          "energy_delta": -16,
+          "sync_delta": 0
+        },
+        {
+          "hour": 16,
+          "tariff": 58,
+          "intercept": 56,
+          "energy_delta": -16,
+          "sync_delta": 0
+        },
+        {
+          "hour": 17,
+          "tariff": 58,
+          "intercept": 56,
+          "energy_delta": -16,
+          "sync_delta": 0
+        },
+        {
+          "hour": 18,
+          "tariff": 96,
+          "intercept": 94,
+          "energy_delta": -16,
+          "sync_delta": -53
+        },
+        {
+          "hour": 19,
+          "tariff": 96,
+          "intercept": 94,
+          "energy_delta": -16,
+          "sync_delta": -53
+        },
+        {
+          "hour": 20,
+          "tariff": 96,
+          "intercept": 94,
+          "energy_delta": -16,
+          "sync_delta": -53
+        },
+        {
+          "hour": 21,
+          "tariff": 96,
+          "intercept": 94,
+          "energy_delta": -16,
+          "sync_delta": -53
+        },
+        {
+          "hour": 22,
+          "tariff": 58,
+          "intercept": 56,
+          "energy_delta": -16,
+          "sync_delta": 0
+        },
+        {
+          "hour": 23,
+          "tariff": 58,
+          "intercept": 56,
+          "energy_delta": -16,
+          "sync_delta": 0
+        }
+      ]
+    },
+    {
+      "id": "hourly_buildings",
+      "sector_id": "buildings",
+      "dataset_scope": "DEMO",
+      "kind": "presentation_template",
+      "min_load": 12,
+      "hours": [
+        {
+          "hour": 0,
+          "tariff": 42,
+          "intercept": 44,
+          "energy_delta": -14,
+          "sync_delta": 0
+        },
+        {
+          "hour": 1,
+          "tariff": 42,
+          "intercept": 44,
+          "energy_delta": -14,
+          "sync_delta": 0
+        },
+        {
+          "hour": 2,
+          "tariff": 42,
+          "intercept": 44,
+          "energy_delta": -14,
+          "sync_delta": 0
+        },
+        {
+          "hour": 3,
+          "tariff": 42,
+          "intercept": 44,
+          "energy_delta": -14,
+          "sync_delta": 0
+        },
+        {
+          "hour": 4,
+          "tariff": 42,
+          "intercept": 44,
+          "energy_delta": -14,
+          "sync_delta": 0
+        },
+        {
+          "hour": 5,
+          "tariff": 42,
+          "intercept": 44,
+          "energy_delta": -14,
+          "sync_delta": 0
+        },
+        {
+          "hour": 6,
+          "tariff": 94,
+          "intercept": 112,
+          "energy_delta": -14,
+          "sync_delta": -68
+        },
+        {
+          "hour": 7,
+          "tariff": 94,
+          "intercept": 112,
+          "energy_delta": -14,
+          "sync_delta": -68
+        },
+        {
+          "hour": 8,
+          "tariff": 94,
+          "intercept": 112,
+          "energy_delta": -14,
+          "sync_delta": -68
+        },
+        {
+          "hour": 9,
+          "tariff": 94,
+          "intercept": 112,
+          "energy_delta": -14,
+          "sync_delta": -68
+        },
+        {
+          "hour": 10,
+          "tariff": 42,
+          "intercept": 44,
+          "energy_delta": -14,
+          "sync_delta": 16
+        },
+        {
+          "hour": 11,
+          "tariff": 42,
+          "intercept": 44,
+          "energy_delta": -14,
+          "sync_delta": 16
+        },
+        {
+          "hour": 12,
+          "tariff": 42,
+          "intercept": 44,
+          "energy_delta": -14,
+          "sync_delta": 16
+        },
+        {
+          "hour": 13,
+          "tariff": 42,
+          "intercept": 44,
+          "energy_delta": -14,
+          "sync_delta": 16
+        },
+        {
+          "hour": 14,
+          "tariff": 42,
+          "intercept": 44,
+          "energy_delta": -14,
+          "sync_delta": 16
+        },
+        {
+          "hour": 15,
+          "tariff": 42,
+          "intercept": 44,
+          "energy_delta": -14,
+          "sync_delta": 16
+        },
+        {
+          "hour": 16,
+          "tariff": 42,
+          "intercept": 44,
+          "energy_delta": -14,
+          "sync_delta": 16
+        },
+        {
+          "hour": 17,
+          "tariff": 42,
+          "intercept": 44,
+          "energy_delta": -14,
+          "sync_delta": 0
+        },
+        {
+          "hour": 18,
+          "tariff": 90,
+          "intercept": 44,
+          "energy_delta": -14,
+          "sync_delta": 0
+        },
+        {
+          "hour": 19,
+          "tariff": 90,
+          "intercept": 44,
+          "energy_delta": -14,
+          "sync_delta": 0
+        },
+        {
+          "hour": 20,
+          "tariff": 90,
+          "intercept": 44,
+          "energy_delta": -14,
+          "sync_delta": 0
+        },
+        {
+          "hour": 21,
+          "tariff": 90,
+          "intercept": 44,
+          "energy_delta": -14,
+          "sync_delta": 0
+        },
+        {
+          "hour": 22,
+          "tariff": 42,
+          "intercept": 44,
+          "energy_delta": -14,
+          "sync_delta": 0
+        },
+        {
+          "hour": 23,
+          "tariff": 42,
+          "intercept": 44,
+          "energy_delta": -14,
+          "sync_delta": 0
+        }
+      ]
+    },
+    {
+      "id": "hourly_construction",
+      "sector_id": "construction",
+      "dataset_scope": "DEMO",
+      "kind": "presentation_template",
+      "min_load": 12,
+      "hours": [
+        {
+          "hour": 0,
+          "tariff": 30,
+          "intercept": 26,
+          "energy_delta": 0,
+          "sync_delta": 0
+        },
+        {
+          "hour": 1,
+          "tariff": 30,
+          "intercept": 26,
+          "energy_delta": 0,
+          "sync_delta": 0
+        },
+        {
+          "hour": 2,
+          "tariff": 30,
+          "intercept": 26,
+          "energy_delta": 0,
+          "sync_delta": 0
+        },
+        {
+          "hour": 3,
+          "tariff": 30,
+          "intercept": 26,
+          "energy_delta": 0,
+          "sync_delta": 0
+        },
+        {
+          "hour": 4,
+          "tariff": 30,
+          "intercept": 26,
+          "energy_delta": 0,
+          "sync_delta": 0
+        },
+        {
+          "hour": 5,
+          "tariff": 30,
+          "intercept": 26,
+          "energy_delta": 0,
+          "sync_delta": 0
+        },
+        {
+          "hour": 6,
+          "tariff": 30,
+          "intercept": 26,
+          "energy_delta": 0,
+          "sync_delta": 0
+        },
+        {
+          "hour": 7,
+          "tariff": 30,
+          "intercept": 26,
+          "energy_delta": 0,
+          "sync_delta": 0
+        },
+        {
+          "hour": 8,
+          "tariff": 88,
+          "intercept": 118,
+          "energy_delta": -14,
+          "sync_delta": -36
+        },
+        {
+          "hour": 9,
+          "tariff": 88,
+          "intercept": 118,
+          "energy_delta": -14,
+          "sync_delta": -36
+        },
+        {
+          "hour": 10,
+          "tariff": 88,
+          "intercept": 118,
+          "energy_delta": -14,
+          "sync_delta": -36
+        },
+        {
+          "hour": 11,
+          "tariff": 62,
+          "intercept": 70,
+          "energy_delta": -14,
+          "sync_delta": 12
+        },
+        {
+          "hour": 12,
+          "tariff": 62,
+          "intercept": 70,
+          "energy_delta": -14,
+          "sync_delta": 12
+        },
+        {
+          "hour": 13,
+          "tariff": 62,
+          "intercept": 70,
+          "energy_delta": -14,
+          "sync_delta": 12
+        },
+        {
+          "hour": 14,
+          "tariff": 62,
+          "intercept": 70,
+          "energy_delta": -14,
+          "sync_delta": 12
+        },
+        {
+          "hour": 15,
+          "tariff": 62,
+          "intercept": 70,
+          "energy_delta": -14,
+          "sync_delta": 12
+        },
+        {
+          "hour": 16,
+          "tariff": 88,
+          "intercept": 118,
+          "energy_delta": -14,
+          "sync_delta": -36
+        },
+        {
+          "hour": 17,
+          "tariff": 88,
+          "intercept": 118,
+          "energy_delta": -14,
+          "sync_delta": -36
+        },
+        {
+          "hour": 18,
+          "tariff": 88,
+          "intercept": 74,
+          "energy_delta": 0,
+          "sync_delta": -48
+        },
+        {
+          "hour": 19,
+          "tariff": 30,
+          "intercept": 26,
+          "energy_delta": 0,
+          "sync_delta": 0
+        },
+        {
+          "hour": 20,
+          "tariff": 30,
+          "intercept": 26,
+          "energy_delta": 0,
+          "sync_delta": 0
+        },
+        {
+          "hour": 21,
+          "tariff": 30,
+          "intercept": 26,
+          "energy_delta": 0,
+          "sync_delta": 0
+        },
+        {
+          "hour": 22,
+          "tariff": 30,
+          "intercept": 26,
+          "energy_delta": 0,
+          "sync_delta": 0
+        },
+        {
+          "hour": 23,
+          "tariff": 30,
+          "intercept": 26,
+          "energy_delta": 0,
+          "sync_delta": 0
+        }
+      ]
+    },
+    {
+      "id": "hourly_hospitality",
+      "sector_id": "hospitality",
+      "dataset_scope": "DEMO",
+      "kind": "presentation_template",
+      "min_load": 12,
+      "hours": [
+        {
+          "hour": 0,
+          "tariff": 34,
+          "intercept": 34,
+          "energy_delta": -12,
+          "sync_delta": 0
+        },
+        {
+          "hour": 1,
+          "tariff": 34,
+          "intercept": 34,
+          "energy_delta": -12,
+          "sync_delta": 0
+        },
+        {
+          "hour": 2,
+          "tariff": 34,
+          "intercept": 34,
+          "energy_delta": -12,
+          "sync_delta": 0
+        },
+        {
+          "hour": 3,
+          "tariff": 34,
+          "intercept": 34,
+          "energy_delta": -12,
+          "sync_delta": 0
+        },
+        {
+          "hour": 4,
+          "tariff": 34,
+          "intercept": 34,
+          "energy_delta": -12,
+          "sync_delta": 0
+        },
+        {
+          "hour": 5,
+          "tariff": 34,
+          "intercept": 34,
+          "energy_delta": -12,
+          "sync_delta": 0
+        },
+        {
+          "hour": 6,
+          "tariff": 34,
+          "intercept": 34,
+          "energy_delta": -12,
+          "sync_delta": 0
+        },
+        {
+          "hour": 7,
+          "tariff": 34,
+          "intercept": 34,
+          "energy_delta": -12,
+          "sync_delta": 0
+        },
+        {
+          "hour": 8,
+          "tariff": 62,
+          "intercept": 82,
+          "energy_delta": -12,
+          "sync_delta": -16
+        },
+        {
+          "hour": 9,
+          "tariff": 62,
+          "intercept": 82,
+          "energy_delta": -12,
+          "sync_delta": -16
+        },
+        {
+          "hour": 10,
+          "tariff": 62,
+          "intercept": 82,
+          "energy_delta": -12,
+          "sync_delta": -16
+        },
+        {
+          "hour": 11,
+          "tariff": 62,
+          "intercept": 82,
+          "energy_delta": -12,
+          "sync_delta": -16
+        },
+        {
+          "hour": 12,
+          "tariff": 62,
+          "intercept": 82,
+          "energy_delta": -12,
+          "sync_delta": -16
+        },
+        {
+          "hour": 13,
+          "tariff": 62,
+          "intercept": 82,
+          "energy_delta": -12,
+          "sync_delta": -16
+        },
+        {
+          "hour": 14,
+          "tariff": 34,
+          "intercept": 78,
+          "energy_delta": -12,
+          "sync_delta": -44
+        },
+        {
+          "hour": 15,
+          "tariff": 34,
+          "intercept": 78,
+          "energy_delta": -12,
+          "sync_delta": -44
+        },
+        {
+          "hour": 16,
+          "tariff": 34,
+          "intercept": 78,
+          "energy_delta": -12,
+          "sync_delta": -44
+        },
+        {
+          "hour": 17,
+          "tariff": 34,
+          "intercept": 78,
+          "energy_delta": -12,
+          "sync_delta": -44
+        },
+        {
+          "hour": 18,
+          "tariff": 95,
+          "intercept": 34,
+          "energy_delta": -12,
+          "sync_delta": 0
+        },
+        {
+          "hour": 19,
+          "tariff": 95,
+          "intercept": 34,
+          "energy_delta": -12,
+          "sync_delta": 0
+        },
+        {
+          "hour": 20,
+          "tariff": 95,
+          "intercept": 34,
+          "energy_delta": -12,
+          "sync_delta": 0
+        },
+        {
+          "hour": 21,
+          "tariff": 95,
+          "intercept": 34,
+          "energy_delta": -12,
+          "sync_delta": 0
+        },
+        {
+          "hour": 22,
+          "tariff": 34,
+          "intercept": 34,
+          "energy_delta": -12,
+          "sync_delta": 0
+        },
+        {
+          "hour": 23,
+          "tariff": 34,
+          "intercept": 34,
+          "energy_delta": -12,
+          "sync_delta": 0
+        }
+      ]
+    },
+    {
+      "id": "hourly_retail",
+      "sector_id": "retail",
+      "dataset_scope": "DEMO",
+      "kind": "presentation_template",
+      "min_load": 12,
+      "hours": [
+        {
+          "hour": 0,
+          "tariff": 32,
+          "intercept": 38,
+          "energy_delta": -12,
+          "sync_delta": 0
+        },
+        {
+          "hour": 1,
+          "tariff": 32,
+          "intercept": 38,
+          "energy_delta": -12,
+          "sync_delta": 0
+        },
+        {
+          "hour": 2,
+          "tariff": 32,
+          "intercept": 38,
+          "energy_delta": -12,
+          "sync_delta": 0
+        },
+        {
+          "hour": 3,
+          "tariff": 32,
+          "intercept": 38,
+          "energy_delta": -12,
+          "sync_delta": 0
+        },
+        {
+          "hour": 4,
+          "tariff": 32,
+          "intercept": 38,
+          "energy_delta": -12,
+          "sync_delta": 0
+        },
+        {
+          "hour": 5,
+          "tariff": 32,
+          "intercept": 38,
+          "energy_delta": -12,
+          "sync_delta": 0
+        },
+        {
+          "hour": 6,
+          "tariff": 32,
+          "intercept": 38,
+          "energy_delta": -12,
+          "sync_delta": 0
+        },
+        {
+          "hour": 7,
+          "tariff": 32,
+          "intercept": 38,
+          "energy_delta": -12,
+          "sync_delta": 0
+        },
+        {
+          "hour": 8,
+          "tariff": 60,
+          "intercept": 74,
+          "energy_delta": -12,
+          "sync_delta": -12
+        },
+        {
+          "hour": 9,
+          "tariff": 60,
+          "intercept": 74,
+          "energy_delta": -12,
+          "sync_delta": -12
+        },
+        {
+          "hour": 10,
+          "tariff": 60,
+          "intercept": 74,
+          "energy_delta": -12,
+          "sync_delta": -12
+        },
+        {
+          "hour": 11,
+          "tariff": 60,
+          "intercept": 74,
+          "energy_delta": -12,
+          "sync_delta": -12
+        },
+        {
+          "hour": 12,
+          "tariff": 60,
+          "intercept": 74,
+          "energy_delta": -12,
+          "sync_delta": -12
+        },
+        {
+          "hour": 13,
+          "tariff": 60,
+          "intercept": 74,
+          "energy_delta": -12,
+          "sync_delta": -12
+        },
+        {
+          "hour": 14,
+          "tariff": 60,
+          "intercept": 74,
+          "energy_delta": -12,
+          "sync_delta": -12
+        },
+        {
+          "hour": 15,
+          "tariff": 60,
+          "intercept": 74,
+          "energy_delta": -12,
+          "sync_delta": -12
+        },
+        {
+          "hour": 16,
+          "tariff": 60,
+          "intercept": 74,
+          "energy_delta": -12,
+          "sync_delta": -12
+        },
+        {
+          "hour": 17,
+          "tariff": 60,
+          "intercept": 74,
+          "energy_delta": -12,
+          "sync_delta": -12
+        },
+        {
+          "hour": 18,
+          "tariff": 95,
+          "intercept": 106,
+          "energy_delta": -12,
+          "sync_delta": -44
+        },
+        {
+          "hour": 19,
+          "tariff": 95,
+          "intercept": 106,
+          "energy_delta": -12,
+          "sync_delta": -44
+        },
+        {
+          "hour": 20,
+          "tariff": 95,
+          "intercept": 106,
+          "energy_delta": -12,
+          "sync_delta": -44
+        },
+        {
+          "hour": 21,
+          "tariff": 95,
+          "intercept": 106,
+          "energy_delta": -12,
+          "sync_delta": -44
+        },
+        {
+          "hour": 22,
+          "tariff": 32,
+          "intercept": 38,
+          "energy_delta": -12,
+          "sync_delta": 0
+        },
+        {
+          "hour": 23,
+          "tariff": 32,
+          "intercept": 38,
+          "energy_delta": -12,
+          "sync_delta": 0
+        }
+      ]
+    },
+    {
+      "id": "hourly_transport",
+      "sector_id": "transport",
+      "dataset_scope": "DEMO",
+      "kind": "presentation_template",
+      "min_load": 12,
+      "hours": [
+        {
+          "hour": 0,
+          "tariff": 55,
+          "intercept": 36,
+          "energy_delta": -12,
+          "sync_delta": 0
+        },
+        {
+          "hour": 1,
+          "tariff": 55,
+          "intercept": 36,
+          "energy_delta": -12,
+          "sync_delta": 28
+        },
+        {
+          "hour": 2,
+          "tariff": 55,
+          "intercept": 36,
+          "energy_delta": -12,
+          "sync_delta": 28
+        },
+        {
+          "hour": 3,
+          "tariff": 55,
+          "intercept": 36,
+          "energy_delta": -12,
+          "sync_delta": 28
+        },
+        {
+          "hour": 4,
+          "tariff": 55,
+          "intercept": 36,
+          "energy_delta": -12,
+          "sync_delta": 28
+        },
+        {
+          "hour": 5,
+          "tariff": 55,
+          "intercept": 36,
+          "energy_delta": -12,
+          "sync_delta": 28
+        },
+        {
+          "hour": 6,
+          "tariff": 55,
+          "intercept": 36,
+          "energy_delta": -12,
+          "sync_delta": 0
+        },
+        {
+          "hour": 7,
+          "tariff": 55,
+          "intercept": 36,
+          "energy_delta": -12,
+          "sync_delta": 0
+        },
+        {
+          "hour": 8,
+          "tariff": 55,
+          "intercept": 36,
+          "energy_delta": -12,
+          "sync_delta": 0
+        },
+        {
+          "hour": 9,
+          "tariff": 55,
+          "intercept": 36,
+          "energy_delta": -12,
+          "sync_delta": 0
+        },
+        {
+          "hour": 10,
+          "tariff": 55,
+          "intercept": 36,
+          "energy_delta": -12,
+          "sync_delta": 0
+        },
+        {
+          "hour": 11,
+          "tariff": 32,
+          "intercept": 82,
+          "energy_delta": -12,
+          "sync_delta": -28
+        },
+        {
+          "hour": 12,
+          "tariff": 32,
+          "intercept": 82,
+          "energy_delta": -12,
+          "sync_delta": -28
+        },
+        {
+          "hour": 13,
+          "tariff": 32,
+          "intercept": 82,
+          "energy_delta": -12,
+          "sync_delta": -28
+        },
+        {
+          "hour": 14,
+          "tariff": 32,
+          "intercept": 82,
+          "energy_delta": -12,
+          "sync_delta": -28
+        },
+        {
+          "hour": 15,
+          "tariff": 32,
+          "intercept": 82,
+          "energy_delta": -12,
+          "sync_delta": -28
+        },
+        {
+          "hour": 16,
+          "tariff": 55,
+          "intercept": 36,
+          "energy_delta": -12,
+          "sync_delta": 0
+        },
+        {
+          "hour": 17,
+          "tariff": 55,
+          "intercept": 36,
+          "energy_delta": -12,
+          "sync_delta": 0
+        },
+        {
+          "hour": 18,
+          "tariff": 95,
+          "intercept": 80,
+          "energy_delta": -12,
+          "sync_delta": -66
+        },
+        {
+          "hour": 19,
+          "tariff": 95,
+          "intercept": 80,
+          "energy_delta": -12,
+          "sync_delta": -66
+        },
+        {
+          "hour": 20,
+          "tariff": 95,
+          "intercept": 80,
+          "energy_delta": -12,
+          "sync_delta": -66
+        },
+        {
+          "hour": 21,
+          "tariff": 95,
+          "intercept": 80,
+          "energy_delta": -12,
+          "sync_delta": -66
+        },
+        {
+          "hour": 22,
+          "tariff": 55,
+          "intercept": 36,
+          "energy_delta": -12,
+          "sync_delta": 0
+        },
+        {
+          "hour": 23,
+          "tariff": 55,
+          "intercept": 36,
+          "energy_delta": -12,
+          "sync_delta": 0
+        }
+      ]
+    },
+    {
+      "id": "hourly_manufacturing",
+      "sector_id": "manufacturing",
+      "dataset_scope": "DEMO",
+      "kind": "presentation_template",
+      "min_load": 12,
+      "hours": [
+        {
+          "hour": 0,
+          "tariff": 32,
+          "intercept": 98,
+          "energy_delta": -12,
+          "sync_delta": -64
+        },
+        {
+          "hour": 1,
+          "tariff": 32,
+          "intercept": 98,
+          "energy_delta": -12,
+          "sync_delta": -64
+        },
+        {
+          "hour": 2,
+          "tariff": 32,
+          "intercept": 98,
+          "energy_delta": -12,
+          "sync_delta": -64
+        },
+        {
+          "hour": 3,
+          "tariff": 32,
+          "intercept": 98,
+          "energy_delta": -12,
+          "sync_delta": -64
+        },
+        {
+          "hour": 4,
+          "tariff": 32,
+          "intercept": 98,
+          "energy_delta": -12,
+          "sync_delta": -64
+        },
+        {
+          "hour": 5,
+          "tariff": 32,
+          "intercept": 98,
+          "energy_delta": -12,
+          "sync_delta": -64
+        },
+        {
+          "hour": 6,
+          "tariff": 32,
+          "intercept": 98,
+          "energy_delta": -12,
+          "sync_delta": -64
+        },
+        {
+          "hour": 7,
+          "tariff": 65,
+          "intercept": 34,
+          "energy_delta": -12,
+          "sync_delta": 46
+        },
+        {
+          "hour": 8,
+          "tariff": 65,
+          "intercept": 34,
+          "energy_delta": -12,
+          "sync_delta": 46
+        },
+        {
+          "hour": 9,
+          "tariff": 65,
+          "intercept": 34,
+          "energy_delta": -12,
+          "sync_delta": 46
+        },
+        {
+          "hour": 10,
+          "tariff": 65,
+          "intercept": 34,
+          "energy_delta": -12,
+          "sync_delta": 46
+        },
+        {
+          "hour": 11,
+          "tariff": 65,
+          "intercept": 34,
+          "energy_delta": -12,
+          "sync_delta": 46
+        },
+        {
+          "hour": 12,
+          "tariff": 65,
+          "intercept": 34,
+          "energy_delta": -12,
+          "sync_delta": 46
+        },
+        {
+          "hour": 13,
+          "tariff": 65,
+          "intercept": 34,
+          "energy_delta": -12,
+          "sync_delta": 46
+        },
+        {
+          "hour": 14,
+          "tariff": 65,
+          "intercept": 34,
+          "energy_delta": -12,
+          "sync_delta": 46
+        },
+        {
+          "hour": 15,
+          "tariff": 65,
+          "intercept": 34,
+          "energy_delta": -12,
+          "sync_delta": 46
+        },
+        {
+          "hour": 16,
+          "tariff": 65,
+          "intercept": 34,
+          "energy_delta": -12,
+          "sync_delta": 46
+        },
+        {
+          "hour": 17,
+          "tariff": 65,
+          "intercept": 34,
+          "energy_delta": -12,
+          "sync_delta": 46
+        },
+        {
+          "hour": 18,
+          "tariff": 95,
+          "intercept": 34,
+          "energy_delta": -12,
+          "sync_delta": 46
+        },
+        {
+          "hour": 19,
+          "tariff": 95,
+          "intercept": 34,
+          "energy_delta": -12,
+          "sync_delta": 46
+        },
+        {
+          "hour": 20,
+          "tariff": 95,
+          "intercept": 34,
+          "energy_delta": -12,
+          "sync_delta": 46
+        },
+        {
+          "hour": 21,
+          "tariff": 95,
+          "intercept": 34,
+          "energy_delta": -12,
+          "sync_delta": 46
+        },
+        {
+          "hour": 22,
+          "tariff": 65,
+          "intercept": 34,
+          "energy_delta": -12,
+          "sync_delta": 46
+        },
+        {
+          "hour": 23,
+          "tariff": 32,
+          "intercept": 98,
+          "energy_delta": -12,
+          "sync_delta": -64
+        }
+      ]
+    }
+  ]
+}

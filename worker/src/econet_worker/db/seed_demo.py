@@ -32,8 +32,8 @@ def _fixtures_dir() -> Path:
     return repo_root() / "contracts" / "fixtures"
 
 
-def _period_model(start: str, end_exclusive: str) -> dict:
-    return {"start": start, "end_exclusive": end_exclusive, "frequency": "semi_annual"}
+def _period_model(start: str, end_exclusive: str, frequency: str = "semi_annual") -> dict:
+    return {"start": start, "end_exclusive": end_exclusive, "frequency": frequency}
 
 
 def _base_candidate(
@@ -84,7 +84,12 @@ def _expand_presentation_catalog(path: Path) -> list[ObservationCandidate]:
     prices: dict[str, float] = {k: float(v) for k, v in catalog["prices_eur_per_mwh"].items()}
     price_dims = catalog["price_dimensions"]
     year_factors: dict[str, float] = {k: float(v) for k, v in catalog["year_factors"].items()}
+    co2_intensity: dict[str, float] = {
+        k: float(v) for k, v in (catalog.get("co2_intensity_kg_per_mwh") or {}).items()
+    }
     candidates: list[ObservationCandidate] = []
+    # activity_id → year → annual MWh (for co2_direct annual series)
+    annual_mwh: dict[str, dict[str, float]] = {}
 
     for label, year, half, start, end in _PERIODS:
         price = prices[label]
@@ -118,6 +123,9 @@ def _expand_presentation_catalog(path: Path) -> list[ObservationCandidate]:
             doc_cons = f"demo-presentation-cons-{sector}"
             doc_exp = f"demo-presentation-exp-{sector}"
 
+            annual_mwh.setdefault(activity_id, {})
+            annual_mwh[activity_id][year] = annual_mwh[activity_id].get(year, 0.0) + consumption
+
             candidates.append(
                 _base_candidate(
                     activity_id=activity_id,
@@ -148,6 +156,38 @@ def _expand_presentation_catalog(path: Path) -> list[ObservationCandidate]:
                     retrieved_at=retrieved_at,
                     locator_url="file://contracts/fixtures/demo_presentation_catalog.json",
                     cell=f"DEMO/{sector}/{activity_id}/{label}/expenditure",
+                ),
+            )
+
+    # Annual CO₂ = annual MWh × kg/MWh / 1000 → t_CO2 (presentation-scale)
+    sector_by_activity = {
+        s["activity_id"]: s["presentation_sector_id"] for s in catalog["consumption_series"]
+    }
+    for activity_id, by_year in annual_mwh.items():
+        intensity = co2_intensity.get(activity_id)
+        if intensity is None:
+            continue
+        sector = sector_by_activity.get(activity_id, activity_id)
+        for year, mwh in by_year.items():
+            co2_t = round(mwh * intensity / 1000.0, 3)
+            candidates.append(
+                _base_candidate(
+                    activity_id=activity_id,
+                    indicator_id="co2_direct",
+                    period=_period_model(
+                        f"{year}-01-01",
+                        f"{int(year) + 1}-01-01",
+                        frequency="annual",
+                    ),
+                    dimensions={},
+                    value=co2_t,
+                    unit="t_CO2",
+                    dataset_id=f"DEMO_PRESENTATION_CO2_{activity_id.upper()}",
+                    source_document_id=f"demo-presentation-co2-{sector}",
+                    source_id=source_id,
+                    retrieved_at=retrieved_at,
+                    locator_url="file://contracts/fixtures/demo_presentation_catalog.json",
+                    cell=f"DEMO/{sector}/{activity_id}/{year}/co2_direct",
                 ),
             )
 

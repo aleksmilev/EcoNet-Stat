@@ -9,7 +9,8 @@ from econet_worker.mongo import get_client
 
 @pytest.fixture(scope="session", autouse=True)
 def _use_test_database() -> None:
-    os.environ.setdefault("MONGODB_DATABASE", "econet_stat_test")
+    # Always isolate tests — never wipe the live compose database.
+    os.environ["MONGODB_DATABASE"] = os.environ.get("MONGODB_TEST_DATABASE", "econet_stat_test")
     get_client.cache_clear()
 
 

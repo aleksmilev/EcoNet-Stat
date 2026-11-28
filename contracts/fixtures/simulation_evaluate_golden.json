@@ -1,0 +1,5477 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "sector_id": "agri",
+      "label": "default",
+      "params": {
+        "energyCut": 25,
+        "costCut": 25,
+        "co2Cut": 25,
+        "sync": 90
+      },
+      "evaluate": {
+        "focal": {
+          "energy": -310,
+          "cost": -240,
+          "co2": -170
+        },
+        "neighborsEnergy": -51,
+        "neighborsCost": -46,
+        "neighborsCo2": -38,
+        "totalEnergy": -361,
+        "totalCost": -286,
+        "totalCo2": -208,
+        "allClean": true,
+        "related": [
+          {
+            "id": "rel-1",
+            "energy": -18.068911044500204,
+            "cost": -16.032055532208666,
+            "co2": -14.836221081446105,
+            "footer": "Равномерно сутрешно потребление"
+          },
+          {
+            "id": "rel-2",
+            "energy": -14.481407692212528,
+            "cost": -13.374276588758367,
+            "co2": -9.964179931087479,
+            "footer": "Стабилна температура на продукцията"
+          },
+          {
+            "id": "rel-3",
+            "energy": -18.821228758720796,
+            "cost": -16.429559857195677,
+            "co2": -13.108166546833186,
+            "footer": "Консолидирани курсове извън пика"
+          }
+        ],
+        "edges": [
+          {
+            "id": "edge-1",
+            "energy": -18,
+            "cost": -16,
+            "co2": -15,
+            "transferredCount": 0
+          },
+          {
+            "id": "edge-2",
+            "energy": -14,
+            "cost": -13,
+            "co2": -10,
+            "transferredCount": 0
+          },
+          {
+            "id": "edge-3",
+            "energy": -19,
+            "cost": -16,
+            "co2": -13,
+            "transferredCount": 0
+          }
+        ]
+      },
+      "annual": {
+        "annualFocal": {
+          "energy": -46497,
+          "cost": -36000,
+          "co2": -25499
+        },
+        "annualNeighbors": {
+          "energy": -7707,
+          "cost": -6872,
+          "co2": -5685
+        },
+        "annualTotal": {
+          "energy": -54204,
+          "cost": -42872,
+          "co2": -31184
+        },
+        "allClean": true,
+        "month0": {
+          "focal": {
+            "energy": -2131,
+            "cost": -1650,
+            "co2": -1169
+          },
+          "neighbors": {
+            "energy": -353,
+            "cost": -315,
+            "co2": -261
+          },
+          "total": {
+            "energy": -2484,
+            "cost": -1965,
+            "co2": -1430
+          },
+          "isClean": true
+        }
+      },
+      "hourly": [
+        {
+          "hour": 0,
+          "tariff": 50,
+          "load": 36
+        },
+        {
+          "hour": 1,
+          "tariff": 50,
+          "load": 36
+        },
+        {
+          "hour": 2,
+          "tariff": 50,
+          "load": 36
+        },
+        {
+          "hour": 3,
+          "tariff": 50,
+          "load": 36
+        },
+        {
+          "hour": 4,
+          "tariff": 50,
+          "load": 68
+        },
+        {
+          "hour": 5,
+          "tariff": 50,
+          "load": 68
+        },
+        {
+          "hour": 6,
+          "tariff": 50,
+          "load": 68
+        },
+        {
+          "hour": 7,
+          "tariff": 50,
+          "load": 68
+        },
+        {
+          "hour": 8,
+          "tariff": 50,
+          "load": 36
+        },
+        {
+          "hour": 9,
+          "tariff": 50,
+          "load": 36
+        },
+        {
+          "hour": 10,
+          "tariff": 50,
+          "load": 36
+        },
+        {
+          "hour": 11,
+          "tariff": 50,
+          "load": 36
+        },
+        {
+          "hour": 12,
+          "tariff": 28,
+          "load": 43
+        },
+        {
+          "hour": 13,
+          "tariff": 28,
+          "load": 43
+        },
+        {
+          "hour": 14,
+          "tariff": 28,
+          "load": 43
+        },
+        {
+          "hour": 15,
+          "tariff": 28,
+          "load": 43
+        },
+        {
+          "hour": 16,
+          "tariff": 50,
+          "load": 36
+        },
+        {
+          "hour": 17,
+          "tariff": 50,
+          "load": 36
+        },
+        {
+          "hour": 18,
+          "tariff": 95,
+          "load": 41
+        },
+        {
+          "hour": 19,
+          "tariff": 95,
+          "load": 41
+        },
+        {
+          "hour": 20,
+          "tariff": 95,
+          "load": 41
+        },
+        {
+          "hour": 21,
+          "tariff": 95,
+          "load": 41
+        },
+        {
+          "hour": 22,
+          "tariff": 50,
+          "load": 36
+        },
+        {
+          "hour": 23,
+          "tariff": 50,
+          "load": 36
+        }
+      ]
+    },
+    {
+      "sector_id": "agri",
+      "label": "trap",
+      "params": {
+        "energyCut": 30,
+        "costCut": 30,
+        "co2Cut": 25,
+        "sync": 15
+      },
+      "evaluate": {
+        "focal": {
+          "energy": -372,
+          "cost": -288,
+          "co2": -170
+        },
+        "neighborsEnergy": 198,
+        "neighborsCost": 175,
+        "neighborsCo2": 123,
+        "totalEnergy": -174,
+        "totalCost": -113,
+        "totalCo2": -47,
+        "allClean": false,
+        "related": [
+          {
+            "id": "rel-1",
+            "energy": 63.61408567846853,
+            "cost": 49.73691088112615,
+            "co2": 39.24307502993466,
+            "footer": "Вечерен пик на натоварване"
+          },
+          {
+            "id": "rel-2",
+            "energy": 57.01931729253612,
+            "cost": 52.45089552887846,
+            "co2": 34.0052989678784,
+            "footer": "Топлинно натоварване при прием"
+          },
+          {
+            "id": "rel-3",
+            "energy": 77.66316998218032,
+            "cost": 73.26665772489203,
+            "co2": 49.29067468219375,
+            "footer": "Извънредни вечерни курсове"
+          }
+        ],
+        "edges": [
+          {
+            "id": "edge-1",
+            "energy": 64,
+            "cost": 50,
+            "co2": 39,
+            "transferredCount": 3
+          },
+          {
+            "id": "edge-2",
+            "energy": 57,
+            "cost": 52,
+            "co2": 34,
+            "transferredCount": 3
+          },
+          {
+            "id": "edge-3",
+            "energy": 78,
+            "cost": 73,
+            "co2": 49,
+            "transferredCount": 3
+          }
+        ]
+      },
+      "annual": {
+        "annualFocal": {
+          "energy": -55798,
+          "cost": -43200,
+          "co2": -25499
+        },
+        "annualNeighbors": {
+          "energy": 29744,
+          "cost": 26319,
+          "co2": 18384
+        },
+        "annualTotal": {
+          "energy": -26054,
+          "cost": -16881,
+          "co2": -7115
+        },
+        "allClean": false,
+        "month0": {
+          "focal": {
+            "energy": -2557,
+            "cost": -1980,
+            "co2": -1169
+          },
+          "neighbors": {
+            "energy": 1363,
+            "cost": 1207,
+            "co2": 843
+          },
+          "total": {
+            "energy": -1194,
+            "cost": -773,
+            "co2": -326
+          },
+          "isClean": false
+        }
+      },
+      "hourly": [
+        {
+          "hour": 0,
+          "tariff": 50,
+          "load": 35
+        },
+        {
+          "hour": 1,
+          "tariff": 50,
+          "load": 35
+        },
+        {
+          "hour": 2,
+          "tariff": 50,
+          "load": 35
+        },
+        {
+          "hour": 3,
+          "tariff": 50,
+          "load": 35
+        },
+        {
+          "hour": 4,
+          "tariff": 50,
+          "load": 40
+        },
+        {
+          "hour": 5,
+          "tariff": 50,
+          "load": 40
+        },
+        {
+          "hour": 6,
+          "tariff": 50,
+          "load": 40
+        },
+        {
+          "hour": 7,
+          "tariff": 50,
+          "load": 40
+        },
+        {
+          "hour": 8,
+          "tariff": 50,
+          "load": 35
+        },
+        {
+          "hour": 9,
+          "tariff": 50,
+          "load": 35
+        },
+        {
+          "hour": 10,
+          "tariff": 50,
+          "load": 35
+        },
+        {
+          "hour": 11,
+          "tariff": 50,
+          "load": 35
+        },
+        {
+          "hour": 12,
+          "tariff": 28,
+          "load": 90
+        },
+        {
+          "hour": 13,
+          "tariff": 28,
+          "load": 90
+        },
+        {
+          "hour": 14,
+          "tariff": 28,
+          "load": 90
+        },
+        {
+          "hour": 15,
+          "tariff": 28,
+          "load": 90
+        },
+        {
+          "hour": 16,
+          "tariff": 50,
+          "load": 35
+        },
+        {
+          "hour": 17,
+          "tariff": 50,
+          "load": 35
+        },
+        {
+          "hour": 18,
+          "tariff": 95,
+          "load": 76
+        },
+        {
+          "hour": 19,
+          "tariff": 95,
+          "load": 76
+        },
+        {
+          "hour": 20,
+          "tariff": 95,
+          "load": 76
+        },
+        {
+          "hour": 21,
+          "tariff": 95,
+          "load": 76
+        },
+        {
+          "hour": 22,
+          "tariff": 50,
+          "load": 35
+        },
+        {
+          "hour": 23,
+          "tariff": 50,
+          "load": 35
+        }
+      ]
+    },
+    {
+      "sector_id": "agri",
+      "label": "opt",
+      "params": {
+        "energyCut": 25,
+        "costCut": 25,
+        "co2Cut": 25,
+        "sync": 90
+      },
+      "evaluate": {
+        "focal": {
+          "energy": -310,
+          "cost": -240,
+          "co2": -170
+        },
+        "neighborsEnergy": -51,
+        "neighborsCost": -46,
+        "neighborsCo2": -38,
+        "totalEnergy": -361,
+        "totalCost": -286,
+        "totalCo2": -208,
+        "allClean": true,
+        "related": [
+          {
+            "id": "rel-1",
+            "energy": -18.068911044500204,
+            "cost": -16.032055532208666,
+            "co2": -14.836221081446105,
+            "footer": "Равномерно сутрешно потребление"
+          },
+          {
+            "id": "rel-2",
+            "energy": -14.481407692212528,
+            "cost": -13.374276588758367,
+            "co2": -9.964179931087479,
+            "footer": "Стабилна температура на продукцията"
+          },
+          {
+            "id": "rel-3",
+            "energy": -18.821228758720796,
+            "cost": -16.429559857195677,
+            "co2": -13.108166546833186,
+            "footer": "Консолидирани курсове извън пика"
+          }
+        ],
+        "edges": [
+          {
+            "id": "edge-1",
+            "energy": -18,
+            "cost": -16,
+            "co2": -15,
+            "transferredCount": 0
+          },
+          {
+            "id": "edge-2",
+            "energy": -14,
+            "cost": -13,
+            "co2": -10,
+            "transferredCount": 0
+          },
+          {
+            "id": "edge-3",
+            "energy": -19,
+            "cost": -16,
+            "co2": -13,
+            "transferredCount": 0
+          }
+        ]
+      },
+      "annual": {
+        "annualFocal": {
+          "energy": -46497,
+          "cost": -36000,
+          "co2": -25499
+        },
+        "annualNeighbors": {
+          "energy": -7707,
+          "cost": -6872,
+          "co2": -5685
+        },
+        "annualTotal": {
+          "energy": -54204,
+          "cost": -42872,
+          "co2": -31184
+        },
+        "allClean": true,
+        "month0": {
+          "focal": {
+            "energy": -2131,
+            "cost": -1650,
+            "co2": -1169
+          },
+          "neighbors": {
+            "energy": -353,
+            "cost": -315,
+            "co2": -261
+          },
+          "total": {
+            "energy": -2484,
+            "cost": -1965,
+            "co2": -1430
+          },
+          "isClean": true
+        }
+      },
+      "hourly": [
+        {
+          "hour": 0,
+          "tariff": 50,
+          "load": 36
+        },
+        {
+          "hour": 1,
+          "tariff": 50,
+          "load": 36
+        },
+        {
+          "hour": 2,
+          "tariff": 50,
+          "load": 36
+        },
+        {
+          "hour": 3,
+          "tariff": 50,
+          "load": 36
+        },
+        {
+          "hour": 4,
+          "tariff": 50,
+          "load": 68
+        },
+        {
+          "hour": 5,
+          "tariff": 50,
+          "load": 68
+        },
+        {
+          "hour": 6,
+          "tariff": 50,
+          "load": 68
+        },
+        {
+          "hour": 7,
+          "tariff": 50,
+          "load": 68
+        },
+        {
+          "hour": 8,
+          "tariff": 50,
+          "load": 36
+        },
+        {
+          "hour": 9,
+          "tariff": 50,
+          "load": 36
+        },
+        {
+          "hour": 10,
+          "tariff": 50,
+          "load": 36
+        },
+        {
+          "hour": 11,
+          "tariff": 50,
+          "load": 36
+        },
+        {
+          "hour": 12,
+          "tariff": 28,
+          "load": 43
+        },
+        {
+          "hour": 13,
+          "tariff": 28,
+          "load": 43
+        },
+        {
+          "hour": 14,
+          "tariff": 28,
+          "load": 43
+        },
+        {
+          "hour": 15,
+          "tariff": 28,
+          "load": 43
+        },
+        {
+          "hour": 16,
+          "tariff": 50,
+          "load": 36
+        },
+        {
+          "hour": 17,
+          "tariff": 50,
+          "load": 36
+        },
+        {
+          "hour": 18,
+          "tariff": 95,
+          "load": 41
+        },
+        {
+          "hour": 19,
+          "tariff": 95,
+          "load": 41
+        },
+        {
+          "hour": 20,
+          "tariff": 95,
+          "load": 41
+        },
+        {
+          "hour": 21,
+          "tariff": 95,
+          "load": 41
+        },
+        {
+          "hour": 22,
+          "tariff": 50,
+          "load": 36
+        },
+        {
+          "hour": 23,
+          "tariff": 50,
+          "load": 36
+        }
+      ]
+    },
+    {
+      "sector_id": "logistics",
+      "label": "default",
+      "params": {
+        "energyCut": 25,
+        "costCut": 25,
+        "co2Cut": 25,
+        "sync": 90
+      },
+      "evaluate": {
+        "focal": {
+          "energy": -340,
+          "cost": -260,
+          "co2": -180
+        },
+        "neighborsEnergy": -48,
+        "neighborsCost": -48,
+        "neighborsCo2": -45,
+        "totalEnergy": -388,
+        "totalCost": -308,
+        "totalCo2": -225,
+        "allClean": true,
+        "related": [
+          {
+            "id": "rel-1",
+            "energy": -15.854648837591878,
+            "cost": -13.640386630683548,
+            "co2": -13.729089977991942,
+            "footer": "Висок КПД в нощния прозорец"
+          },
+          {
+            "id": "rel-2",
+            "energy": -14.215297650287347,
+            "cost": -18.643822064104008,
+            "co2": -16.606966551812462,
+            "footer": "Запазен срок на годност на рафта"
+          },
+          {
+            "id": "rel-3",
+            "energy": -17.802801002575023,
+            "cost": -15.411132101049908,
+            "co2": -14.304000997595741,
+            "footer": "Консолидирани курсове по график"
+          }
+        ],
+        "edges": [
+          {
+            "id": "edge-1",
+            "energy": -16,
+            "cost": -14,
+            "co2": -14,
+            "transferredCount": 0
+          },
+          {
+            "id": "edge-2",
+            "energy": -14,
+            "cost": -19,
+            "co2": -17,
+            "transferredCount": 0
+          },
+          {
+            "id": "edge-3",
+            "energy": -18,
+            "cost": -15,
+            "co2": -14,
+            "transferredCount": 0
+          }
+        ]
+      },
+      "annual": {
+        "annualFocal": {
+          "energy": -50999,
+          "cost": -38999,
+          "co2": -26999
+        },
+        "annualNeighbors": {
+          "energy": -7182,
+          "cost": -7153,
+          "co2": -6692
+        },
+        "annualTotal": {
+          "energy": -58181,
+          "cost": -46152,
+          "co2": -33691
+        },
+        "allClean": true,
+        "month0": {
+          "focal": {
+            "energy": -3315,
+            "cost": -2535,
+            "co2": -1755
+          },
+          "neighbors": {
+            "energy": -468,
+            "cost": -465,
+            "co2": -435
+          },
+          "total": {
+            "energy": -3783,
+            "cost": -3000,
+            "co2": -2190
+          },
+          "isClean": true
+        }
+      },
+      "hourly": [
+        {
+          "hour": 0,
+          "tariff": 58,
+          "load": 48
+        },
+        {
+          "hour": 1,
+          "tariff": 30,
+          "load": 75
+        },
+        {
+          "hour": 2,
+          "tariff": 30,
+          "load": 75
+        },
+        {
+          "hour": 3,
+          "tariff": 30,
+          "load": 75
+        },
+        {
+          "hour": 4,
+          "tariff": 30,
+          "load": 75
+        },
+        {
+          "hour": 5,
+          "tariff": 30,
+          "load": 75
+        },
+        {
+          "hour": 6,
+          "tariff": 58,
+          "load": 48
+        },
+        {
+          "hour": 7,
+          "tariff": 58,
+          "load": 48
+        },
+        {
+          "hour": 8,
+          "tariff": 58,
+          "load": 48
+        },
+        {
+          "hour": 9,
+          "tariff": 58,
+          "load": 48
+        },
+        {
+          "hour": 10,
+          "tariff": 58,
+          "load": 48
+        },
+        {
+          "hour": 11,
+          "tariff": 58,
+          "load": 48
+        },
+        {
+          "hour": 12,
+          "tariff": 58,
+          "load": 48
+        },
+        {
+          "hour": 13,
+          "tariff": 58,
+          "load": 48
+        },
+        {
+          "hour": 14,
+          "tariff": 58,
+          "load": 48
+        },
+        {
+          "hour": 15,
+          "tariff": 58,
+          "load": 48
+        },
+        {
+          "hour": 16,
+          "tariff": 58,
+          "load": 48
+        },
+        {
+          "hour": 17,
+          "tariff": 58,
+          "load": 48
+        },
+        {
+          "hour": 18,
+          "tariff": 96,
+          "load": 38
+        },
+        {
+          "hour": 19,
+          "tariff": 96,
+          "load": 38
+        },
+        {
+          "hour": 20,
+          "tariff": 96,
+          "load": 38
+        },
+        {
+          "hour": 21,
+          "tariff": 96,
+          "load": 38
+        },
+        {
+          "hour": 22,
+          "tariff": 58,
+          "load": 48
+        },
+        {
+          "hour": 23,
+          "tariff": 58,
+          "load": 48
+        }
+      ]
+    },
+    {
+      "sector_id": "logistics",
+      "label": "trap",
+      "params": {
+        "energyCut": 35,
+        "costCut": 35,
+        "co2Cut": 30,
+        "sync": 15
+      },
+      "evaluate": {
+        "focal": {
+          "energy": -475.99999999999994,
+          "cost": -364,
+          "co2": -216
+        },
+        "neighborsEnergy": 222,
+        "neighborsCost": 227,
+        "neighborsCo2": 173,
+        "totalEnergy": -254,
+        "totalCost": -137,
+        "totalCo2": -43,
+        "allClean": false,
+        "related": [
+          {
+            "id": "rel-1",
+            "energy": 63.784114336847004,
+            "cost": 53.09198757966937,
+            "co2": 42.821269827944086,
+            "footer": "Спад в КПД при наваксване"
+          },
+          {
+            "id": "rel-2",
+            "energy": 75.02921040335289,
+            "cost": 96.41346391770816,
+            "co2": 68.34012250376465,
+            "footer": "+4.2% брак и загуба на стока"
+          },
+          {
+            "id": "rel-3",
+            "energy": 82.771820816572,
+            "cost": 77.6100805410926,
+            "co2": 61.5982718049429,
+            "footer": "Полупразни експресни бусове"
+          }
+        ],
+        "edges": [
+          {
+            "id": "edge-1",
+            "energy": 64,
+            "cost": 53,
+            "co2": 43,
+            "transferredCount": 3
+          },
+          {
+            "id": "edge-2",
+            "energy": 75,
+            "cost": 96,
+            "co2": 68,
+            "transferredCount": 3
+          },
+          {
+            "id": "edge-3",
+            "energy": 83,
+            "cost": 78,
+            "co2": 62,
+            "transferredCount": 3
+          }
+        ]
+      },
+      "annual": {
+        "annualFocal": {
+          "energy": -71399,
+          "cost": -54599,
+          "co2": -32400
+        },
+        "annualNeighbors": {
+          "energy": 33238,
+          "cost": 34068,
+          "co2": 25913
+        },
+        "annualTotal": {
+          "energy": -38161,
+          "cost": -20531,
+          "co2": -6487
+        },
+        "allClean": false,
+        "month0": {
+          "focal": {
+            "energy": -4641,
+            "cost": -3549,
+            "co2": -2106
+          },
+          "neighbors": {
+            "energy": 2161,
+            "cost": 2215,
+            "co2": 1685
+          },
+          "total": {
+            "energy": -2480,
+            "cost": -1334,
+            "co2": -421
+          },
+          "isClean": false
+        }
+      },
+      "hourly": [
+        {
+          "hour": 0,
+          "tariff": 58,
+          "load": 45
+        },
+        {
+          "hour": 1,
+          "tariff": 30,
+          "load": 49
+        },
+        {
+          "hour": 2,
+          "tariff": 30,
+          "load": 49
+        },
+        {
+          "hour": 3,
+          "tariff": 30,
+          "load": 49
+        },
+        {
+          "hour": 4,
+          "tariff": 30,
+          "load": 49
+        },
+        {
+          "hour": 5,
+          "tariff": 30,
+          "load": 49
+        },
+        {
+          "hour": 6,
+          "tariff": 58,
+          "load": 45
+        },
+        {
+          "hour": 7,
+          "tariff": 58,
+          "load": 45
+        },
+        {
+          "hour": 8,
+          "tariff": 58,
+          "load": 45
+        },
+        {
+          "hour": 9,
+          "tariff": 58,
+          "load": 45
+        },
+        {
+          "hour": 10,
+          "tariff": 58,
+          "load": 45
+        },
+        {
+          "hour": 11,
+          "tariff": 58,
+          "load": 45
+        },
+        {
+          "hour": 12,
+          "tariff": 58,
+          "load": 45
+        },
+        {
+          "hour": 13,
+          "tariff": 58,
+          "load": 45
+        },
+        {
+          "hour": 14,
+          "tariff": 58,
+          "load": 45
+        },
+        {
+          "hour": 15,
+          "tariff": 58,
+          "load": 45
+        },
+        {
+          "hour": 16,
+          "tariff": 58,
+          "load": 45
+        },
+        {
+          "hour": 17,
+          "tariff": 58,
+          "load": 45
+        },
+        {
+          "hour": 18,
+          "tariff": 96,
+          "load": 75
+        },
+        {
+          "hour": 19,
+          "tariff": 96,
+          "load": 75
+        },
+        {
+          "hour": 20,
+          "tariff": 96,
+          "load": 75
+        },
+        {
+          "hour": 21,
+          "tariff": 96,
+          "load": 75
+        },
+        {
+          "hour": 22,
+          "tariff": 58,
+          "load": 45
+        },
+        {
+          "hour": 23,
+          "tariff": 58,
+          "load": 45
+        }
+      ]
+    },
+    {
+      "sector_id": "logistics",
+      "label": "opt",
+      "params": {
+        "energyCut": 25,
+        "costCut": 25,
+        "co2Cut": 25,
+        "sync": 90
+      },
+      "evaluate": {
+        "focal": {
+          "energy": -340,
+          "cost": -260,
+          "co2": -180
+        },
+        "neighborsEnergy": -48,
+        "neighborsCost": -48,
+        "neighborsCo2": -45,
+        "totalEnergy": -388,
+        "totalCost": -308,
+        "totalCo2": -225,
+        "allClean": true,
+        "related": [
+          {
+            "id": "rel-1",
+            "energy": -15.854648837591878,
+            "cost": -13.640386630683548,
+            "co2": -13.729089977991942,
+            "footer": "Висок КПД в нощния прозорец"
+          },
+          {
+            "id": "rel-2",
+            "energy": -14.215297650287347,
+            "cost": -18.643822064104008,
+            "co2": -16.606966551812462,
+            "footer": "Запазен срок на годност на рафта"
+          },
+          {
+            "id": "rel-3",
+            "energy": -17.802801002575023,
+            "cost": -15.411132101049908,
+            "co2": -14.304000997595741,
+            "footer": "Консолидирани курсове по график"
+          }
+        ],
+        "edges": [
+          {
+            "id": "edge-1",
+            "energy": -16,
+            "cost": -14,
+            "co2": -14,
+            "transferredCount": 0
+          },
+          {
+            "id": "edge-2",
+            "energy": -14,
+            "cost": -19,
+            "co2": -17,
+            "transferredCount": 0
+          },
+          {
+            "id": "edge-3",
+            "energy": -18,
+            "cost": -15,
+            "co2": -14,
+            "transferredCount": 0
+          }
+        ]
+      },
+      "annual": {
+        "annualFocal": {
+          "energy": -50999,
+          "cost": -38999,
+          "co2": -26999
+        },
+        "annualNeighbors": {
+          "energy": -7182,
+          "cost": -7153,
+          "co2": -6692
+        },
+        "annualTotal": {
+          "energy": -58181,
+          "cost": -46152,
+          "co2": -33691
+        },
+        "allClean": true,
+        "month0": {
+          "focal": {
+            "energy": -3315,
+            "cost": -2535,
+            "co2": -1755
+          },
+          "neighbors": {
+            "energy": -468,
+            "cost": -465,
+            "co2": -435
+          },
+          "total": {
+            "energy": -3783,
+            "cost": -3000,
+            "co2": -2190
+          },
+          "isClean": true
+        }
+      },
+      "hourly": [
+        {
+          "hour": 0,
+          "tariff": 58,
+          "load": 48
+        },
+        {
+          "hour": 1,
+          "tariff": 30,
+          "load": 75
+        },
+        {
+          "hour": 2,
+          "tariff": 30,
+          "load": 75
+        },
+        {
+          "hour": 3,
+          "tariff": 30,
+          "load": 75
+        },
+        {
+          "hour": 4,
+          "tariff": 30,
+          "load": 75
+        },
+        {
+          "hour": 5,
+          "tariff": 30,
+          "load": 75
+        },
+        {
+          "hour": 6,
+          "tariff": 58,
+          "load": 48
+        },
+        {
+          "hour": 7,
+          "tariff": 58,
+          "load": 48
+        },
+        {
+          "hour": 8,
+          "tariff": 58,
+          "load": 48
+        },
+        {
+          "hour": 9,
+          "tariff": 58,
+          "load": 48
+        },
+        {
+          "hour": 10,
+          "tariff": 58,
+          "load": 48
+        },
+        {
+          "hour": 11,
+          "tariff": 58,
+          "load": 48
+        },
+        {
+          "hour": 12,
+          "tariff": 58,
+          "load": 48
+        },
+        {
+          "hour": 13,
+          "tariff": 58,
+          "load": 48
+        },
+        {
+          "hour": 14,
+          "tariff": 58,
+          "load": 48
+        },
+        {
+          "hour": 15,
+          "tariff": 58,
+          "load": 48
+        },
+        {
+          "hour": 16,
+          "tariff": 58,
+          "load": 48
+        },
+        {
+          "hour": 17,
+          "tariff": 58,
+          "load": 48
+        },
+        {
+          "hour": 18,
+          "tariff": 96,
+          "load": 38
+        },
+        {
+          "hour": 19,
+          "tariff": 96,
+          "load": 38
+        },
+        {
+          "hour": 20,
+          "tariff": 96,
+          "load": 38
+        },
+        {
+          "hour": 21,
+          "tariff": 96,
+          "load": 38
+        },
+        {
+          "hour": 22,
+          "tariff": 58,
+          "load": 48
+        },
+        {
+          "hour": 23,
+          "tariff": 58,
+          "load": 48
+        }
+      ]
+    },
+    {
+      "sector_id": "buildings",
+      "label": "default",
+      "params": {
+        "energyCut": 25,
+        "costCut": 25,
+        "co2Cut": 25,
+        "sync": 90
+      },
+      "evaluate": {
+        "focal": {
+          "energy": -290,
+          "cost": -230,
+          "co2": -160
+        },
+        "neighborsEnergy": -41,
+        "neighborsCost": -45,
+        "neighborsCo2": -37,
+        "totalEnergy": -331,
+        "totalCost": -275,
+        "totalCo2": -197,
+        "allClean": true,
+        "related": [
+          {
+            "id": "rel-1",
+            "energy": -18.90993210602919,
+            "cost": -17.71409765526663,
+            "co2": -16.69566989912086,
+            "footer": "Плавно подгряване без сутрешен пик"
+          },
+          {
+            "id": "rel-2",
+            "energy": -12.178442137995807,
+            "cost": -15.4998354483583,
+            "co2": -11.24871772915843,
+            "footer": "Липса на конденз и амортизация"
+          },
+          {
+            "id": "rel-3",
+            "energy": -9.964179931087479,
+            "cost": -12.267145485304201,
+            "co2": -8.945752174941708,
+            "footer": "Нормативна температура 20°C в 08:00"
+          }
+        ],
+        "edges": [
+          {
+            "id": "edge-1",
+            "energy": -19,
+            "cost": -18,
+            "co2": -17,
+            "transferredCount": 0
+          },
+          {
+            "id": "edge-2",
+            "energy": -12,
+            "cost": -15,
+            "co2": -11,
+            "transferredCount": 0
+          },
+          {
+            "id": "edge-3",
+            "energy": -10,
+            "cost": -12,
+            "co2": -9,
+            "transferredCount": 0
+          }
+        ]
+      },
+      "annual": {
+        "annualFocal": {
+          "energy": -43498,
+          "cost": -34499,
+          "co2": -24000
+        },
+        "annualNeighbors": {
+          "energy": -6160,
+          "cost": -6821,
+          "co2": -5534
+        },
+        "annualTotal": {
+          "energy": -49658,
+          "cost": -41320,
+          "co2": -29534
+        },
+        "allClean": true,
+        "month0": {
+          "focal": {
+            "energy": -5256,
+            "cost": -4169,
+            "co2": -2900
+          },
+          "neighbors": {
+            "energy": -745,
+            "cost": -824,
+            "co2": -669
+          },
+          "total": {
+            "energy": -6001,
+            "cost": -4993,
+            "co2": -3569
+          },
+          "isClean": true
+        }
+      },
+      "hourly": [
+        {
+          "hour": 0,
+          "tariff": 42,
+          "load": 37
+        },
+        {
+          "hour": 1,
+          "tariff": 42,
+          "load": 37
+        },
+        {
+          "hour": 2,
+          "tariff": 42,
+          "load": 37
+        },
+        {
+          "hour": 3,
+          "tariff": 42,
+          "load": 37
+        },
+        {
+          "hour": 4,
+          "tariff": 42,
+          "load": 37
+        },
+        {
+          "hour": 5,
+          "tariff": 42,
+          "load": 37
+        },
+        {
+          "hour": 6,
+          "tariff": 94,
+          "load": 44
+        },
+        {
+          "hour": 7,
+          "tariff": 94,
+          "load": 44
+        },
+        {
+          "hour": 8,
+          "tariff": 94,
+          "load": 44
+        },
+        {
+          "hour": 9,
+          "tariff": 94,
+          "load": 44
+        },
+        {
+          "hour": 10,
+          "tariff": 42,
+          "load": 51
+        },
+        {
+          "hour": 11,
+          "tariff": 42,
+          "load": 51
+        },
+        {
+          "hour": 12,
+          "tariff": 42,
+          "load": 51
+        },
+        {
+          "hour": 13,
+          "tariff": 42,
+          "load": 51
+        },
+        {
+          "hour": 14,
+          "tariff": 42,
+          "load": 51
+        },
+        {
+          "hour": 15,
+          "tariff": 42,
+          "load": 51
+        },
+        {
+          "hour": 16,
+          "tariff": 42,
+          "load": 51
+        },
+        {
+          "hour": 17,
+          "tariff": 42,
+          "load": 37
+        },
+        {
+          "hour": 18,
+          "tariff": 90,
+          "load": 37
+        },
+        {
+          "hour": 19,
+          "tariff": 90,
+          "load": 37
+        },
+        {
+          "hour": 20,
+          "tariff": 90,
+          "load": 37
+        },
+        {
+          "hour": 21,
+          "tariff": 90,
+          "load": 37
+        },
+        {
+          "hour": 22,
+          "tariff": 42,
+          "load": 37
+        },
+        {
+          "hour": 23,
+          "tariff": 42,
+          "load": 37
+        }
+      ]
+    },
+    {
+      "sector_id": "buildings",
+      "label": "trap",
+      "params": {
+        "energyCut": 30,
+        "costCut": 30,
+        "co2Cut": 25,
+        "sync": 15
+      },
+      "evaluate": {
+        "focal": {
+          "energy": -348,
+          "cost": -276,
+          "co2": -160
+        },
+        "neighborsEnergy": 167,
+        "neighborsCost": 185,
+        "neighborsCo2": 117,
+        "totalEnergy": -181,
+        "totalCost": -91,
+        "totalCo2": -43,
+        "allClean": false,
+        "related": [
+          {
+            "id": "rel-1",
+            "energy": 75.29300434716679,
+            "cost": 73.09474821852264,
+            "co2": 54.7003602506194,
+            "footer": "Пиков удар в понеделник 06:00–09:00"
+          },
+          {
+            "id": "rel-2",
+            "energy": 50.25263940023432,
+            "cost": 63.95790469120731,
+            "co2": 33.83338946150901,
+            "footer": "Конденз и разходи за ремонти"
+          },
+          {
+            "id": "rel-3",
+            "energy": 41.115795872918994,
+            "cost": 47.882473765220794,
+            "co2": 28.251794386713975,
+            "footer": "Включване на локални духалки"
+          }
+        ],
+        "edges": [
+          {
+            "id": "edge-1",
+            "energy": 75,
+            "cost": 73,
+            "co2": 55,
+            "transferredCount": 3
+          },
+          {
+            "id": "edge-2",
+            "energy": 50,
+            "cost": 64,
+            "co2": 34,
+            "transferredCount": 3
+          },
+          {
+            "id": "edge-3",
+            "energy": 41,
+            "cost": 48,
+            "co2": 28,
+            "transferredCount": 3
+          }
+        ]
+      },
+      "annual": {
+        "annualFocal": {
+          "energy": -52197,
+          "cost": -41397,
+          "co2": -24000
+        },
+        "annualNeighbors": {
+          "energy": 25000,
+          "cost": 27741,
+          "co2": 17516
+        },
+        "annualTotal": {
+          "energy": -27197,
+          "cost": -13656,
+          "co2": -6484
+        },
+        "allClean": false,
+        "month0": {
+          "focal": {
+            "energy": -6307,
+            "cost": -5002,
+            "co2": -2900
+          },
+          "neighbors": {
+            "energy": 3021,
+            "cost": 3352,
+            "co2": 2116
+          },
+          "total": {
+            "energy": -3286,
+            "cost": -1650,
+            "co2": -784
+          },
+          "isClean": false
+        }
+      },
+      "hourly": [
+        {
+          "hour": 0,
+          "tariff": 42,
+          "load": 36
+        },
+        {
+          "hour": 1,
+          "tariff": 42,
+          "load": 36
+        },
+        {
+          "hour": 2,
+          "tariff": 42,
+          "load": 36
+        },
+        {
+          "hour": 3,
+          "tariff": 42,
+          "load": 36
+        },
+        {
+          "hour": 4,
+          "tariff": 42,
+          "load": 36
+        },
+        {
+          "hour": 5,
+          "tariff": 42,
+          "load": 36
+        },
+        {
+          "hour": 6,
+          "tariff": 94,
+          "load": 93
+        },
+        {
+          "hour": 7,
+          "tariff": 94,
+          "load": 93
+        },
+        {
+          "hour": 8,
+          "tariff": 94,
+          "load": 93
+        },
+        {
+          "hour": 9,
+          "tariff": 94,
+          "load": 93
+        },
+        {
+          "hour": 10,
+          "tariff": 42,
+          "load": 38
+        },
+        {
+          "hour": 11,
+          "tariff": 42,
+          "load": 38
+        },
+        {
+          "hour": 12,
+          "tariff": 42,
+          "load": 38
+        },
+        {
+          "hour": 13,
+          "tariff": 42,
+          "load": 38
+        },
+        {
+          "hour": 14,
+          "tariff": 42,
+          "load": 38
+        },
+        {
+          "hour": 15,
+          "tariff": 42,
+          "load": 38
+        },
+        {
+          "hour": 16,
+          "tariff": 42,
+          "load": 38
+        },
+        {
+          "hour": 17,
+          "tariff": 42,
+          "load": 36
+        },
+        {
+          "hour": 18,
+          "tariff": 90,
+          "load": 36
+        },
+        {
+          "hour": 19,
+          "tariff": 90,
+          "load": 36
+        },
+        {
+          "hour": 20,
+          "tariff": 90,
+          "load": 36
+        },
+        {
+          "hour": 21,
+          "tariff": 90,
+          "load": 36
+        },
+        {
+          "hour": 22,
+          "tariff": 42,
+          "load": 36
+        },
+        {
+          "hour": 23,
+          "tariff": 42,
+          "load": 36
+        }
+      ]
+    },
+    {
+      "sector_id": "buildings",
+      "label": "opt",
+      "params": {
+        "energyCut": 25,
+        "costCut": 25,
+        "co2Cut": 25,
+        "sync": 90
+      },
+      "evaluate": {
+        "focal": {
+          "energy": -290,
+          "cost": -230,
+          "co2": -160
+        },
+        "neighborsEnergy": -41,
+        "neighborsCost": -45,
+        "neighborsCo2": -37,
+        "totalEnergy": -331,
+        "totalCost": -275,
+        "totalCo2": -197,
+        "allClean": true,
+        "related": [
+          {
+            "id": "rel-1",
+            "energy": -18.90993210602919,
+            "cost": -17.71409765526663,
+            "co2": -16.69566989912086,
+            "footer": "Плавно подгряване без сутрешен пик"
+          },
+          {
+            "id": "rel-2",
+            "energy": -12.178442137995807,
+            "cost": -15.4998354483583,
+            "co2": -11.24871772915843,
+            "footer": "Липса на конденз и амортизация"
+          },
+          {
+            "id": "rel-3",
+            "energy": -9.964179931087479,
+            "cost": -12.267145485304201,
+            "co2": -8.945752174941708,
+            "footer": "Нормативна температура 20°C в 08:00"
+          }
+        ],
+        "edges": [
+          {
+            "id": "edge-1",
+            "energy": -19,
+            "cost": -18,
+            "co2": -17,
+            "transferredCount": 0
+          },
+          {
+            "id": "edge-2",
+            "energy": -12,
+            "cost": -15,
+            "co2": -11,
+            "transferredCount": 0
+          },
+          {
+            "id": "edge-3",
+            "energy": -10,
+            "cost": -12,
+            "co2": -9,
+            "transferredCount": 0
+          }
+        ]
+      },
+      "annual": {
+        "annualFocal": {
+          "energy": -43498,
+          "cost": -34499,
+          "co2": -24000
+        },
+        "annualNeighbors": {
+          "energy": -6160,
+          "cost": -6821,
+          "co2": -5534
+        },
+        "annualTotal": {
+          "energy": -49658,
+          "cost": -41320,
+          "co2": -29534
+        },
+        "allClean": true,
+        "month0": {
+          "focal": {
+            "energy": -5256,
+            "cost": -4169,
+            "co2": -2900
+          },
+          "neighbors": {
+            "energy": -745,
+            "cost": -824,
+            "co2": -669
+          },
+          "total": {
+            "energy": -6001,
+            "cost": -4993,
+            "co2": -3569
+          },
+          "isClean": true
+        }
+      },
+      "hourly": [
+        {
+          "hour": 0,
+          "tariff": 42,
+          "load": 37
+        },
+        {
+          "hour": 1,
+          "tariff": 42,
+          "load": 37
+        },
+        {
+          "hour": 2,
+          "tariff": 42,
+          "load": 37
+        },
+        {
+          "hour": 3,
+          "tariff": 42,
+          "load": 37
+        },
+        {
+          "hour": 4,
+          "tariff": 42,
+          "load": 37
+        },
+        {
+          "hour": 5,
+          "tariff": 42,
+          "load": 37
+        },
+        {
+          "hour": 6,
+          "tariff": 94,
+          "load": 44
+        },
+        {
+          "hour": 7,
+          "tariff": 94,
+          "load": 44
+        },
+        {
+          "hour": 8,
+          "tariff": 94,
+          "load": 44
+        },
+        {
+          "hour": 9,
+          "tariff": 94,
+          "load": 44
+        },
+        {
+          "hour": 10,
+          "tariff": 42,
+          "load": 51
+        },
+        {
+          "hour": 11,
+          "tariff": 42,
+          "load": 51
+        },
+        {
+          "hour": 12,
+          "tariff": 42,
+          "load": 51
+        },
+        {
+          "hour": 13,
+          "tariff": 42,
+          "load": 51
+        },
+        {
+          "hour": 14,
+          "tariff": 42,
+          "load": 51
+        },
+        {
+          "hour": 15,
+          "tariff": 42,
+          "load": 51
+        },
+        {
+          "hour": 16,
+          "tariff": 42,
+          "load": 51
+        },
+        {
+          "hour": 17,
+          "tariff": 42,
+          "load": 37
+        },
+        {
+          "hour": 18,
+          "tariff": 90,
+          "load": 37
+        },
+        {
+          "hour": 19,
+          "tariff": 90,
+          "load": 37
+        },
+        {
+          "hour": 20,
+          "tariff": 90,
+          "load": 37
+        },
+        {
+          "hour": 21,
+          "tariff": 90,
+          "load": 37
+        },
+        {
+          "hour": 22,
+          "tariff": 42,
+          "load": 37
+        },
+        {
+          "hour": 23,
+          "tariff": 42,
+          "load": 37
+        }
+      ]
+    },
+    {
+      "sector_id": "construction",
+      "label": "default",
+      "params": {
+        "energyCut": 25,
+        "costCut": 25,
+        "co2Cut": 25,
+        "sync": 90
+      },
+      "evaluate": {
+        "focal": {
+          "energy": -320,
+          "cost": -270,
+          "co2": -195
+        },
+        "neighborsEnergy": -50,
+        "neighborsCost": -48,
+        "neighborsCo2": -48,
+        "totalEnergy": -370,
+        "totalCost": -318,
+        "totalCo2": -243,
+        "allClean": true,
+        "related": [
+          {
+            "id": "rel-1",
+            "energy": -15.67724214297509,
+            "cost": -13.46297993606676,
+            "co2": -14.658814386829317,
+            "footer": "Рециклирани добавки без енергиен пик"
+          },
+          {
+            "id": "rel-2",
+            "energy": -19.928359862174958,
+            "cost": -18.821228758720796,
+            "co2": -17.71409765526663,
+            "footer": "Регионален радиус < 45 км"
+          },
+          {
+            "id": "rel-3",
+            "energy": -14.570111039520924,
+            "cost": -15.588538795666695,
+            "co2": -15.67724214297509,
+            "footer": "82% разделно рециклиране на обекта"
+          }
+        ],
+        "edges": [
+          {
+            "id": "edge-1",
+            "energy": -16,
+            "cost": -13,
+            "co2": -15,
+            "transferredCount": 0
+          },
+          {
+            "id": "edge-2",
+            "energy": -20,
+            "cost": -19,
+            "co2": -18,
+            "transferredCount": 0
+          },
+          {
+            "id": "edge-3",
+            "energy": -15,
+            "cost": -16,
+            "co2": -16,
+            "transferredCount": 0
+          }
+        ]
+      },
+      "annual": {
+        "annualFocal": {
+          "energy": -48000,
+          "cost": -40498,
+          "co2": -29250
+        },
+        "annualNeighbors": {
+          "energy": -7523,
+          "cost": -7181,
+          "co2": -7207
+        },
+        "annualTotal": {
+          "energy": -55523,
+          "cost": -47679,
+          "co2": -36457
+        },
+        "allClean": true,
+        "month0": {
+          "focal": {
+            "energy": -2720,
+            "cost": -2295,
+            "co2": -1658
+          },
+          "neighbors": {
+            "energy": -426,
+            "cost": -407,
+            "co2": -409
+          },
+          "total": {
+            "energy": -3146,
+            "cost": -2702,
+            "co2": -2067
+          },
+          "isClean": true
+        }
+      },
+      "hourly": [
+        {
+          "hour": 0,
+          "tariff": 30,
+          "load": 26
+        },
+        {
+          "hour": 1,
+          "tariff": 30,
+          "load": 26
+        },
+        {
+          "hour": 2,
+          "tariff": 30,
+          "load": 26
+        },
+        {
+          "hour": 3,
+          "tariff": 30,
+          "load": 26
+        },
+        {
+          "hour": 4,
+          "tariff": 30,
+          "load": 26
+        },
+        {
+          "hour": 5,
+          "tariff": 30,
+          "load": 26
+        },
+        {
+          "hour": 6,
+          "tariff": 30,
+          "load": 26
+        },
+        {
+          "hour": 7,
+          "tariff": 30,
+          "load": 26
+        },
+        {
+          "hour": 8,
+          "tariff": 88,
+          "load": 79
+        },
+        {
+          "hour": 9,
+          "tariff": 88,
+          "load": 79
+        },
+        {
+          "hour": 10,
+          "tariff": 88,
+          "load": 79
+        },
+        {
+          "hour": 11,
+          "tariff": 62,
+          "load": 74
+        },
+        {
+          "hour": 12,
+          "tariff": 62,
+          "load": 74
+        },
+        {
+          "hour": 13,
+          "tariff": 62,
+          "load": 74
+        },
+        {
+          "hour": 14,
+          "tariff": 62,
+          "load": 74
+        },
+        {
+          "hour": 15,
+          "tariff": 62,
+          "load": 74
+        },
+        {
+          "hour": 16,
+          "tariff": 88,
+          "load": 79
+        },
+        {
+          "hour": 17,
+          "tariff": 88,
+          "load": 79
+        },
+        {
+          "hour": 18,
+          "tariff": 88,
+          "load": 31
+        },
+        {
+          "hour": 19,
+          "tariff": 30,
+          "load": 26
+        },
+        {
+          "hour": 20,
+          "tariff": 30,
+          "load": 26
+        },
+        {
+          "hour": 21,
+          "tariff": 30,
+          "load": 26
+        },
+        {
+          "hour": 22,
+          "tariff": 30,
+          "load": 26
+        },
+        {
+          "hour": 23,
+          "tariff": 30,
+          "load": 26
+        }
+      ]
+    },
+    {
+      "sector_id": "construction",
+      "label": "trap",
+      "params": {
+        "energyCut": 25,
+        "costCut": 20,
+        "co2Cut": 35,
+        "sync": 15
+      },
+      "evaluate": {
+        "focal": {
+          "energy": -320,
+          "cost": -216,
+          "co2": -273
+        },
+        "neighborsEnergy": 162,
+        "neighborsCost": 124,
+        "neighborsCo2": 217,
+        "totalEnergy": -158,
+        "totalCost": -92,
+        "totalCo2": -56,
+        "allClean": false,
+        "related": [
+          {
+            "id": "rel-1",
+            "energy": 49.00478578757507,
+            "cost": 32.74916962405914,
+            "co2": 61.41841320926768,
+            "footer": "Енергоемък синтез на добавки"
+          },
+          {
+            "id": "rel-2",
+            "energy": 68.08507951619693,
+            "cost": 50.87163650022045,
+            "co2": 85.80183745454157,
+            "footer": "+240 км курсове с тежки камиони"
+          },
+          {
+            "id": "rel-3",
+            "energy": 45.222281370008574,
+            "cost": 40.314178459192135,
+            "co2": 69.54622129102566,
+            "footer": "Смесени отпадъци за депониране"
+          }
+        ],
+        "edges": [
+          {
+            "id": "edge-1",
+            "energy": 49,
+            "cost": 33,
+            "co2": 61,
+            "transferredCount": 3
+          },
+          {
+            "id": "edge-2",
+            "energy": 68,
+            "cost": 51,
+            "co2": 86,
+            "transferredCount": 3
+          },
+          {
+            "id": "edge-3",
+            "energy": 45,
+            "cost": 40,
+            "co2": 70,
+            "transferredCount": 3
+          }
+        ]
+      },
+      "annual": {
+        "annualFocal": {
+          "energy": -48000,
+          "cost": -32400,
+          "co2": -40950
+        },
+        "annualNeighbors": {
+          "energy": 24348,
+          "cost": 18592,
+          "co2": 32516
+        },
+        "annualTotal": {
+          "energy": -23652,
+          "cost": -13808,
+          "co2": -8434
+        },
+        "allClean": false,
+        "month0": {
+          "focal": {
+            "energy": -2720,
+            "cost": -1836,
+            "co2": -2320
+          },
+          "neighbors": {
+            "energy": 1380,
+            "cost": 1053,
+            "co2": 1842
+          },
+          "total": {
+            "energy": -1340,
+            "cost": -783,
+            "co2": -478
+          },
+          "isClean": false
+        }
+      },
+      "hourly": [
+        {
+          "hour": 0,
+          "tariff": 30,
+          "load": 26
+        },
+        {
+          "hour": 1,
+          "tariff": 30,
+          "load": 26
+        },
+        {
+          "hour": 2,
+          "tariff": 30,
+          "load": 26
+        },
+        {
+          "hour": 3,
+          "tariff": 30,
+          "load": 26
+        },
+        {
+          "hour": 4,
+          "tariff": 30,
+          "load": 26
+        },
+        {
+          "hour": 5,
+          "tariff": 30,
+          "load": 26
+        },
+        {
+          "hour": 6,
+          "tariff": 30,
+          "load": 26
+        },
+        {
+          "hour": 7,
+          "tariff": 30,
+          "load": 26
+        },
+        {
+          "hour": 8,
+          "tariff": 88,
+          "load": 106
+        },
+        {
+          "hour": 9,
+          "tariff": 88,
+          "load": 106
+        },
+        {
+          "hour": 10,
+          "tariff": 88,
+          "load": 106
+        },
+        {
+          "hour": 11,
+          "tariff": 62,
+          "load": 65
+        },
+        {
+          "hour": 12,
+          "tariff": 62,
+          "load": 65
+        },
+        {
+          "hour": 13,
+          "tariff": 62,
+          "load": 65
+        },
+        {
+          "hour": 14,
+          "tariff": 62,
+          "load": 65
+        },
+        {
+          "hour": 15,
+          "tariff": 62,
+          "load": 65
+        },
+        {
+          "hour": 16,
+          "tariff": 88,
+          "load": 106
+        },
+        {
+          "hour": 17,
+          "tariff": 88,
+          "load": 106
+        },
+        {
+          "hour": 18,
+          "tariff": 88,
+          "load": 67
+        },
+        {
+          "hour": 19,
+          "tariff": 30,
+          "load": 26
+        },
+        {
+          "hour": 20,
+          "tariff": 30,
+          "load": 26
+        },
+        {
+          "hour": 21,
+          "tariff": 30,
+          "load": 26
+        },
+        {
+          "hour": 22,
+          "tariff": 30,
+          "load": 26
+        },
+        {
+          "hour": 23,
+          "tariff": 30,
+          "load": 26
+        }
+      ]
+    },
+    {
+      "sector_id": "construction",
+      "label": "opt",
+      "params": {
+        "energyCut": 25,
+        "costCut": 25,
+        "co2Cut": 30,
+        "sync": 90
+      },
+      "evaluate": {
+        "focal": {
+          "energy": -320,
+          "cost": -270,
+          "co2": -234
+        },
+        "neighborsEnergy": -52,
+        "neighborsCost": -49,
+        "neighborsCo2": -48,
+        "totalEnergy": -372,
+        "totalCost": -319,
+        "totalCo2": -282,
+        "allClean": true,
+        "related": [
+          {
+            "id": "rel-1",
+            "energy": -16.13199805309676,
+            "cost": -13.852770716171047,
+            "co2": -14.673052334323685,
+            "footer": "Рециклирани добавки без енергиен пик"
+          },
+          {
+            "id": "rel-2",
+            "energy": -20.51304603233139,
+            "cost": -19.373432363868535,
+            "co2": -17.666117272631958,
+            "footer": "Регионален радиус < 45 км"
+          },
+          {
+            "id": "rel-3",
+            "energy": -14.992384384633905,
+            "cost": -16.043294705788362,
+            "co2": -15.67074064709311,
+            "footer": "82% разделно рециклиране на обекта"
+          }
+        ],
+        "edges": [
+          {
+            "id": "edge-1",
+            "energy": -16,
+            "cost": -14,
+            "co2": -15,
+            "transferredCount": 0
+          },
+          {
+            "id": "edge-2",
+            "energy": -21,
+            "cost": -19,
+            "co2": -18,
+            "transferredCount": 0
+          },
+          {
+            "id": "edge-3",
+            "energy": -15,
+            "cost": -16,
+            "co2": -16,
+            "transferredCount": 0
+          }
+        ]
+      },
+      "annual": {
+        "annualFocal": {
+          "energy": -48000,
+          "cost": -40498,
+          "co2": -35098
+        },
+        "annualNeighbors": {
+          "energy": -7746,
+          "cost": -7391,
+          "co2": -7201
+        },
+        "annualTotal": {
+          "energy": -55746,
+          "cost": -47889,
+          "co2": -42299
+        },
+        "allClean": true,
+        "month0": {
+          "focal": {
+            "energy": -2720,
+            "cost": -2295,
+            "co2": -1989
+          },
+          "neighbors": {
+            "energy": -438,
+            "cost": -419,
+            "co2": -408
+          },
+          "total": {
+            "energy": -3158,
+            "cost": -2714,
+            "co2": -2397
+          },
+          "isClean": true
+        }
+      },
+      "hourly": [
+        {
+          "hour": 0,
+          "tariff": 30,
+          "load": 26
+        },
+        {
+          "hour": 1,
+          "tariff": 30,
+          "load": 26
+        },
+        {
+          "hour": 2,
+          "tariff": 30,
+          "load": 26
+        },
+        {
+          "hour": 3,
+          "tariff": 30,
+          "load": 26
+        },
+        {
+          "hour": 4,
+          "tariff": 30,
+          "load": 26
+        },
+        {
+          "hour": 5,
+          "tariff": 30,
+          "load": 26
+        },
+        {
+          "hour": 6,
+          "tariff": 30,
+          "load": 26
+        },
+        {
+          "hour": 7,
+          "tariff": 30,
+          "load": 26
+        },
+        {
+          "hour": 8,
+          "tariff": 88,
+          "load": 79
+        },
+        {
+          "hour": 9,
+          "tariff": 88,
+          "load": 79
+        },
+        {
+          "hour": 10,
+          "tariff": 88,
+          "load": 79
+        },
+        {
+          "hour": 11,
+          "tariff": 62,
+          "load": 74
+        },
+        {
+          "hour": 12,
+          "tariff": 62,
+          "load": 74
+        },
+        {
+          "hour": 13,
+          "tariff": 62,
+          "load": 74
+        },
+        {
+          "hour": 14,
+          "tariff": 62,
+          "load": 74
+        },
+        {
+          "hour": 15,
+          "tariff": 62,
+          "load": 74
+        },
+        {
+          "hour": 16,
+          "tariff": 88,
+          "load": 79
+        },
+        {
+          "hour": 17,
+          "tariff": 88,
+          "load": 79
+        },
+        {
+          "hour": 18,
+          "tariff": 88,
+          "load": 31
+        },
+        {
+          "hour": 19,
+          "tariff": 30,
+          "load": 26
+        },
+        {
+          "hour": 20,
+          "tariff": 30,
+          "load": 26
+        },
+        {
+          "hour": 21,
+          "tariff": 30,
+          "load": 26
+        },
+        {
+          "hour": 22,
+          "tariff": 30,
+          "load": 26
+        },
+        {
+          "hour": 23,
+          "tariff": 30,
+          "load": 26
+        }
+      ]
+    },
+    {
+      "sector_id": "hospitality",
+      "label": "default",
+      "params": {
+        "energyCut": 25,
+        "costCut": 25,
+        "co2Cut": 25,
+        "sync": 90
+      },
+      "evaluate": {
+        "focal": {
+          "energy": -280,
+          "cost": -225,
+          "co2": -155
+        },
+        "neighborsEnergy": -48,
+        "neighborsCost": -47,
+        "neighborsCo2": -44,
+        "totalEnergy": -328,
+        "totalCost": -272,
+        "totalCo2": -199,
+        "allClean": true,
+        "related": [
+          {
+            "id": "rel-1",
+            "energy": -16.78437324642925,
+            "cost": -15.67724214297509,
+            "co2": -13.46297993606676,
+            "footer": "-28% разход на вода чрез рециркулация"
+          },
+          {
+            "id": "rel-2",
+            "energy": -13.374276588758367,
+            "cost": -14.481407692212528,
+            "co2": -15.67724214297509,
+            "footer": "Стандартна доза биоразградими препарати"
+          },
+          {
+            "id": "rel-3",
+            "energy": -17.891504349883416,
+            "cost": -16.69566989912086,
+            "co2": -14.481407692212528,
+            "footer": "< 2% повторен цикъл при еднократен курс"
+          }
+        ],
+        "edges": [
+          {
+            "id": "edge-1",
+            "energy": -17,
+            "cost": -16,
+            "co2": -13,
+            "transferredCount": 0
+          },
+          {
+            "id": "edge-2",
+            "energy": -13,
+            "cost": -14,
+            "co2": -16,
+            "transferredCount": 0
+          },
+          {
+            "id": "edge-3",
+            "energy": -18,
+            "cost": -17,
+            "co2": -14,
+            "transferredCount": 0
+          }
+        ]
+      },
+      "annual": {
+        "annualFocal": {
+          "energy": -42000,
+          "cost": -33748,
+          "co2": -23250
+        },
+        "annualNeighbors": {
+          "energy": -7209,
+          "cost": -7027,
+          "co2": -6544
+        },
+        "annualTotal": {
+          "energy": -49209,
+          "cost": -40775,
+          "co2": -29794
+        },
+        "allClean": true,
+        "month0": {
+          "focal": {
+            "energy": -2975,
+            "cost": -2391,
+            "co2": -1647
+          },
+          "neighbors": {
+            "energy": -510,
+            "cost": -498,
+            "co2": -464
+          },
+          "total": {
+            "energy": -3485,
+            "cost": -2889,
+            "co2": -2111
+          },
+          "isClean": true
+        }
+      },
+      "hourly": [
+        {
+          "hour": 0,
+          "tariff": 34,
+          "load": 28
+        },
+        {
+          "hour": 1,
+          "tariff": 34,
+          "load": 28
+        },
+        {
+          "hour": 2,
+          "tariff": 34,
+          "load": 28
+        },
+        {
+          "hour": 3,
+          "tariff": 34,
+          "load": 28
+        },
+        {
+          "hour": 4,
+          "tariff": 34,
+          "load": 28
+        },
+        {
+          "hour": 5,
+          "tariff": 34,
+          "load": 28
+        },
+        {
+          "hour": 6,
+          "tariff": 34,
+          "load": 28
+        },
+        {
+          "hour": 7,
+          "tariff": 34,
+          "load": 28
+        },
+        {
+          "hour": 8,
+          "tariff": 62,
+          "load": 62
+        },
+        {
+          "hour": 9,
+          "tariff": 62,
+          "load": 62
+        },
+        {
+          "hour": 10,
+          "tariff": 62,
+          "load": 62
+        },
+        {
+          "hour": 11,
+          "tariff": 62,
+          "load": 62
+        },
+        {
+          "hour": 12,
+          "tariff": 62,
+          "load": 62
+        },
+        {
+          "hour": 13,
+          "tariff": 62,
+          "load": 62
+        },
+        {
+          "hour": 14,
+          "tariff": 34,
+          "load": 32
+        },
+        {
+          "hour": 15,
+          "tariff": 34,
+          "load": 32
+        },
+        {
+          "hour": 16,
+          "tariff": 34,
+          "load": 32
+        },
+        {
+          "hour": 17,
+          "tariff": 34,
+          "load": 32
+        },
+        {
+          "hour": 18,
+          "tariff": 95,
+          "load": 28
+        },
+        {
+          "hour": 19,
+          "tariff": 95,
+          "load": 28
+        },
+        {
+          "hour": 20,
+          "tariff": 95,
+          "load": 28
+        },
+        {
+          "hour": 21,
+          "tariff": 95,
+          "load": 28
+        },
+        {
+          "hour": 22,
+          "tariff": 34,
+          "load": 28
+        },
+        {
+          "hour": 23,
+          "tariff": 34,
+          "load": 28
+        }
+      ]
+    },
+    {
+      "sector_id": "hospitality",
+      "label": "trap",
+      "params": {
+        "energyCut": 35,
+        "costCut": 30,
+        "co2Cut": 30,
+        "sync": 15
+      },
+      "evaluate": {
+        "focal": {
+          "energy": -392,
+          "cost": -270,
+          "co2": -186
+        },
+        "neighborsEnergy": 216,
+        "neighborsCost": 182,
+        "neighborsCo2": 166,
+        "totalEnergy": -176,
+        "totalCost": -88,
+        "totalCo2": -20,
+        "allClean": false,
+        "related": [
+          {
+            "id": "rel-1",
+            "energy": 74.72263218083418,
+            "cost": 59.10171318494006,
+            "co2": 49.981421119944756,
+            "footer": "Допълнително изплакване и пречистване"
+          },
+          {
+            "id": "rel-2",
+            "energy": 61.43722168917681,
+            "cost": 56.91173278745594,
+            "co2": 59.10171318494006,
+            "footer": "+45% агресивна химия за студена вода"
+          },
+          {
+            "id": "rel-3",
+            "energy": 80.072833425003,
+            "cost": 66.03202485245124,
+            "co2": 56.91173278745594,
+            "footer": "22% неизпрани партиди и повторни курсове"
+          }
+        ],
+        "edges": [
+          {
+            "id": "edge-1",
+            "energy": 75,
+            "cost": 59,
+            "co2": 50,
+            "transferredCount": 3
+          },
+          {
+            "id": "edge-2",
+            "energy": 61,
+            "cost": 57,
+            "co2": 59,
+            "transferredCount": 3
+          },
+          {
+            "id": "edge-3",
+            "energy": 80,
+            "cost": 66,
+            "co2": 57,
+            "transferredCount": 3
+          }
+        ]
+      },
+      "annual": {
+        "annualFocal": {
+          "energy": -58800,
+          "cost": -40498,
+          "co2": -27898
+        },
+        "annualNeighbors": {
+          "energy": 32436,
+          "cost": 27306,
+          "co2": 24899
+        },
+        "annualTotal": {
+          "energy": -26364,
+          "cost": -13192,
+          "co2": -2999
+        },
+        "allClean": false,
+        "month0": {
+          "focal": {
+            "energy": -4165,
+            "cost": -2869,
+            "co2": -1976
+          },
+          "neighbors": {
+            "energy": 2298,
+            "cost": 1935,
+            "co2": 1764
+          },
+          "total": {
+            "energy": -1867,
+            "cost": -934,
+            "co2": -212
+          },
+          "isClean": false
+        }
+      },
+      "hourly": [
+        {
+          "hour": 0,
+          "tariff": 34,
+          "load": 26
+        },
+        {
+          "hour": 1,
+          "tariff": 34,
+          "load": 26
+        },
+        {
+          "hour": 2,
+          "tariff": 34,
+          "load": 26
+        },
+        {
+          "hour": 3,
+          "tariff": 34,
+          "load": 26
+        },
+        {
+          "hour": 4,
+          "tariff": 34,
+          "load": 26
+        },
+        {
+          "hour": 5,
+          "tariff": 34,
+          "load": 26
+        },
+        {
+          "hour": 6,
+          "tariff": 34,
+          "load": 26
+        },
+        {
+          "hour": 7,
+          "tariff": 34,
+          "load": 26
+        },
+        {
+          "hour": 8,
+          "tariff": 62,
+          "load": 71
+        },
+        {
+          "hour": 9,
+          "tariff": 62,
+          "load": 71
+        },
+        {
+          "hour": 10,
+          "tariff": 62,
+          "load": 71
+        },
+        {
+          "hour": 11,
+          "tariff": 62,
+          "load": 71
+        },
+        {
+          "hour": 12,
+          "tariff": 62,
+          "load": 71
+        },
+        {
+          "hour": 13,
+          "tariff": 62,
+          "load": 71
+        },
+        {
+          "hour": 14,
+          "tariff": 34,
+          "load": 63
+        },
+        {
+          "hour": 15,
+          "tariff": 34,
+          "load": 63
+        },
+        {
+          "hour": 16,
+          "tariff": 34,
+          "load": 63
+        },
+        {
+          "hour": 17,
+          "tariff": 34,
+          "load": 63
+        },
+        {
+          "hour": 18,
+          "tariff": 95,
+          "load": 26
+        },
+        {
+          "hour": 19,
+          "tariff": 95,
+          "load": 26
+        },
+        {
+          "hour": 20,
+          "tariff": 95,
+          "load": 26
+        },
+        {
+          "hour": 21,
+          "tariff": 95,
+          "load": 26
+        },
+        {
+          "hour": 22,
+          "tariff": 34,
+          "load": 26
+        },
+        {
+          "hour": 23,
+          "tariff": 34,
+          "load": 26
+        }
+      ]
+    },
+    {
+      "sector_id": "hospitality",
+      "label": "opt",
+      "params": {
+        "energyCut": 25,
+        "costCut": 25,
+        "co2Cut": 25,
+        "sync": 90
+      },
+      "evaluate": {
+        "focal": {
+          "energy": -280,
+          "cost": -225,
+          "co2": -155
+        },
+        "neighborsEnergy": -48,
+        "neighborsCost": -47,
+        "neighborsCo2": -44,
+        "totalEnergy": -328,
+        "totalCost": -272,
+        "totalCo2": -199,
+        "allClean": true,
+        "related": [
+          {
+            "id": "rel-1",
+            "energy": -16.78437324642925,
+            "cost": -15.67724214297509,
+            "co2": -13.46297993606676,
+            "footer": "-28% разход на вода чрез рециркулация"
+          },
+          {
+            "id": "rel-2",
+            "energy": -13.374276588758367,
+            "cost": -14.481407692212528,
+            "co2": -15.67724214297509,
+            "footer": "Стандартна доза биоразградими препарати"
+          },
+          {
+            "id": "rel-3",
+            "energy": -17.891504349883416,
+            "cost": -16.69566989912086,
+            "co2": -14.481407692212528,
+            "footer": "< 2% повторен цикъл при еднократен курс"
+          }
+        ],
+        "edges": [
+          {
+            "id": "edge-1",
+            "energy": -17,
+            "cost": -16,
+            "co2": -13,
+            "transferredCount": 0
+          },
+          {
+            "id": "edge-2",
+            "energy": -13,
+            "cost": -14,
+            "co2": -16,
+            "transferredCount": 0
+          },
+          {
+            "id": "edge-3",
+            "energy": -18,
+            "cost": -17,
+            "co2": -14,
+            "transferredCount": 0
+          }
+        ]
+      },
+      "annual": {
+        "annualFocal": {
+          "energy": -42000,
+          "cost": -33748,
+          "co2": -23250
+        },
+        "annualNeighbors": {
+          "energy": -7209,
+          "cost": -7027,
+          "co2": -6544
+        },
+        "annualTotal": {
+          "energy": -49209,
+          "cost": -40775,
+          "co2": -29794
+        },
+        "allClean": true,
+        "month0": {
+          "focal": {
+            "energy": -2975,
+            "cost": -2391,
+            "co2": -1647
+          },
+          "neighbors": {
+            "energy": -510,
+            "cost": -498,
+            "co2": -464
+          },
+          "total": {
+            "energy": -3485,
+            "cost": -2889,
+            "co2": -2111
+          },
+          "isClean": true
+        }
+      },
+      "hourly": [
+        {
+          "hour": 0,
+          "tariff": 34,
+          "load": 28
+        },
+        {
+          "hour": 1,
+          "tariff": 34,
+          "load": 28
+        },
+        {
+          "hour": 2,
+          "tariff": 34,
+          "load": 28
+        },
+        {
+          "hour": 3,
+          "tariff": 34,
+          "load": 28
+        },
+        {
+          "hour": 4,
+          "tariff": 34,
+          "load": 28
+        },
+        {
+          "hour": 5,
+          "tariff": 34,
+          "load": 28
+        },
+        {
+          "hour": 6,
+          "tariff": 34,
+          "load": 28
+        },
+        {
+          "hour": 7,
+          "tariff": 34,
+          "load": 28
+        },
+        {
+          "hour": 8,
+          "tariff": 62,
+          "load": 62
+        },
+        {
+          "hour": 9,
+          "tariff": 62,
+          "load": 62
+        },
+        {
+          "hour": 10,
+          "tariff": 62,
+          "load": 62
+        },
+        {
+          "hour": 11,
+          "tariff": 62,
+          "load": 62
+        },
+        {
+          "hour": 12,
+          "tariff": 62,
+          "load": 62
+        },
+        {
+          "hour": 13,
+          "tariff": 62,
+          "load": 62
+        },
+        {
+          "hour": 14,
+          "tariff": 34,
+          "load": 32
+        },
+        {
+          "hour": 15,
+          "tariff": 34,
+          "load": 32
+        },
+        {
+          "hour": 16,
+          "tariff": 34,
+          "load": 32
+        },
+        {
+          "hour": 17,
+          "tariff": 34,
+          "load": 32
+        },
+        {
+          "hour": 18,
+          "tariff": 95,
+          "load": 28
+        },
+        {
+          "hour": 19,
+          "tariff": 95,
+          "load": 28
+        },
+        {
+          "hour": 20,
+          "tariff": 95,
+          "load": 28
+        },
+        {
+          "hour": 21,
+          "tariff": 95,
+          "load": 28
+        },
+        {
+          "hour": 22,
+          "tariff": 34,
+          "load": 28
+        },
+        {
+          "hour": 23,
+          "tariff": 34,
+          "load": 28
+        }
+      ]
+    },
+    {
+      "sector_id": "retail",
+      "label": "default",
+      "params": {
+        "energyCut": 25,
+        "costCut": 25,
+        "co2Cut": 25,
+        "sync": 90
+      },
+      "evaluate": {
+        "focal": {
+          "energy": -300,
+          "cost": -245,
+          "co2": -165
+        },
+        "neighborsEnergy": -47,
+        "neighborsCost": -48,
+        "neighborsCo2": -47,
+        "totalEnergy": -347,
+        "totalCost": -293,
+        "totalCo2": -212,
+        "allClean": true,
+        "related": [
+          {
+            "id": "rel-1",
+            "energy": -18.998635453337585,
+            "cost": -16.78437324642925,
+            "co2": -14.570111039520924,
+            "footer": "Изолирани витрини облекчават ОВК"
+          },
+          {
+            "id": "rel-2",
+            "energy": -15.588538795666695,
+            "cost": -17.891504349883416,
+            "co2": -15.67724214297509,
+            "footer": "Консолидирани нощни/ранни доставки"
+          },
+          {
+            "id": "rel-3",
+            "energy": -12.267145485304201,
+            "cost": -13.374276588758367,
+            "co2": -16.78437324642925,
+            "footer": "Реализация на място чрез отстъпки"
+          }
+        ],
+        "edges": [
+          {
+            "id": "edge-1",
+            "energy": -19,
+            "cost": -17,
+            "co2": -15,
+            "transferredCount": 0
+          },
+          {
+            "id": "edge-2",
+            "energy": -16,
+            "cost": -18,
+            "co2": -16,
+            "transferredCount": 0
+          },
+          {
+            "id": "edge-3",
+            "energy": -12,
+            "cost": -13,
+            "co2": -17,
+            "transferredCount": 0
+          }
+        ]
+      },
+      "annual": {
+        "annualFocal": {
+          "energy": -44999,
+          "cost": -36748,
+          "co2": -24748
+        },
+        "annualNeighbors": {
+          "energy": -7027,
+          "cost": -7205,
+          "co2": -7054
+        },
+        "annualTotal": {
+          "energy": -52026,
+          "cost": -43953,
+          "co2": -31802
+        },
+        "allClean": true,
+        "month0": {
+          "focal": {
+            "energy": -3225,
+            "cost": -2634,
+            "co2": -1774
+          },
+          "neighbors": {
+            "energy": -504,
+            "cost": -516,
+            "co2": -506
+          },
+          "total": {
+            "energy": -3729,
+            "cost": -3150,
+            "co2": -2280
+          },
+          "isClean": true
+        }
+      },
+      "hourly": [
+        {
+          "hour": 0,
+          "tariff": 32,
+          "load": 32
+        },
+        {
+          "hour": 1,
+          "tariff": 32,
+          "load": 32
+        },
+        {
+          "hour": 2,
+          "tariff": 32,
+          "load": 32
+        },
+        {
+          "hour": 3,
+          "tariff": 32,
+          "load": 32
+        },
+        {
+          "hour": 4,
+          "tariff": 32,
+          "load": 32
+        },
+        {
+          "hour": 5,
+          "tariff": 32,
+          "load": 32
+        },
+        {
+          "hour": 6,
+          "tariff": 32,
+          "load": 32
+        },
+        {
+          "hour": 7,
+          "tariff": 32,
+          "load": 32
+        },
+        {
+          "hour": 8,
+          "tariff": 60,
+          "load": 57
+        },
+        {
+          "hour": 9,
+          "tariff": 60,
+          "load": 57
+        },
+        {
+          "hour": 10,
+          "tariff": 60,
+          "load": 57
+        },
+        {
+          "hour": 11,
+          "tariff": 60,
+          "load": 57
+        },
+        {
+          "hour": 12,
+          "tariff": 60,
+          "load": 57
+        },
+        {
+          "hour": 13,
+          "tariff": 60,
+          "load": 57
+        },
+        {
+          "hour": 14,
+          "tariff": 60,
+          "load": 57
+        },
+        {
+          "hour": 15,
+          "tariff": 60,
+          "load": 57
+        },
+        {
+          "hour": 16,
+          "tariff": 60,
+          "load": 57
+        },
+        {
+          "hour": 17,
+          "tariff": 60,
+          "load": 57
+        },
+        {
+          "hour": 18,
+          "tariff": 95,
+          "load": 60
+        },
+        {
+          "hour": 19,
+          "tariff": 95,
+          "load": 60
+        },
+        {
+          "hour": 20,
+          "tariff": 95,
+          "load": 60
+        },
+        {
+          "hour": 21,
+          "tariff": 95,
+          "load": 60
+        },
+        {
+          "hour": 22,
+          "tariff": 32,
+          "load": 32
+        },
+        {
+          "hour": 23,
+          "tariff": 32,
+          "load": 32
+        }
+      ]
+    },
+    {
+      "sector_id": "retail",
+      "label": "trap",
+      "params": {
+        "energyCut": 30,
+        "costCut": 25,
+        "co2Cut": 25,
+        "sync": 15
+      },
+      "evaluate": {
+        "focal": {
+          "energy": -360,
+          "cost": -245,
+          "co2": -165
+        },
+        "neighborsEnergy": 183,
+        "neighborsCost": 153,
+        "neighborsCo2": 147,
+        "totalEnergy": -177,
+        "totalCost": -92,
+        "totalCo2": -18,
+        "allClean": false,
+        "related": [
+          {
+            "id": "rel-1",
+            "energy": 72.99318242701337,
+            "cost": 52.787290205141566,
+            "co2": 45.222281370008574,
+            "footer": "Сградната климатизация поема загубите"
+          },
+          {
+            "id": "rel-2",
+            "energy": 61.64566917431389,
+            "cost": 56.569794622708066,
+            "co2": 49.00478578757507,
+            "footer": "Ежедневни полупразни бусове в пика"
+          },
+          {
+            "id": "rel-3",
+            "energy": 47.927990286600874,
+            "cost": 43.41491498162002,
+            "co2": 52.787290205141566,
+            "footer": "Изхвърляне на храна и метанови емисии"
+          }
+        ],
+        "edges": [
+          {
+            "id": "edge-1",
+            "energy": 73,
+            "cost": 53,
+            "co2": 45,
+            "transferredCount": 3
+          },
+          {
+            "id": "edge-2",
+            "energy": 62,
+            "cost": 57,
+            "co2": 49,
+            "transferredCount": 3
+          },
+          {
+            "id": "edge-3",
+            "energy": 48,
+            "cost": 43,
+            "co2": 53,
+            "transferredCount": 3
+          }
+        ]
+      },
+      "annual": {
+        "annualFocal": {
+          "energy": -54000,
+          "cost": -36748,
+          "co2": -24748
+        },
+        "annualNeighbors": {
+          "energy": 27384,
+          "cost": 22917,
+          "co2": 22055
+        },
+        "annualTotal": {
+          "energy": -26616,
+          "cost": -13831,
+          "co2": -2693
+        },
+        "allClean": false,
+        "month0": {
+          "focal": {
+            "energy": -3870,
+            "cost": -2634,
+            "co2": -1774
+          },
+          "neighbors": {
+            "energy": 1963,
+            "cost": 1642,
+            "co2": 1580
+          },
+          "total": {
+            "energy": -1907,
+            "cost": -992,
+            "co2": -194
+          },
+          "isClean": false
+        }
+      },
+      "hourly": [
+        {
+          "hour": 0,
+          "tariff": 32,
+          "load": 31
+        },
+        {
+          "hour": 1,
+          "tariff": 32,
+          "load": 31
+        },
+        {
+          "hour": 2,
+          "tariff": 32,
+          "load": 31
+        },
+        {
+          "hour": 3,
+          "tariff": 32,
+          "load": 31
+        },
+        {
+          "hour": 4,
+          "tariff": 32,
+          "load": 31
+        },
+        {
+          "hour": 5,
+          "tariff": 32,
+          "load": 31
+        },
+        {
+          "hour": 6,
+          "tariff": 32,
+          "load": 31
+        },
+        {
+          "hour": 7,
+          "tariff": 32,
+          "load": 31
+        },
+        {
+          "hour": 8,
+          "tariff": 60,
+          "load": 65
+        },
+        {
+          "hour": 9,
+          "tariff": 60,
+          "load": 65
+        },
+        {
+          "hour": 10,
+          "tariff": 60,
+          "load": 65
+        },
+        {
+          "hour": 11,
+          "tariff": 60,
+          "load": 65
+        },
+        {
+          "hour": 12,
+          "tariff": 60,
+          "load": 65
+        },
+        {
+          "hour": 13,
+          "tariff": 60,
+          "load": 65
+        },
+        {
+          "hour": 14,
+          "tariff": 60,
+          "load": 65
+        },
+        {
+          "hour": 15,
+          "tariff": 60,
+          "load": 65
+        },
+        {
+          "hour": 16,
+          "tariff": 60,
+          "load": 65
+        },
+        {
+          "hour": 17,
+          "tariff": 60,
+          "load": 65
+        },
+        {
+          "hour": 18,
+          "tariff": 95,
+          "load": 92
+        },
+        {
+          "hour": 19,
+          "tariff": 95,
+          "load": 92
+        },
+        {
+          "hour": 20,
+          "tariff": 95,
+          "load": 92
+        },
+        {
+          "hour": 21,
+          "tariff": 95,
+          "load": 92
+        },
+        {
+          "hour": 22,
+          "tariff": 32,
+          "load": 31
+        },
+        {
+          "hour": 23,
+          "tariff": 32,
+          "load": 31
+        }
+      ]
+    },
+    {
+      "sector_id": "retail",
+      "label": "opt",
+      "params": {
+        "energyCut": 25,
+        "costCut": 25,
+        "co2Cut": 25,
+        "sync": 90
+      },
+      "evaluate": {
+        "focal": {
+          "energy": -300,
+          "cost": -245,
+          "co2": -165
+        },
+        "neighborsEnergy": -47,
+        "neighborsCost": -48,
+        "neighborsCo2": -47,
+        "totalEnergy": -347,
+        "totalCost": -293,
+        "totalCo2": -212,
+        "allClean": true,
+        "related": [
+          {
+            "id": "rel-1",
+            "energy": -18.998635453337585,
+            "cost": -16.78437324642925,
+            "co2": -14.570111039520924,
+            "footer": "Изолирани витрини облекчават ОВК"
+          },
+          {
+            "id": "rel-2",
+            "energy": -15.588538795666695,
+            "cost": -17.891504349883416,
+            "co2": -15.67724214297509,
+            "footer": "Консолидирани нощни/ранни доставки"
+          },
+          {
+            "id": "rel-3",
+            "energy": -12.267145485304201,
+            "cost": -13.374276588758367,
+            "co2": -16.78437324642925,
+            "footer": "Реализация на място чрез отстъпки"
+          }
+        ],
+        "edges": [
+          {
+            "id": "edge-1",
+            "energy": -19,
+            "cost": -17,
+            "co2": -15,
+            "transferredCount": 0
+          },
+          {
+            "id": "edge-2",
+            "energy": -16,
+            "cost": -18,
+            "co2": -16,
+            "transferredCount": 0
+          },
+          {
+            "id": "edge-3",
+            "energy": -12,
+            "cost": -13,
+            "co2": -17,
+            "transferredCount": 0
+          }
+        ]
+      },
+      "annual": {
+        "annualFocal": {
+          "energy": -44999,
+          "cost": -36748,
+          "co2": -24748
+        },
+        "annualNeighbors": {
+          "energy": -7027,
+          "cost": -7205,
+          "co2": -7054
+        },
+        "annualTotal": {
+          "energy": -52026,
+          "cost": -43953,
+          "co2": -31802
+        },
+        "allClean": true,
+        "month0": {
+          "focal": {
+            "energy": -3225,
+            "cost": -2634,
+            "co2": -1774
+          },
+          "neighbors": {
+            "energy": -504,
+            "cost": -516,
+            "co2": -506
+          },
+          "total": {
+            "energy": -3729,
+            "cost": -3150,
+            "co2": -2280
+          },
+          "isClean": true
+        }
+      },
+      "hourly": [
+        {
+          "hour": 0,
+          "tariff": 32,
+          "load": 32
+        },
+        {
+          "hour": 1,
+          "tariff": 32,
+          "load": 32
+        },
+        {
+          "hour": 2,
+          "tariff": 32,
+          "load": 32
+        },
+        {
+          "hour": 3,
+          "tariff": 32,
+          "load": 32
+        },
+        {
+          "hour": 4,
+          "tariff": 32,
+          "load": 32
+        },
+        {
+          "hour": 5,
+          "tariff": 32,
+          "load": 32
+        },
+        {
+          "hour": 6,
+          "tariff": 32,
+          "load": 32
+        },
+        {
+          "hour": 7,
+          "tariff": 32,
+          "load": 32
+        },
+        {
+          "hour": 8,
+          "tariff": 60,
+          "load": 57
+        },
+        {
+          "hour": 9,
+          "tariff": 60,
+          "load": 57
+        },
+        {
+          "hour": 10,
+          "tariff": 60,
+          "load": 57
+        },
+        {
+          "hour": 11,
+          "tariff": 60,
+          "load": 57
+        },
+        {
+          "hour": 12,
+          "tariff": 60,
+          "load": 57
+        },
+        {
+          "hour": 13,
+          "tariff": 60,
+          "load": 57
+        },
+        {
+          "hour": 14,
+          "tariff": 60,
+          "load": 57
+        },
+        {
+          "hour": 15,
+          "tariff": 60,
+          "load": 57
+        },
+        {
+          "hour": 16,
+          "tariff": 60,
+          "load": 57
+        },
+        {
+          "hour": 17,
+          "tariff": 60,
+          "load": 57
+        },
+        {
+          "hour": 18,
+          "tariff": 95,
+          "load": 60
+        },
+        {
+          "hour": 19,
+          "tariff": 95,
+          "load": 60
+        },
+        {
+          "hour": 20,
+          "tariff": 95,
+          "load": 60
+        },
+        {
+          "hour": 21,
+          "tariff": 95,
+          "load": 60
+        },
+        {
+          "hour": 22,
+          "tariff": 32,
+          "load": 32
+        },
+        {
+          "hour": 23,
+          "tariff": 32,
+          "load": 32
+        }
+      ]
+    },
+    {
+      "sector_id": "transport",
+      "label": "default",
+      "params": {
+        "energyCut": 25,
+        "costCut": 25,
+        "co2Cut": 25,
+        "sync": 90
+      },
+      "evaluate": {
+        "focal": {
+          "energy": -330,
+          "cost": -255,
+          "co2": -175
+        },
+        "neighborsEnergy": -47,
+        "neighborsCost": -49,
+        "neighborsCo2": -43,
+        "totalEnergy": -377,
+        "totalCost": -304,
+        "totalCo2": -218,
+        "allClean": true,
+        "related": [
+          {
+            "id": "rel-1",
+            "energy": -18.998635453337585,
+            "cost": -17.802801002575023,
+            "co2": -16.78437324642925,
+            "footer": "Нощен/обеден заряд без вечерен пик"
+          },
+          {
+            "id": "rel-2",
+            "energy": -15.4998354483583,
+            "cost": -16.606966551812462,
+            "co2": -15.588538795666695,
+            "footer": "Заряд в депото без празни курсове"
+          },
+          {
+            "id": "rel-3",
+            "energy": -12.267145485304201,
+            "cost": -14.392704344904136,
+            "co2": -11.071311034541644,
+            "footer": "99.2% навременни доставки без престой"
+          }
+        ],
+        "edges": [
+          {
+            "id": "edge-1",
+            "energy": -19,
+            "cost": -18,
+            "co2": -17,
+            "transferredCount": 0
+          },
+          {
+            "id": "edge-2",
+            "energy": -15,
+            "cost": -17,
+            "co2": -16,
+            "transferredCount": 0
+          },
+          {
+            "id": "edge-3",
+            "energy": -12,
+            "cost": -14,
+            "co2": -11,
+            "transferredCount": 0
+          }
+        ]
+      },
+      "annual": {
+        "annualFocal": {
+          "energy": -49498,
+          "cost": -38248,
+          "co2": -26248
+        },
+        "annualNeighbors": {
+          "energy": -7009,
+          "cost": -7324,
+          "co2": -6517
+        },
+        "annualTotal": {
+          "energy": -56507,
+          "cost": -45572,
+          "co2": -32765
+        },
+        "allClean": true,
+        "month0": {
+          "focal": {
+            "energy": -3960,
+            "cost": -3060,
+            "co2": -2100
+          },
+          "neighbors": {
+            "energy": -561,
+            "cost": -586,
+            "co2": -521
+          },
+          "total": {
+            "energy": -4521,
+            "cost": -3646,
+            "co2": -2621
+          },
+          "isClean": true
+        }
+      },
+      "hourly": [
+        {
+          "hour": 0,
+          "tariff": 55,
+          "load": 30
+        },
+        {
+          "hour": 1,
+          "tariff": 55,
+          "load": 55
+        },
+        {
+          "hour": 2,
+          "tariff": 55,
+          "load": 55
+        },
+        {
+          "hour": 3,
+          "tariff": 55,
+          "load": 55
+        },
+        {
+          "hour": 4,
+          "tariff": 55,
+          "load": 55
+        },
+        {
+          "hour": 5,
+          "tariff": 55,
+          "load": 55
+        },
+        {
+          "hour": 6,
+          "tariff": 55,
+          "load": 30
+        },
+        {
+          "hour": 7,
+          "tariff": 55,
+          "load": 30
+        },
+        {
+          "hour": 8,
+          "tariff": 55,
+          "load": 30
+        },
+        {
+          "hour": 9,
+          "tariff": 55,
+          "load": 30
+        },
+        {
+          "hour": 10,
+          "tariff": 55,
+          "load": 30
+        },
+        {
+          "hour": 11,
+          "tariff": 32,
+          "load": 51
+        },
+        {
+          "hour": 12,
+          "tariff": 32,
+          "load": 51
+        },
+        {
+          "hour": 13,
+          "tariff": 32,
+          "load": 51
+        },
+        {
+          "hour": 14,
+          "tariff": 32,
+          "load": 51
+        },
+        {
+          "hour": 15,
+          "tariff": 32,
+          "load": 51
+        },
+        {
+          "hour": 16,
+          "tariff": 55,
+          "load": 30
+        },
+        {
+          "hour": 17,
+          "tariff": 55,
+          "load": 30
+        },
+        {
+          "hour": 18,
+          "tariff": 95,
+          "load": 15
+        },
+        {
+          "hour": 19,
+          "tariff": 95,
+          "load": 15
+        },
+        {
+          "hour": 20,
+          "tariff": 95,
+          "load": 15
+        },
+        {
+          "hour": 21,
+          "tariff": 95,
+          "load": 15
+        },
+        {
+          "hour": 22,
+          "tariff": 55,
+          "load": 30
+        },
+        {
+          "hour": 23,
+          "tariff": 55,
+          "load": 30
+        }
+      ]
+    },
+    {
+      "sector_id": "transport",
+      "label": "trap",
+      "params": {
+        "energyCut": 20,
+        "costCut": 35,
+        "co2Cut": 25,
+        "sync": 15
+      },
+      "evaluate": {
+        "focal": {
+          "energy": -264,
+          "cost": -357,
+          "co2": -175
+        },
+        "neighborsEnergy": 121,
+        "neighborsCost": 233,
+        "neighborsCo2": 142,
+        "totalEnergy": -143,
+        "totalCost": -124,
+        "totalCo2": -33,
+        "allClean": false,
+        "related": [
+          {
+            "id": "rel-1",
+            "energy": 47.711415653535745,
+            "cost": 83.03664421369245,
+            "co2": 52.787290205141566,
+            "footer": "Пиково натоварване от 150kW зарядни"
+          },
+          {
+            "id": "rel-2",
+            "energy": 41.89428888253448,
+            "cost": 80.43922261363274,
+            "co2": 50.97992381675301,
+            "footer": "+14% празен пробег до евтини станции"
+          },
+          {
+            "id": "rel-3",
+            "energy": 31.33683084150617,
+            "cost": 69.71399293181504,
+            "co2": 37.825044175664964,
+            "footer": "Опашки на станции и закъснения в хъба"
+          }
+        ],
+        "edges": [
+          {
+            "id": "edge-1",
+            "energy": 48,
+            "cost": 83,
+            "co2": 53,
+            "transferredCount": 3
+          },
+          {
+            "id": "edge-2",
+            "energy": 42,
+            "cost": 80,
+            "co2": 51,
+            "transferredCount": 3
+          },
+          {
+            "id": "edge-3",
+            "energy": 31,
+            "cost": 70,
+            "co2": 38,
+            "transferredCount": 3
+          }
+        ]
+      },
+      "annual": {
+        "annualFocal": {
+          "energy": -39600,
+          "cost": -53549,
+          "co2": -26248
+        },
+        "annualNeighbors": {
+          "energy": 18142,
+          "cost": 34977,
+          "co2": 21239
+        },
+        "annualTotal": {
+          "energy": -21458,
+          "cost": -18572,
+          "co2": -5009
+        },
+        "allClean": false,
+        "month0": {
+          "focal": {
+            "energy": -3168,
+            "cost": -4284,
+            "co2": -2100
+          },
+          "neighbors": {
+            "energy": 1452,
+            "cost": 2798,
+            "co2": 1699
+          },
+          "total": {
+            "energy": -1716,
+            "cost": -1486,
+            "co2": -401
+          },
+          "isClean": false
+        }
+      },
+      "hourly": [
+        {
+          "hour": 0,
+          "tariff": 55,
+          "load": 31
+        },
+        {
+          "hour": 1,
+          "tariff": 55,
+          "load": 35
+        },
+        {
+          "hour": 2,
+          "tariff": 55,
+          "load": 35
+        },
+        {
+          "hour": 3,
+          "tariff": 55,
+          "load": 35
+        },
+        {
+          "hour": 4,
+          "tariff": 55,
+          "load": 35
+        },
+        {
+          "hour": 5,
+          "tariff": 55,
+          "load": 35
+        },
+        {
+          "hour": 6,
+          "tariff": 55,
+          "load": 31
+        },
+        {
+          "hour": 7,
+          "tariff": 55,
+          "load": 31
+        },
+        {
+          "hour": 8,
+          "tariff": 55,
+          "load": 31
+        },
+        {
+          "hour": 9,
+          "tariff": 55,
+          "load": 31
+        },
+        {
+          "hour": 10,
+          "tariff": 55,
+          "load": 31
+        },
+        {
+          "hour": 11,
+          "tariff": 32,
+          "load": 73
+        },
+        {
+          "hour": 12,
+          "tariff": 32,
+          "load": 73
+        },
+        {
+          "hour": 13,
+          "tariff": 32,
+          "load": 73
+        },
+        {
+          "hour": 14,
+          "tariff": 32,
+          "load": 73
+        },
+        {
+          "hour": 15,
+          "tariff": 32,
+          "load": 73
+        },
+        {
+          "hour": 16,
+          "tariff": 55,
+          "load": 31
+        },
+        {
+          "hour": 17,
+          "tariff": 55,
+          "load": 31
+        },
+        {
+          "hour": 18,
+          "tariff": 95,
+          "load": 65
+        },
+        {
+          "hour": 19,
+          "tariff": 95,
+          "load": 65
+        },
+        {
+          "hour": 20,
+          "tariff": 95,
+          "load": 65
+        },
+        {
+          "hour": 21,
+          "tariff": 95,
+          "load": 65
+        },
+        {
+          "hour": 22,
+          "tariff": 55,
+          "load": 31
+        },
+        {
+          "hour": 23,
+          "tariff": 55,
+          "load": 31
+        }
+      ]
+    },
+    {
+      "sector_id": "transport",
+      "label": "opt",
+      "params": {
+        "energyCut": 25,
+        "costCut": 30,
+        "co2Cut": 25,
+        "sync": 90
+      },
+      "evaluate": {
+        "focal": {
+          "energy": -330,
+          "cost": -306,
+          "co2": -175
+        },
+        "neighborsEnergy": -48,
+        "neighborsCost": -49,
+        "neighborsCo2": -45,
+        "totalEnergy": -378,
+        "totalCost": -355,
+        "totalCo2": -220,
+        "allClean": true,
+        "related": [
+          {
+            "id": "rel-1",
+            "energy": -19.550839058485323,
+            "cost": -17.77256128940203,
+            "co2": -17.271611721559612,
+            "footer": "Нощен/обеден заряд без вечерен пик"
+          },
+          {
+            "id": "rel-2",
+            "energy": -15.95459135847997,
+            "cost": -16.56198494309246,
+            "co2": -16.043294705788362,
+            "footer": "Заряд в депото без празни курсове"
+          },
+          {
+            "id": "rel-3",
+            "energy": -12.6244537003998,
+            "cost": -14.353720284013468,
+            "co2": -11.396136684628548,
+            "footer": "99.2% навременни доставки без престой"
+          }
+        ],
+        "edges": [
+          {
+            "id": "edge-1",
+            "energy": -20,
+            "cost": -18,
+            "co2": -17,
+            "transferredCount": 0
+          },
+          {
+            "id": "edge-2",
+            "energy": -16,
+            "cost": -17,
+            "co2": -16,
+            "transferredCount": 0
+          },
+          {
+            "id": "edge-3",
+            "energy": -13,
+            "cost": -14,
+            "co2": -11,
+            "transferredCount": 0
+          }
+        ]
+      },
+      "annual": {
+        "annualFocal": {
+          "energy": -49498,
+          "cost": -45898,
+          "co2": -26248
+        },
+        "annualNeighbors": {
+          "energy": -7212,
+          "cost": -7302,
+          "co2": -6711
+        },
+        "annualTotal": {
+          "energy": -56710,
+          "cost": -53200,
+          "co2": -32959
+        },
+        "allClean": true,
+        "month0": {
+          "focal": {
+            "energy": -3960,
+            "cost": -3672,
+            "co2": -2100
+          },
+          "neighbors": {
+            "energy": -577,
+            "cost": -584,
+            "co2": -537
+          },
+          "total": {
+            "energy": -4537,
+            "cost": -4256,
+            "co2": -2637
+          },
+          "isClean": true
+        }
+      },
+      "hourly": [
+        {
+          "hour": 0,
+          "tariff": 55,
+          "load": 30
+        },
+        {
+          "hour": 1,
+          "tariff": 55,
+          "load": 55
+        },
+        {
+          "hour": 2,
+          "tariff": 55,
+          "load": 55
+        },
+        {
+          "hour": 3,
+          "tariff": 55,
+          "load": 55
+        },
+        {
+          "hour": 4,
+          "tariff": 55,
+          "load": 55
+        },
+        {
+          "hour": 5,
+          "tariff": 55,
+          "load": 55
+        },
+        {
+          "hour": 6,
+          "tariff": 55,
+          "load": 30
+        },
+        {
+          "hour": 7,
+          "tariff": 55,
+          "load": 30
+        },
+        {
+          "hour": 8,
+          "tariff": 55,
+          "load": 30
+        },
+        {
+          "hour": 9,
+          "tariff": 55,
+          "load": 30
+        },
+        {
+          "hour": 10,
+          "tariff": 55,
+          "load": 30
+        },
+        {
+          "hour": 11,
+          "tariff": 32,
+          "load": 51
+        },
+        {
+          "hour": 12,
+          "tariff": 32,
+          "load": 51
+        },
+        {
+          "hour": 13,
+          "tariff": 32,
+          "load": 51
+        },
+        {
+          "hour": 14,
+          "tariff": 32,
+          "load": 51
+        },
+        {
+          "hour": 15,
+          "tariff": 32,
+          "load": 51
+        },
+        {
+          "hour": 16,
+          "tariff": 55,
+          "load": 30
+        },
+        {
+          "hour": 17,
+          "tariff": 55,
+          "load": 30
+        },
+        {
+          "hour": 18,
+          "tariff": 95,
+          "load": 15
+        },
+        {
+          "hour": 19,
+          "tariff": 95,
+          "load": 15
+        },
+        {
+          "hour": 20,
+          "tariff": 95,
+          "load": 15
+        },
+        {
+          "hour": 21,
+          "tariff": 95,
+          "load": 15
+        },
+        {
+          "hour": 22,
+          "tariff": 55,
+          "load": 30
+        },
+        {
+          "hour": 23,
+          "tariff": 55,
+          "load": 30
+        }
+      ]
+    },
+    {
+      "sector_id": "manufacturing",
+      "label": "default",
+      "params": {
+        "energyCut": 25,
+        "costCut": 25,
+        "co2Cut": 25,
+        "sync": 90
+      },
+      "evaluate": {
+        "focal": {
+          "energy": -360,
+          "cost": -280,
+          "co2": -205
+        },
+        "neighborsEnergy": -51,
+        "neighborsCost": -51,
+        "neighborsCo2": -44,
+        "totalEnergy": -411,
+        "totalCost": -331,
+        "totalCo2": -249,
+        "allClean": true,
+        "related": [
+          {
+            "id": "rel-1",
+            "energy": -20.105766556791746,
+            "cost": -17.891504349883416,
+            "co2": -18.90993210602919,
+            "footer": "Дневно ВЕИ потребление + рекуперация"
+          },
+          {
+            "id": "rel-2",
+            "energy": -16.606966551812462,
+            "cost": -17.71409765526663,
+            "co2": -13.196869894141578,
+            "footer": "Синхронизирани партиди без препълване"
+          },
+          {
+            "id": "rel-3",
+            "energy": -14.570111039520924,
+            "cost": -15.67724214297509,
+            "co2": -12.178442137995807,
+            "footer": "Ритмично зареждане с минимален брак"
+          }
+        ],
+        "edges": [
+          {
+            "id": "edge-1",
+            "energy": -20,
+            "cost": -18,
+            "co2": -19,
+            "transferredCount": 0
+          },
+          {
+            "id": "edge-2",
+            "energy": -17,
+            "cost": -18,
+            "co2": -13,
+            "transferredCount": 0
+          },
+          {
+            "id": "edge-3",
+            "energy": -15,
+            "cost": -16,
+            "co2": -12,
+            "transferredCount": 0
+          }
+        ]
+      },
+      "annual": {
+        "annualFocal": {
+          "energy": -54000,
+          "cost": -42000,
+          "co2": -30748
+        },
+        "annualNeighbors": {
+          "energy": -7689,
+          "cost": -7695,
+          "co2": -6641
+        },
+        "annualTotal": {
+          "energy": -61689,
+          "cost": -49695,
+          "co2": -37389
+        },
+        "allClean": true,
+        "month0": {
+          "focal": {
+            "energy": -4140,
+            "cost": -3220,
+            "co2": -2357
+          },
+          "neighbors": {
+            "energy": -590,
+            "cost": -590,
+            "co2": -509
+          },
+          "total": {
+            "energy": -4730,
+            "cost": -3810,
+            "co2": -2866
+          },
+          "isClean": true
+        }
+      },
+      "hourly": [
+        {
+          "hour": 0,
+          "tariff": 32,
+          "load": 34
+        },
+        {
+          "hour": 1,
+          "tariff": 32,
+          "load": 34
+        },
+        {
+          "hour": 2,
+          "tariff": 32,
+          "load": 34
+        },
+        {
+          "hour": 3,
+          "tariff": 32,
+          "load": 34
+        },
+        {
+          "hour": 4,
+          "tariff": 32,
+          "load": 34
+        },
+        {
+          "hour": 5,
+          "tariff": 32,
+          "load": 34
+        },
+        {
+          "hour": 6,
+          "tariff": 32,
+          "load": 34
+        },
+        {
+          "hour": 7,
+          "tariff": 65,
+          "load": 69
+        },
+        {
+          "hour": 8,
+          "tariff": 65,
+          "load": 69
+        },
+        {
+          "hour": 9,
+          "tariff": 65,
+          "load": 69
+        },
+        {
+          "hour": 10,
+          "tariff": 65,
+          "load": 69
+        },
+        {
+          "hour": 11,
+          "tariff": 65,
+          "load": 69
+        },
+        {
+          "hour": 12,
+          "tariff": 65,
+          "load": 69
+        },
+        {
+          "hour": 13,
+          "tariff": 65,
+          "load": 69
+        },
+        {
+          "hour": 14,
+          "tariff": 65,
+          "load": 69
+        },
+        {
+          "hour": 15,
+          "tariff": 65,
+          "load": 69
+        },
+        {
+          "hour": 16,
+          "tariff": 65,
+          "load": 69
+        },
+        {
+          "hour": 17,
+          "tariff": 65,
+          "load": 69
+        },
+        {
+          "hour": 18,
+          "tariff": 95,
+          "load": 69
+        },
+        {
+          "hour": 19,
+          "tariff": 95,
+          "load": 69
+        },
+        {
+          "hour": 20,
+          "tariff": 95,
+          "load": 69
+        },
+        {
+          "hour": 21,
+          "tariff": 95,
+          "load": 69
+        },
+        {
+          "hour": 22,
+          "tariff": 65,
+          "load": 69
+        },
+        {
+          "hour": 23,
+          "tariff": 32,
+          "load": 34
+        }
+      ]
+    },
+    {
+      "sector_id": "manufacturing",
+      "label": "trap",
+      "params": {
+        "energyCut": 30,
+        "costCut": 35,
+        "co2Cut": 25,
+        "sync": 15
+      },
+      "evaluate": {
+        "focal": {
+          "energy": -432,
+          "cost": -392,
+          "co2": -205
+        },
+        "neighborsEnergy": 200,
+        "neighborsCost": 235,
+        "neighborsCo2": 151,
+        "totalEnergy": -232,
+        "totalCost": -157,
+        "totalCo2": -54,
+        "allClean": false,
+        "related": [
+          {
+            "id": "rel-1",
+            "energy": 77.4167788953708,
+            "cost": 80.13903927428312,
+            "co2": 62.18674963973226,
+            "footer": "Нощно отопление и висок въглероден микс"
+          },
+          {
+            "id": "rel-2",
+            "energy": 68.46425847116487,
+            "cost": 85.66942575598135,
+            "co2": 47.26588226605572,
+            "footer": "Климатизация на свръхголеми серии"
+          },
+          {
+            "id": "rel-3",
+            "energy": 54.5953594049825,
+            "cost": 69.43036105478545,
+            "co2": 41.516515550471304,
+            "footer": "Нощен брак и извънредни доставки"
+          }
+        ],
+        "edges": [
+          {
+            "id": "edge-1",
+            "energy": 77,
+            "cost": 80,
+            "co2": 62,
+            "transferredCount": 3
+          },
+          {
+            "id": "edge-2",
+            "energy": 68,
+            "cost": 86,
+            "co2": 47,
+            "transferredCount": 3
+          },
+          {
+            "id": "edge-3",
+            "energy": 55,
+            "cost": 69,
+            "co2": 42,
+            "transferredCount": 3
+          }
+        ]
+      },
+      "annual": {
+        "annualFocal": {
+          "energy": -64800,
+          "cost": -58800,
+          "co2": -30748
+        },
+        "annualNeighbors": {
+          "energy": 30069,
+          "cost": 35288,
+          "co2": 22644
+        },
+        "annualTotal": {
+          "energy": -34731,
+          "cost": -23512,
+          "co2": -8104
+        },
+        "allClean": false,
+        "month0": {
+          "focal": {
+            "energy": -4968,
+            "cost": -4508,
+            "co2": -2357
+          },
+          "neighbors": {
+            "energy": 2305,
+            "cost": 2705,
+            "co2": 1736
+          },
+          "total": {
+            "energy": -2663,
+            "cost": -1803,
+            "co2": -621
+          },
+          "isClean": false
+        }
+      },
+      "hourly": [
+        {
+          "hour": 0,
+          "tariff": 32,
+          "load": 81
+        },
+        {
+          "hour": 1,
+          "tariff": 32,
+          "load": 81
+        },
+        {
+          "hour": 2,
+          "tariff": 32,
+          "load": 81
+        },
+        {
+          "hour": 3,
+          "tariff": 32,
+          "load": 81
+        },
+        {
+          "hour": 4,
+          "tariff": 32,
+          "load": 81
+        },
+        {
+          "hour": 5,
+          "tariff": 32,
+          "load": 81
+        },
+        {
+          "hour": 6,
+          "tariff": 32,
+          "load": 81
+        },
+        {
+          "hour": 7,
+          "tariff": 65,
+          "load": 34
+        },
+        {
+          "hour": 8,
+          "tariff": 65,
+          "load": 34
+        },
+        {
+          "hour": 9,
+          "tariff": 65,
+          "load": 34
+        },
+        {
+          "hour": 10,
+          "tariff": 65,
+          "load": 34
+        },
+        {
+          "hour": 11,
+          "tariff": 65,
+          "load": 34
+        },
+        {
+          "hour": 12,
+          "tariff": 65,
+          "load": 34
+        },
+        {
+          "hour": 13,
+          "tariff": 65,
+          "load": 34
+        },
+        {
+          "hour": 14,
+          "tariff": 65,
+          "load": 34
+        },
+        {
+          "hour": 15,
+          "tariff": 65,
+          "load": 34
+        },
+        {
+          "hour": 16,
+          "tariff": 65,
+          "load": 34
+        },
+        {
+          "hour": 17,
+          "tariff": 65,
+          "load": 34
+        },
+        {
+          "hour": 18,
+          "tariff": 95,
+          "load": 34
+        },
+        {
+          "hour": 19,
+          "tariff": 95,
+          "load": 34
+        },
+        {
+          "hour": 20,
+          "tariff": 95,
+          "load": 34
+        },
+        {
+          "hour": 21,
+          "tariff": 95,
+          "load": 34
+        },
+        {
+          "hour": 22,
+          "tariff": 65,
+          "load": 34
+        },
+        {
+          "hour": 23,
+          "tariff": 32,
+          "load": 81
+        }
+      ]
+    },
+    {
+      "sector_id": "manufacturing",
+      "label": "opt",
+      "params": {
+        "energyCut": 25,
+        "costCut": 25,
+        "co2Cut": 30,
+        "sync": 90
+      },
+      "evaluate": {
+        "focal": {
+          "energy": -360,
+          "cost": -280,
+          "co2": -246
+        },
+        "neighborsEnergy": -53,
+        "neighborsCost": -53,
+        "neighborsCo2": -44,
+        "totalEnergy": -413,
+        "totalCost": -333,
+        "totalCo2": -290,
+        "allClean": true,
+        "related": [
+          {
+            "id": "rel-1",
+            "energy": -20.690452726948177,
+            "cost": -18.411225390022466,
+            "co2": -18.87669361894153,
+            "footer": "Дневно ВЕИ потребление + рекуперация"
+          },
+          {
+            "id": "rel-2",
+            "energy": -17.094205026942824,
+            "cost": -18.23381869540568,
+            "co2": -13.143143937703897,
+            "footer": "Синхронизирани партиди без препълване"
+          },
+          {
+            "id": "rel-3",
+            "energy": -14.992384384633905,
+            "cost": -16.13199805309676,
+            "co2": -12.145455624934472,
+            "footer": "Ритмично зареждане с минимален брак"
+          }
+        ],
+        "edges": [
+          {
+            "id": "edge-1",
+            "energy": -21,
+            "cost": -18,
+            "co2": -19,
+            "transferredCount": 0
+          },
+          {
+            "id": "edge-2",
+            "energy": -17,
+            "cost": -18,
+            "co2": -13,
+            "transferredCount": 0
+          },
+          {
+            "id": "edge-3",
+            "energy": -15,
+            "cost": -16,
+            "co2": -12,
+            "transferredCount": 0
+          }
+        ]
+      },
+      "annual": {
+        "annualFocal": {
+          "energy": -54000,
+          "cost": -42000,
+          "co2": -36897
+        },
+        "annualNeighbors": {
+          "energy": -7915,
+          "cost": -7921,
+          "co2": -6627
+        },
+        "annualTotal": {
+          "energy": -61915,
+          "cost": -49921,
+          "co2": -43524
+        },
+        "allClean": true,
+        "month0": {
+          "focal": {
+            "energy": -4140,
+            "cost": -3220,
+            "co2": -2829
+          },
+          "neighbors": {
+            "energy": -607,
+            "cost": -608,
+            "co2": -508
+          },
+          "total": {
+            "energy": -4747,
+            "cost": -3828,
+            "co2": -3337
+          },
+          "isClean": true
+        }
+      },
+      "hourly": [
+        {
+          "hour": 0,
+          "tariff": 32,
+          "load": 34
+        },
+        {
+          "hour": 1,
+          "tariff": 32,
+          "load": 34
+        },
+        {
+          "hour": 2,
+          "tariff": 32,
+          "load": 34
+        },
+        {
+          "hour": 3,
+          "tariff": 32,
+          "load": 34
+        },
+        {
+          "hour": 4,
+          "tariff": 32,
+          "load": 34
+        },
+        {
+          "hour": 5,
+          "tariff": 32,
+          "load": 34
+        },
+        {
+          "hour": 6,
+          "tariff": 32,
+          "load": 34
+        },
+        {
+          "hour": 7,
+          "tariff": 65,
+          "load": 69
+        },
+        {
+          "hour": 8,
+          "tariff": 65,
+          "load": 69
+        },
+        {
+          "hour": 9,
+          "tariff": 65,
+          "load": 69
+        },
+        {
+          "hour": 10,
+          "tariff": 65,
+          "load": 69
+        },
+        {
+          "hour": 11,
+          "tariff": 65,
+          "load": 69
+        },
+        {
+          "hour": 12,
+          "tariff": 65,
+          "load": 69
+        },
+        {
+          "hour": 13,
+          "tariff": 65,
+          "load": 69
+        },
+        {
+          "hour": 14,
+          "tariff": 65,
+          "load": 69
+        },
+        {
+          "hour": 15,
+          "tariff": 65,
+          "load": 69
+        },
+        {
+          "hour": 16,
+          "tariff": 65,
+          "load": 69
+        },
+        {
+          "hour": 17,
+          "tariff": 65,
+          "load": 69
+        },
+        {
+          "hour": 18,
+          "tariff": 95,
+          "load": 69
+        },
+        {
+          "hour": 19,
+          "tariff": 95,
+          "load": 69
+        },
+        {
+          "hour": 20,
+          "tariff": 95,
+          "load": 69
+        },
+        {
+          "hour": 21,
+          "tariff": 95,
+          "load": 69
+        },
+        {
+          "hour": 22,
+          "tariff": 65,
+          "load": 69
+        },
+        {
+          "hour": 23,
+          "tariff": 32,
+          "load": 34
+        }
+      ]
+    }
+  ]
+}

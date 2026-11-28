@@ -1,6 +1,7 @@
 import argparse
 import json
 import sys
+from pathlib import Path
 
 from econet_worker.collectors.runner import run_collect
 from econet_worker.collectors.sources import list_source_configs
@@ -9,7 +10,16 @@ from econet_worker.db.init_db import init_database, seed_database
 from econet_worker.db.migrations.runner import run_migrations
 from econet_worker.db.seed_demo import seed_demo_observations
 from econet_worker.db.seed_relationships import seed_relationships
+from econet_worker.db.seed_simulation import seed_simulation
 from econet_worker.jobs.loop import run_claim_loop
+from econet_worker.normalization.simulation_ingest import ingest_simulation_candidate
+from econet_worker.validation.outcomes import IngestOutcome
+from econet_worker.validation.simulation_schemas import (
+    HourlyTemplateCandidate,
+    NeighborEffectCandidate,
+    PresetCandidate,
+    SimulationProfileCandidate,
+)
 from econet_worker.jobs.repository import JobRepository, SchedulerStateRepository
 from econet_worker.jobs.scheduler import _enqueue_enabled_sources, build_scheduler
 from econet_worker.log_util import log
@@ -146,6 +156,10 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser("seed-registries", help="Upsert config/ registries into MongoDB")
     sub.add_parser("seed-demo", help="Ingest DEMO observation fixtures via normalization pipeline")
     sub.add_parser("seed-relationships", help="Upsert structural relationships from config/relationships/")
+    sub.add_parser(
+        "seed-simulation",
+        help="Upsert DEMO simulation registry from config/demo/",
+    )
     registry = sub.add_parser("registry", help="Registry commands")
     registry_sub = registry.add_subparsers(dest="registry_command", required=True)
     registry_sub.add_parser("validate", help="Validate config/ against JSON Schema")
@@ -159,6 +173,15 @@ def build_parser() -> argparse.ArgumentParser:
     )
     extract = sub.add_parser("extract", help="Workflow A Gemini extraction (indicative sources)")
     extract.add_argument("--source", required=True, help="Source id from config/sources/")
+    ingest_sim = sub.add_parser(
+        "ingest-simulation-candidate",
+        help="Validate and upsert a simulation registry candidate JSON file",
+    )
+    ingest_sim.add_argument(
+        "--file",
+        required=True,
+        help="Path to JSON candidate (profile|neighbor|preset|hourly)",
+    )
     jobs = sub.add_parser("jobs", help="Job queue commands")
     jobs_sub = jobs.add_subparsers(dest="jobs_command", required=True)
     jobs_list = jobs_sub.add_parser("list", help="List recent jobs")
@@ -211,6 +234,11 @@ def main(argv: list[str] | None = None) -> int:
         db = get_db()
         run_migrations(db)
         seed_relationships(db)
+        return 0
+    if args.command == "seed-simulation":
+        db = get_db()
+        run_migrations(db)
+        seed_simulation(db)
         return 0
     if args.command == "seed-models":
         db = get_db()
@@ -278,6 +306,25 @@ def main(argv: list[str] | None = None) -> int:
         return cmd_collect(args.source, args.force)
     if args.command == "extract":
         return cmd_extract(args.source)
+    if args.command == "ingest-simulation-candidate":
+        db = get_db()
+        run_migrations(db)
+        raw = json.loads(Path(args.file).read_text(encoding="utf-8"))
+        kind = raw.get("kind") or raw.get("candidate_kind")
+        if kind in (None, "profile", "simulation_profile") and "sector_id" in raw and "base" in raw:
+            cand = SimulationProfileCandidate.model_validate({**raw, "sector_id": raw.get("sector_id", raw.get("id"))})
+        elif kind in ("neighbor", "neighbor_effect") or ("neighbor_id" in raw and "spill" in raw):
+            cand = NeighborEffectCandidate.model_validate(raw)
+        elif kind in ("preset", "simulation_preset") or ("status_type" in raw and "params" in raw):
+            cand = PresetCandidate.model_validate(raw)
+        elif kind in ("hourly", "hourly_template") or raw.get("kind") == "presentation_template":
+            cand = HourlyTemplateCandidate.model_validate(raw)
+        else:
+            log("error", "unknown simulation candidate shape", keys=list(raw.keys()))
+            return 1
+        outcome = ingest_simulation_candidate(db, cand)
+        log("info", "ingest-simulation-candidate", outcome=outcome.value)
+        return 0 if outcome != IngestOutcome.QUARANTINED else 1
     if args.command == "jobs" and args.jobs_command == "list":
         return cmd_jobs_list(args.status)
     if args.command == "jobs" and args.jobs_command == "replay":

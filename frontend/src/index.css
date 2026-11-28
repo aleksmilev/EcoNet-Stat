@@ -2,6 +2,122 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --bg-canvas: #f8f9fa;
+  --surface: #ffffff;
+  --border-hairline: #e4e4e7;
+  --ink-primary: #09090b;
+  --ink-secondary: #52525b;
+  --ink-muted: #71717a;
+}
+
 body {
-  @apply bg-canvas text-ink-primary antialiased font-sans;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: "Plus Jakarta Sans", Inter, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+.font-mono-num {
+  font-variant-numeric: tabular-nums;
+}
+
+.font-code {
+  font-family: "JetBrains Mono", monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes flowStream {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+
+.flow-line-animated {
+  stroke-dasharray: 5, 9;
+  animation: flowStream 1.8s linear infinite;
+}
+
+.flow-line-fast {
+  stroke-dasharray: 7, 7;
+  animation: flowStream 0.85s linear infinite;
+}
+
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 999px;
+  background: #e4e4e7;
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: #18181b;
+  border: 2.5px solid #ffffff;
+  box-shadow:
+    0 0 0 1px #18181b,
+    0 2px 4px rgba(0, 0, 0, 0.14);
+  cursor: pointer;
+  transition:
+    transform 0.12s ease,
+    background-color 0.15s ease;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+  background: #09090b;
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: #18181b;
+  border: 2.5px solid #ffffff;
+  box-shadow:
+    0 0 0 1px #18181b,
+    0 2px 4px rgba(0, 0, 0, 0.14);
+  cursor: pointer;
+}
+
+.topology-node {
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.topology-node:hover .node-card {
+  stroke: #71717a;
+}
+
+.edge-interactive:hover .edge-pill-bg {
+  stroke: #18181b;
+}
+
+.sector-catalog-card {
+  transition:
+    transform 0.16s ease,
+    border-color 0.16s ease,
+    box-shadow 0.16s ease;
+}
+
+.sector-catalog-card:hover {
+  transform: translateY(-2px);
+  border-color: #18181b;
+  box-shadow: 0 8px 20px -6px rgba(9, 9, 11, 0.08);
 }

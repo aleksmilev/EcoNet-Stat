@@ -21,7 +21,7 @@
       "output_unit": "EUR",
       "approval": "config_reviewed",
       "assumptions_en": ["Constant effective price P.", "Final electricity consumption boundary for E."],
-      "limitations_en": ["Accounting identity for DEMO only; not a causal elasticity."]
+      "limitations_en": ["Accounting identity for demonstration; not a causal elasticity."]
     }
   ]
 }

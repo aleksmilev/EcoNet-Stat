@@ -31,6 +31,19 @@
     "2024": 1.0,
     "2025": 1.02
   },
+  "co2_intensity_kg_per_mwh": {
+    "nace_rev2_C": 420,
+    "nace_rev2_G47": 380,
+    "nace_rev2_I55": 360,
+    "nace_rev2_Q86": 350,
+    "nace_rev2_O": 340,
+    "nace_rev2_H52": 400,
+    "nace_rev2_H49": 450,
+    "nace_rev2_H53": 430,
+    "nace_rev2_A": 310,
+    "nace_rev2_F": 390
+  },
+  "co2_note_en": "Presentation-scale DEMO CO₂ = annual electricity consumption × intensity / 1000 (t CO2). Not official NACE emissions.",
   "consumption_series": [
     {
       "activity_id": "nace_rev2_C",

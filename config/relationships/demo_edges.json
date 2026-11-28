@@ -22,9 +22,9 @@
         "indicator_id": "energy_expenditure"
       },
       "related_presentation_sector_ids": ["manufacturing"],
-      "description_bg": "Документирана връзка цена → разход (DEMO). Не е причинна еластичност.",
-      "description_en": "Documented price-to-expenditure link (DEMO). Not a causal elasticity.",
-      "limitations_en": "DEMO fixture only; national price band, not sector-specific marginal cost."
+      "description_bg": "Документирана връзка цена → разход. Не е причинна еластичност.",
+      "description_en": "Documented price-to-expenditure link. Not a causal elasticity.",
+      "limitations_en": "national price band, not sector-specific marginal cost."
     },
     {
       "id": "demo_resource_supply_to_manufacturing",
@@ -47,8 +47,8 @@
         "indicator_id": "electricity_consumption"
       },
       "related_presentation_sector_ids": ["manufacturing"],
-      "description_bg": "Физическа зависимост енергийна доставка → промишлен consumption (DEMO).",
-      "description_en": "Physical supply dependency to manufacturing consumption (DEMO).",
+      "description_bg": "Физическа зависимост енергийна доставка → промишлен consumption.",
+      "description_en": "Physical supply dependency to manufacturing consumption.",
       "limitations_en": "Qualitative dependency; no quantitative effect size."
     },
     {
@@ -72,8 +72,8 @@
         "indicator_id": "energy_expenditure"
       },
       "related_presentation_sector_ids": ["manufacturing"],
-      "description_bg": "Счетоводна идентичност: разход ≈ потребление × цена (DEMO).",
-      "description_en": "Accounting identity: expenditure ≈ consumption × price (DEMO).",
+      "description_bg": "Счетоводна идентичност: разход ≈ потребление × цена.",
+      "description_en": "Accounting identity: expenditure ≈ consumption × price.",
       "limitations_en": "Identity for demonstration; not a structural IO coefficient."
     },
     {
@@ -97,8 +97,8 @@
         "indicator_id": "electricity_consumption"
       },
       "related_presentation_sector_ids": ["agri"],
-      "description_bg": "Зависимост на земеделието/напояването от електроснабдяване (DEMO).",
-      "description_en": "Agriculture/irrigation dependency on electricity supply (DEMO).",
+      "description_bg": "Зависимост на земеделието/напояването от електроснабдяване.",
+      "description_en": "Agriculture/irrigation dependency on electricity supply.",
       "limitations_en": "Irrigation share within NACE A electricity is not separately published."
     },
     {
@@ -122,8 +122,8 @@
         "indicator_id": "energy_expenditure"
       },
       "related_presentation_sector_ids": ["agri"],
-      "description_bg": "Цена → разход за земеделие (DEMO).",
-      "description_en": "Price → agriculture energy expenditure (DEMO).",
+      "description_bg": "Цена → разход за земеделие.",
+      "description_en": "Price → agriculture energy expenditure.",
       "limitations_en": "Accounting link only; not a causal elasticity."
     },
     {
@@ -147,8 +147,8 @@
         "indicator_id": "electricity_consumption"
       },
       "related_presentation_sector_ids": ["logistics"],
-      "description_bg": "Хладилна логистика / складове зависят от електроенергия (DEMO).",
-      "description_en": "Cold logistics / warehousing depends on electricity (DEMO).",
+      "description_bg": "Хладилна логистика / складове зависят от електроенергия.",
+      "description_en": "Cold logistics / warehousing depends on electricity.",
       "limitations_en": "H52 total; refrigerated share not separately published."
     },
     {
@@ -172,8 +172,8 @@
         "indicator_id": "energy_expenditure"
       },
       "related_presentation_sector_ids": ["logistics"],
-      "description_bg": "Цена → разход за логистика (DEMO).",
-      "description_en": "Price → logistics energy expenditure (DEMO).",
+      "description_bg": "Цена → разход за логистика.",
+      "description_en": "Price → logistics energy expenditure.",
       "limitations_en": "Accounting link only."
     },
     {
@@ -197,8 +197,8 @@
         "indicator_id": "electricity_consumption"
       },
       "related_presentation_sector_ids": ["buildings"],
-      "description_bg": "Обществени сгради (прокси O) зависят от електроснабдяване (DEMO).",
-      "description_en": "Public buildings (O proxy) depend on electricity supply (DEMO).",
+      "description_bg": "Обществени сгради (прокси O) зависят от електроснабдяване.",
+      "description_en": "Public buildings (O proxy) depend on electricity supply.",
       "limitations_en": "NACE O is a proxy, not a building-use classification."
     },
     {
@@ -222,8 +222,8 @@
         "indicator_id": "energy_expenditure"
       },
       "related_presentation_sector_ids": ["buildings"],
-      "description_bg": "Цена → разход за обществени сгради (DEMO).",
-      "description_en": "Price → public buildings energy expenditure (DEMO).",
+      "description_bg": "Цена → разход за обществени сгради.",
+      "description_en": "Price → public buildings energy expenditure.",
       "limitations_en": "Accounting link only."
     },
     {
@@ -247,8 +247,8 @@
         "indicator_id": "electricity_consumption"
       },
       "related_presentation_sector_ids": ["construction"],
-      "description_bg": "Строителството зависи от електроенергия (DEMO).",
-      "description_en": "Construction depends on electricity (DEMO).",
+      "description_bg": "Строителството зависи от електроенергия.",
+      "description_en": "Construction depends on electricity.",
       "limitations_en": "Low absolute volume vs manufacturing; materials manufacturing is separate."
     },
     {
@@ -272,8 +272,8 @@
         "indicator_id": "energy_expenditure"
       },
       "related_presentation_sector_ids": ["construction"],
-      "description_bg": "Цена → разход за строителство (DEMO).",
-      "description_en": "Price → construction energy expenditure (DEMO).",
+      "description_bg": "Цена → разход за строителство.",
+      "description_en": "Price → construction energy expenditure.",
       "limitations_en": "Accounting link only."
     },
     {
@@ -297,8 +297,8 @@
         "indicator_id": "electricity_consumption"
       },
       "related_presentation_sector_ids": ["hospitality"],
-      "description_bg": "Хотели зависят от електроенергия (DEMO).",
-      "description_en": "Hotels depend on electricity (DEMO).",
+      "description_bg": "Хотели зависят от електроенергия.",
+      "description_en": "Hotels depend on electricity.",
       "limitations_en": "Presentation sector also includes hospitals and laundries."
     },
     {
@@ -322,8 +322,8 @@
         "indicator_id": "electricity_consumption"
       },
       "related_presentation_sector_ids": ["hospitality"],
-      "description_bg": "Здравеопазването/болниците зависят от електроенергия (DEMO).",
-      "description_en": "Health/hospitals depend on electricity (DEMO).",
+      "description_bg": "Здравеопазването/болниците зависят от електроенергия.",
+      "description_en": "Health/hospitals depend on electricity.",
       "limitations_en": "Q86.1 hospital activities dominate the Q electricity line."
     },
     {
@@ -347,8 +347,8 @@
         "indicator_id": "energy_expenditure"
       },
       "related_presentation_sector_ids": ["hospitality"],
-      "description_bg": "Цена → разход за хотели (DEMO).",
-      "description_en": "Price → hotel energy expenditure (DEMO).",
+      "description_bg": "Цена → разход за хотели.",
+      "description_en": "Price → hotel energy expenditure.",
       "limitations_en": "Primary hospitality monetary edge; hospitals tracked separately in series."
     },
     {
@@ -372,8 +372,8 @@
         "indicator_id": "electricity_consumption"
       },
       "related_presentation_sector_ids": ["retail"],
-      "description_bg": "Търговия на дребно / супермаркети зависят от електроенергия (DEMO).",
-      "description_en": "Retail / supermarket refrigeration depends on electricity (DEMO).",
+      "description_bg": "Търговия на дребно / супермаркети зависят от електроенергия.",
+      "description_en": "Retail / supermarket refrigeration depends on electricity.",
       "limitations_en": "G47 total; supermarket subset not separately published."
     },
     {
@@ -397,8 +397,8 @@
         "indicator_id": "energy_expenditure"
       },
       "related_presentation_sector_ids": ["retail"],
-      "description_bg": "Цена → разход за търговия на дребно (DEMO).",
-      "description_en": "Price → retail energy expenditure (DEMO).",
+      "description_bg": "Цена → разход за търговия на дребно.",
+      "description_en": "Price → retail energy expenditure.",
       "limitations_en": "Accounting link only."
     },
     {
@@ -422,8 +422,8 @@
         "indicator_id": "electricity_consumption"
       },
       "related_presentation_sector_ids": ["transport"],
-      "description_bg": "Градски/железничен електротранспорт зависи от електроенергия (DEMO).",
-      "description_en": "Urban/rail electric transport depends on electricity (DEMO).",
+      "description_bg": "Градски/железничен електротранспорт зависи от електроенергия.",
+      "description_en": "Urban/rail electric transport depends on electricity.",
       "limitations_en": "H49 proxy uses rail-heavy energy-balance electricity; courier (H53) is tiny."
     },
     {
@@ -447,8 +447,8 @@
         "indicator_id": "energy_expenditure"
       },
       "related_presentation_sector_ids": ["transport"],
-      "description_bg": "Цена → разход за електротранспорт (DEMO).",
-      "description_en": "Price → electric transport energy expenditure (DEMO).",
+      "description_bg": "Цена → разход за електротранспорт.",
+      "description_en": "Price → electric transport energy expenditure.",
       "limitations_en": "Accounting link only."
     },
     {
@@ -472,8 +472,8 @@
         "indicator_id": "electricity_consumption"
       },
       "related_presentation_sector_ids": ["logistics", "retail"],
-      "description_bg": "Хладилна верига складове → търговия на дребно (DEMO, качествена).",
-      "description_en": "Cold-chain warehousing → retail (DEMO, qualitative).",
+      "description_bg": "Хладилна верига складове → търговия на дребно (качествена).",
+      "description_en": "Cold-chain warehousing → retail (qualitative).",
       "limitations_en": "Documented presentation narrative; not a measured physical flow coefficient."
     },
     {
@@ -497,8 +497,8 @@
         "indicator_id": "electricity_consumption"
       },
       "related_presentation_sector_ids": ["agri", "manufacturing"],
-      "description_bg": "Земеделски вход към хранителна промишленост (DEMO, качествена).",
-      "description_en": "Agricultural input toward food manufacturing (DEMO, qualitative).",
+      "description_bg": "Земеделски вход към хранителна промишленост (качествена).",
+      "description_en": "Agricultural input toward food manufacturing (qualitative).",
       "limitations_en": "Qualitative topology edge for presentation; not an IO coefficient."
     }
   ],
@@ -508,8 +508,8 @@
       "relationship_id": "demo_cost_price_to_expenditure",
       "dataset_scope": "DEMO",
       "stance": "supports",
-      "excerpt_en": "DEMO: non-household electricity price feeds expenditure calculations in fixtures.",
-      "excerpt_bg": "DEMO: цената на електроенергия участва в сметките за разход във фикстурите.",
+      "excerpt_en": "non-household electricity price feeds expenditure calculations in fixtures.",
+      "excerpt_bg": "цената на електроенергия участва в сметките за разход във фикстурите.",
       "source_locator": {
         "url": "https://ec.europa.eu/eurostat/web/energy",
         "label": "Eurostat energy dissemination"
@@ -525,7 +525,7 @@
       "excerpt_bg": "Промишленото производство зависи от енергийни услуги (presentation mapping).",
       "source_locator": {
         "url": "file://contracts/fixtures/demo_presentation_catalog.json",
-        "label": "DEMO presentation catalog"
+        "label": "Presentation catalog"
       }
     },
     {
@@ -574,7 +574,7 @@
       "dataset_scope": "DEMO",
       "label_en": "Accounting identity note",
       "label_bg": "Счетоводна идентичност",
-      "formula_note_en": "energy_expenditure ≈ electricity_consumption × electricity_price (DEMO scope).",
+      "formula_note_en": "energy_expenditure ≈ electricity_consumption × electricity_price.",
       "is_causal": false
     }
   ]

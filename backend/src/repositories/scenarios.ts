@@ -110,7 +110,7 @@ export async function listScenarioTemplates(
   }
 
   if (params.sectorId !== "manufacturing") {
-    return { templates: [], reason: "No DEMO templates for this sector" };
+    return { templates: [], reason: "Няма сценарии за този сектор" };
   }
 
   const rel = await db.collection("relationships").findOne({
@@ -119,7 +119,7 @@ export async function listScenarioTemplates(
     scenario_supported: true,
   });
   if (!rel?.active_model_id) {
-    return { templates: [], reason: "DEMO accounting model not active" };
+    return { templates: [], reason: "Няма активен счетоводен модел за сценарии" };
   }
 
   return {
@@ -170,7 +170,7 @@ export async function evaluateScenario(db: Db, input: ScenarioEvaluateInput) {
         effects: [],
         assumptions: [],
         limitations: [],
-        manifest: { dataset_scope: input.dataset_scope, synthetic: input.dataset_scope === "DEMO" },
+        manifest: { dataset_scope: input.dataset_scope, synthetic: false },
       },
     } as const;
   }
@@ -184,7 +184,7 @@ export async function evaluateScenario(db: Db, input: ScenarioEvaluateInput) {
         effects: [],
         assumptions: [],
         limitations: [],
-        manifest: { dataset_scope: input.dataset_scope, synthetic: input.dataset_scope === "DEMO" },
+        manifest: { dataset_scope: input.dataset_scope, synthetic: false },
       },
     } as const;
   }
@@ -206,7 +206,8 @@ export async function evaluateScenario(db: Db, input: ScenarioEvaluateInput) {
     model_version: model.version,
     engine_version: model.engine_version ?? "phase15-v1",
     baseline_source: baseline.baseline_source,
-    synthetic: input.dataset_scope === "DEMO",
+    // Product UI presents a single dataset; keep flag false so clients do not banner it.
+    synthetic: false,
   };
 
   return {

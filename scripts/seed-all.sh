@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Apply schema + registries + presentation DEMO dump + relationships + models.
+# Apply schema + registries + presentation DEMO dump + relationships + simulation + models.
 # Run from repo root with Compose stack up.
 set -euo pipefail
 
@@ -29,6 +29,9 @@ run_worker seed-demo
 
 echo "==> seed-relationships"
 run_worker seed-relationships
+
+echo "==> seed-simulation (DEMO sector profiles, neighbors, presets, hourly)"
+run_worker seed-simulation
 
 echo "==> seed-models"
 run_worker seed-models

@@ -223,9 +223,6 @@ export function ScenarioExplorer({
               ) : null}
               {supported ? (
                 <div className="space-y-3 rounded-xl border border-zinc-200 bg-white p-4 text-xs text-ink-secondary">
-                  {supported.manifest.synthetic ? (
-                    <p className="font-medium text-amber-800">Синтетични DEMO данни</p>
-                  ) : null}
                   {supported.assumptions.length > 0 ? (
                     <div>
                       <p className="font-medium text-ink-primary">Допускания</p>
@@ -256,9 +253,7 @@ export function ScenarioExplorer({
                 <p className="text-sm text-ink-muted">Зареждане на топология…</p>
               ) : topology && topology.edges.length === 0 ? (
                 <div className="rounded-xl border border-dashed border-zinc-300 bg-white p-6 text-sm text-ink-muted">
-                  {scope === "LIVE"
-                    ? "Няма публикувани структурни връзки за този сектор в LIVE обхват."
-                    : "Няма DEMO връзки за този сектор."}
+                  Няма налични структурни връзки за този сектор.
                 </div>
               ) : topology ? (
                 <div className="grid gap-6 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)]">

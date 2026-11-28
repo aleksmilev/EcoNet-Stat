@@ -42,10 +42,21 @@ docker compose exec worker uv run python -m econet_worker init-db
 docker compose exec worker uv run python -m econet_worker seed-registries
 docker compose exec worker uv run python -m econet_worker seed-demo
 docker compose exec worker uv run python -m econet_worker seed-relationships
+docker compose exec worker uv run python -m econet_worker seed-simulation
 docker compose exec worker uv run python -m econet_worker seed-models
 ```
 
 `seed-demo` expands `contracts/fixtures/demo_presentation_catalog.json` (plus any `candidate_demo_*.json`) via `ingest_candidate`. Research notes: `reports/BG DEMO sector energy baselines.md`.
+
+`seed-simulation` upserts the DEMO simulation registry from `config/demo/` (`sector_profiles`, `neighbor_effects`, `presets`, `hourly_templates`) used by `/api/v1/simulation/*`.
+
+Simulation registry ingest (collectors / Gemini Workflow C):
+
+```bash
+docker compose exec worker uv run python -m econet_worker ingest-simulation-candidate --file /path/to/candidate.json
+```
+
+Invalid Gemini simulation candidates are written to `observation_quarantine` with `candidate_kind=simulation`. Hourly shapes must be `presentation_template` only — never claimed as official national meters.
 
 Optional LIVE collection (requires network; may be partial for hackathon):
 
@@ -55,10 +66,9 @@ docker compose exec worker uv run python -m econet_worker collect --source euros
 
 ## Presentation mode
 
-1. Start with **LIVE** — show honest gaps where data is missing.
-2. Switch to **DEMO** explicitly; call out presentation-scaled fixtures and scenario math (not official national totals).
-3. Every presentation sector has DEMO consumption/expenditure history (2020–2025) and topology edges; deep walkthrough remains **Промишлено производство** → scenario (−10%) → expenditure/consumption deltas.
-4. Never present DEMO series as official Bulgarian statistics.
+The product UI uses a single dataset (API scope `DEMO` under the hood; no LIVE/DEMO toggle).
+Walkthrough: **Промишлено производство** → scenario (−10%) → expenditure/consumption deltas.
+Seeded series are presentation-scaled — not official national totals.
 
 ## Backup (MongoDB)
 

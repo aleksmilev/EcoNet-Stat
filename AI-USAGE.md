@@ -15,6 +15,7 @@ Detailed chronological logs live under [`ai-audit/`](ai-audit/). Append new sess
 | [`ai-audit/03-implementation-plan.md`](ai-audit/03-implementation-plan.md) | Questionnaire answers and `/plans/01-master-project-plan.md` finalization |
 | [`ai-audit/04-cursor-workflow-alignment.md`](ai-audit/04-cursor-workflow-alignment.md) | Cursor session: workflow rules, doc alignment with implementation master plan |
 | [`ai-audit/05-implementation-rev-1.md`](ai-audit/05-implementation-rev-1.md) | Cursor sessions: Phases 01–18 hackathon implementation (rev 1) |
+| [`ai-audit/06-implementation-rev-2.md`](ai-audit/06-implementation-rev-2.md) | Cursor sessions: DEMO presentation seed, demo-v1 React parity, dynamic simulation registry (rev 2) |
 
 ## Entry template (for new sessions)
 
@@ -34,3 +35,5 @@ Phase 10 adds optional **Google Gemini** extraction in the worker (`econet_worke
 Planning documents, workflow rules and dual-plan alignment are AI-assisted; the owner reviews, tests, commits and pushes.
 
 Phase 18 localhost hardening is recorded in [`ai-audit/05-implementation-rev-1.md`](ai-audit/05-implementation-rev-1.md) (public deploy **DEFERRED**).
+
+Presentation DEMO seed, demo-v1 React parity, and the DB-backed simulation pipeline are recorded in [`ai-audit/06-implementation-rev-2.md`](ai-audit/06-implementation-rev-2.md).
