@@ -12,7 +12,10 @@ Informational economic intelligence platform for intersectoral dependencies in B
 | [`plans/00-master-project-plan.md`](plans/00-master-project-plan.md) | Product requirements, architecture, methodology, 18-phase roadmap |
 | [`plans/01-master-project-plan.md`](plans/01-master-project-plan.md) | Hackathon implementation decisions and overrides (follow when they conflict) |
 | [`plans/01-project-foundation.md`](plans/01-project-foundation.md) | Phase 01 approved scope and verification |
+| [`plans/18-production-deployment.md`](plans/18-production-deployment.md) | Phase 18 localhost hardening (PARTIAL; public deploy DEFERRED) |
 | [`docs/development-workflow.md`](docs/development-workflow.md) | Phase loop, local-dev rules, owner-only Git |
+| [`docs/local-ops-runbook.md`](docs/local-ops-runbook.md) | Cold start, seeds, backup/restore, presentation |
+| [`scripts/smoke-local.sh`](scripts/smoke-local.sh) | Localhost smoke checklist |
 | [`demo-v1.html`](demo-v1.html) | Immutable UX/visual reference — do not modify |
 | [`AI-USAGE.md`](AI-USAGE.md) | AI disclosure index |
 | [`ai-audit/`](ai-audit/) | Detailed AI audit logs |
@@ -44,6 +47,8 @@ docker compose up -d mongodb mongodb-init backend worker
 docker compose exec worker uv run python -m econet_worker init-db
 docker compose exec worker uv run python -m econet_worker seed-registries
 docker compose exec worker uv run python -m econet_worker seed-demo
+docker compose exec worker uv run python -m econet_worker seed-relationships
+docker compose exec worker uv run python -m econet_worker seed-models
 docker compose exec worker uv run python -m econet_worker sources
 docker compose exec worker uv run python -m econet_worker collect --source eurostat-nrg_pc_205
 ```
@@ -69,6 +74,22 @@ uv run python -m econet_worker registry validate
 cd backend && npm ci && npm run lint && npm run typecheck && npm run test
 cd ../frontend && npm ci && npm run lint && npm run typecheck && npm run test
 cd ../worker && uv sync --locked --extra dev && uv run ruff check src tests && uv run pytest
+```
+
+### Phase 18 — localhost smoke
+
+Production hosting is **intentionally blank** (hackathon). Use localhost hardening only:
+
+```bash
+./scripts/smoke-local.sh
+```
+
+Details: [`docs/local-ops-runbook.md`](docs/local-ops-runbook.md). After seeds, browser: `http://127.0.0.1:5173/?scope=DEMO` → manufacturing scenario.
+
+Frontend E2E (stack up + seeds):
+
+```bash
+cd frontend && npx playwright install chromium && npm run test:e2e
 ```
 
 Gemini/Firecrawl remain disabled until configured (zero caps in `.env` = `DISABLED`).

@@ -31,3 +31,14 @@ Detailed chronological logs live under [`ai-audit/`](ai-audit/). Append new sess
 Phase 10 adds optional **Google Gemini** extraction in the worker (`econet_worker extract`). Live calls are owner-gated via `.env` caps; CI uses mock clients only.
 
 Planning documents, workflow rules and dual-plan alignment are AI-assisted; the owner reviews, tests, commits and pushes.
+
+## Phase 18 (localhost hardening)
+
+When recording a Phase 18 session, note: smoke script (`scripts/smoke-local.sh`), runbook (`docs/local-ops-runbook.md`), and that public Nginx/HTTPS deployment was **deferred**. Example audit line:
+
+```markdown
+### YYYY-MM-DD — Cursor — Phase 18 localhost hardening
+- Delivered: smoke-local.sh, local-ops-runbook, README Phase 18 section
+- Verification: ./scripts/smoke-local.sh exit 0
+- Deferred: public production / TLS / Nginx
+```
