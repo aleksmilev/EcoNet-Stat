@@ -1,0 +1,18 @@
+{
+  "dataset_scope": "DEMO",
+  "activity_id": "energy_supply",
+  "indicator_id": "electricity_price",
+  "geo": "BG",
+  "period": { "start": "2021-01-01", "end_exclusive": "2021-07-01", "frequency": "semi_annual" },
+  "dimensions": { "nrg_cons": "MWH20-499", "tax": "I_TAX", "currency": "EUR" },
+  "value": 120.0,
+  "unit": "EUR_per_MWh",
+  "value_type": "reported",
+  "missing_reason": null,
+  "source_id": "demo-fixture",
+  "dataset_id": "DEMO_CORR_PRICE_P3",
+  "source_document_id": "demo-corr-price",
+  "source_locator": { "url": "https://example.invalid/demo/corr-price-p3" },
+  "retrieved_at": "2026-11-28T12:00:00Z",
+  "number_locale": "en"
+}

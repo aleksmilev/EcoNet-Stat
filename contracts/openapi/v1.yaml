@@ -2,7 +2,7 @@ openapi: 3.0.3
 info:
   title: EcoNet Stat API
   version: 0.1.0
-  description: Phase 07–12 read-only endpoints (implemented only).
+  description: Phase 07–13 read-only endpoints (implemented only).
 paths:
   /api/v1/health:
     get:
@@ -91,6 +91,42 @@ paths:
   /api/v1/relationships/{id}/evidence:
     get:
       summary: Evidence for a relationship
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: scope
+          in: query
+          schema:
+            type: string
+            enum: [LIVE, DEMO]
+            default: LIVE
+  /api/v1/analysis/runs:
+    get:
+      summary: Statistical analysis run history for scope
+      parameters:
+        - name: scope
+          in: query
+          schema:
+            type: string
+            enum: [LIVE, DEMO]
+            default: LIVE
+        - name: method
+          in: query
+          schema:
+            type: string
+            enum: [descriptive, pearson, spearman]
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            maximum: 200
+            default: 50
+  /api/v1/analysis/runs/{id}:
+    get:
+      summary: Single analysis run
       parameters:
         - name: id
           in: path

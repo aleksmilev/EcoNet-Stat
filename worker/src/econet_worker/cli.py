@@ -1,4 +1,5 @@
 import argparse
+import json
 import sys
 
 from econet_worker.collectors.runner import run_collect
@@ -14,6 +15,8 @@ from econet_worker.jobs.scheduler import _enqueue_enabled_sources, build_schedul
 from econet_worker.log_util import log
 from econet_worker.mongo import ping_mongo
 from econet_worker.registry.validate import validate_registries
+from econet_worker.statistics.run import analyze_association
+from econet_worker.statistics.series_ref import SeriesRef
 
 
 def cmd_idle() -> int:
@@ -161,6 +164,16 @@ def build_parser() -> argparse.ArgumentParser:
     scheduler_sub = scheduler.add_subparsers(dest="scheduler_command", required=True)
     scheduler_sub.add_parser("pause", help="Pause automatic enqueue")
     scheduler_sub.add_parser("resume", help="Resume automatic enqueue")
+    analyze = sub.add_parser("analyze-association", help="Align series and compute association (writes analysis_runs)")
+    analyze.add_argument("--scope", required=True, choices=["LIVE", "DEMO"])
+    analyze.add_argument("--geo", default="BG")
+    analyze.add_argument("--entity-kind-a", required=True, choices=["economic_activity", "supporting_sector"])
+    analyze.add_argument("--entity-a", required=True)
+    analyze.add_argument("--indicator-a", required=True)
+    analyze.add_argument("--entity-kind-b", required=True, choices=["economic_activity", "supporting_sector"])
+    analyze.add_argument("--entity-b", required=True)
+    analyze.add_argument("--indicator-b", required=True)
+    analyze.add_argument("--method", default="pearson", choices=["pearson", "spearman"])
     return parser
 
 
@@ -181,6 +194,21 @@ def main(argv: list[str] | None = None) -> int:
         db = get_db()
         run_migrations(db)
         seed_relationships(db)
+        return 0
+    if args.command == "analyze-association":
+        db = get_db()
+        run_migrations(db)
+        series_a = SeriesRef(args.entity_kind_a, args.entity_a, args.indicator_a)
+        series_b = SeriesRef(args.entity_kind_b, args.entity_b, args.indicator_b)
+        result = analyze_association(
+            db,
+            dataset_scope=args.scope,
+            geo=args.geo,
+            series_a=series_a,
+            series_b=series_b,
+            method=args.method,
+        )
+        print(json.dumps(result, indent=2, default=str))
         return 0
     if args.command == "health":
         return cmd_health()

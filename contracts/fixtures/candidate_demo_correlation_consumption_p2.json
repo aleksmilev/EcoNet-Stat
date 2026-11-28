@@ -1,0 +1,18 @@
+{
+  "dataset_scope": "DEMO",
+  "activity_id": "nace_rev2_C",
+  "indicator_id": "electricity_consumption",
+  "geo": "BG",
+  "period": { "start": "2020-07-01", "end_exclusive": "2021-01-01", "frequency": "semi_annual" },
+  "dimensions": { "energy_boundary": "final" },
+  "value": 1100.0,
+  "unit": "MWh",
+  "value_type": "reported",
+  "missing_reason": null,
+  "source_id": "demo-fixture",
+  "dataset_id": "DEMO_CORR_CONS_P2",
+  "source_document_id": "demo-corr-consumption",
+  "source_locator": { "url": "https://example.invalid/demo/corr-cons-p2" },
+  "retrieved_at": "2026-11-28T12:00:00Z",
+  "number_locale": "en"
+}
