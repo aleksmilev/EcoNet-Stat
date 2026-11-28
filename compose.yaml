@@ -44,6 +44,7 @@ services:
       MONGODB_PORT: "27017"
       MONGODB_REPLICA_SET: rs0
       MONGODB_DATABASE: ${MONGODB_DATABASE}
+      MONGODB_TEST_DATABASE: ${MONGODB_TEST_DATABASE:-econet_stat_test}
       MONGODB_BACKEND_USER: ${MONGODB_BACKEND_USER}
       MONGODB_BACKEND_PASSWORD: ${MONGODB_BACKEND_PASSWORD}
       MONGODB_WORKER_USER: ${MONGODB_WORKER_USER}
@@ -93,10 +94,14 @@ services:
       - econet_internal
     environment:
       APP_ENV: ${APP_ENV:-development}
+      ECONET_STAT_ROOT: /app
       MONGODB_DATABASE: ${MONGODB_DATABASE}
       MONGODB_WORKER_URI: ${MONGODB_WORKER_URI}
       GEMINI_ENABLED: ${GEMINI_ENABLED:-false}
       FIRECRAWL_ENABLED: ${FIRECRAWL_ENABLED:-false}
+    volumes:
+      - ./config:/app/config:ro
+      - ./contracts:/app/contracts:ro
     depends_on:
       mongodb-init:
         condition: service_completed_successfully

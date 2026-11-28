@@ -1,0 +1,11 @@
+{
+  "dataset_scope": "LIVE",
+  "candidate_identity_hash": null,
+  "reason": "INVALID",
+  "detail": "Unit mismatch in fixture test",
+  "indicator_id": "electricity_consumption",
+  "geo": "BG",
+  "rejected_at": "2026-11-28T12:00:00Z",
+  "source_id": "eurostat-env_ac_pefasu",
+  "publication_status": "quarantined"
+}

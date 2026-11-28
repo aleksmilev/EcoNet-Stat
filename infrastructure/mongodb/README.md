@@ -5,4 +5,17 @@
 - **No host port publish** — only `backend` and `worker` on the Compose network.
 - Init is performed by the `mongodb-init` one-shot service after `mongod` is up.
 
-Migration scripts will live in the worker package from Phase 03; numbered, idempotent, owned by `econet_worker init-db`.
+Application users get `read`/`readWrite` on `econet_stat` and `MONGODB_TEST_DATABASE` (default `econet_stat_test`). Re-run init after env changes:
+
+```bash
+docker compose run --rm mongodb-init
+```
+
+Schema migrations: `worker/src/econet_worker/db/migrations/` applied via:
+
+```bash
+docker compose exec worker uv run python -m econet_worker init-db
+docker compose exec worker uv run python -m econet_worker seed-registries
+```
+
+Worker integration tests use `MONGODB_DATABASE=econet_stat_test` inside Compose (`uv sync --extra dev` then `pytest`).

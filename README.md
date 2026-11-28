@@ -35,6 +35,14 @@ docker compose exec worker uv run python -m econet_worker health
 
 `mongodb-init` runs once to initiate `rs0` and create application users. Restart it if init failed after MongoDB became healthy: `docker compose up mongodb-init`.
 
+### Database init (Phase 03+)
+
+```bash
+docker compose up -d mongodb mongodb-init backend worker
+docker compose exec worker uv run python -m econet_worker init-db
+docker compose exec worker uv run python -m econet_worker seed-registries
+```
+
 ### Registry validation (Phase 02+)
 
 ```bash

@@ -4,7 +4,7 @@ from econet_worker.registry.validate import validate_registries
 
 def test_repo_root_resolves() -> None:
     root = repo_root()
-    assert (root / "compose.yaml").is_file()
+    assert (root / "config").is_dir() or (root / "compose.yaml").is_file()
     assert (root / "config" / "sectors" / "presentation_sectors.json").is_file()
 
 

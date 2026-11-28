@@ -3,6 +3,7 @@
 // Credentials come from env substitution in the init container shell wrapper.
 
 const dbName = process.env.MONGODB_DATABASE || "econet_stat";
+const testDbName = process.env.MONGODB_TEST_DATABASE || "econet_stat_test";
 const backendUser = process.env.MONGODB_BACKEND_USER || "backend";
 const backendPwd = process.env.MONGODB_BACKEND_PASSWORD;
 const workerUser = process.env.MONGODB_WORKER_USER || "worker";
@@ -20,8 +21,14 @@ function hasUser(name) {
   return found.length > 0;
 }
 
-const backendRoles = [{ role: "read", db: dbName }];
-const workerRoles = [{ role: "readWrite", db: dbName }];
+const backendRoles = [
+  { role: "read", db: dbName },
+  { role: "read", db: testDbName },
+];
+const workerRoles = [
+  { role: "readWrite", db: dbName },
+  { role: "readWrite", db: testDbName },
+];
 
 if (hasUser(backendUser)) {
   appDb.updateUser(backendUser, { pwd: backendPwd, roles: backendRoles });

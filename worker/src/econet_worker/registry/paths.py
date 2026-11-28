@@ -6,9 +6,9 @@ def repo_root() -> Path:
     env = os.environ.get("ECONET_STAT_ROOT")
     if env:
         root = Path(env).resolve()
-        if (root / "compose.yaml").is_file():
+        if (root / "config").is_dir() or (root / "compose.yaml").is_file():
             return root
-        msg = "ECONET_STAT_ROOT does not contain compose.yaml"
+        msg = "ECONET_STAT_ROOT must contain config/ or compose.yaml"
         raise RuntimeError(msg)
 
     here = Path(__file__).resolve()

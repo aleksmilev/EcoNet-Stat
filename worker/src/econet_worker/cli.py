@@ -1,6 +1,7 @@
 import argparse
 import sys
 
+from econet_worker.db.init_db import init_database, seed_database
 from econet_worker.log_util import log
 from econet_worker.mongo import ping_mongo
 from econet_worker.registry.validate import validate_registries
@@ -38,6 +39,8 @@ def build_parser() -> argparse.ArgumentParser:
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("health", help="Verify MongoDB connectivity")
     sub.add_parser("idle", help="Keep worker container running (Phase 01)")
+    sub.add_parser("init-db", help="Apply pending schema migrations")
+    sub.add_parser("seed-registries", help="Upsert config/ registries into MongoDB")
     registry = sub.add_parser("registry", help="Registry commands")
     registry_sub = registry.add_subparsers(dest="registry_command", required=True)
     registry_sub.add_parser("validate", help="Validate config/ against JSON Schema")
@@ -48,6 +51,10 @@ def main(argv: list[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
 
+    if args.command == "init-db":
+        return init_database()
+    if args.command == "seed-registries":
+        return seed_database()
     if args.command == "health":
         return cmd_health()
     if args.command == "idle":
