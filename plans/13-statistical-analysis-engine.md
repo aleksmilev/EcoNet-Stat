@@ -10,7 +10,7 @@ Reproducible alignment, descriptive stats, DEMO Pearson/Spearman, `analysis_runs
 - Worker package `econet_worker/statistics/` (align, descriptive, association, run, fetch)
 - Migration `005_analysis_runs`
 - CLI `analyze-association`
-- DEMO correlation fixtures (`candidate_demo_correlation_*`, n=5 aligned semi-annual points)
+- DEMO presentation catalog (`demo_presentation_catalog.json`, 2020–2025 semi-annual price + sector consumption)
 - Backend `analysis.ts` + routes `/api/v1/analysis/runs`, `/api/v1/analysis/runs/{id}`
 - OpenAPI Phase 13 paths
 
@@ -21,7 +21,7 @@ Reproducible alignment, descriptive stats, DEMO Pearson/Spearman, `analysis_runs
 
 ## Verification
 - `pytest tests/test_statistics.py` in worker container
-- `seed-demo` + `analyze-association --scope DEMO` → r≈1
+- `seed-demo` + `analyze-association --scope DEMO` → OK with aligned_n≥10
 - `GET /api/v1/analysis/runs?scope=DEMO` lists run; LIVE insufficient run persisted with null association
 
 ## Final Status

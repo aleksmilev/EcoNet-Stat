@@ -1,0 +1,96 @@
+{
+  "version": 1,
+  "description_en": "Presentation-scaled BG DEMO energy series (2020-H1…2025-H2). National NSI 2024 electricity ÷1000÷2; Eurostat nrg_pc_205 MWH20-499 I_TAX prices. Synthetic for DEMO scope — not official statistics.",
+  "geo": "BG",
+  "source_id": "demo-fixture",
+  "retrieved_at": "2026-11-28T22:00:00Z",
+  "prices_eur_per_mwh": {
+    "2020-H1": 111.7,
+    "2020-H2": 115.0,
+    "2021-H1": 122.2,
+    "2021-H2": 185.3,
+    "2022-H1": 216.5,
+    "2022-H2": 243.1,
+    "2023-H1": 198.9,
+    "2023-H2": 175.9,
+    "2024-H1": 150.0,
+    "2024-H2": 169.9,
+    "2025-H1": 166.7,
+    "2025-H2": 180.9
+  },
+  "price_dimensions": {
+    "nrg_cons": "MWH20-499",
+    "tax": "I_TAX",
+    "currency": "EUR"
+  },
+  "year_factors": {
+    "2020": 0.92,
+    "2021": 0.96,
+    "2022": 1.0,
+    "2023": 0.97,
+    "2024": 1.0,
+    "2025": 1.02
+  },
+  "consumption_series": [
+    {
+      "activity_id": "nace_rev2_C",
+      "presentation_sector_id": "manufacturing",
+      "base_semi_annual_mwh": 3830.0,
+      "season": { "H1": 1.0, "H2": 1.0 }
+    },
+    {
+      "activity_id": "nace_rev2_G47",
+      "presentation_sector_id": "retail",
+      "base_semi_annual_mwh": 707.0,
+      "season": { "H1": 0.98, "H2": 1.02 }
+    },
+    {
+      "activity_id": "nace_rev2_I55",
+      "presentation_sector_id": "hospitality",
+      "base_semi_annual_mwh": 350.5,
+      "season": { "H1": 0.88, "H2": 1.12 }
+    },
+    {
+      "activity_id": "nace_rev2_Q86",
+      "presentation_sector_id": "hospitality",
+      "base_semi_annual_mwh": 97.8,
+      "season": { "H1": 1.0, "H2": 1.0 }
+    },
+    {
+      "activity_id": "nace_rev2_O",
+      "presentation_sector_id": "buildings",
+      "base_semi_annual_mwh": 254.5,
+      "season": { "H1": 1.05, "H2": 0.95 }
+    },
+    {
+      "activity_id": "nace_rev2_H52",
+      "presentation_sector_id": "logistics",
+      "base_semi_annual_mwh": 249.0,
+      "season": { "H1": 0.97, "H2": 1.03 }
+    },
+    {
+      "activity_id": "nace_rev2_H49",
+      "presentation_sector_id": "transport",
+      "base_semi_annual_mwh": 194.5,
+      "season": { "H1": 1.0, "H2": 1.0 }
+    },
+    {
+      "activity_id": "nace_rev2_H53",
+      "presentation_sector_id": "transport",
+      "base_semi_annual_mwh": 3.5,
+      "season": { "H1": 1.0, "H2": 1.0 }
+    },
+    {
+      "activity_id": "nace_rev2_A",
+      "presentation_sector_id": "agri",
+      "base_semi_annual_mwh": 157.5,
+      "season": { "H1": 0.82, "H2": 1.18 }
+    },
+    {
+      "activity_id": "nace_rev2_F",
+      "presentation_sector_id": "construction",
+      "base_semi_annual_mwh": 108.0,
+      "season": { "H1": 0.94, "H2": 1.06 }
+    }
+  ]
+}

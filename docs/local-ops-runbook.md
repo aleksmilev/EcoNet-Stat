@@ -29,6 +29,14 @@ If smoke fails on empty DB, run the seed chain below, then smoke again.
 
 ## Database migrations and seeds
 
+Presentation DEMO dump (all eight sectors, 2020–2025 history, relationships) is applied through the normal ingest pipeline — not a raw `mongorestore`. After schema:
+
+```bash
+./scripts/seed-all.sh
+```
+
+Or step by step:
+
 ```bash
 docker compose exec worker uv run python -m econet_worker init-db
 docker compose exec worker uv run python -m econet_worker seed-registries
@@ -36,6 +44,8 @@ docker compose exec worker uv run python -m econet_worker seed-demo
 docker compose exec worker uv run python -m econet_worker seed-relationships
 docker compose exec worker uv run python -m econet_worker seed-models
 ```
+
+`seed-demo` expands `contracts/fixtures/demo_presentation_catalog.json` (plus any `candidate_demo_*.json`) via `ingest_candidate`. Research notes: `reports/BG DEMO sector energy baselines.md`.
 
 Optional LIVE collection (requires network; may be partial for hackathon):
 
@@ -46,8 +56,8 @@ docker compose exec worker uv run python -m econet_worker collect --source euros
 ## Presentation mode
 
 1. Start with **LIVE** — show honest gaps where data is missing.
-2. Switch to **DEMO** explicitly; call out synthetic fixtures and scenario math.
-3. Demo path: **Промишлено производство** → scenario slider (−10%) → expenditure/consumption deltas, UNKNOWN neighbor.
+2. Switch to **DEMO** explicitly; call out presentation-scaled fixtures and scenario math (not official national totals).
+3. Every presentation sector has DEMO consumption/expenditure history (2020–2025) and topology edges; deep walkthrough remains **Промишлено производство** → scenario (−10%) → expenditure/consumption deltas.
 4. Never present DEMO series as official Bulgarian statistics.
 
 ## Backup (MongoDB)

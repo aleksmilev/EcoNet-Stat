@@ -90,6 +90,18 @@
       "coverage_status": "indicative_only"
     },
     {
+      "id": "nace_rev2_O",
+      "label_bg": "Държавно управление",
+      "label_en": "Public administration and defence",
+      "kind": "official_activity",
+      "nace_rev2_code": "O",
+      "nace_rev2_section": "O",
+      "description_en": "Proxy for public buildings and institutions presentation sector.",
+      "display_order": 9,
+      "enabled": true,
+      "coverage_status": "indicative_only"
+    },
+    {
       "id": "nace_rev2_C",
       "label_bg": "Преработваща промишленост",
       "label_en": "Manufacturing",
@@ -97,7 +109,7 @@
       "nace_rev2_code": "C",
       "nace_rev2_section": "C",
       "description_en": "MVP slice for Phase 05 electricity price; consumption path blocked on PEFA electricity for BG in latest period.",
-      "display_order": 9,
+      "display_order": 10,
       "enabled": true,
       "coverage_status": "partial"
     },
@@ -108,7 +120,7 @@
       "kind": "official_activity",
       "nace_rev2_code": "D35",
       "nace_rev2_section": "D",
-      "display_order": 10,
+      "display_order": 11,
       "enabled": true,
       "coverage_status": "indicative_only"
     }

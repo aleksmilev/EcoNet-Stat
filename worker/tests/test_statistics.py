@@ -63,7 +63,10 @@ def test_demo_analyze_after_seed(mongo_db) -> None:
     assert result["status"] == "OK"
     assert result["dataset_scope"] == "DEMO"
     assert result["association"] is not None
-    assert math.isclose(result["association"]["coefficient"], 1.0, abs_tol=1e-9)
+    assert result["aligned_n"] >= 10
+    # Presentation catalog uses research-backed price + mild consumption drift (not r=1).
+    coef = result["association"]["coefficient"]
+    assert coef is not None and math.isfinite(coef)
     stored = mongo_db["analysis_runs"].find_one({"id": result["id"], "dataset_scope": "DEMO"})
     assert stored is not None
 

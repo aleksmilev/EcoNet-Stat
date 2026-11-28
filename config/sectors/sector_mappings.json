@@ -26,6 +26,18 @@
       "coverage_status": "partial"
     },
     {
+      "id": "map_buildings_O",
+      "presentation_sector_id": "buildings",
+      "economic_activity_id": "nace_rev2_O",
+      "mapping_strength": "indicative",
+      "overlap_allowed": true,
+      "never_sum_to_national": true,
+      "partial_coverage": true,
+      "no_official_equivalence": true,
+      "notes_en": "Public administration (O) as proxy for public buildings and institutions electricity use.",
+      "coverage_status": "indicative_only"
+    },
+    {
       "id": "map_construction_F",
       "presentation_sector_id": "construction",
       "economic_activity_id": "nace_rev2_F",
