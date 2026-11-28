@@ -1,0 +1,130 @@
+{
+  "version": 1,
+  "relationships": [
+    {
+      "id": "demo_cost_price_to_expenditure",
+      "dataset_scope": "DEMO",
+      "type": "COST_TRANSMISSION",
+      "status": "DOCUMENTED",
+      "scenario_supported": false,
+      "direction": "directed",
+      "weight": null,
+      "weight_unit": null,
+      "reference_period": null,
+      "source": {
+        "entity_id": "energy_supply",
+        "entity_kind": "supporting_sector",
+        "indicator_id": "electricity_price"
+      },
+      "target": {
+        "entity_id": "nace_rev2_C",
+        "entity_kind": "economic_activity",
+        "indicator_id": "energy_expenditure"
+      },
+      "related_presentation_sector_ids": ["manufacturing"],
+      "description_bg": "Документирана връзка цена → разход (DEMO). Не е причинна еластичност.",
+      "description_en": "Documented price-to-expenditure link (DEMO). Not a causal elasticity.",
+      "limitations_en": "DEMO fixture only; national price band, not sector-specific marginal cost."
+    },
+    {
+      "id": "demo_resource_supply_to_manufacturing",
+      "dataset_scope": "DEMO",
+      "type": "RESOURCE_DEPENDENCY",
+      "status": "DOCUMENTED",
+      "scenario_supported": false,
+      "direction": "directed",
+      "weight": null,
+      "weight_unit": null,
+      "reference_period": null,
+      "source": {
+        "entity_id": "energy_supply",
+        "entity_kind": "supporting_sector",
+        "indicator_id": "electricity_price"
+      },
+      "target": {
+        "entity_id": "nace_rev2_C",
+        "entity_kind": "economic_activity",
+        "indicator_id": "electricity_consumption"
+      },
+      "related_presentation_sector_ids": ["manufacturing"],
+      "description_bg": "Физическа зависимост енергийна доставка → промишлен consumption (DEMO).",
+      "description_en": "Physical supply dependency to manufacturing consumption (DEMO).",
+      "limitations_en": "Qualitative dependency; no quantitative effect size."
+    },
+    {
+      "id": "demo_accounting_identity_note",
+      "dataset_scope": "DEMO",
+      "type": "STRUCTURAL_ECONOMIC_FLOW",
+      "status": "DOCUMENTED",
+      "scenario_supported": false,
+      "direction": "directed",
+      "weight": null,
+      "weight_unit": null,
+      "reference_period": null,
+      "source": {
+        "entity_id": "nace_rev2_C",
+        "entity_kind": "economic_activity",
+        "indicator_id": "electricity_consumption"
+      },
+      "target": {
+        "entity_id": "nace_rev2_C",
+        "entity_kind": "economic_activity",
+        "indicator_id": "energy_expenditure"
+      },
+      "related_presentation_sector_ids": ["manufacturing"],
+      "description_bg": "Счетоводна идентичност: разход ≈ потребление × цена (DEMO).",
+      "description_en": "Accounting identity: expenditure ≈ consumption × price (DEMO).",
+      "limitations_en": "Identity for demonstration; not a structural IO coefficient."
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev_demo_cost_price",
+      "relationship_id": "demo_cost_price_to_expenditure",
+      "dataset_scope": "DEMO",
+      "stance": "supports",
+      "excerpt_en": "DEMO: non-household electricity price feeds expenditure calculations in fixtures.",
+      "excerpt_bg": "DEMO: цената на електроенергия участва в сметките за разход във фикстурите.",
+      "source_locator": {
+        "url": "https://ec.europa.eu/eurostat/web/energy",
+        "label": "Eurostat energy dissemination"
+      },
+      "published_at": "2026-01-01"
+    },
+    {
+      "id": "ev_demo_resource",
+      "relationship_id": "demo_resource_supply_to_manufacturing",
+      "dataset_scope": "DEMO",
+      "stance": "supports",
+      "excerpt_en": "Manufacturing activity depends on electricity supply services (presentation mapping).",
+      "excerpt_bg": "Промишленото производство зависи от енергийни услуги (presentation mapping).",
+      "source_locator": {
+        "url": "file://contracts/fixtures/candidate_demo_electricity_price.json",
+        "label": "DEMO fixture reference"
+      }
+    },
+    {
+      "id": "ev_demo_accounting",
+      "relationship_id": "demo_accounting_identity_note",
+      "dataset_scope": "DEMO",
+      "stance": "qualifies",
+      "excerpt_en": "expenditure = consumption × unit price (accounting, not causal simulation).",
+      "excerpt_bg": "разход = потребление × единична цена (счетоводство, не причинно моделиране).",
+      "source_locator": {
+        "url": "file://plans/01-master-project-plan.md",
+        "label": "Companion plan §9.1"
+      }
+    }
+  ],
+  "measurements": [
+    {
+      "id": "meas_demo_expenditure_identity",
+      "relationship_id": "demo_accounting_identity_note",
+      "dataset_scope": "DEMO",
+      "label_en": "Accounting identity note",
+      "label_bg": "Счетоводна идентичност",
+      "formula_note_en": "energy_expenditure ≈ electricity_consumption × electricity_price (DEMO scope).",
+      "is_causal": false
+    }
+  ]
+}

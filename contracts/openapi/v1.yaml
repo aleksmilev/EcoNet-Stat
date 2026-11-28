@@ -2,7 +2,7 @@ openapi: 3.0.3
 info:
   title: EcoNet Stat API
   version: 0.1.0
-  description: Phase 07 read-only endpoints (implemented only).
+  description: Phase 07–11 read-only endpoints (implemented only).
 paths:
   /api/v1/health:
     get:
@@ -74,6 +74,35 @@ paths:
             type: integer
             maximum: 200
             default: 50
+  /api/v1/relationships:
+    get:
+      summary: Structural relationships for scope
+      parameters:
+        - name: scope
+          in: query
+          schema:
+            type: string
+            enum: [LIVE, DEMO]
+            default: LIVE
+        - name: sector_id
+          in: query
+          schema:
+            type: string
+  /api/v1/relationships/{id}/evidence:
+    get:
+      summary: Evidence for a relationship
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: scope
+          in: query
+          schema:
+            type: string
+            enum: [LIVE, DEMO]
+            default: LIVE
   /api/v1/sources:
     get:
       summary: Registered sources

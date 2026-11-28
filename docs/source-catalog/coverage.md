@@ -94,6 +94,19 @@ Eurostat and deterministic `html_table` (without `gemini_fallback`) never call G
 
 ---
 
+## Phase 11 — Structural relationships (DEMO)
+
+| Field | Value |
+|---|---|
+| Seed | `econet_worker seed-relationships` |
+| Config | [`config/relationships/demo_edges.json`](../../config/relationships/demo_edges.json) |
+| LIVE edges | **0** (honest empty API) |
+| DEMO edges | 3 documented, `scenario_supported: false`, `weight: null` |
+| FIGARO | **DEFERRED** |
+| API | `GET /api/v1/relationships?scope=DEMO&sector_id=manufacturing` |
+
+---
+
 ## Retrieval method (Phase 02)
 
 Smoke checks: HTTPS GET to Eurostat dissemination API (no API key). Adapters and schedulers are Phase 05+.

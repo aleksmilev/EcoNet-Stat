@@ -7,6 +7,7 @@ from econet_worker.db.connection import get_db
 from econet_worker.db.init_db import init_database, seed_database
 from econet_worker.db.migrations.runner import run_migrations
 from econet_worker.db.seed_demo import seed_demo_observations
+from econet_worker.db.seed_relationships import seed_relationships
 from econet_worker.jobs.loop import run_claim_loop
 from econet_worker.jobs.repository import JobRepository, SchedulerStateRepository
 from econet_worker.jobs.scheduler import _enqueue_enabled_sources, build_scheduler
@@ -136,6 +137,7 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser("init-db", help="Apply pending schema migrations")
     sub.add_parser("seed-registries", help="Upsert config/ registries into MongoDB")
     sub.add_parser("seed-demo", help="Ingest DEMO observation fixtures via normalization pipeline")
+    sub.add_parser("seed-relationships", help="Upsert structural relationships from config/relationships/")
     registry = sub.add_parser("registry", help="Registry commands")
     registry_sub = registry.add_subparsers(dest="registry_command", required=True)
     registry_sub.add_parser("validate", help="Validate config/ against JSON Schema")
@@ -174,6 +176,11 @@ def main(argv: list[str] | None = None) -> int:
         db = get_db()
         run_migrations(db)
         seed_demo_observations(db)
+        return 0
+    if args.command == "seed-relationships":
+        db = get_db()
+        run_migrations(db)
+        seed_relationships(db)
         return 0
     if args.command == "health":
         return cmd_health()

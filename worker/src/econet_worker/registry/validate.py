@@ -64,6 +64,16 @@ def validate_registries() -> ValidationResult:
         loaded[rel] = data
         _validate_schema(data, schema, result, rel)
 
+    rel_path = root / "relationships" / "demo_edges.json"
+    if rel_path.is_file():
+        rel_data = _load_json(rel_path)
+        _validate_schema(rel_data, "relationships.schema.json", result, "relationships/demo_edges.json")
+        rel_ids = {r["id"] for r in rel_data.get("relationships", [])}
+        for ev in rel_data.get("evidence", []):
+            rid = ev.get("relationship_id")
+            if rid not in rel_ids:
+                result.fail(f"evidence {ev.get('id')}: unknown relationship_id {rid}")
+
     sources_dir = root / "sources"
     source_ids: set[str] = set()
     if sources_dir.is_dir():
@@ -124,6 +134,26 @@ def validate_registries() -> ValidationResult:
         for sid in ind.get("source_ids", []):
             if sid and sid not in source_ids:
                 result.fail(f"indicator {iid}: unknown source_id {sid}")
+
+    if rel_path.is_file():
+        rel_data = _load_json(rel_path)
+        for rel in rel_data.get("relationships", []):
+            for endpoint_name in ("source", "target"):
+                ep = rel[endpoint_name]
+                iid = ep["indicator_id"]
+                if iid not in seen_indicators:
+                    result.fail(f"relationship {rel['id']}: unknown indicator {iid}")
+                eid = ep["entity_id"]
+                kind = ep["entity_kind"]
+                if kind == "presentation_sector" and eid not in presentation_ids:
+                    result.fail(f"relationship {rel['id']}: unknown presentation sector {eid}")
+                if kind == "supporting_sector" and eid not in supporting_ids:
+                    result.fail(f"relationship {rel['id']}: unknown supporting sector {eid}")
+                if kind == "economic_activity" and eid not in activity_ids:
+                    result.fail(f"relationship {rel['id']}: unknown activity {eid}")
+            for ps in rel.get("related_presentation_sector_ids", []):
+                if ps not in presentation_ids:
+                    result.fail(f"relationship {rel['id']}: unknown related sector {ps}")
 
     if len(presentation_ids) != 8:
         result.fail(f"expected 8 presentation sectors, found {len(presentation_ids)}")
