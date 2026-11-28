@@ -1,0 +1,85 @@
+openapi: 3.0.3
+info:
+  title: EcoNet Stat API
+  version: 0.1.0
+  description: Phase 07 read-only endpoints (implemented only).
+paths:
+  /api/v1/health:
+    get:
+      summary: Liveness probe
+  /api/v1/health/ready:
+    get:
+      summary: Mongo readiness
+  /api/v1/sectors:
+    get:
+      summary: Presentation sector catalog
+  /api/v1/sectors/{id}:
+    get:
+      summary: Sector detail and mappings
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+  /api/v1/sectors/{id}/state:
+    get:
+      summary: Current published indicator values for sector
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: scope
+          in: query
+          schema:
+            type: string
+            enum: [LIVE, DEMO]
+            default: LIVE
+  /api/v1/sectors/{id}/indicators:
+    get:
+      summary: Indicator definitions for sector
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: scope
+          in: query
+          schema:
+            type: string
+            enum: [LIVE, DEMO]
+  /api/v1/observations:
+    get:
+      summary: Published observation series
+      parameters:
+        - name: scope
+          in: query
+          schema:
+            type: string
+            enum: [LIVE, DEMO]
+        - name: indicator_id
+          in: query
+          schema:
+            type: string
+        - name: sector_id
+          in: query
+          schema:
+            type: string
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            maximum: 200
+            default: 50
+  /api/v1/sources:
+    get:
+      summary: Registered sources
+  /api/v1/data-coverage:
+    get:
+      summary: Coverage summary
+  /api/v1/data-freshness:
+    get:
+      summary: Source retrieval freshness

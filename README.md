@@ -30,6 +30,8 @@ cp .env.example .env
 docker compose up --build -d
 docker compose ps
 curl -fsS http://127.0.0.1:5173/api/v1/health/ready
+curl -fsS 'http://127.0.0.1:5173/api/v1/observations?scope=LIVE&limit=5'
+curl -fsS 'http://127.0.0.1:5173/api/v1/observations?scope=DEMO&limit=5'
 docker compose exec worker uv run python -m econet_worker health
 ```
 
