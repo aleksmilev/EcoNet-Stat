@@ -1,0 +1,2997 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoNexus — Секторен анализ и междусекторни зависимости</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- D3.js v7 за топологичната схема и аналитичните графики -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+    <!-- Типография: Plus Jakarta Sans, Inter и JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-canvas: #f8f9fa;
+            --surface: #ffffff;
+            --border-hairline: #e4e4e7;
+            --ink-primary: #09090b;
+            --ink-secondary: #52525b;
+            --ink-muted: #71717a;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-canvas);
+            color: var(--ink-primary);
+            font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, .font-display {
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+            letter-spacing: -0.02em;
+        }
+
+        .font-mono-num {
+            font-variant-numeric: tabular-nums;
+        }
+
+        .font-code {
+            font-family: 'JetBrains Mono', monospace;
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* Плавна анимация на ресурсните потоци */
+        @keyframes flowStream {
+            to {
+                stroke-dashoffset: -28;
+            }
+        }
+
+        .flow-line-animated {
+            stroke-dasharray: 5, 9;
+            animation: flowStream 1.8s linear infinite;
+        }
+
+        .flow-line-fast {
+            stroke-dasharray: 7, 7;
+            animation: flowStream 0.85s linear infinite;
+        }
+
+        /* Прецизни плъзгачи в стил инженерна конзола */
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 4px;
+            border-radius: 999px;
+            background: #e4e4e7;
+            outline: none;
+            cursor: pointer;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: #18181b;
+            border: 2.5px solid #ffffff;
+            box-shadow: 0 0 0 1px #18181b, 0 2px 4px rgba(0, 0, 0, 0.14);
+            cursor: pointer;
+            transition: transform 0.12s ease, background-color 0.15s ease;
+        }
+
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.12);
+            background: #09090b;
+        }
+
+        input[type="range"]::-moz-range-thumb {
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: #18181b;
+            border: 2.5px solid #ffffff;
+            box-shadow: 0 0 0 1px #18181b, 0 2px 4px rgba(0, 0, 0, 0.14);
+            cursor: pointer;
+        }
+
+        .topology-node {
+            cursor: pointer;
+            transition: opacity 0.2s ease;
+        }
+
+        .topology-node:hover .node-card {
+            stroke: #71717a;
+        }
+
+        .edge-interactive:hover .edge-pill-bg {
+            stroke: #18181b;
+        }
+
+        .sector-catalog-card {
+            transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+        }
+
+        .sector-catalog-card:hover {
+            transform: translateY(-2px);
+            border-color: #18181b;
+            box-shadow: 0 8px 20px -6px rgba(9, 9, 11, 0.08);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-zinc-900 selection:text-white">
+
+    <!-- Изчистена горна навигация с превключване между главна страница „Сектори“ и страницата на конкретен сектор -->
+    <header class="bg-white/95 backdrop-blur-xs border-b border-zinc-200 sticky top-0 z-30">
+        <div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-4">
+            <!-- Лого и Breadcrumb навигация -->
+            <nav aria-label="Навигационна пътека" class="flex items-center gap-2 text-xs sm:text-sm min-w-0">
+                <button id="btn-brand-home" type="button" class="flex items-center gap-2 shrink-0 hover:opacity-85 transition text-left">
+                    <div class="w-6 h-6 rounded-md bg-zinc-900 text-white flex items-center justify-center">
+                        <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4" />
+                        </svg>
+                    </div>
+                    <span class="font-display font-bold text-zinc-900 tracking-tight">EcoNexus</span>
+                </button>
+
+                <span class="text-zinc-300 select-none">/</span>
+
+                <button id="btn-back-catalog" type="button" class="text-zinc-900 hover:text-zinc-600 transition inline-flex items-center gap-1 shrink-0 font-semibold">
+                    <svg id="nav-back-arrow" class="w-3.5 h-3.5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                    </svg>
+                    <span>Сектори</span>
+                </button>
+
+                <!-- Динамична част на пътеката (видима само вътре в страницата на избран сектор) -->
+                <div id="nav-sector-trail" class="hidden items-center gap-2 truncate">
+                    <span class="text-zinc-300 select-none">/</span>
+                    <span id="nav-sector-code" class="font-code text-[11px] font-medium px-1.5 py-0.5 rounded bg-zinc-100 text-zinc-700 border border-zinc-200/80 shrink-0">
+                        SEC-01
+                    </span>
+                    <span id="nav-sector-name" class="font-medium text-zinc-900 truncate">
+                        Земеделие и поливни системи
+                    </span>
+                </div>
+            </nav>
+
+            <!-- Десен контекстен индикатор -->
+            <div class="hidden md:flex items-center gap-3 text-xs text-zinc-500 shrink-0">
+                <span class="inline-flex items-center gap-1.5">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                    <span id="header-right-status">8 секторни модела · Междусекторен баланс</span>
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- ИЗГЛЕД 1: ГЛАВНА СТРАНИЦА „СЕКТОРИ“ (КАТАЛОГ ЗА ИЗБОР НА СЕКТОР)       -->
+    <!-- ===================================================================== -->
+    <div id="view-catalog" class="flex-grow max-w-[1360px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-10 space-y-8">
+        <!-- Заглавна секция на главната страница -->
+        <section class="bg-white rounded-xl border border-zinc-200 p-6 sm:p-8">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+                <div class="space-y-3 max-w-3xl">
+                    <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-zinc-100 border border-zinc-200/80 text-[11px] font-code font-medium text-zinc-700">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                        УСТОЙЧИВ И ИКОНОМИЧЕН СОФТУЕР · ТЕМА 7
+                    </div>
+                    <h1 class="text-2xl sm:text-3xl font-bold text-zinc-950 tracking-tight">
+                        Сектори и междусекторни зависимости
+                    </h1>
+                    <p class="text-sm sm:text-base text-zinc-600 leading-relaxed">
+                        Изберете икономически сектор, за да отворите неговата интерактивна симулационна среда. Проследете как решенията за пестене на ресурси в избрания сектор влияят върху разходите, енергията и емисиите в свързаните звена по веригата.
+                    </p>
+                </div>
+
+                <!-- Обобщена статистика на модела -->
+                <div class="grid grid-cols-3 divide-x divide-zinc-200 border border-zinc-200 rounded-lg bg-zinc-50/60 shrink-0">
+                    <div class="px-4 sm:px-5 py-3">
+                        <div class="text-[11px] font-medium text-zinc-500">Сектори</div>
+                        <div class="text-lg sm:text-xl font-bold font-mono-num text-zinc-950 mt-0.5">8</div>
+                        <div class="text-[11px] text-zinc-400 mt-0.5">активни модела</div>
+                    </div>
+                    <div class="px-4 sm:px-5 py-3">
+                        <div class="text-[11px] font-medium text-zinc-500">Връзки</div>
+                        <div class="text-lg sm:text-xl font-bold font-mono-num text-zinc-950 mt-0.5">24</div>
+                        <div class="text-[11px] text-zinc-400 mt-0.5">поточни уравнения</div>
+                    </div>
+                    <div class="px-4 sm:px-5 py-3">
+                        <div class="text-[11px] font-medium text-zinc-500">Сценарии</div>
+                        <div class="text-lg sm:text-xl font-bold font-mono-num text-emerald-700 mt-0.5">16</div>
+                        <div class="text-[11px] text-zinc-400 mt-0.5">готови профила</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Филтър и търсене в каталога със сектори -->
+            <div class="mt-6 pt-5 border-t border-zinc-100 flex flex-col md:flex-row md:items-center justify-between gap-3">
+                <div id="catalog-category-filters" class="flex flex-wrap items-center gap-1.5">
+                    <!-- Попълва се динамично от JS -->
+                </div>
+
+                <div class="relative w-full md:w-72">
+                    <svg class="w-4 h-4 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" />
+                    </svg>
+                    <input
+                        id="catalog-search-input"
+                        type="text"
+                        placeholder="Търсене на сектор или код..."
+                        class="w-full pl-9 pr-3 py-1.5 text-xs sm:text-sm bg-zinc-50 border border-zinc-200 rounded-lg text-zinc-900 placeholder:text-zinc-400 focus:outline-none focus:bg-white focus:border-zinc-900 transition"
+                    />
+                </div>
+            </div>
+        </section>
+
+        <!-- Мрежа с картите на всички 8 сектора -->
+        <section aria-label="Списък със сектори">
+            <div id="sectors-catalog-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+                <!-- Картите на секторите се рендират динамично от JS -->
+            </div>
+        </section>
+
+        <!-- Копие на „Готови конфигурирани сценарии по сектори“ в началната страница -->
+        <section id="catalog-presets-section" class="bg-white rounded-xl border border-zinc-200 p-5 sm:p-6 space-y-6">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-zinc-100 pb-4">
+                <div>
+                    <h2 class="text-base sm:text-lg font-bold text-zinc-950">Готови конфигурирани сценарии по сектори</h2>
+                    <p class="text-xs sm:text-sm text-zinc-500 mt-0.5">
+                        Изберете предварително настроена конфигурация за конкретен сектор, за да заредите неговата топология и междусекторни взаимодействия.
+                    </p>
+                </div>
+
+                <!-- Филтър по сектор за готовите сценарии -->
+                <div id="catalog-preset-filter-bar" class="flex flex-wrap items-center gap-1.5">
+                    <!-- Попълва се динамично от JS -->
+                </div>
+            </div>
+
+            <div id="catalog-presets-grid" class="space-y-6">
+                <!-- Секторните групи и картите на сценариите се рендират динамично -->
+            </div>
+
+            <!-- Пагинация за готовите сценарии на началната страница -->
+            <nav id="catalog-presets-pagination" aria-label="Странициране на готовите сценарии на началната страница" class="pt-4 border-t border-zinc-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <!-- Попълва се динамично от JS -->
+            </nav>
+        </section>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- ИЗГЛЕД 2: РАБОТНА СТРАНИЦА ЗА КОНКРЕТЕН СЕКТОР (ТОПОЛОГИЯ И АНАЛИЗ)   -->
+    <!-- ===================================================================== -->
+    <main id="view-workspace" class="hidden flex-grow max-w-[1360px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+
+        <!-- 1. ЗАГЛАВНА СЕКЦИЯ НА ИЗБРАНИЯ СЕКТОР + ХОРИЗОНТАЛНА KPI ЛЕНТА -->
+        <section id="sector-header-card" aria-live="polite" class="bg-white rounded-xl border border-zinc-200 p-5 sm:p-6">
+            <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-6">
+                <!-- Заглавие и резюме -->
+                <div class="space-y-2 max-w-2xl">
+                    <div class="flex items-center gap-2.5 flex-wrap">
+                        <span id="status-pill" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-50 text-red-700 border border-red-200/80">
+                            <span id="status-dot" class="w-1.5 h-1.5 rounded-full bg-red-600"></span>
+                            <span id="status-badge">Открито междусекторно прехвърляне</span>
+                        </span>
+                        <span id="header-sector-meta" class="text-xs font-code text-zinc-400">SEC-01 · 3 свързани звена</span>
+                    </div>
+                    <h1 id="header-sector-title" class="text-xl sm:text-2xl font-bold text-zinc-950">
+                        Земеделие и поливни системи
+                    </h1>
+                    <span id="status-desc" class="text-xs sm:text-sm text-zinc-600 leading-relaxed">
+                        Локалната икономия от обедното соларно поливане се неутрализира от изпарението на вода и натоварването на хладилната логистика.
+                    </span>
+                </div>
+
+                <!-- Унифицирана метрична лента с фини разделители -->
+                <div class="grid grid-cols-3 divide-x divide-zinc-200 border border-zinc-200 rounded-lg bg-zinc-50/50 shrink-0">
+                    <div class="px-4 sm:px-5 py-3">
+                        <div class="text-[11px] font-medium text-zinc-500">Нетен баланс</div>
+                        <div id="kpi-cost" class="text-lg sm:text-xl font-bold font-mono-num text-red-600 mt-0.5">+138 €</div>
+                        <div class="text-[11px] text-zinc-400 mt-0.5">общо по веригата</div>
+                    </div>
+                    <div class="px-4 sm:px-5 py-3">
+                        <div class="text-[11px] font-medium text-zinc-500">Нетна енергия</div>
+                        <div id="kpi-energy" class="text-lg sm:text-xl font-bold font-mono-num text-red-600 mt-0.5">+265 kWh</div>
+                        <div class="text-[11px] text-zinc-400 mt-0.5">сумарен разход</div>
+                    </div>
+                    <div class="px-4 sm:px-5 py-3">
+                        <div class="text-[11px] font-medium text-zinc-500">Емисии CO₂</div>
+                        <div id="kpi-co2" class="text-lg sm:text-xl font-bold font-mono-num text-red-600 mt-0.5">+78 kg</div>
+                        <div class="text-[11px] text-zinc-400 mt-0.5">въглероден ефект</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. КОНТРОЛ НА ИЗБРАНИЯ СЕКТОР + ТОПОЛОГИЯ НА МЕЖДУСЕКТОРНИТЕ ПОТОЦИ И ЗАВИСИМОСТИ -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+
+            <!-- ЛЯВА КОЛОНА: Параметри на селектирания сектор -->
+            <aside class="lg:col-span-4 bg-white rounded-xl border border-zinc-200 flex flex-col justify-between">
+                <div>
+                    <div class="px-5 py-4 border-b border-zinc-100">
+                        <div class="flex items-center justify-between">
+                            <h2 class="text-sm font-bold text-zinc-900">Параметри на сектора</h2>
+                            <span id="control-sector-code" class="text-[11px] font-code text-zinc-500 bg-zinc-100 px-2 py-0.5 rounded">SEC-01</span>
+                        </div>
+                        <p id="control-sector-subtitle" class="text-xs text-zinc-500 mt-1 leading-relaxed">
+                            Променете оперативните настройки, за да проследите реакцията в свързаните сектори.
+                        </p>
+                    </div>
+
+                    <!-- Списък с плъзгачи, разделени с фини линии -->
+                    <div id="sector-sliders-container" class="divide-y divide-zinc-100 px-5">
+                        <!-- Попълва се динамично от JS -->
+                    </div>
+                </div>
+
+                <!-- Бутони за действие -->
+                <div class="p-5 pt-4 border-t border-zinc-100 bg-zinc-50/40 rounded-b-xl flex items-center gap-2.5">
+                    <button id="btn-solve-optimum" type="button" class="flex-1 py-2.5 px-4 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-semibold transition inline-flex items-center justify-center gap-2">
+                        <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                        </svg>
+                        Намери общ оптимум
+                    </button>
+                    <button id="btn-reset" type="button" class="py-2.5 px-3.5 rounded-lg bg-white hover:bg-zinc-50 text-zinc-700 border border-zinc-200 text-xs font-medium transition">
+                        Нулирай
+                    </button>
+                </div>
+            </aside>
+
+            <!-- ДЯСНА КОЛОНА: Топология на междусекторните потоци и зависимости -->
+            <section class="lg:col-span-8 bg-white rounded-xl border border-zinc-200 flex flex-col justify-between">
+                <div class="px-5 py-4 border-b border-zinc-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div>
+                        <h2 class="text-sm font-bold text-zinc-900">Топология на междусекторните потоци и зависимости</h2>
+                        <p class="text-xs text-zinc-500 mt-0.5">
+                            Кликнете върху възел или поточен канал, за да видите трансферното уравнение
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3.5 text-[11px] font-medium text-zinc-500 shrink-0">
+                        <span class="inline-flex items-center gap-1.5">
+                            <span class="w-2 h-2 rounded-full bg-emerald-500"></span> Облекчаване
+                        </span>
+                        <span class="inline-flex items-center gap-1.5">
+                            <span class="w-2 h-2 rounded-full bg-amber-500"></span> Баланс
+                        </span>
+                        <span class="inline-flex items-center gap-1.5">
+                            <span class="w-2 h-2 rounded-full bg-red-500"></span> Прехвърлен разход
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Интерактивна SVG диаграма -->
+                <div class="p-4 sm:p-5 flex-grow flex items-center justify-center">
+                    <div class="w-full rounded-lg border border-zinc-200/80 bg-[#fafafa] overflow-hidden">
+                        <svg id="dependency-diagram" viewBox="0 0 820 420" class="w-full h-auto block select-none" role="img" aria-label="Топология на междусекторните потоци и зависимости"></svg>
+                    </div>
+                </div>
+
+                <!-- Инженерна инспектор лента -->
+                <div class="px-5 py-3.5 border-t border-zinc-100 bg-zinc-50/50 rounded-b-xl flex flex-col md:flex-row md:items-center justify-between gap-3">
+                    <div class="space-y-0.5 min-w-0">
+                        <div class="flex items-center gap-2">
+                            <span id="inspector-tag" class="text-[11px] font-code font-medium text-zinc-500">
+                                Зависимост
+                            </span>
+                            <span class="text-zinc-300">•</span>
+                            <h3 id="inspector-title" class="text-xs sm:text-sm font-semibold text-zinc-900 truncate">
+                                Изберете връзка или сектор от схемата
+                            </h3>
+                        </div>
+                        <p id="inspector-desc" class="text-xs text-zinc-500 leading-relaxed">
+                            Кликнете върху някоя от кривите между възлите, за да разгледате математическата зависимост.
+                        </p>
+                    </div>
+                    <div class="bg-white border border-zinc-200 rounded-md px-3 py-1.5 shrink-0">
+                        <div class="text-[10px] font-medium text-zinc-400">Формула на потока</div>
+                        <div id="inspector-formula" class="font-code text-xs font-medium text-zinc-800 mt-0.5">—</div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- 3. АНАЛИТИЧНИ ГРАФИКИ И ВЕДОМОСТ ЗА СЕЛЕКТИРАНИЯ СЕКТОР -->
+        <section class="space-y-5">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                <!-- Графика 1: Разпределение на финансовия ефект по звена -->
+                <div class="lg:col-span-6 bg-white rounded-xl border border-zinc-200 p-5 flex flex-col justify-between">
+                    <div class="flex items-start justify-between gap-2 mb-3">
+                        <div>
+                            <h3 class="text-sm font-bold text-zinc-900">Локална икономия срещу прехвърлена тежест</h3>
+                            <p class="text-xs text-zinc-500 mt-0.5">Нетен финансов резултат (€) в избрания сектор и свързаните звена</p>
+                        </div>
+                    </div>
+                    <div id="impact-bar-container" class="w-full min-h-[225px] flex items-center justify-center"></div>
+                    <div class="mt-3 pt-3 border-t border-zinc-100 flex items-center justify-between text-xs text-zinc-500">
+                        <span>Пряк ефект в сектора: <strong id="chart-local-val" class="text-zinc-900 font-mono-num">0 €</strong></span>
+                        <span>Ефект в свързани сектори: <strong id="chart-shifted-val" class="text-zinc-900 font-mono-num">0 €</strong></span>
+                    </div>
+                </div>
+
+                <!-- Графика 2: 24-часов оперативен профил с интерактивен курсор -->
+                <div class="lg:col-span-6 bg-white rounded-xl border border-zinc-200 p-5 flex flex-col justify-between">
+                    <div class="flex items-start justify-between gap-2 mb-3">
+                        <div>
+                            <h3 id="hourly-chart-title" class="text-sm font-bold text-zinc-900">24-часов товаров профил на сектора</h3>
+                            <p class="text-xs text-zinc-500 mt-0.5">Мощност (kW) спрямо тарифния пик • Посочете с мишката за детайли</p>
+                        </div>
+                        <div class="flex items-center gap-3 text-[11px] text-zinc-500 shrink-0">
+                            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-0.5 bg-zinc-900 inline-block"></span> Товар</span>
+                            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-xs bg-amber-100 border border-amber-300/70 inline-block"></span> Пик</span>
+                        </div>
+                    </div>
+                    <div id="hourly-chart-container" class="relative w-full min-h-[225px] flex items-center justify-center"></div>
+                    <div class="mt-3 pt-3 border-t border-zinc-100 flex items-center justify-between text-xs text-zinc-500">
+                        <span>Пикова мощност: <strong id="peak-load-val" class="text-zinc-900 font-mono-num">0 kW</strong></span>
+                        <span>Системна координация: <strong id="coord-efficiency-val" class="text-zinc-900 font-medium">—</strong></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Чиста таблица в стил Stripe -->
+            <div class="bg-white rounded-xl border border-zinc-200 overflow-hidden">
+                <div class="px-5 py-4 border-b border-zinc-100 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                    <div>
+                        <h3 class="text-sm font-bold text-zinc-900">Количествена ведомост по звена</h3>
+                        <p class="text-xs text-zinc-500 mt-0.5">Детайлен баланс на енергия, разходи и въглеродни емисии</p>
+                    </div>
+                    <span class="text-[11px] font-code text-zinc-400">kWh · EUR · kg CO₂</span>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                        <thead>
+                            <tr class="border-b border-zinc-200 bg-zinc-50/60 text-[11px] font-medium text-zinc-500 uppercase tracking-wider">
+                                <th class="py-3 px-5">Сектор / Звено</th>
+                                <th class="py-3 px-4 text-right">Енергия</th>
+                                <th class="py-3 px-4 text-right">Финансов баланс</th>
+                                <th class="py-3 px-4 text-right">Емисии CO₂</th>
+                                <th class="py-3 px-5 text-right">Оценка</th>
+                            </tr>
+                        </thead>
+                        <tbody id="metrics-table-body" class="divide-y divide-zinc-100 font-mono-num">
+                            <!-- Попълва се динамично от JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. ГОТОВИ КОНФИГУРИРАНИ СЦЕНАРИИ ПО СЕКТОРИ (Presets) -->
+        <section id="presets-section" class="bg-white rounded-xl border border-zinc-200 p-5 sm:p-6 space-y-6">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-zinc-100 pb-4">
+                <div>
+                    <h2 class="text-base sm:text-lg font-bold text-zinc-950">Готови конфигурирани сценарии по сектори</h2>
+                    <p class="text-xs sm:text-sm text-zinc-500 mt-0.5">
+                        Изберете предварително настроена конфигурация за конкретен сектор, за да заредите неговата топология и междусекторни взаимодействия.
+                    </p>
+                </div>
+
+                <!-- Филтър по сектор за готовите сценарии -->
+                <div id="preset-filter-bar" class="flex flex-wrap items-center gap-1.5">
+                    <!-- Попълва се динамично от JS -->
+                </div>
+            </div>
+
+            <div id="presets-grid" class="space-y-6">
+                <!-- Секторните групи и картите на сценариите се рендират динамично -->
+            </div>
+
+            <!-- Пагинация за готовите сценарии -->
+            <nav id="presets-pagination" aria-label="Странициране на готовите сценарии" class="pt-4 border-t border-zinc-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <!-- Попълва се динамично от JS -->
+            </nav>
+        </section>
+
+    </main>
+
+    <script>
+        /**
+         * Модели на всички 8 сектора, техните параметри за манипулиране и свързаните звена
+         */
+        const SECTORS = {
+            agri: {
+                id: 'agri',
+                code: 'SEC-01',
+                category: 'primary',
+                categoryLabel: 'Агро и ресурси',
+                shortName: 'Земеделие',
+                fullName: 'Земеделие и поливни системи',
+                catalogDesc: 'Баланс между обедно соларно напояване, изпарение на вода, локално охлаждане и вечерни хладилни курсове.',
+                connectedLabels: ['Енергийна мрежа', 'Хладилни складове', 'Електротранспорт'],
+                iconSvg: '<path stroke-linecap="round" stroke-linejoin="round" d="M12 21v-9m0 0c0-4.5 3.5-7 7-7 0 4.5-2.5 7-7 7zm0 0c0-3.5-2.5-5.5-5.5-5.5 0 3.5 2 5.5 5.5 5.5z" />',
+                subtitle: 'Управлявайте графика на напояване и предварителното охлаждане спрямо енергийната мрежа и логистиката.',
+                controls: [
+                    {
+                        key: 'p1',
+                        label: 'Обедно соларно напояване (12:00–15:00)',
+                        defaultVal: 85,
+                        unit: '%',
+                        leftMeta: (v) => `Загуба от изпарение: ${Math.round(v * 0.4)}%`,
+                        rightMeta: () => 'Тарифа: 0.06 €/kWh'
+                    },
+                    {
+                        key: 'p2',
+                        label: 'Пред-охлаждане на реколтата на място',
+                        defaultVal: 20,
+                        unit: '%',
+                        leftMeta: (v) => `Товар трафопост: ${Math.round(35 + v * 0.55)}%`,
+                        rightMeta: () => 'Праг: ≤ 60%'
+                    },
+                    {
+                        key: 'p3',
+                        label: 'Консолидация на партиди преди експедиция',
+                        defaultVal: 25,
+                        unit: '%',
+                        leftMeta: (v) => `Време на престой: ${Math.round(v * 0.12)} ч.`,
+                        rightMeta: () => 'Праг: ≤ 50%'
+                    }
+                ],
+                defaultFocus: 'edge-3',
+                simulate(p) {
+                    const s1 = p.p1 / 100, s2 = p.p2 / 100, s3 = p.p3 / 100;
+
+                    const localCost = (-190 * s1) + (55 * s2) - (25 * s3);
+                    const localEnergy = (45 * s1) + (95 * s2) - (15 * s3);
+                    const localCo2 = (-70 * s1) + (20 * s2) - (10 * s3);
+
+                    const gridCost = (s2 > 0.6 ? Math.pow(s2 - 0.6, 2) * 280 : -35 * s2) + (s1 > 0.7 ? (s1 - 0.7) * 90 : 0);
+                    const gridEnergy = (s2 > 0.6 ? Math.pow(s2 - 0.6, 2) * 320 : -40 * s2);
+                    const gridCo2 = (s2 > 0.6 ? Math.pow(s2 - 0.6, 2) * 240 : -50 * s2);
+
+                    const coldCost = (-110 * s2) + (s3 > 0.5 ? Math.pow(s3 - 0.5, 2) * 340 : 0);
+                    const coldEnergy = (-130 * s2) + (s3 > 0.5 ? Math.pow(s3 - 0.5, 2) * 290 : 0);
+                    const coldCo2 = (-85 * s2) + (s3 > 0.5 ? Math.pow(s3 - 0.5, 2) * 220 : 0);
+
+                    const transCost = (250 * Math.pow(s1, 2)) - (95 * s3);
+                    const transEnergy = (270 * Math.pow(s1, 2)) - (110 * s3);
+                    const transCo2 = (165 * Math.pow(s1, 2)) - (80 * s3);
+
+                    return {
+                        focal: {
+                            id: 'focal', code: 'SEC-01', title: 'Земеделие и напояване',
+                            footer: `Обедно поливане ${p.p1}% · Пред-охлаждане ${p.p2}%`,
+                            cost: localCost, energy: localEnergy, co2: localCo2,
+                            scope: 'Управляван сектор'
+                        },
+                        related: [
+                            {
+                                id: 'rel-1', code: 'GRID', title: 'Електроенергийна мрежа',
+                                footer: s2 > 60 ? 'Претоварване на локален трафопост' : 'Усвояване на обеден ВЕИ излишък',
+                                cost: gridCost, energy: gridEnergy, co2: gridCo2,
+                                scope: 'Енергийна инфраструктура'
+                            },
+                            {
+                                id: 'rel-2', code: 'SEC-02', title: 'Хладилни складове',
+                                footer: s3 > 50 ? 'Риск от термичен брак при престой' : 'Облекчен хладилен товар при прием',
+                                cost: coldCost, energy: coldEnergy, co2: coldCo2,
+                                scope: 'Свързано съхранение'
+                            },
+                            {
+                                id: 'rel-3', code: 'SEC-07', title: 'Хладилен електротранспорт',
+                                footer: s1 > 55 ? 'Извънредни вечерни курсове в пик' : 'Синхронизиран график на доставките',
+                                cost: transCost, energy: transEnergy, co2: transCo2,
+                                scope: 'Свързана логистика'
+                            }
+                        ],
+                        edges: [
+                            {
+                                id: 'edge-1', from: 'focal', to: 'rel-1',
+                                label: `${gridCost >= 0 ? '+' : ''}${Math.round(gridCost)} € → Мрежа`,
+                                value: gridCost,
+                                formula: 'ΔCost(1→GRID) = 280·max(0, P₂ - 0.6)² - 35·P₂ €',
+                                title: 'Товар върху локалната разпределителна мрежа',
+                                desc: 'Обедното напояване ползва евтина соларна енергия, но прекомерното локално охлаждане натоварва селските трафопостове.'
+                            },
+                            {
+                                id: 'edge-2', from: 'focal', to: 'rel-2',
+                                label: `${coldCost >= 0 ? '+' : ''}${Math.round(coldCost)} € → Складове`,
+                                value: coldCost,
+                                formula: 'ΔCost(1→2) = -110·P₂ + 340·max(0, P₃ - 0.5)² €',
+                                title: 'Термичен и стоков поток към хладилните бази',
+                                desc: 'Предварителното охлаждане намалява разхода в склада, но прекомерното задържане на партиди увеличава брака.'
+                            },
+                            {
+                                id: 'edge-3', from: 'focal', to: 'rel-3',
+                                label: `${transCost >= 0 ? '+' : ''}${Math.round(transCost)} € → Транспорт`,
+                                value: transCost,
+                                formula: 'ΔCost(1→7) = +250·(P₁)² - 95·P₃ €',
+                                title: 'Изместване на курсове към вечерния пик',
+                                desc: 'Обедното изпарение забавя прибирането на продукцията и принуждава хладилните камиони да зареждат във вечерния пик.'
+                            }
+                        ],
+                        hourly(p) {
+                            const s1 = p.p1 / 100, s2 = p.p2 / 100, s3 = p.p3 / 100;
+                            return d3.range(0, 24).map(h => {
+                                const isMidday = h >= 12 && h <= 15;
+                                const isEvening = h >= 18 && h <= 21;
+                                const isMorning = h >= 4 && h <= 7;
+                                const tariff = isMidday ? 28 : (isEvening ? 95 : 50);
+                                let load = 34;
+                                if (isMidday) load += s1 * 68 + s2 * 38;
+                                if (isMorning) load += (1 - s1) * 42;
+                                if (isEvening) load += (s1 * s1 * 55) - (s3 * 18);
+                                return { hour: h, tariff, load: Math.round(load) };
+                            });
+                        }
+                    };
+                }
+            },
+
+            logistics: {
+                id: 'logistics',
+                code: 'SEC-02',
+                category: 'transport',
+                categoryLabel: 'Транспорт и вериги',
+                shortName: 'Хладилна логистика',
+                fullName: 'Хладилни складове и верига за доставки',
+                catalogDesc: 'Ефектът от пиковото спиране на компресорите върху срока на годност на храните в търговската мрежа.',
+                connectedLabels: ['Енергийна мрежа', 'Търговия на дребно', 'Градски транспорт'],
+                iconSvg: '<path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />',
+                subtitle: 'Балансирайте пиковото изключване на компресорите, прага на охлаждане и честотата на доставките.',
+                controls: [
+                    {
+                        key: 'p1',
+                        label: 'Изключване на компресори в пик (18:00–22:00)',
+                        defaultVal: 80,
+                        unit: '%',
+                        leftMeta: (v) => `Темп. отклонение: +${(v * 0.06).toFixed(1)} °C`,
+                        rightMeta: () => 'Пикова тарифа: -38%'
+                    },
+                    {
+                        key: 'p2',
+                        label: 'Дълбоко нощно преохлаждане на камерите',
+                        defaultVal: 30,
+                        unit: '%',
+                        leftMeta: (v) => `КПД компресори: ${Math.round(94 - v * 0.22)}%`,
+                        rightMeta: () => 'Праг: ≤ 55%'
+                    },
+                    {
+                        key: 'p3',
+                        label: 'Експресни полупразни доставки към магазини',
+                        defaultVal: 65,
+                        unit: '%',
+                        leftMeta: (v) => `Запълване бус: ${Math.round(92 - v * 0.45)}%`,
+                        rightMeta: () => 'Свежест: Висока'
+                    }
+                ],
+                defaultFocus: 'edge-2',
+                simulate(p) {
+                    const s1 = p.p1 / 100, s2 = p.p2 / 100, s3 = p.p3 / 100;
+
+                    const localCost = (-165 * s1) - (45 * s2) + (40 * s3);
+                    const localEnergy = (-140 * s1) + (55 * s2) + (20 * s3);
+                    const localCo2 = (-95 * s1) + (30 * s2) + (15 * s3);
+
+                    const gridCost = (-75 * s1) + (s2 > 0.55 ? Math.pow(s2 - 0.55, 2) * 260 : 0);
+                    const gridEnergy = (-60 * s1) + (s2 > 0.55 ? Math.pow(s2 - 0.55, 2) * 290 : 0);
+                    const gridCo2 = (-80 * s1) + (s2 > 0.55 ? Math.pow(s2 - 0.55, 2) * 230 : 0);
+
+                    const retailCost = (s1 > 0.4 ? Math.pow(s1 - 0.4, 2) * 410 : 0) - (55 * s3);
+                    const retailEnergy = (s1 > 0.4 ? Math.pow(s1 - 0.4, 2) * 260 : 0) - (30 * s3);
+                    const retailCo2 = (s1 > 0.4 ? Math.pow(s1 - 0.4, 2) * 320 : 0) - (25 * s3);
+
+                    const transCost = (210 * Math.pow(s3, 1.7)) - (40 * s1);
+                    const transEnergy = (230 * Math.pow(s3, 1.7)) - (35 * s1);
+                    const transCo2 = (185 * Math.pow(s3, 1.7)) - (30 * s1);
+
+                    return {
+                        focal: {
+                            id: 'focal', code: 'SEC-02', title: 'Хладилен логистичен център',
+                            footer: `Пикова пауза ${p.p1}% · Нощно охлаждане ${p.p2}%`,
+                            cost: localCost, energy: localEnergy, co2: localCo2,
+                            scope: 'Управляван сектор'
+                        },
+                        related: [
+                            {
+                                id: 'rel-1', code: 'GRID', title: 'Електроенергийна мрежа',
+                                footer: s2 > 55 ? 'Спад в КПД при дълбоко замразяване' : 'Облекчен вечерен пик на мрежата',
+                                cost: gridCost, energy: gridEnergy, co2: gridCo2,
+                                scope: 'Енергийна инфраструктура'
+                            },
+                            {
+                                id: 'rel-2', code: 'SEC-06', title: 'Търговска мрежа и супермаркети',
+                                footer: s1 > 40 ? 'Скъсен срок на годност и брак на рафта' : 'Запазена хладилна верига',
+                                cost: retailCost, energy: retailEnergy, co2: retailCo2,
+                                scope: 'Свързана търговия'
+                            },
+                            {
+                                id: 'rel-3', code: 'SEC-07', title: 'Градски дистрибуционен транспорт',
+                                footer: s3 > 45 ? 'Полупразни хладилни бусове в трафика' : 'Оптимално консолидирани маршрути',
+                                cost: transCost, energy: transEnergy, co2: transCo2,
+                                scope: 'Свързан транспорт'
+                            }
+                        ],
+                        edges: [
+                            {
+                                id: 'edge-1', from: 'focal', to: 'rel-1',
+                                label: `${gridCost >= 0 ? '+' : ''}${Math.round(gridCost)} € → Мрежа`,
+                                value: gridCost,
+                                formula: 'ΔCost(2→GRID) = -75·P₁ + 260·max(0, P₂ - 0.55)² €',
+                                title: 'Топлинна инерция спрямо електромрежата',
+                                desc: 'Спирането на агрегатите в пик помага на мрежата, но прекомерното нощно преохлаждане влошава термодинамичното КПД.'
+                            },
+                            {
+                                id: 'edge-2', from: 'focal', to: 'rel-2',
+                                label: `${retailCost >= 0 ? '+' : ''}${Math.round(retailCost)} € → Търговия`,
+                                value: retailCost,
+                                formula: 'ΔCost(2→6) = 410·max(0, P₁ - 0.4)² - 55·P₃ €',
+                                title: 'Загуба на свежест и брак в търговските обекти',
+                                desc: 'Температурните амплитуди в склада съкращават срока на годност и прехвърлят загубите от развалена храна към магазините.'
+                            },
+                            {
+                                id: 'edge-3', from: 'focal', to: 'rel-3',
+                                label: `${transCost >= 0 ? '+' : ''}${Math.round(transCost)} € → Доставки`,
+                                value: transCost,
+                                formula: 'ΔCost(2→7) = +210·(P₃)^1.7 - 40·P₁ €',
+                                title: 'Въглеродна и горивна цена на честите курсове',
+                                desc: 'Изпращането на малки, чести партиди за компенсиране на срока на годност натоварва градския транспорт.'
+                            }
+                        ],
+                        hourly(p) {
+                            const s1 = p.p1 / 100, s2 = p.p2 / 100, s3 = p.p3 / 100;
+                            return d3.range(0, 24).map(h => {
+                                const isNight = h >= 1 && h <= 5;
+                                const isEvening = h >= 18 && h <= 21;
+                                const tariff = isNight ? 30 : (isEvening ? 96 : 58);
+                                let load = 58;
+                                if (isNight) load += s2 * 52;
+                                if (isEvening) load -= s1 * 42;
+                                if (h >= 7 && h <= 11) load += s3 * 34;
+                                return { hour: h, tariff, load: Math.max(15, Math.round(load)) };
+                            });
+                        }
+                    };
+                }
+            },
+
+            buildings: {
+                id: 'buildings',
+                code: 'SEC-03',
+                category: 'buildings',
+                categoryLabel: 'Сгради и услуги',
+                shortName: 'Обществени сгради',
+                fullName: 'Обществени сгради, училища и администрация',
+                catalogDesc: 'Топлинна инерция на сградите: пълно изключване през уикенда срещу пиково натоварване в понеделник сутрин.',
+                connectedLabels: ['Електро/Топло мрежа', 'Сградна поддръжка', 'Общински услуги'],
+                iconSvg: '<path stroke-linecap="round" stroke-linejoin="round" d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6M9 10h.01M15 10h.01" />',
+                subtitle: 'Оценете режима на отопление през почивните дни спрямо сутрешните пикове на мрежата и сградната инерция.',
+                controls: [
+                    {
+                        key: 'p1',
+                        label: 'Пълно изключване на отоплението през уикенда',
+                        defaultVal: 85,
+                        unit: '%',
+                        leftMeta: (v) => `Изстиване на сградата: -${(v * 0.09).toFixed(1)} °C`,
+                        rightMeta: () => 'Уикенд тарифа: Ниска'
+                    },
+                    {
+                        key: 'p2',
+                        label: 'Форсирано сутрешно подгряване в понеделник',
+                        defaultVal: 80,
+                        unit: '%',
+                        leftMeta: (v) => `Мощност котли/ТН: ${Math.round(45 + v * 0.55)}%`,
+                        rightMeta: () => 'Пикова тарифа: 0.24 €/kWh'
+                    },
+                    {
+                        key: 'p3',
+                        label: 'Поддържане на дежурна температура (16.5°C)',
+                        defaultVal: 20,
+                        unit: '%',
+                        leftMeta: (v) => `Акумулирана топлина: ${Math.round(25 + v * 0.7)}%`,
+                        rightMeta: () => 'Оптимум: ≥ 65%'
+                    }
+                ],
+                defaultFocus: 'edge-1',
+                simulate(p) {
+                    const s1 = p.p1 / 100, s2 = p.p2 / 100, s3 = p.p3 / 100;
+
+                    const localCost = (-145 * s1) + (85 * Math.pow(s2, 1.5)) - (45 * s3);
+                    const localEnergy = (-110 * s1) + (120 * Math.pow(s2, 1.5)) - (55 * s3);
+                    const localCo2 = (-75 * s1) + (80 * Math.pow(s2, 1.5)) - (40 * s3);
+
+                    const gridCost = (260 * Math.pow(s2, 1.7)) - (95 * s3);
+                    const gridEnergy = (240 * Math.pow(s2, 1.7)) - (85 * s3);
+                    const gridCo2 = (225 * Math.pow(s2, 1.7)) - (90 * s3);
+
+                    const maintCost = (s1 > 0.45 ? Math.pow(s1 - 0.45, 2) * 340 : 0) - (65 * s3);
+                    const maintEnergy = (s1 > 0.45 ? Math.pow(s1 - 0.45, 2) * 210 : 0) - (45 * s3);
+                    const maintCo2 = (s1 > 0.45 ? Math.pow(s1 - 0.45, 2) * 190 : 0) - (40 * s3);
+
+                    const serviceCost = (130 * s1 * (1 - s3 * 0.6)) - (55 * s3);
+                    const serviceEnergy = (95 * s1 * (1 - s3 * 0.6)) - (40 * s3);
+                    const serviceCo2 = (80 * s1 * (1 - s3 * 0.6)) - (35 * s3);
+
+                    return {
+                        focal: {
+                            id: 'focal', code: 'SEC-03', title: 'Обществени сгради и училища',
+                            footer: `Уикенд стоп ${p.p1}% · Дежурен режим ${p.p3}%`,
+                            cost: localCost, energy: localEnergy, co2: localCo2,
+                            scope: 'Управляван сектор'
+                        },
+                        related: [
+                            {
+                                id: 'rel-1', code: 'GRID', title: 'Електро- и топлопреносна мрежа',
+                                footer: s2 > 45 ? 'Остър пиков удар в понеделник сутрин' : 'Равномерно базово потребление',
+                                cost: gridCost, energy: gridEnergy, co2: gridCo2,
+                                scope: 'Енергийна инфраструктура'
+                            },
+                            {
+                                id: 'rel-2', code: 'SEC-04', title: 'Сградна поддръжка и конструкции',
+                                footer: s1 > 45 ? 'Конденз, влага и термичен стрес на инсталации' : 'Стабилен микроклимат без амортизация',
+                                cost: maintCost, energy: maintEnergy, co2: maintCo2,
+                                scope: 'Сграден фонд'
+                            },
+                            {
+                                id: 'rel-3', code: 'SEC-10', title: 'Образователни и общински услуги',
+                                footer: s1 > 55 && s3 < 40 ? 'Студени помещения в първите учебни часове' : 'Осигурен топлинен комфорт',
+                                cost: serviceCost, energy: serviceEnergy, co2: serviceCo2,
+                                scope: 'Обществен сектор'
+                            }
+                        ],
+                        edges: [
+                            {
+                                id: 'edge-1', from: 'focal', to: 'rel-1',
+                                label: `${gridCost >= 0 ? '+' : ''}${Math.round(gridCost)} € → Мрежа`,
+                                value: gridCost,
+                                formula: 'ΔCost(3→GRID) = +260·(P₂)^1.7 - 95·P₃ €',
+                                title: 'Сутрешен пиков скок в понеделник',
+                                desc: 'Възстановяването на температурата на изстиналите бетонни стени пуска всички мощности на 100% в най-скъпия пиков час.'
+                            },
+                            {
+                                id: 'edge-2', from: 'focal', to: 'rel-2',
+                                label: `${maintCost >= 0 ? '+' : ''}${Math.round(maintCost)} € → Поддръжка`,
+                                value: maintCost,
+                                formula: 'ΔCost(3→4) = 340·max(0, P₁ - 0.45)² - 65·P₃ €',
+                                title: 'Амортизация на инсталации и влага',
+                                desc: 'Резките температурни амплитуди водят до конденз и ускорено износване на термопомпи и тръбни мрежи.'
+                            },
+                            {
+                                id: 'edge-3', from: 'focal', to: 'rel-3',
+                                label: `${serviceCost >= 0 ? '+' : ''}${Math.round(serviceCost)} € → Услуги`,
+                                value: serviceCost,
+                                formula: 'ΔCost(3→10) = 130·P₁·(1 - 0.6·P₃) - 55·P₃ €',
+                                title: 'Ефект върху учебния и работния процес',
+                                desc: 'Недостатъчно затоплените зали сутрин влошават работната среда и увеличават заболеваемостта.'
+                            }
+                        ],
+                        hourly(p) {
+                            const s1 = p.p1 / 100, s2 = p.p2 / 100, s3 = p.p3 / 100;
+                            return d3.range(0, 24).map(h => {
+                                const isMorningPeak = h >= 6 && h <= 9;
+                                const isEveningPeak = h >= 18 && h <= 21;
+                                const tariff = isMorningPeak ? 94 : (isEveningPeak ? 90 : 42);
+                                let load = 26 + s3 * 22;
+                                if (isMorningPeak) load += s2 * 78 + s1 * 24;
+                                if (h >= 10 && h <= 16) load += 25 - s3 * 8;
+                                return { hour: h, tariff, load: Math.round(load) };
+                            });
+                        }
+                    };
+                }
+            },
+
+            construction: {
+                id: 'construction',
+                code: 'SEC-04',
+                category: 'industry',
+                categoryLabel: 'Индустрия и строителство',
+                shortName: 'Строителство',
+                fullName: 'Строителство и строителни материали',
+                catalogDesc: 'Внос на отдалечени „еко“ материали и химически добавки спрямо дизеловия транспорт и рециклирането.',
+                connectedLabels: ['Производство материали', 'Тежкотоварен транспорт', 'Рециклиране и депа'],
+                iconSvg: '<path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1" />',
+                subtitle: 'Оценете избора на отдалечени „еко“ материали и химически добавки спрямо транспорта и рециклирането.',
+                controls: [
+                    {
+                        key: 'p1',
+                        label: 'Внос на отдалечени „еко“ материали (>200 км)',
+                        defaultVal: 80,
+                        unit: '%',
+                        leftMeta: (v) => `Среден пробег: ${Math.round(35 + v * 2.1)} км`,
+                        rightMeta: () => 'Паспорт сграда: Ниско CO₂'
+                    },
+                    {
+                        key: 'p2',
+                        label: 'Бързосвързващи химически добавки за бетон',
+                        defaultVal: 60,
+                        unit: '%',
+                        leftMeta: (v) => `Съкратен срок: -${Math.round(v * 0.25)} дни`,
+                        rightMeta: () => 'Праг рециклиране: ≤ 35%'
+                    },
+                    {
+                        key: 'p3',
+                        label: 'Мобилно сортиране и трошене на обекта',
+                        defaultVal: 15,
+                        unit: '%',
+                        leftMeta: (v) => `Оползотворен отпадък: ${Math.round(v * 0.85)}%`,
+                        rightMeta: () => 'Локален ток: +kWh'
+                    }
+                ],
+                defaultFocus: 'edge-2',
+                simulate(p) {
+                    const s1 = p.p1 / 100, s2 = p.p2 / 100, s3 = p.p3 / 100;
+
+                    const localCost = (-95 * s1) - (80 * s2) + (65 * s3);
+                    const localEnergy = (-40 * s1) - (60 * s2) + (85 * s3);
+                    const localCo2 = (-120 * s1) - (35 * s2) + (25 * s3);
+
+                    const prodCost = (-60 * s1) + (115 * s2);
+                    const prodEnergy = (-80 * s1) + (140 * s2);
+                    const prodCo2 = (-90 * s1) + (110 * s2);
+
+                    const freightCost = (290 * Math.pow(s1, 1.8)) - (110 * s3);
+                    const freightEnergy = (310 * Math.pow(s1, 1.8)) - (125 * s3);
+                    const freightCo2 = (260 * Math.pow(s1, 1.8)) - (95 * s3);
+
+                    const wasteCost = (s2 > 0.35 ? Math.pow(s2 - 0.35, 2) * 320 : 0) - (135 * s3);
+                    const wasteEnergy = (s2 > 0.35 ? Math.pow(s2 - 0.35, 2) * 240 : 0) - (110 * s3);
+                    const wasteCo2 = (s2 > 0.35 ? Math.pow(s2 - 0.35, 2) * 280 : 0) - (120 * s3);
+
+                    return {
+                        focal: {
+                            id: 'focal', code: 'SEC-04', title: 'Строителен обект',
+                            footer: `Отдалечен внос ${p.p1}% · Сортиране ${p.p3}%`,
+                            cost: localCost, energy: localEnergy, co2: localCo2,
+                            scope: 'Управляван сектор'
+                        },
+                        related: [
+                            {
+                                id: 'rel-1', code: 'SEC-03', title: 'Заводи за строителни материали',
+                                footer: s2 > 45 ? 'Енергоемък синтез на добавки' : 'Нисък въглероден отпечатък при добив',
+                                cost: prodCost, energy: prodEnergy, co2: prodCo2,
+                                scope: 'Свързано производство'
+                            },
+                            {
+                                id: 'rel-2', code: 'SEC-07', title: 'Тежкотоварен транспорт',
+                                footer: s1 > 50 ? 'Тежки курсове на >200 км дистанция' : 'Къси регионални доставки',
+                                cost: freightCost, energy: freightEnergy, co2: freightCo2,
+                                scope: 'Свързана логистика'
+                            },
+                            {
+                                id: 'rel-3', code: 'SEC-05', title: 'Рециклиране и строителни депа',
+                                footer: s2 > 35 ? 'Химически примеси пречат на рециклирането' : 'Висок дял на повторно влагане',
+                                cost: wasteCost, energy: wasteEnergy, co2: wasteCo2,
+                                scope: 'Управление на отпадъци'
+                            }
+                        ],
+                        edges: [
+                            {
+                                id: 'edge-1', from: 'focal', to: 'rel-1',
+                                label: `${prodCost >= 0 ? '+' : ''}${Math.round(prodCost)} € → Производство`,
+                                value: prodCost,
+                                formula: 'ΔCost(4→3) = -60·P₁ + 115·P₂ €',
+                                title: 'Въплътена енергия в строителните материали',
+                                desc: 'Нисковъглеродните смеси спестяват емисии при добива, но химическите ускорители изискват енергоемък синтез.'
+                            },
+                            {
+                                id: 'edge-2', from: 'focal', to: 'rel-2',
+                                label: `${freightCost >= 0 ? '+' : ''}${Math.round(freightCost)} € → Транспорт`,
+                                value: freightCost,
+                                formula: 'ΔCost(4→7) = +290·(P₁)^1.8 - 110·P₃ €',
+                                title: 'Дизелови курсове от отдалечени кариери',
+                                desc: 'Икономията на емисии в паспорта на материала се обезсмисля от десетките курсове на тежки камиони.'
+                            },
+                            {
+                                id: 'edge-3', from: 'focal', to: 'rel-3',
+                                label: `${wasteCost >= 0 ? '+' : ''}${Math.round(wasteCost)} € → Отпадъци`,
+                                value: wasteCost,
+                                formula: 'ΔCost(4→5) = 320·max(0, P₂ - 0.35)² - 135·P₃ €',
+                                title: 'Рециклируемост и депониране на фракции',
+                                desc: 'Мобилното трошене на обекта пести извозване, докато химическите добавки замърсяват фракцията за рециклиране.'
+                            }
+                        ],
+                        hourly(p) {
+                            const s1 = p.p1 / 100, s2 = p.p2 / 100, s3 = p.p3 / 100;
+                            return d3.range(0, 24).map(h => {
+                                const isWorkday = h >= 8 && h <= 17;
+                                const isRush = (h >= 8 && h <= 10) || (h >= 16 && h <= 18);
+                                const tariff = isRush ? 88 : (isWorkday ? 62 : 30);
+                                let load = 20;
+                                if (isWorkday) load += 40 + (s3 * 45) - (s2 * 18);
+                                if (isRush) load += s1 * 55;
+                                return { hour: h, tariff, load: Math.round(load) };
+                            });
+                        }
+                    };
+                }
+            },
+
+            hospitality: {
+                id: 'hospitality',
+                code: 'SEC-05',
+                category: 'buildings',
+                categoryLabel: 'Сгради и услуги',
+                shortName: 'Хотели / Болници',
+                fullName: 'Хотели, болници и индустриални перални',
+                catalogDesc: 'Пране на ниски температури (30°C) срещу повторни цикли, тежка химия и натоварване на ВиК пречистването.',
+                connectedLabels: ['ВиК и пречистване', 'Химическа индустрия', 'Текстилна логистика'],
+                iconSvg: '<path stroke-linecap="round" stroke-linejoin="round" d="M19 21V9a2 2 0 00-2-2h-3V5a2 2 0 00-2-2h-2a2 2 0 00-2 2v2H7a2 2 0 00-2 2v12m7-9v4m-2-2h4" />',
+                subtitle: 'Балансирайте температурата на пране, дозировката на препарати и рекуперацията на топла вода.',
+                controls: [
+                    {
+                        key: 'p1',
+                        label: 'Пране на ниска температура (30°C вместо 60°C)',
+                        defaultVal: 85,
+                        unit: '%',
+                        leftMeta: (v) => `Повторно пране (брак): ${Math.round(v * 0.28)}%`,
+                        rightMeta: () => 'Нагрев вода: -48%'
+                    },
+                    {
+                        key: 'p2',
+                        label: 'Засилена дозировка на химически препарати',
+                        defaultVal: 70,
+                        unit: '%',
+                        leftMeta: (v) => `Химичен товар: +${Math.round(v * 0.65)}%`,
+                        rightMeta: () => 'Праг ВиК: ≤ 35%'
+                    },
+                    {
+                        key: 'p3',
+                        label: 'Рекуперация на отпадна топлина от водата',
+                        defaultVal: 20,
+                        unit: '%',
+                        leftMeta: (v) => `Върната топлина: ${Math.round(v * 0.62)}%`,
+                        rightMeta: () => 'Оптимум: ≥ 65%'
+                    }
+                ],
+                defaultFocus: 'edge-3',
+                simulate(p) {
+                    const s1 = p.p1 / 100, s2 = p.p2 / 100, s3 = p.p3 / 100;
+
+                    const localCost = (-155 * s1) + (45 * s2) - (50 * s3);
+                    const localEnergy = (-160 * s1) + (20 * s2) - (65 * s3);
+                    const localCo2 = (-105 * s1) + (25 * s2) - (45 * s3);
+
+                    const waterCost = (s2 > 0.35 ? Math.pow(s2 - 0.35, 2) * 350 : 15 * s2) + (90 * Math.pow(s1, 1.8)) - (40 * s3);
+                    const waterEnergy = (s2 > 0.35 ? Math.pow(s2 - 0.35, 2) * 290 : 10 * s2) + (110 * Math.pow(s1, 1.8)) - (35 * s3);
+                    const waterCo2 = (s2 > 0.35 ? Math.pow(s2 - 0.35, 2) * 240 : 10 * s2) + (85 * Math.pow(s1, 1.8)) - (30 * s3);
+
+                    const chemCost = (185 * Math.pow(s2, 1.5)) - (30 * s3);
+                    const chemEnergy = (160 * Math.pow(s2, 1.5)) - (25 * s3);
+                    const chemCo2 = (195 * Math.pow(s2, 1.5)) - (25 * s3);
+
+                    const logCost = (210 * Math.pow(s1, 1.9)) - (55 * s3);
+                    const logEnergy = (190 * Math.pow(s1, 1.9)) - (45 * s3);
+                    const logCo2 = (165 * Math.pow(s1, 1.9)) - (40 * s3);
+
+                    return {
+                        focal: {
+                            id: 'focal', code: 'SEC-05', title: 'Хотели, болници и перални',
+                            footer: `Пране 30°C ${p.p1}% · Рекуперация ${p.p3}%`,
+                            cost: localCost, energy: localEnergy, co2: localCo2,
+                            scope: 'Управляван сектор'
+                        },
+                        related: [
+                            {
+                                id: 'rel-1', code: 'WATER', title: 'ВиК и пречиствателни станции',
+                                footer: s2 > 35 ? 'Високо химическо натоварване и разход на вода' : 'Ниско натоварване на отпадните води',
+                                cost: waterCost, energy: waterEnergy, co2: waterCo2,
+                                scope: 'Водна инфраструктура'
+                            },
+                            {
+                                id: 'rel-2', code: 'SEC-08', title: 'Химическа индустрия и препарати',
+                                footer: s2 > 45 ? 'Повишено производство на детергенти' : 'Минимален разход на химикали',
+                                cost: chemCost, energy: chemEnergy, co2: chemCo2,
+                                scope: 'Свързано производство'
+                            },
+                            {
+                                id: 'rel-3', code: 'SEC-07', title: 'Текстилна логистика и повторни цикли',
+                                footer: s1 > 50 ? '24% неизпрани партиди и извънредни курсове' : 'Еднократно изпиране по график',
+                                cost: logCost, energy: logEnergy, co2: logCo2,
+                                scope: 'Свързана логистика'
+                            }
+                        ],
+                        edges: [
+                            {
+                                id: 'edge-1', from: 'focal', to: 'rel-1',
+                                label: `${waterCost >= 0 ? '+' : ''}${Math.round(waterCost)} € → ВиК мрежа`,
+                                value: waterCost,
+                                formula: 'ΔCost(5→WATER) = 350·max(0, P₂ - 0.35)² + 90·(P₁)^1.8 €',
+                                title: 'Разход на вода и пречистване на детергенти',
+                                desc: 'Повторното пране и агресивната химия при ниски температури увеличават разхода на вода и енергията за пречистване.'
+                            },
+                            {
+                                id: 'edge-2', from: 'focal', to: 'rel-2',
+                                label: `${chemCost >= 0 ? '+' : ''}${Math.round(chemCost)} € → Химия`,
+                                value: chemCost,
+                                formula: 'ΔCost(5→8) = +185·(P₂)^1.5 - 30·P₃ €',
+                                title: 'Въплътени емисии в химическите препарати',
+                                desc: 'Компенсирането на по-студената вода с двойна доза препарати прехвърля въглеродния отпечатък към химическата индустрия.'
+                            },
+                            {
+                                id: 'edge-3', from: 'focal', to: 'rel-3',
+                                label: `${logCost >= 0 ? '+' : ''}${Math.round(logCost)} € → Повторен цикъл`,
+                                value: logCost,
+                                formula: 'ΔCost(5→7) = +210·(P₁)^1.9 - 55·P₃ €',
+                                title: 'Връщане на неизпран текстил и повторна обработка',
+                                desc: 'Неотстранените петна налагат повторно транспортиране, пране, сушене и гладене.'
+                            }
+                        ],
+                        hourly(p) {
+                            const s1 = p.p1 / 100, s2 = p.p2 / 100, s3 = p.p3 / 100;
+                            return d3.range(0, 24).map(h => {
+                                const isMorning = h >= 8 && h <= 13;
+                                const isEvening = h >= 18 && h <= 21;
+                                const tariff = isEvening ? 95 : (isMorning ? 62 : 34);
+                                let load = 28;
+                                if (isMorning) load += 68 - (s1 * 24) - (s3 * 18);
+                                if (h >= 14 && h <= 17) load += s1 * 48 + s2 * 15;
+                                return { hour: h, tariff, load: Math.round(load) };
+                            });
+                        }
+                    };
+                }
+            },
+
+            retail: {
+                id: 'retail',
+                code: 'SEC-06',
+                category: 'buildings',
+                categoryLabel: 'Сгради и услуги',
+                shortName: 'Търговия на дребно',
+                fullName: 'Търговия на дребно и супермаркети',
+                catalogDesc: 'Отворени хладилни витрини и чести полупразни курсове за хранителни банки спрямо динамичните отстъпки.',
+                connectedLabels: ['Сградна климатизация', 'Градска логистика', 'Биоотпадъци и депа'],
+                iconSvg: '<path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />',
+                subtitle: 'Управлявайте хладилните витрини, динамичните отстъпки за бързооборотни стоки и графика за дарения.',
+                controls: [
+                    {
+                        key: 'p1',
+                        label: 'Отворени хладилни витрини в търговската зала',
+                        defaultVal: 80,
+                        unit: '%',
+                        leftMeta: (v) => `Загуба на студ в залата: +${Math.round(v * 0.42)}%`,
+                        rightMeta: () => 'Импулсни продажби: +6%'
+                    },
+                    {
+                        key: 'p2',
+                        label: 'Ежедневно извозване на малки партиди за дарение',
+                        defaultVal: 75,
+                        unit: '%',
+                        leftMeta: (v) => `Запълване на буса: ${Math.round(90 - v * 0.62)}%`,
+                        rightMeta: () => 'Брак на рафт: Нисък'
+                    },
+                    {
+                        key: 'p3',
+                        label: 'Динамично намаление на цените 24ч преди изтичане',
+                        defaultVal: 15,
+                        unit: '%',
+                        leftMeta: (v) => `Реализирани на място: ${Math.round(20 + v * 0.72)}%`,
+                        rightMeta: () => 'Оптимум: ≥ 70%'
+                    }
+                ],
+                defaultFocus: 'edge-1',
+                simulate(p) {
+                    const s1 = p.p1 / 100, s2 = p.p2 / 100, s3 = p.p3 / 100;
+
+                    const localCost = (-110 * s1) - (35 * s2) - (65 * s3);
+                    const localEnergy = (135 * s1) + (15 * s2) - (40 * s3);
+                    const localCo2 = (80 * s1) + (10 * s2) - (35 * s3);
+
+                    const hvacCost = (225 * Math.pow(s1, 1.65)) - (45 * s3);
+                    const hvacEnergy = (260 * Math.pow(s1, 1.65)) - (50 * s3);
+                    const hvacCo2 = (195 * Math.pow(s1, 1.65)) - (40 * s3);
+
+                    const fleetCost = (240 * Math.pow(s2, 1.75)) - (95 * s3);
+                    const fleetEnergy = (220 * Math.pow(s2, 1.75)) - (85 * s3);
+                    const fleetCo2 = (205 * Math.pow(s2, 1.75)) - (80 * s3);
+
+                    const wasteCost = (s3 < 0.5 ? Math.pow(0.5 - s3, 2) * 280 : -65 * s3) - (30 * s2);
+                    const wasteEnergy = (s3 < 0.5 ? Math.pow(0.5 - s3, 2) * 210 : -50 * s3) - (20 * s2);
+                    const wasteCo2 = (s3 < 0.5 ? Math.pow(0.5 - s3, 2) * 310 : -85 * s3) - (25 * s2);
+
+                    return {
+                        focal: {
+                            id: 'focal', code: 'SEC-06', title: 'Търговия на дребно и супермаркети',
+                            footer: `Отворени витрини ${p.p1}% · Динамични цени ${p.p3}%`,
+                            cost: localCost, energy: localEnergy, co2: localCo2,
+                            scope: 'Управляван сектор'
+                        },
+                        related: [
+                            {
+                                id: 'rel-1', code: 'GRID', title: 'Сградна климатизация и електромрежа',
+                                footer: s1 > 45 ? 'Преразход за отопление/охлаждане на залата' : 'Затворени витрини с висок КПД',
+                                cost: hvacCost, energy: hvacEnergy, co2: hvacCo2,
+                                scope: 'Енергийна инфраструктура'
+                            },
+                            {
+                                id: 'rel-2', code: 'SEC-07', title: 'Градска логистика и хладилни бусове',
+                                footer: s2 > 45 ? 'Полупразни ежедневни курсове в трафика' : 'Консолидиран транспорт при нужда',
+                                cost: fleetCost, energy: fleetEnergy, co2: fleetCo2,
+                                scope: 'Свързан транспорт'
+                            },
+                            {
+                                id: 'rel-3', code: 'SEC-09', title: 'Преработка на биоотпадъци и депа',
+                                footer: s3 < 50 ? 'Непродадени количества за унищожаване' : 'Минимален хранителен отпадък',
+                                cost: wasteCost, energy: wasteEnergy, co2: wasteCo2,
+                                scope: 'Управление на отпадъци'
+                            }
+                        ],
+                        edges: [
+                            {
+                                id: 'edge-1', from: 'focal', to: 'rel-1',
+                                label: `${hvacCost >= 0 ? '+' : ''}${Math.round(hvacCost)} € → Климатизация`,
+                                value: hvacCost,
+                                formula: 'ΔCost(6→GRID) = +225·(P₁)^1.65 - 45·P₃ €',
+                                title: 'Топлинен обмен между витрините и сградата',
+                                desc: 'Отворените витрини изпускат студен въздух в залата, принуждавайки сградната ОВК система да работи извънредно.'
+                            },
+                            {
+                                id: 'edge-2', from: 'focal', to: 'rel-2',
+                                label: `${fleetCost >= 0 ? '+' : ''}${Math.round(fleetCost)} € → Логистика`,
+                                value: fleetCost,
+                                formula: 'ΔCost(6→7) = +240·(P₂)^1.75 - 95·P₃ €',
+                                title: 'Транспортни емисии от полупразни бусове',
+                                desc: 'Ежедневното изпращане на бусове за малки количества храна генерира повече гориво и трафик, отколкото отстъпките на място.'
+                            },
+                            {
+                                id: 'edge-3', from: 'focal', to: 'rel-3',
+                                label: `${wasteCost >= 0 ? '+' : ''}${Math.round(wasteCost)} € → Отпадъци`,
+                                value: wasteCost,
+                                formula: 'ΔCost(6→9) = 280·max(0, 0.5 - P₃)² - 30·P₂ €',
+                                title: 'Оползотворяване на храни с изтичащ срок',
+                                desc: 'Ранното динамично намаление на цената реализира стоката локално без нужда от транспорт или депониране.'
+                            }
+                        ],
+                        hourly(p) {
+                            const s1 = p.p1 / 100, s2 = p.p2 / 100, s3 = p.p3 / 100;
+                            return d3.range(0, 24).map(h => {
+                                const isOpen = h >= 8 && h <= 21;
+                                const isEvening = h >= 18 && h <= 21;
+                                const tariff = isEvening ? 95 : (isOpen ? 60 : 32);
+                                let load = 38;
+                                if (isOpen) load += 34 + s1 * 48 - s3 * 12;
+                                if (h >= 16 && h <= 19) load += s2 * 28;
+                                return { hour: h, tariff, load: Math.round(load) };
+                            });
+                        }
+                    };
+                }
+            },
+
+            transport: {
+                id: 'transport',
+                code: 'SEC-07',
+                category: 'transport',
+                categoryLabel: 'Транспорт и вериги',
+                shortName: 'Градски транспорт',
+                fullName: 'Градски електротранспорт и куриерски автопарк',
+                catalogDesc: 'Отклонение към евтини периферни зарядни станции срещу празни пробези, трафик и пиково натоварване.',
+                connectedLabels: ['Електромрежа', 'Градски трафик', 'Куриерски хъбове'],
+                iconSvg: '<path stroke-linecap="round" stroke-linejoin="round" d="M8 17h8M8 17a2 2 0 11-4 0 2 2 0 014 0zm8 0a2 2 0 104 0 2 2 0 00-4 0zM4 11V7a2 2 0 012-2h11l3 4v4a2 2 0 01-2 2H6a2 2 0 01-2-2v-2z" />',
+                subtitle: 'Управлявайте пренасочването към евтини зарядни станции, бързото зареждане и нощното депониране.',
+                controls: [
+                    {
+                        key: 'p1',
+                        label: 'Отклонение към евтини соларни станции в периферията',
+                        defaultVal: 80,
+                        unit: '%',
+                        leftMeta: (v) => `Празен пробег: +${(v * 0.14).toFixed(1)} км/курс`,
+                        rightMeta: () => 'Тарифа заряд: -40%'
+                    },
+                    {
+                        key: 'p2',
+                        label: 'Ултрабързо зареждане (DC 150 kW) между курсове',
+                        defaultVal: 60,
+                        unit: '%',
+                        leftMeta: (v) => `Загуба топлина батерия: ${Math.round(v * 0.18)}%`,
+                        rightMeta: () => 'Праг: ≤ 40%'
+                    },
+                    {
+                        key: 'p3',
+                        label: 'Двупосочно балансиране в депо (V2G) в пик',
+                        defaultVal: 20,
+                        unit: '%',
+                        leftMeta: (v) => `Върната мощност: ${Math.round(v * 1.5)} kW`,
+                        rightMeta: () => 'Износване: Ниско'
+                    }
+                ],
+                defaultFocus: 'edge-1',
+                simulate(p) {
+                    const s1 = p.p1 / 100, s2 = p.p2 / 100, s3 = p.p3 / 100;
+
+                    const localCost = (-150 * s1) - (45 * s2) - (35 * s3);
+                    const localEnergy = (85 * s1) + (60 * s2) - (20 * s3);
+                    const localCo2 = (-65 * s1) + (25 * s2) - (30 * s3);
+
+                    const gridCost = (s2 > 0.4 ? Math.pow(s2 - 0.4, 2) * 340 : 0) - (135 * s3);
+                    const gridEnergy = (s2 > 0.4 ? Math.pow(s2 - 0.4, 2) * 290 : 0) - (120 * s3);
+                    const gridCo2 = (s2 > 0.4 ? Math.pow(s2 - 0.4, 2) * 260 : 0) - (140 * s3);
+
+                    const urbanCost = (235 * Math.pow(s1, 1.75)) - (45 * s3);
+                    const urbanEnergy = (210 * Math.pow(s1, 1.75)) - (35 * s3);
+                    const urbanCo2 = (195 * Math.pow(s1, 1.75)) - (30 * s3);
+
+                    const retailCost = (115 * s1) - (85 * s2);
+                    const retailEnergy = (80 * s1) - (50 * s2);
+                    const retailCo2 = (75 * s1) - (40 * s2);
+
+                    return {
+                        focal: {
+                            id: 'focal', code: 'SEC-07', title: 'Електрически автопарк',
+                            footer: `Периферен заряд ${p.p1}% · V2G депо ${p.p3}%`,
+                            cost: localCost, energy: localEnergy, co2: localCo2,
+                            scope: 'Управляван сектор'
+                        },
+                        related: [
+                            {
+                                id: 'rel-1', code: 'GRID', title: 'Градска електроразпределителна мрежа',
+                                footer: s2 > 40 ? 'Пикови удари от DC зарядни станции' : 'Подкрепа на мрежата чрез V2G балансиране',
+                                cost: gridCost, energy: gridEnergy, co2: gridCo2,
+                                scope: 'Енергийна инфраструктура'
+                            },
+                            {
+                                id: 'rel-2', code: 'SEC-09', title: 'Градска мобилност и трафик',
+                                footer: s1 > 50 ? 'Допълнителен трафик от празни пробези' : 'Оптимални маршрути без отклонения',
+                                cost: urbanCost, energy: urbanEnergy, co2: urbanCo2,
+                                scope: 'Обществена инфраструктура'
+                            },
+                            {
+                                id: 'rel-3', code: 'SEC-06', title: 'Търговски и куриерски хъбове',
+                                footer: s1 > 55 ? 'Закъснели доставки и престой на рампите' : 'Точно спазване на времевите прозорци',
+                                cost: retailCost, energy: retailEnergy, co2: retailCo2,
+                                scope: 'Свързана търговия'
+                            }
+                        ],
+                        edges: [
+                            {
+                                id: 'edge-1', from: 'focal', to: 'rel-1',
+                                label: `${gridCost >= 0 ? '+' : ''}${Math.round(gridCost)} € → Мрежа`,
+                                value: gridCost,
+                                formula: 'ΔCost(7→GRID) = 340·max(0, P₂ - 0.4)² - 135·P₃ €',
+                                title: 'Пиково натоварване от DC зарядни станции',
+                                desc: 'Едновременното ултрабързо зареждане претоварва градските подстанции, докато V2G връща енергия в пика.'
+                            },
+                            {
+                                id: 'edge-2', from: 'focal', to: 'rel-2',
+                                label: `${urbanCost >= 0 ? '+' : ''}${Math.round(urbanCost)} € → Трафик`,
+                                value: urbanCost,
+                                formula: 'ΔCost(7→9) = +235·(P₁)^1.75 - 45·P₃ €',
+                                title: 'Празен пробег и градски задръствания',
+                                desc: 'Отклоняването на десетки бусове към отдалечени евтини станции генерира задръствания и загуба на енергия.'
+                            },
+                            {
+                                id: 'edge-3', from: 'focal', to: 'rel-3',
+                                label: `${retailCost >= 0 ? '+' : ''}${Math.round(retailCost)} € → Хъбове`,
+                                value: retailCost,
+                                formula: 'ΔCost(7→6) = +115·P₁ - 85·P₂ €',
+                                title: 'Надеждност на доставките по график',
+                                desc: 'Чакането на опашка на отдалечени зарядни станции забавя обслужването на търговските обекти.'
+                            }
+                        ],
+                        hourly(p) {
+                            const s1 = p.p1 / 100, s2 = p.p2 / 100, s3 = p.p3 / 100;
+                            return d3.range(0, 24).map(h => {
+                                const isMidday = h >= 11 && h <= 15;
+                                const isEvening = h >= 18 && h <= 21;
+                                const tariff = isMidday ? 32 : (isEvening ? 95 : 55);
+                                let load = 32;
+                                if (isMidday) load += s1 * 55 + s2 * 40;
+                                if (isEvening) load += (s2 * 48) - (s3 * 45);
+                                if (h >= 1 && h <= 5) load += (1 - s1) * 44;
+                                return { hour: h, tariff, load: Math.max(12, Math.round(load)) };
+                            });
+                        }
+                    };
+                }
+            },
+
+            manufacturing: {
+                id: 'manufacturing',
+                code: 'SEC-08',
+                category: 'industry',
+                categoryLabel: 'Индустрия и строителство',
+                shortName: 'Производство',
+                fullName: 'Индустриално производство и цехове',
+                catalogDesc: 'Нощни смени на евтин ток срещу отопление на халето, нощен брак, складови буфери и рекуперация.',
+                connectedLabels: ['Топло/Електро мрежа', 'Складови буфери', 'Търговска мрежа'],
+                iconSvg: '<path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />',
+                subtitle: 'Балансирайте нощните смени, големината на сериите и рекуперацията на топлина спрямо мрежата и складовете.',
+                controls: [
+                    {
+                        key: 'p1',
+                        label: 'Прехвърляне на линии в нощна смяна (23:00–06:00)',
+                        defaultVal: 85,
+                        unit: '%',
+                        leftMeta: (v) => `Нощен брак: +${(v * 0.08).toFixed(1)}%`,
+                        rightMeta: () => 'Нощна тарифа: -45%'
+                    },
+                    {
+                        key: 'p2',
+                        label: 'Уголемяване на производствените партиди',
+                        defaultVal: 70,
+                        unit: '%',
+                        leftMeta: (v) => `Складов буфер: +${Math.round(v * 1.4)} палета`,
+                        rightMeta: () => 'Праг склад: ≤ 35%'
+                    },
+                    {
+                        key: 'p3',
+                        label: 'Рекуперация на отпадна топлина към мрежата',
+                        defaultVal: 20,
+                        unit: '%',
+                        leftMeta: (v) => `Върната топлина: ${Math.round(v * 1.8)} kWh`,
+                        rightMeta: () => 'Помпи: +kWh'
+                    }
+                ],
+                defaultFocus: 'edge-1',
+                simulate(p) {
+                    const s1 = p.p1 / 100, s2 = p.p2 / 100, s3 = p.p3 / 100;
+
+                    const localCost = (-175 * s1) - (75 * s2) + (45 * s3);
+                    const localEnergy = (-30 * s1) - (55 * s2) + (50 * s3);
+                    const localCo2 = (-40 * s1) - (35 * s2) + (15 * s3);
+
+                    const gridCost = (165 * Math.pow(s1, 1.6)) - (130 * s3);
+                    const gridEnergy = (190 * Math.pow(s1, 1.6)) - (160 * s3);
+                    const gridCo2 = (210 * Math.pow(s1, 1.6)) - (145 * s3);
+
+                    const whCost = (s2 > 0.35 ? Math.pow(s2 - 0.35, 2) * 360 : 15 * s2);
+                    const whEnergy = (s2 > 0.35 ? Math.pow(s2 - 0.35, 2) * 310 : 20 * s2);
+                    const whCo2 = (s2 > 0.35 ? Math.pow(s2 - 0.35, 2) * 240 : 15 * s2);
+
+                    const retailCost = (110 * s1) + (45 * s2) - (30 * s3);
+                    const retailEnergy = (95 * s1) + (35 * s2);
+                    const retailCo2 = (85 * s1) + (30 * s2);
+
+                    return {
+                        focal: {
+                            id: 'focal', code: 'SEC-08', title: 'Производствен цех',
+                            footer: `Нощна смяна ${p.p1}% · Рекуперация ${p.p3}%`,
+                            cost: localCost, energy: localEnergy, co2: localCo2,
+                            scope: 'Управляван сектор'
+                        },
+                        related: [
+                            {
+                                id: 'rel-1', code: 'GRID', title: 'Енергийна и топлопреносна мрежа',
+                                footer: s1 > 55 ? 'Нощно отопление на хале и ТЕЦ микс' : 'Балансиран дневен товар с рекуперация',
+                                cost: gridCost, energy: gridEnergy, co2: gridCo2,
+                                scope: 'Енергийна инфраструктура'
+                            },
+                            {
+                                id: 'rel-2', code: 'SEC-02', title: 'Складова логистика и буфери',
+                                footer: s2 > 35 ? 'Препълване и климатизация на запаси' : 'Оптимален поток Just-in-Time',
+                                cost: whCost, energy: whEnergy, co2: whCo2,
+                                scope: 'Свързано складиране'
+                            },
+                            {
+                                id: 'rel-3', code: 'SEC-06', title: 'Търговска мрежа и дистрибуция',
+                                footer: s1 > 50 ? 'Извънредни сутрешни доставки и брак' : 'Ритмично зареждане на обектите',
+                                cost: retailCost, energy: retailEnergy, co2: retailCo2,
+                                scope: 'Свързана търговия'
+                            }
+                        ],
+                        edges: [
+                            {
+                                id: 'edge-1', from: 'focal', to: 'rel-1',
+                                label: `${gridCost >= 0 ? '+' : ''}${Math.round(gridCost)} € → Мрежа`,
+                                value: gridCost,
+                                formula: 'ΔCost(8→GRID) = +165·(P₁)^1.6 - 130·P₃ €',
+                                title: 'Нощно базово натоварване срещу рекуперация',
+                                desc: 'Нощната работа изисква отопление на цялата сграда и се захранва от въглищни мощности без рекуперация.'
+                            },
+                            {
+                                id: 'edge-2', from: 'focal', to: 'rel-2',
+                                label: `+${Math.round(whCost)} € → Складове`,
+                                value: whCost,
+                                formula: 'ΔCost(8→2) = 360·max(0, P₂ - 0.35)² €',
+                                title: 'Прехвърляне на разходи към складовата логистика',
+                                desc: 'Големите производствени серии пестят пренастройка на машините, но препълват складовете.'
+                            },
+                            {
+                                id: 'edge-3', from: 'focal', to: 'rel-3',
+                                label: `+${Math.round(retailCost)} € → Търговия`,
+                                value: retailCost,
+                                formula: 'ΔCost(8→6) = +110·P₁ + 45·P₂ €',
+                                title: 'Ефект върху дистрибуцията и сутрешния трафик',
+                                desc: 'По-високият нощен брак и сутрешното експедиране на нощната продукция натоварват търговската верига.'
+                            }
+                        ],
+                        hourly(p) {
+                            const s1 = p.p1 / 100, s2 = p.p2 / 100, s3 = p.p3 / 100;
+                            return d3.range(0, 24).map(h => {
+                                const isNight = h >= 23 || h <= 6;
+                                const isPeak = h >= 18 && h <= 21;
+                                const tariff = isNight ? 32 : (isPeak ? 95 : 65);
+                                let load = 30;
+                                if (isNight) load += s1 * 75;
+                                else load += (1 - s1) * 65 - (s3 * 20);
+                                if (h >= 7 && h <= 9) load += s1 * 30 + s2 * 15;
+                                return { hour: h, tariff, load: Math.round(load) };
+                            });
+                        }
+                    };
+                }
+            }
+        };
+
+        /**
+         * 16 Готови конфигурирани сценария по сектори (по 2 конфигурации за всеки от 8-те сектора)
+         */
+        const PRESETS = [
+            // SEC-01 Земеделие
+            {
+                id: 'preset-agri-trap',
+                sectorId: 'agri',
+                type: 'trap',
+                badge: 'Скрит трансфер',
+                title: 'Обедно соларно напояване (85%)',
+                summary: 'Спестява ток на помпите по обяд, но 34% изпарение принуждава хладилните камиони да пътуват във вечерния пик.',
+                params: { p1: 85, p2: 20, p3: 25 },
+                tags: ['Поливане: 85%', 'Охлаждане: 20%', 'Консолидация: 25%']
+            },
+            {
+                id: 'preset-agri-opt',
+                sectorId: 'agri',
+                type: 'optimum',
+                badge: 'Оптимизиран баланс',
+                title: 'Сутрешно поливане + пред-охлаждане',
+                summary: 'Минимално изпарение сутрин, пред-охлаждане от обяд и пълни хладилни курсове без брак в складовете.',
+                params: { p1: 15, p2: 50, p3: 45 },
+                tags: ['Поливане: 15%', 'Охлаждане: 50%', 'Консолидация: 45%']
+            },
+            // SEC-02 Хладилна логистика
+            {
+                id: 'preset-log-trap',
+                sectorId: 'logistics',
+                type: 'trap',
+                badge: 'Скрит трансфер',
+                title: 'Пиково спиране на хладилни агрегати',
+                summary: 'Ниска сметка за ток в склада между 18–22 ч., но температурните амплитуди увеличават брака на рафта.',
+                params: { p1: 80, p2: 30, p3: 65 },
+                tags: ['Пик пауза: 80%', 'Нощен студ: 30%', 'Експрес бус: 65%']
+            },
+            {
+                id: 'preset-log-opt',
+                sectorId: 'logistics',
+                type: 'optimum',
+                badge: 'Оптимизиран баланс',
+                title: 'Термична инерция + пълни курсове',
+                summary: 'Умерено нощно преохлаждане при висок КПД и консолидирани доставки без загуба на срок на годност.',
+                params: { p1: 30, p2: 45, p3: 15 },
+                tags: ['Пик пауза: 30%', 'Нощен студ: 45%', 'Експрес бус: 15%']
+            },
+            // SEC-03 Обществени сгради
+            {
+                id: 'preset-bld-trap',
+                sectorId: 'buildings',
+                type: 'trap',
+                badge: 'Скрит трансфер',
+                title: 'Пълно спиране на парното през уикенда',
+                summary: 'Спестява енергия в събота и неделя, но изстиналите стени създават остър пиков удар в мрежата в понеделник сутрин.',
+                params: { p1: 85, p2: 80, p3: 20 },
+                tags: ['Уикенд стоп: 85%', 'Пик понеделник: 80%', 'Дежурна темп.: 20%']
+            },
+            {
+                id: 'preset-bld-opt',
+                sectorId: 'buildings',
+                type: 'optimum',
+                badge: 'Оптимизиран баланс',
+                title: 'Дежурна температура (16.5°C) и плавен старт',
+                summary: 'Запазва акумулираната топлина в конструкцията, елиминира сутрешния пик и предпазва инсталациите.',
+                params: { p1: 15, p2: 15, p3: 85 },
+                tags: ['Уикенд стоп: 15%', 'Пик понеделник: 15%', 'Дежурна темп.: 85%']
+            },
+            // SEC-04 Строителство
+            {
+                id: 'preset-const-trap',
+                sectorId: 'construction',
+                type: 'trap',
+                badge: 'Скрит трансфер',
+                title: 'Внос на „еко“ материали от 200+ км',
+                summary: 'Зелен сертификат на обекта, но дизеловият транспорт и нерециклируемите добавки създават нетен преразход.',
+                params: { p1: 80, p2: 60, p3: 15 },
+                tags: ['Внос: 80%', 'Добавки: 60%', 'Сортиране: 15%']
+            },
+            {
+                id: 'preset-const-opt',
+                sectorId: 'construction',
+                type: 'optimum',
+                badge: 'Оптимизиран баланс',
+                title: 'Регионални доставки + сортиране',
+                summary: 'Къси логистични маршрути и 80% мобилно рециклиране на отпадъците директно на строителната площадка.',
+                params: { p1: 15, p2: 20, p3: 80 },
+                tags: ['Внос: 15%', 'Добавки: 20%', 'Сортиране: 80%']
+            },
+            // SEC-05 Хотели / Болници
+            {
+                id: 'preset-hosp-trap',
+                sectorId: 'hospitality',
+                type: 'trap',
+                badge: 'Скрит трансфер',
+                title: 'Пране на 30°C с двойна доза химия',
+                summary: 'Намалява разхода за подгряване на вода, но 24% неизпрани партиди и детергентите натоварват ВиК и логистиката.',
+                params: { p1: 85, p2: 70, p3: 20 },
+                tags: ['Пране 30°C: 85%', 'Химия: 70%', 'Рекуперация: 20%']
+            },
+            {
+                id: 'preset-hosp-opt',
+                sectorId: 'hospitality',
+                type: 'optimum',
+                badge: 'Оптимизиран баланс',
+                title: 'Оптимална температура + рекуперация',
+                summary: 'Еднократно изпиране без повторен брак, минимална химия и 85% възстановяване на топлината от отпадната вода.',
+                params: { p1: 20, p2: 20, p3: 85 },
+                tags: ['Пране 30°C: 20%', 'Химия: 20%', 'Рекуперация: 85%']
+            },
+            // SEC-06 Търговия на дребно
+            {
+                id: 'preset-ret-trap',
+                sectorId: 'retail',
+                type: 'trap',
+                badge: 'Скрит трансфер',
+                title: 'Отворени витрини + ежедневни бусове',
+                summary: 'По-висока видимост на стоките, но климатизацията на залата и полупразните курсове генерират нетен преразход.',
+                params: { p1: 80, p2: 75, p3: 15 },
+                tags: ['Отв. витрини: 80%', 'Малки курсове: 75%', 'Отстъпки: 15%']
+            },
+            {
+                id: 'preset-ret-opt',
+                sectorId: 'retail',
+                type: 'optimum',
+                badge: 'Оптимизиран баланс',
+                title: 'Затворени витрини + динамични отстъпки',
+                summary: 'Реализиране на стоките с наближаващ срок на място и рязък спад в разхода за климатизация и градски транспорт.',
+                params: { p1: 15, p2: 20, p3: 85 },
+                tags: ['Отв. витрини: 15%', 'Малки курсове: 20%', 'Отстъпки: 85%']
+            },
+            // SEC-07 Градски транспорт
+            {
+                id: 'preset-trans-trap',
+                sectorId: 'transport',
+                type: 'trap',
+                badge: 'Скрит трансфер',
+                title: 'Отклонение към евтини периферни станции',
+                summary: 'По-ниска цена за kWh при заряд, но празните километри и опашките натоварват градския трафик и бавят доставките.',
+                params: { p1: 80, p2: 60, p3: 20 },
+                tags: ['Отклонение: 80%', 'DC 150kW: 60%', 'V2G депо: 20%']
+            },
+            {
+                id: 'preset-trans-opt',
+                sectorId: 'transport',
+                type: 'optimum',
+                badge: 'Оптимизиран баланс',
+                title: 'Депо зареждане + V2G пиков баланс',
+                summary: 'Зареждане по маршрут без празен пробег и връщане на енергия в мрежата по време на вечерния пик.',
+                params: { p1: 15, p2: 30, p3: 85 },
+                tags: ['Отклонение: 15%', 'DC 150kW: 30%', 'V2G депо: 85%']
+            },
+            // SEC-08 Производство
+            {
+                id: 'preset-mfg-trap',
+                sectorId: 'manufacturing',
+                type: 'trap',
+                badge: 'Скрит трансфер',
+                title: 'Нощна смяна (85%) + големи серии',
+                summary: 'Евтин нощен ток за машините, но отоплението на халето, нощният брак и препълненият склад изяждат печалбата.',
+                params: { p1: 85, p2: 70, p3: 20 },
+                tags: ['Нощна смяна: 85%', 'Партиди: 70%', 'Рекуперация: 20%']
+            },
+            {
+                id: 'preset-mfg-opt',
+                sectorId: 'manufacturing',
+                type: 'optimum',
+                badge: 'Оптимизиран баланс',
+                title: 'Дневна смяна + рекуперация топлина',
+                summary: 'Оползотворяване на 85% от отпадната топлина и синхронизирани партиди без препълване на складовете.',
+                params: { p1: 15, p2: 30, p3: 85 },
+                tags: ['Нощна смяна: 15%', 'Партиди: 30%', 'Рекуперация: 85%']
+            }
+        ];
+
+        const appState = {
+            currentView: 'catalog', // 'catalog' (Главна страница Сектори) или 'workspace' (Страница на избран сектор)
+            currentSectorId: 'agri',
+            params: { p1: 85, p2: 20, p3: 25 },
+            selectedElementId: 'edge-3',
+            activePresetId: 'preset-agri-trap',
+            presetFilter: 'all',
+            presetPage: 1,
+            catalogPresetFilter: 'all',
+            catalogPresetPage: 1,
+            presetPageSize: 2,
+            catalogCategory: 'all',
+            catalogSearch: ''
+        };
+
+        /**
+         * Превключва към главната страница „Сектори“
+         */
+        function openCatalogPage(scrollToTop = false) {
+            appState.currentView = 'catalog';
+
+            const catalogView = document.getElementById('view-catalog');
+            const workspaceView = document.getElementById('view-workspace');
+            const backArrow = document.getElementById('nav-back-arrow');
+            const sectorTrail = document.getElementById('nav-sector-trail');
+            const rightStatus = document.getElementById('header-right-status');
+
+            if (catalogView) catalogView.classList.remove('hidden');
+            if (workspaceView) workspaceView.classList.add('hidden');
+            if (backArrow) backArrow.classList.add('hidden');
+            if (sectorTrail) {
+                sectorTrail.classList.add('hidden');
+                sectorTrail.classList.remove('flex');
+            }
+            if (rightStatus) {
+                rightStatus.textContent = `${Object.keys(SECTORS).length} секторни модела · Междусекторен баланс`;
+            }
+
+            renderCatalogPage();
+
+            if (scrollToTop) {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        /**
+         * Рендира каталога със сектори и копието на готовите сценарии на началната страница
+         */
+        function renderCatalogPage() {
+            const filtersEl = document.getElementById('catalog-category-filters');
+            const gridEl = document.getElementById('sectors-catalog-grid');
+            if (!filtersEl || !gridEl) return;
+
+            const allSectors = Object.values(SECTORS);
+            const categories = [
+                { id: 'all', label: `Всички (${allSectors.length})` },
+                { id: 'primary', label: 'Агро и ресурси' },
+                { id: 'transport', label: 'Транспорт и вериги' },
+                { id: 'buildings', label: 'Сгради и услуги' },
+                { id: 'industry', label: 'Индустрия и строителство' }
+            ];
+
+            filtersEl.innerHTML = categories.map(cat => {
+                const isSelected = appState.catalogCategory === cat.id;
+                const cls = isSelected
+                    ? 'bg-zinc-900 text-white border-zinc-900'
+                    : 'bg-white text-zinc-600 border-zinc-200 hover:border-zinc-400 hover:text-zinc-900';
+                return `
+                    <button type="button" data-cat="${cat.id}" class="catalog-cat-btn px-2.5 py-1 rounded-md border text-xs font-medium transition ${cls}">
+                        ${cat.label}
+                    </button>
+                `;
+            }).join('');
+
+            filtersEl.querySelectorAll('.catalog-cat-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    appState.catalogCategory = btn.dataset.cat;
+                    renderCatalogPage();
+                });
+            });
+
+            const query = appState.catalogSearch.trim().toLowerCase();
+            const filteredSectors = allSectors.filter(sec => {
+                const matchesCat = appState.catalogCategory === 'all' || sec.category === appState.catalogCategory;
+                if (!matchesCat) return false;
+                if (!query) return true;
+                return (
+                    sec.shortName.toLowerCase().includes(query) ||
+                    sec.fullName.toLowerCase().includes(query) ||
+                    sec.code.toLowerCase().includes(query) ||
+                    sec.catalogDesc.toLowerCase().includes(query) ||
+                    sec.connectedLabels.some(lbl => lbl.toLowerCase().includes(query))
+                );
+            });
+
+            if (filteredSectors.length === 0) {
+                gridEl.innerHTML = `
+                    <div class="col-span-full bg-white rounded-xl border border-zinc-200 p-8 text-center space-y-2">
+                        <div class="text-sm font-semibold text-zinc-900">Няма намерени сектори по зададения критерий</div>
+                        <p class="text-xs text-zinc-500">Опитайте с друга ключова дума или изчистете филтъра по категория.</p>
+                    </div>
+                `;
+            } else {
+                gridEl.innerHTML = filteredSectors.map(sec => {
+                    const presetCount = PRESETS.filter(p => p.sectorId === sec.id).length;
+                    return `
+                        <article data-sector-id="${sec.id}" class="sector-catalog-card cursor-pointer bg-white rounded-xl border border-zinc-200 p-5 flex flex-col justify-between space-y-4">
+                            <div class="space-y-3">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="font-code text-[11px] font-semibold px-2 py-0.5 rounded bg-zinc-100 text-zinc-800 border border-zinc-200/80">
+                                        ${sec.code}
+                                    </span>
+                                    <span class="text-[11px] font-medium text-zinc-500">
+                                        ${sec.categoryLabel}
+                                    </span>
+                                </div>
+
+                                <div class="flex items-start gap-3">
+                                    <div class="w-9 h-9 rounded-lg bg-zinc-900 text-white flex items-center justify-center shrink-0 mt-0.5">
+                                        <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                            ${sec.iconSvg}
+                                        </svg>
+                                    </div>
+                                    <div class="min-w-0">
+                                        <h2 class="text-base font-bold text-zinc-950 leading-snug">
+                                            ${sec.shortName}
+                                        </h2>
+                                        <p class="text-[11px] text-zinc-400 truncate mt-0.5">
+                                            ${sec.fullName}
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <p class="text-xs text-zinc-600 leading-relaxed">
+                                    ${sec.catalogDesc}
+                                </p>
+                            </div>
+
+                            <div class="space-y-3 pt-3 border-t border-zinc-100">
+                                <div class="space-y-1.5">
+                                    <div class="text-[10px] font-medium uppercase tracking-wider text-zinc-400">
+                                        Свързани звена (${sec.connectedLabels.length})
+                                    </div>
+                                    <div class="flex flex-wrap gap-1">
+                                        ${sec.connectedLabels.map(lbl => `
+                                            <span class="text-[11px] px-2 py-0.5 rounded bg-zinc-50 text-zinc-700 border border-zinc-200/80">
+                                                ${lbl}
+                                            </span>
+                                        `).join('')}
+                                    </div>
+                                </div>
+
+                                <div class="flex items-center justify-between text-xs font-semibold text-zinc-900 pt-1">
+                                    <span>Отвори симулацията</span>
+                                    <span class="text-zinc-400 font-code text-[11px]">${presetCount} сценария →</span>
+                                </div>
+                            </div>
+                        </article>
+                    `;
+                }).join('');
+
+                gridEl.querySelectorAll('.sector-catalog-card').forEach(card => {
+                    card.addEventListener('click', () => {
+                        openSectorPage(card.dataset.sectorId, null, null, true);
+                    });
+                });
+            }
+
+            renderCatalogPresetsSection();
+        }
+
+        /**
+         * Отваря работната страница за конкретен избран сектор
+         */
+        function openSectorPage(sectorId, customParams = null, presetId = null, scrollToTop = false) {
+            const sector = SECTORS[sectorId];
+            if (!sector) return;
+
+            appState.currentView = 'workspace';
+            appState.currentSectorId = sectorId;
+
+            if (customParams) {
+                appState.params = { ...customParams };
+            } else {
+                const defaultParams = {};
+                sector.controls.forEach(c => {
+                    defaultParams[c.key] = c.defaultVal;
+                });
+                appState.params = defaultParams;
+            }
+
+            if (presetId) {
+                appState.activePresetId = presetId;
+            } else {
+                const matchingPreset = PRESETS.find(
+                    pr => pr.sectorId === sectorId &&
+                    pr.params.p1 === appState.params.p1 &&
+                    pr.params.p2 === appState.params.p2 &&
+                    pr.params.p3 === appState.params.p3
+                );
+                appState.activePresetId = matchingPreset ? matchingPreset.id : null;
+            }
+
+            appState.selectedElementId = sector.defaultFocus || 'edge-1';
+
+            // Синхронизиране на страницата в пагинацията, за да се вижда избраният сектор
+            if (appState.presetFilter === 'all') {
+                const sectorKeys = Object.keys(SECTORS);
+                const idx = sectorKeys.indexOf(sectorId);
+                if (idx >= 0) {
+                    appState.presetPage = Math.floor(idx / appState.presetPageSize) + 1;
+                }
+            } else {
+                appState.presetPage = 1;
+            }
+
+            const catalogView = document.getElementById('view-catalog');
+            const workspaceView = document.getElementById('view-workspace');
+            const backArrow = document.getElementById('nav-back-arrow');
+            const sectorTrail = document.getElementById('nav-sector-trail');
+            const navCode = document.getElementById('nav-sector-code');
+            const navName = document.getElementById('nav-sector-name');
+            const rightStatus = document.getElementById('header-right-status');
+
+            if (catalogView) catalogView.classList.add('hidden');
+            if (workspaceView) workspaceView.classList.remove('hidden');
+            if (backArrow) backArrow.classList.remove('hidden');
+            if (sectorTrail) {
+                sectorTrail.classList.remove('hidden');
+                sectorTrail.classList.add('flex');
+            }
+            if (navCode) navCode.textContent = sector.code;
+            if (navName) navName.textContent = sector.fullName;
+            if (rightStatus) {
+                rightStatus.textContent = `${sector.code} · Интерактивен топологичен модел`;
+            }
+
+            renderControlsPanel();
+            updateSimulation();
+            renderPresetsSection();
+
+            if (scrollToTop) {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        /**
+         * Прилага готов конфигуриран сценарий (Preset)
+         */
+        function applyPreset(presetId, scrollToTop = false) {
+            const preset = PRESETS.find(p => p.id === presetId);
+            if (!preset) return;
+            openSectorPage(preset.sectorId, preset.params, preset.id, scrollToTop);
+        }
+
+        /**
+         * Рендира управляващите плъзгачи за активния сектор
+         */
+        function renderControlsPanel() {
+            const sector = SECTORS[appState.currentSectorId];
+            if (!sector) return;
+
+            const codeBadge = document.getElementById('control-sector-code');
+            const subtitleEl = document.getElementById('control-sector-subtitle');
+            const container = document.getElementById('sector-sliders-container');
+
+            if (codeBadge) codeBadge.textContent = sector.code;
+            if (subtitleEl) subtitleEl.textContent = sector.subtitle;
+            if (!container) return;
+
+            container.innerHTML = sector.controls.map(ctrl => {
+                const val = appState.params[ctrl.key];
+                return `
+                    <div class="py-4 space-y-2.5">
+                        <div class="flex items-start justify-between gap-3">
+                            <label for="slider-${ctrl.key}" class="text-xs font-medium text-zinc-800 leading-snug">
+                                ${ctrl.label}
+                            </label>
+                            <span id="val-${ctrl.key}" class="font-code text-xs font-semibold px-2 py-0.5 rounded bg-zinc-100 text-zinc-900 shrink-0">
+                                ${val}${ctrl.unit}
+                            </span>
+                        </div>
+                        <input
+                            id="slider-${ctrl.key}"
+                            type="range"
+                            min="0"
+                            max="100"
+                            step="5"
+                            value="${val}"
+                            class="w-full"
+                        />
+                        <div class="flex items-center justify-between text-[11px] text-zinc-500 font-mono-num">
+                            <span id="left-meta-${ctrl.key}">${ctrl.leftMeta(val)}</span>
+                            <span id="right-meta-${ctrl.key}">${ctrl.rightMeta(val)}</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            sector.controls.forEach(ctrl => {
+                const input = document.getElementById(`slider-${ctrl.key}`);
+                if (!input) return;
+
+                input.addEventListener('input', (e) => {
+                    const newVal = Number(e.target.value);
+                    appState.params[ctrl.key] = newVal;
+                    appState.activePresetId = null;
+
+                    const valBadge = document.getElementById(`val-${ctrl.key}`);
+                    const leftMeta = document.getElementById(`left-meta-${ctrl.key}`);
+                    const rightMeta = document.getElementById(`right-meta-${ctrl.key}`);
+
+                    if (valBadge) valBadge.textContent = `${newVal}${ctrl.unit}`;
+                    if (leftMeta) leftMeta.textContent = ctrl.leftMeta(newVal);
+                    if (rightMeta) rightMeta.textContent = ctrl.rightMeta(newVal);
+
+                    updateSimulation();
+                    renderPresetsSection();
+                });
+            });
+        }
+
+        /**
+         * Намира общия системен оптимум за активния сектор чрез пълно обхождане
+         */
+        function solveSystemOptimum() {
+            const sector = SECTORS[appState.currentSectorId];
+            if (!sector) return;
+
+            let bestScore = Infinity;
+            let bestParams = { ...appState.params };
+
+            for (let p1 = 0; p1 <= 100; p1 += 5) {
+                for (let p2 = 0; p2 <= 100; p2 += 5) {
+                    for (let p3 = 0; p3 <= 100; p3 += 5) {
+                        const candidate = { p1, p2, p3 };
+                        const sim = sector.simulate(candidate);
+                        const netCost = sim.focal.cost + sim.related.reduce((acc, r) => acc + r.cost, 0);
+                        const netCo2 = sim.focal.co2 + sim.related.reduce((acc, r) => acc + r.co2, 0);
+                        const score = netCost + netCo2 * 0.25;
+                        if (score < bestScore) {
+                            bestScore = score;
+                            bestParams = candidate;
+                        }
+                    }
+                }
+            }
+
+            appState.params = bestParams;
+            const matchingPreset = PRESETS.find(
+                pr => pr.sectorId === sector.id &&
+                pr.params.p1 === bestParams.p1 &&
+                pr.params.p2 === bestParams.p2 &&
+                pr.params.p3 === bestParams.p3
+            );
+            appState.activePresetId = matchingPreset ? matchingPreset.id : null;
+
+            renderControlsPanel();
+            updateSimulation();
+            renderPresetsSection();
+        }
+
+        /**
+         * Изчислява текущото състояние на симулацията и обновява всички визуализации
+         */
+        function updateSimulation() {
+            const sector = SECTORS[appState.currentSectorId];
+            if (!sector) return;
+
+            const sim = sector.simulate(appState.params);
+            const allNodes = [sim.focal, ...sim.related];
+
+            const totalCost = Math.round(allNodes.reduce((sum, n) => sum + n.cost, 0));
+            const totalEnergy = Math.round(allNodes.reduce((sum, n) => sum + n.energy, 0));
+            const totalCo2 = Math.round(allNodes.reduce((sum, n) => sum + n.co2, 0));
+
+            const localCost = Math.round(sim.focal.cost);
+            const shiftedCost = Math.round(sim.related.reduce((sum, n) => sum + n.cost, 0));
+
+            // Заглавна секция и KPI лента
+            const titleEl = document.getElementById('header-sector-title');
+            const metaEl = document.getElementById('header-sector-meta');
+            const statusPill = document.getElementById('status-pill');
+            const statusDot = document.getElementById('status-dot');
+            const statusBadge = document.getElementById('status-badge');
+            const statusDesc = document.getElementById('status-desc');
+
+            if (titleEl) titleEl.textContent = sector.fullName;
+            if (metaEl) metaEl.textContent = `${sector.code} · ${sim.related.length} свързани звена`;
+
+            const isBurdenShift = localCost < -15 && shiftedCost > 40 && totalCost > 0;
+            const isOptimized = totalCost <= -20 && shiftedCost <= 25;
+
+            if (isBurdenShift) {
+                statusPill.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-50 text-red-700 border border-red-200/80';
+                statusDot.className = 'w-1.5 h-1.5 rounded-full bg-red-600';
+                statusBadge.textContent = 'Открито междусекторно прехвърляне';
+                statusDesc.textContent = `Локалната икономия от ${formatDelta(localCost, '€')} в ${sector.shortName.toLowerCase()} се неутрализира от +${shiftedCost} € допълнителен разход в свързаните сектори.`;
+            } else if (isOptimized) {
+                statusPill.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200/80';
+                statusDot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-600';
+                statusBadge.textContent = 'Устойчив междусекторен баланс';
+                statusDesc.textContent = `Координираната настройка постига нетно намаление на системните разходи (${formatDelta(totalCost, '€')}) без прехвърляне на тежест към съседни звена.`;
+            } else {
+                statusPill.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-50 text-amber-800 border border-amber-200/80';
+                statusDot.className = 'w-1.5 h-1.5 rounded-full bg-amber-500';
+                statusBadge.textContent = 'Преходен оперативен режим';
+                statusDesc.textContent = 'Част от локалните промени оказват умерен натиск върху свързаните сектори. Използвайте „Намери общ оптимум“ за баланс.';
+            }
+
+            updateKpiElement('kpi-cost', totalCost, '€');
+            updateKpiElement('kpi-energy', totalEnergy, 'kWh');
+            updateKpiElement('kpi-co2', totalCo2, 'kg');
+
+            renderTopologyDiagram(sector, sim);
+            updateInspector(sim);
+            renderImpactBarChart(sim, localCost, shiftedCost);
+            renderHourlyChart(sector, sim, isOptimized);
+            renderMetricsTable(allNodes, totalCost, totalEnergy, totalCo2);
+        }
+
+        function updateKpiElement(elementId, value, unit) {
+            const el = document.getElementById(elementId);
+            if (!el) return;
+            el.textContent = formatDelta(value, unit);
+            if (value < -5) {
+                el.className = 'text-lg sm:text-xl font-bold font-mono-num text-emerald-700 mt-0.5';
+            } else if (value > 5) {
+                el.className = 'text-lg sm:text-xl font-bold font-mono-num text-red-600 mt-0.5';
+            } else {
+                el.className = 'text-lg sm:text-xl font-bold font-mono-num text-zinc-900 mt-0.5';
+            }
+        }
+
+        /**
+         * Рендира интерактивната SVG диаграма „Топология на междусекторните потоци и зависимости“
+         */
+        function renderTopologyDiagram(sector, sim) {
+            const svgEl = document.getElementById('dependency-diagram');
+            if (!svgEl) return;
+
+            const svg = d3.select(svgEl);
+            svg.selectAll('*').remove();
+
+            const defs = svg.append('defs');
+
+            // Точков инженерен растер за фона
+            const pattern = defs.append('pattern')
+                .attr('id', 'dot-grid')
+                .attr('width', 20)
+                .attr('height', 20)
+                .attr('patternUnits', 'userSpaceOnUse');
+
+            pattern.append('circle')
+                .attr('cx', 2)
+                .attr('cy', 2)
+                .attr('r', 1)
+                .attr('fill', '#e4e4e7');
+
+            svg.append('rect')
+                .attr('width', 820)
+                .attr('height', 420)
+                .attr('fill', 'url(#dot-grid)');
+
+            const nodePositions = {
+                focal: { x: 36, y: 130, w: 280, h: 160 },
+                'rel-1': { x: 504, y: 24, w: 280, h: 106 },
+                'rel-2': { x: 504, y: 157, w: 280, h: 106 },
+                'rel-3': { x: 504, y: 290, w: 280, h: 106 }
+            };
+
+            const getEdgeStyle = (val) => {
+                if (val > 25) {
+                    return { stroke: '#ef4444', bg: '#fef2f2', border: '#fecaca', text: '#b91c1c', fast: true };
+                }
+                if (val < -15) {
+                    return { stroke: '#10b981', bg: '#ecfdf5', border: '#a7f3d0', text: '#047857', fast: false };
+                }
+                return { stroke: '#f59e0b', bg: '#fffbeb', border: '#fde68a', text: '#b45309', fast: false };
+            };
+
+            // 1. Връзки (Bezier криви между главния възел и свързаните сектори)
+            const edgesGroup = svg.append('g');
+
+            sim.edges.forEach((edge, idx) => {
+                const src = nodePositions[edge.from];
+                const dst = nodePositions[edge.to];
+                const st = getEdgeStyle(edge.value);
+                const isSelected = appState.selectedElementId === edge.id;
+
+                const x1 = src.x + src.w;
+                const y1 = src.y + 52 + idx * 28;
+                const x2 = dst.x;
+                const y2 = dst.y + dst.h / 2;
+                const cx = (x1 + x2) / 2;
+
+                const pathData = `M ${x1} ${y1} C ${cx} ${y1}, ${cx} ${y2}, ${x2} ${y2}`;
+
+                const g = edgesGroup.append('g')
+                    .attr('class', 'edge-interactive cursor-pointer')
+                    .on('click', () => {
+                        appState.selectedElementId = edge.id;
+                        updateInspector(sim);
+                        renderTopologyDiagram(sector, sim);
+                    });
+
+                // Невидима по-широка зона за лесен клик
+                g.append('path')
+                    .attr('d', pathData)
+                    .attr('fill', 'none')
+                    .attr('stroke', 'transparent')
+                    .attr('stroke-width', 18);
+
+                // Основна базова линия
+                g.append('path')
+                    .attr('d', pathData)
+                    .attr('fill', 'none')
+                    .attr('stroke', st.stroke)
+                    .attr('stroke-opacity', isSelected ? 0.45 : 0.25)
+                    .attr('stroke-width', isSelected ? 5 : 3.5);
+
+                // Анимиран поток
+                g.append('path')
+                    .attr('d', pathData)
+                    .attr('fill', 'none')
+                    .attr('stroke', st.stroke)
+                    .attr('stroke-width', isSelected ? 2.5 : 2)
+                    .attr('class', st.fast ? 'flow-line-fast' : 'flow-line-animated');
+
+                // Порт точки на двата края
+                g.append('circle')
+                    .attr('cx', x1)
+                    .attr('cy', y1)
+                    .attr('r', 4)
+                    .attr('fill', '#ffffff')
+                    .attr('stroke', st.stroke)
+                    .attr('stroke-width', 2);
+
+                g.append('circle')
+                    .attr('cx', x2)
+                    .attr('cy', y2)
+                    .attr('r', 4)
+                    .attr('fill', st.stroke);
+
+                // Етикет по средата на кривата
+                const midX = (x1 + x2) / 2;
+                const midY = (y1 + y2) / 2;
+                const pillW = Math.max(122, edge.label.length * 6.8 + 18);
+
+                const labelGroup = g.append('g')
+                    .attr('transform', `translate(${midX - pillW / 2}, ${midY - 12})`);
+
+                labelGroup.append('rect')
+                    .attr('class', 'edge-pill-bg')
+                    .attr('width', pillW)
+                    .attr('height', 24)
+                    .attr('rx', 12)
+                    .attr('fill', st.bg)
+                    .attr('stroke', isSelected ? '#18181b' : st.border)
+                    .attr('stroke-width', isSelected ? 1.5 : 1);
+
+                labelGroup.append('text')
+                    .attr('x', pillW / 2)
+                    .attr('y', 15.5)
+                    .attr('text-anchor', 'middle')
+                    .attr('font-family', 'JetBrains Mono, monospace')
+                    .attr('font-size', '10.5px')
+                    .attr('font-weight', '600')
+                    .attr('fill', st.text)
+                    .text(edge.label);
+            });
+
+            // 2. Главен управляван възел (вляво)
+            drawNodeCard(svg, sim.focal, nodePositions.focal, true, sector, sim);
+
+            // 3. Свързани сектори (вдясно)
+            sim.related.forEach(rel => {
+                drawNodeCard(svg, rel, nodePositions[rel.id], false, sector, sim);
+            });
+        }
+
+        function drawNodeCard(svg, node, pos, isFocal, sector, sim) {
+            const isSelected = appState.selectedElementId === node.id;
+            const costRounded = Math.round(node.cost);
+            const energyRounded = Math.round(node.energy);
+            const co2Rounded = Math.round(node.co2);
+
+            const accentColor = costRounded > 15 ? '#ef4444' : (costRounded < -10 ? '#10b981' : '#f59e0b');
+            const metricColor = costRounded > 15 ? '#dc2626' : (costRounded < -10 ? '#047857' : '#18181b');
+
+            const g = svg.append('g')
+                .attr('class', 'topology-node')
+                .attr('transform', `translate(${pos.x}, ${pos.y})`)
+                .on('click', () => {
+                    appState.selectedElementId = node.id;
+                    updateInspector(sim);
+                    renderTopologyDiagram(sector, sim);
+                });
+
+            // Карта
+            g.append('rect')
+                .attr('class', 'node-card')
+                .attr('width', pos.w)
+                .attr('height', pos.h)
+                .attr('rx', 10)
+                .attr('fill', '#ffffff')
+                .attr('stroke', isSelected ? '#18181b' : '#d4d4d8')
+                .attr('stroke-width', isSelected ? 1.8 : 1);
+
+            // Вертикален статус акцент отляво
+            g.append('rect')
+                .attr('x', 0)
+                .attr('y', 10)
+                .attr('width', 4)
+                .attr('height', pos.h - 20)
+                .attr('rx', 2)
+                .attr('fill', accentColor);
+
+            // Код и роля
+            g.append('text')
+                .attr('x', 16)
+                .attr('y', 23)
+                .attr('font-family', 'JetBrains Mono, monospace')
+                .attr('font-size', '10px')
+                .attr('font-weight', '600')
+                .attr('fill', '#71717a')
+                .text(`${node.code} · ${node.scope}`);
+
+            // Заглавие на възела
+            g.append('text')
+                .attr('x', 16)
+                .attr('y', 43)
+                .attr('font-family', 'Plus Jakarta Sans, Inter, sans-serif')
+                .attr('font-size', isFocal ? '14px' : '13px')
+                .attr('font-weight', '700')
+                .attr('fill', '#09090b')
+                .text(node.title.length > 30 ? `${node.title.slice(0, 29)}…` : node.title);
+
+            if (isFocal) {
+                // Голяма финансова стойност за главния сектор
+                g.append('text')
+                    .attr('x', 16)
+                    .attr('y', 82)
+                    .attr('font-family', 'JetBrains Mono, monospace')
+                    .attr('font-size', '22px')
+                    .attr('font-weight', '700')
+                    .attr('fill', metricColor)
+                    .text(formatDelta(costRounded, '€'));
+
+                g.append('text')
+                    .attr('x', 16)
+                    .attr('y', 104)
+                    .attr('font-family', 'JetBrains Mono, monospace')
+                    .attr('font-size', '11px')
+                    .attr('fill', '#52525b')
+                    .text(`Енергия: ${formatDelta(energyRounded, 'kWh')}  ·  CO₂: ${formatDelta(co2Rounded, 'kg')}`);
+
+                g.append('line')
+                    .attr('x1', 16)
+                    .attr('y1', 120)
+                    .attr('x2', pos.w - 16)
+                    .attr('y2', 120)
+                    .attr('stroke', '#f4f4f5');
+
+                g.append('text')
+                    .attr('x', 16)
+                    .attr('y', 140)
+                    .attr('font-family', 'Inter, sans-serif')
+                    .attr('font-size', '11px')
+                    .attr('fill', '#71717a')
+                    .text(node.footer.length > 38 ? `${node.footer.slice(0, 37)}…` : node.footer);
+            } else {
+                // Компактен метричен ред за свързаните сектори
+                g.append('text')
+                    .attr('x', 16)
+                    .attr('y', 68)
+                    .attr('font-family', 'JetBrains Mono, monospace')
+                    .attr('font-size', '13px')
+                    .attr('font-weight', '700')
+                    .attr('fill', metricColor)
+                    .text(`${formatDelta(costRounded, '€')}  (${formatDelta(energyRounded, 'kWh')})`);
+
+                g.append('text')
+                    .attr('x', 16)
+                    .attr('y', 89)
+                    .attr('font-family', 'Inter, sans-serif')
+                    .attr('font-size', '10.5px')
+                    .attr('fill', '#71717a')
+                    .text(node.footer.length > 38 ? `${node.footer.slice(0, 37)}…` : node.footer);
+            }
+        }
+
+        /**
+         * Обновява долния инспектор панел под топологията
+         */
+        function updateInspector(sim) {
+            const tagEl = document.getElementById('inspector-tag');
+            const titleEl = document.getElementById('inspector-title');
+            const descEl = document.getElementById('inspector-desc');
+            const formulaEl = document.getElementById('inspector-formula');
+            if (!tagEl || !titleEl || !descEl || !formulaEl) return;
+
+            const selectedEdge = sim.edges.find(e => e.id === appState.selectedElementId);
+            if (selectedEdge) {
+                tagEl.textContent = 'Междусекторен поток';
+                titleEl.textContent = selectedEdge.title;
+                descEl.textContent = selectedEdge.desc;
+                formulaEl.textContent = selectedEdge.formula;
+                return;
+            }
+
+            const allNodes = [sim.focal, ...sim.related];
+            const selectedNode = allNodes.find(n => n.id === appState.selectedElementId) || sim.edges[0];
+            if (selectedNode && selectedNode.code) {
+                tagEl.textContent = `${selectedNode.code} · ${selectedNode.scope}`;
+                titleEl.textContent = selectedNode.title;
+                descEl.textContent = `${selectedNode.footer}. Нетен ефект: ${formatDelta(Math.round(selectedNode.cost), '€')}, ${formatDelta(Math.round(selectedNode.energy), 'kWh')}, ${formatDelta(Math.round(selectedNode.co2), 'kg CO₂')}.`;
+                formulaEl.textContent = `ΔCost = ${formatDelta(Math.round(selectedNode.cost), '€')} | ΔE = ${formatDelta(Math.round(selectedNode.energy), 'kWh')}`;
+            }
+        }
+
+        /**
+         * Графика 1: Хоризонтална сравнителна стълбовидна диаграма (D3.js)
+         */
+        function renderImpactBarChart(sim, localCost, shiftedCost) {
+            const container = document.getElementById('impact-bar-container');
+            const localValEl = document.getElementById('chart-local-val');
+            const shiftedValEl = document.getElementById('chart-shifted-val');
+
+            if (localValEl) {
+                localValEl.textContent = formatDelta(localCost, '€');
+                localValEl.className = `font-mono-num font-semibold ${localCost <= 0 ? 'text-emerald-700' : 'text-red-600'}`;
+            }
+            if (shiftedValEl) {
+                shiftedValEl.textContent = formatDelta(shiftedCost, '€');
+                shiftedValEl.className = `font-mono-num font-semibold ${shiftedCost <= 0 ? 'text-emerald-700' : 'text-red-600'}`;
+            }
+
+            if (!container) return;
+            container.innerHTML = '';
+
+            const items = [sim.focal, ...sim.related].map(item => ({
+                label: item.title.length > 22 ? `${item.title.slice(0, 21)}…` : item.title,
+                code: item.code,
+                value: Math.round(item.cost)
+            }));
+
+            const width = container.clientWidth || 500;
+            const height = 220;
+            const margin = { top: 14, right: 54, bottom: 24, left: 165 };
+            const innerW = Math.max(160, width - margin.left - margin.right);
+            const innerH = height - margin.top - margin.bottom;
+
+            const maxAbs = Math.max(150, d3.max(items, d => Math.abs(d.value)) * 1.15);
+
+            const svg = d3.select(container)
+                .append('svg')
+                .attr('viewBox', `0 0 ${width} ${height}`)
+                .attr('class', 'w-full h-auto block');
+
+            const g = svg.append('g')
+                .attr('transform', `translate(${margin.left}, ${margin.top})`);
+
+            const x = d3.scaleLinear()
+                .domain([-maxAbs, maxAbs])
+                .range([0, innerW]);
+
+            const y = d3.scaleBand()
+                .domain(items.map(d => d.label))
+                .range([0, innerH])
+                .padding(0.36);
+
+            // Нулева вертикална ос
+            g.append('line')
+                .attr('x1', x(0))
+                .attr('x2', x(0))
+                .attr('y1', 0)
+                .attr('y2', innerH)
+                .attr('stroke', '#a1a1aa')
+                .attr('stroke-width', 1);
+
+            // Етикети отляво
+            g.selectAll('.bar-label')
+                .data(items)
+                .enter()
+                .append('text')
+                .attr('x', -10)
+                .attr('y', d => y(d.label) + y.bandwidth() / 2 + 4)
+                .attr('text-anchor', 'end')
+                .attr('font-family', 'Inter, sans-serif')
+                .attr('font-size', '11px')
+                .attr('font-weight', (d, i) => i === 0 ? '600' : '400')
+                .attr('fill', (d, i) => i === 0 ? '#09090b' : '#52525b')
+                .text(d => d.label);
+
+            // Стълбове
+            g.selectAll('.impact-bar')
+                .data(items)
+                .enter()
+                .append('rect')
+                .attr('x', d => d.value >= 0 ? x(0) : x(d.value))
+                .attr('y', d => y(d.label))
+                .attr('width', d => Math.max(2, Math.abs(x(d.value) - x(0))))
+                .attr('height', y.bandwidth())
+                .attr('rx', 4)
+                .attr('fill', d => d.value > 5 ? '#ef4444' : (d.value < -5 ? '#10b981' : '#a1a1aa'));
+
+            // Стойности до стълбовете
+            g.selectAll('.bar-val')
+                .data(items)
+                .enter()
+                .append('text')
+                .attr('x', d => d.value >= 0 ? x(d.value) + 6 : x(d.value) - 6)
+                .attr('y', d => y(d.label) + y.bandwidth() / 2 + 4)
+                .attr('text-anchor', d => d.value >= 0 ? 'start' : 'end')
+                .attr('font-family', 'JetBrains Mono, monospace')
+                .attr('font-size', '11px')
+                .attr('font-weight', '600')
+                .attr('fill', d => d.value > 5 ? '#dc2626' : (d.value < -5 ? '#047857' : '#52525b'))
+                .text(d => formatDelta(d.value, '€'));
+        }
+
+        /**
+         * Графика 2: 24-часов оперативен товаров профил (D3.js)
+         */
+        function renderHourlyChart(sector, sim, isOptimized) {
+            const container = document.getElementById('hourly-chart-container');
+            const titleEl = document.getElementById('hourly-chart-title');
+            const peakEl = document.getElementById('peak-load-val');
+            const coordEl = document.getElementById('coord-efficiency-val');
+
+            if (titleEl) titleEl.textContent = `24-часов товаров профил — ${sector.shortName}`;
+            if (!container) return;
+            container.innerHTML = '';
+
+            const series = sim.hourly(appState.params);
+            const peakLoad = d3.max(series, d => d.load) || 0;
+
+            if (peakEl) peakEl.textContent = `${peakLoad} kW`;
+            if (coordEl) {
+                coordEl.textContent = isOptimized ? 'Висока (синхронизиран график)' : 'Ниска (пиково припокриване)';
+                coordEl.className = isOptimized ? 'text-emerald-700 font-semibold' : 'text-amber-700 font-medium';
+            }
+
+            const width = container.clientWidth || 500;
+            const height = 220;
+            const margin = { top: 14, right: 18, bottom: 26, left: 42 };
+            const innerW = Math.max(180, width - margin.left - margin.right);
+            const innerH = height - margin.top - margin.bottom;
+
+            const svg = d3.select(container)
+                .append('svg')
+                .attr('viewBox', `0 0 ${width} ${height}`)
+                .attr('class', 'w-full h-auto block');
+
+            const g = svg.append('g')
+                .attr('transform', `translate(${margin.left}, ${margin.top})`);
+
+            const x = d3.scaleLinear().domain([0, 23]).range([0, innerW]);
+            const y = d3.scaleLinear().domain([0, Math.max(130, peakLoad * 1.15)]).range([innerH, 0]);
+
+            // Зони на тарифен пик (tariff >= 85)
+            series.forEach(d => {
+                if (d.tariff >= 85) {
+                    const slotW = innerW / 23;
+                    g.append('rect')
+                        .attr('x', Math.max(0, x(d.hour) - slotW / 2))
+                        .attr('y', 0)
+                        .attr('width', slotW)
+                        .attr('height', innerH)
+                        .attr('fill', '#fef3c7')
+                        .attr('opacity', 0.65);
+                }
+            });
+
+            // Хоризонтална мрежа
+            g.append('g')
+                .call(d3.axisLeft(y).ticks(4).tickSize(-innerW).tickFormat(d => `${d}`))
+                .call(ax => ax.select('.domain').remove())
+                .call(ax => ax.selectAll('line').attr('stroke', '#f4f4f5'))
+                .call(ax => ax.selectAll('text').attr('font-family', 'JetBrains Mono, monospace').attr('font-size', '10px').attr('fill', '#71717a'));
+
+            // Ос X (часове)
+            g.append('g')
+                .attr('transform', `translate(0, ${innerH})`)
+                .call(d3.axisBottom(x).tickValues([0, 4, 8, 12, 16, 20, 23]).tickFormat(d => `${String(d).padStart(2, '0')}:00`))
+                .call(ax => ax.select('.domain').attr('stroke', '#e4e4e7'))
+                .call(ax => ax.selectAll('line').remove())
+                .call(ax => ax.selectAll('text').attr('font-family', 'JetBrains Mono, monospace').attr('font-size', '10px').attr('fill', '#71717a'));
+
+            const area = d3.area()
+                .x(d => x(d.hour))
+                .y0(innerH)
+                .y1(d => y(d.load))
+                .curve(d3.curveMonotoneX);
+
+            const line = d3.line()
+                .x(d => x(d.hour))
+                .y(d => y(d.load))
+                .curve(d3.curveMonotoneX);
+
+            g.append('path')
+                .datum(series)
+                .attr('fill', '#18181b')
+                .attr('fill-opacity', 0.06)
+                .attr('d', area);
+
+            g.append('path')
+                .datum(series)
+                .attr('fill', 'none')
+                .attr('stroke', '#18181b')
+                .attr('stroke-width', 2)
+                .attr('d', line);
+
+            // Интерактивен курсор
+            const focusLine = g.append('line')
+                .attr('y1', 0)
+                .attr('y2', innerH)
+                .attr('stroke', '#71717a')
+                .attr('stroke-dasharray', '3,3')
+                .style('opacity', 0);
+
+            const focusDot = g.append('circle')
+                .attr('r', 4)
+                .attr('fill', '#18181b')
+                .attr('stroke', '#ffffff')
+                .attr('stroke-width', 2)
+                .style('opacity', 0);
+
+            const tooltip = d3.select(container)
+                .append('div')
+                .attr('class', 'pointer-events-none absolute top-2 right-3 bg-zinc-900 text-white text-[11px] font-code px-2.5 py-1 rounded shadow-sm opacity-0 transition-opacity');
+
+            g.append('rect')
+                .attr('width', innerW)
+                .attr('height', innerH)
+                .attr('fill', 'transparent')
+                .on('mousemove', function(event) {
+                    const [mx] = d3.pointer(event);
+                    const hour = Math.max(0, Math.min(23, Math.round(x.invert(mx))));
+                    const pt = series[hour];
+                    if (!pt) return;
+                    focusLine.attr('x1', x(pt.hour)).attr('x2', x(pt.hour)).style('opacity', 1);
+                    focusDot.attr('cx', x(pt.hour)).attr('cy', y(pt.load)).style('opacity', 1);
+                    tooltip
+                        .style('opacity', 1)
+                        .text(`${String(pt.hour).padStart(2, '0')}:00 ч. · ${pt.load} kW · Тарифа ${pt.tariff} €/MWh`);
+                })
+                .on('mouseleave', () => {
+                    focusLine.style('opacity', 0);
+                    focusDot.style('opacity', 0);
+                    tooltip.style('opacity', 0);
+                });
+        }
+
+        /**
+         * Рендира количествената ведомост по звена
+         */
+        function renderMetricsTable(allNodes, totalCost, totalEnergy, totalCo2) {
+            const tbody = document.getElementById('metrics-table-body');
+            if (!tbody) return;
+
+            const rowsHtml = allNodes.map((n, idx) => {
+                const c = Math.round(n.cost);
+                const e = Math.round(n.energy);
+                const g = Math.round(n.co2);
+
+                const costCls = c > 10 ? 'text-red-600' : (c < -10 ? 'text-emerald-700' : 'text-zinc-700');
+                const badgeHtml = c > 15
+                    ? '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-sans font-medium bg-red-50 text-red-700">Поета чужда тежест</span>'
+                    : (c < -10
+                        ? '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-sans font-medium bg-emerald-50 text-emerald-700">Нетна икономия</span>'
+                        : '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-sans font-medium bg-zinc-100 text-zinc-700">Неутрален баланс</span>');
+
+                return `
+                    <tr class="hover:bg-zinc-50/70 transition">
+                        <td class="py-3 px-5 font-sans">
+                            <div class="flex items-center gap-2">
+                                <span class="font-code text-[11px] px-1.5 py-0.5 rounded bg-zinc-100 text-zinc-700">${n.code}</span>
+                                <span class="${idx === 0 ? 'font-semibold text-zinc-950' : 'text-zinc-700'}">${n.title}</span>
+                            </div>
+                        </td>
+                        <td class="py-3 px-4 text-right text-zinc-700">${formatDelta(e, 'kWh')}</td>
+                        <td class="py-3 px-4 text-right font-semibold ${costCls}">${formatDelta(c, '€')}</td>
+                        <td class="py-3 px-4 text-right text-zinc-700">${formatDelta(g, 'kg')}</td>
+                        <td class="py-3 px-5 text-right">${badgeHtml}</td>
+                    </tr>
+                `;
+            }).join('');
+
+            const totalBadge = totalCost > 10
+                ? '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-sans font-semibold bg-red-100 text-red-800">Неустойчив преразход</span>'
+                : (totalCost < -10
+                    ? '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-sans font-semibold bg-emerald-100 text-emerald-800">Доказан нетен оптимум</span>'
+                    : '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-sans font-semibold bg-amber-100 text-amber-800">Граничен баланс</span>');
+
+            const summaryRow = `
+                <tr class="bg-zinc-50 font-semibold border-t border-zinc-200">
+                    <td class="py-3.5 px-5 font-sans text-zinc-950">Общ системен баланс по веригата</td>
+                    <td class="py-3.5 px-4 text-right text-zinc-950">${formatDelta(totalEnergy, 'kWh')}</td>
+                    <td class="py-3.5 px-4 text-right ${totalCost > 0 ? 'text-red-600' : 'text-emerald-700'}">${formatDelta(totalCost, '€')}</td>
+                    <td class="py-3.5 px-4 text-right text-zinc-950">${formatDelta(totalCo2, 'kg')}</td>
+                    <td class="py-3.5 px-5 text-right">${totalBadge}</td>
+                </tr>
+            `;
+
+            tbody.innerHTML = rowsHtml + summaryRow;
+        }
+
+        /**
+         * Универсална функция за рендиране на „Готови конфигурирани сценарии по сектори“ с филтър и пагинация
+         */
+        function renderPresetsView(config) {
+            const {
+                filterBarId,
+                gridId,
+                paginationId,
+                filterKey,
+                pageKey,
+                prevBtnId,
+                nextBtnId
+            } = config;
+
+            const filterBar = document.getElementById(filterBarId);
+            const grid = document.getElementById(gridId);
+            const paginationEl = document.getElementById(paginationId);
+            if (!filterBar || !grid || !paginationEl) return;
+
+            const filterOptions = [
+                { id: 'all', label: `Всички сектори (${PRESETS.length})` },
+                ...Object.values(SECTORS).map(s => ({ id: s.id, label: `${s.code} · ${s.shortName}` }))
+            ];
+
+            filterBar.innerHTML = filterOptions.map(opt => {
+                const isSelected = appState[filterKey] === opt.id;
+                const cls = isSelected
+                    ? 'bg-zinc-900 text-white border-zinc-900'
+                    : 'bg-white text-zinc-600 border-zinc-200 hover:border-zinc-400 hover:text-zinc-900';
+                return `
+                    <button type="button" data-filter="${opt.id}" class="preset-filter-btn px-2.5 py-1 rounded-md border text-xs font-medium transition ${cls}">
+                        ${opt.label}
+                    </button>
+                `;
+            }).join('');
+
+            filterBar.querySelectorAll('.preset-filter-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    appState[filterKey] = btn.dataset.filter;
+                    appState[pageKey] = 1;
+                    renderPresetsView(config);
+                });
+            });
+
+            const allFilteredSectors = appState[filterKey] === 'all'
+                ? Object.values(SECTORS)
+                : [SECTORS[appState[filterKey]]].filter(Boolean);
+
+            const totalSectors = allFilteredSectors.length;
+            const totalPresets = allFilteredSectors.reduce(
+                (acc, sec) => acc + PRESETS.filter(p => p.sectorId === sec.id).length,
+                0
+            );
+            const totalPages = Math.max(1, Math.ceil(totalSectors / appState.presetPageSize));
+            appState[pageKey] = Math.max(1, Math.min(appState[pageKey], totalPages));
+
+            const startIdx = (appState[pageKey] - 1) * appState.presetPageSize;
+            const sectorsToRender = allFilteredSectors.slice(startIdx, startIdx + appState.presetPageSize);
+            const shownPresets = sectorsToRender.reduce(
+                (acc, sec) => acc + PRESETS.filter(p => p.sectorId === sec.id).length,
+                0
+            );
+
+            grid.innerHTML = sectorsToRender.map(sec => {
+                const sectorPresets = PRESETS.filter(p => p.sectorId === sec.id);
+
+                const cardsHtml = sectorPresets.map(preset => {
+                    const sim = sec.simulate(preset.params);
+                    const netCost = Math.round(sim.focal.cost + sim.related.reduce((a, r) => a + r.cost, 0));
+                    const netEnergy = Math.round(sim.focal.energy + sim.related.reduce((a, r) => a + r.energy, 0));
+
+                    const isActive = appState.activePresetId === preset.id;
+                    const isOpt = preset.type === 'optimum';
+
+                    const cardBorder = isActive
+                        ? 'border-zinc-900 ring-1 ring-zinc-900 bg-zinc-50/70'
+                        : 'border-zinc-200 hover:border-zinc-400 bg-white';
+
+                    const dotColor = isOpt ? 'bg-emerald-500' : 'bg-red-500';
+                    const badgeText = isOpt ? 'text-emerald-700 bg-emerald-50' : 'text-red-700 bg-red-50';
+                    const netColor = netCost <= 0 ? 'text-emerald-700' : 'text-red-600';
+
+                    return `
+                        <article data-preset="${preset.id}"
+                            class="preset-card cursor-pointer rounded-xl border p-4 transition flex flex-col justify-between space-y-3.5 ${cardBorder}">
+                            <div class="space-y-2">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="text-[11px] font-code font-medium text-zinc-500">
+                                        ${sec.code}
+                                    </span>
+                                    <span class="inline-flex items-center gap-1.5 text-[11px] font-medium px-2 py-0.5 rounded-full ${badgeText}">
+                                        <span class="w-1.5 h-1.5 rounded-full ${dotColor}"></span>
+                                        ${preset.badge}
+                                    </span>
+                                </div>
+
+                                <h4 class="text-sm font-bold text-zinc-950 leading-snug">
+                                    ${preset.title}
+                                </h4>
+
+                                <p class="text-xs text-zinc-500 leading-relaxed">
+                                    ${preset.summary}
+                                </p>
+                            </div>
+
+                            <div class="space-y-2.5 pt-2.5 border-t border-zinc-100">
+                                <div class="flex items-center justify-between text-xs bg-zinc-50 px-2.5 py-1.5 rounded-md border border-zinc-100">
+                                    <span class="text-zinc-500">Нетен баланс:</span>
+                                    <span class="font-code font-semibold ${netColor}">
+                                        ${netCost > 0 ? '+' : ''}${netCost} € · ${netEnergy > 0 ? '+' : ''}${netEnergy} kWh
+                                    </span>
+                                </div>
+
+                                <div class="flex flex-wrap gap-1">
+                                    ${preset.tags.map(t => `<span class="text-[10px] font-code px-1.5 py-0.5 rounded bg-zinc-100 text-zinc-600">${t}</span>`).join('')}
+                                </div>
+
+                                <div class="flex items-center justify-between text-xs font-semibold pt-0.5 ${isActive ? 'text-zinc-950' : 'text-zinc-500'}">
+                                    <span>${isActive ? 'Текущо зареден' : 'Зареди сценария'}</span>
+                                    <span>→</span>
+                                </div>
+                            </div>
+                        </article>
+                    `;
+                }).join('');
+
+                return `
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between gap-2 bg-zinc-50/80 border border-zinc-200/80 rounded-lg px-3.5 py-2">
+                            <div class="flex items-center gap-2 min-w-0">
+                                <span class="text-[11px] font-code font-semibold px-1.5 py-0.5 rounded bg-zinc-900 text-white shrink-0">
+                                    ${sec.code}
+                                </span>
+                                <h3 class="text-xs sm:text-sm font-bold text-zinc-900 truncate">
+                                    ${sec.fullName}
+                                </h3>
+                            </div>
+                            <span class="text-[11px] text-zinc-400 shrink-0">${sectorPresets.length} конфигурации</span>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            ${cardsHtml}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            grid.querySelectorAll('.preset-card').forEach(card => {
+                card.addEventListener('click', () => {
+                    applyPreset(card.dataset.preset, true);
+                });
+            });
+
+            const pageNumbersHtml = Array.from({ length: totalPages }, (_, idx) => {
+                const pageNum = idx + 1;
+                const isCurrent = pageNum === appState[pageKey];
+                const btnCls = isCurrent
+                    ? 'bg-zinc-900 text-white border-zinc-900'
+                    : 'bg-white text-zinc-700 border-zinc-200 hover:border-zinc-400 hover:text-zinc-950';
+                return `
+                    <button
+                        type="button"
+                        data-page="${pageNum}"
+                        ${isCurrent ? 'aria-current="page"' : ''}
+                        class="preset-page-num w-8 h-8 rounded-md border font-code text-xs font-medium transition ${btnCls}"
+                    >
+                        ${pageNum}
+                    </button>
+                `;
+            }).join('');
+
+            paginationEl.innerHTML = `
+                <div class="text-xs text-zinc-500 font-mono-num">
+                    Показани <strong class="text-zinc-900 font-semibold">${shownPresets}</strong> от <strong class="text-zinc-900 font-semibold">${totalPresets}</strong> сценария
+                    <span class="text-zinc-400 ml-1">(Страница ${appState[pageKey]} от ${totalPages})</span>
+                </div>
+
+                <div class="flex items-center gap-1.5">
+                    <button
+                        type="button"
+                        id="${prevBtnId}"
+                        ${appState[pageKey] <= 1 ? 'disabled' : ''}
+                        class="px-3 h-8 rounded-md border border-zinc-200 bg-white text-xs font-medium text-zinc-700 hover:border-zinc-400 hover:text-zinc-950 disabled:opacity-40 disabled:pointer-events-none transition"
+                    >
+                        ← Предишна
+                    </button>
+
+                    <div class="flex items-center gap-1">
+                        ${pageNumbersHtml}
+                    </div>
+
+                    <button
+                        type="button"
+                        id="${nextBtnId}"
+                        ${appState[pageKey] >= totalPages ? 'disabled' : ''}
+                        class="px-3 h-8 rounded-md border border-zinc-200 bg-white text-xs font-medium text-zinc-700 hover:border-zinc-400 hover:text-zinc-950 disabled:opacity-40 disabled:pointer-events-none transition"
+                    >
+                        Следваща →
+                    </button>
+                </div>
+            `;
+
+            const prevBtn = document.getElementById(prevBtnId);
+            const nextBtn = document.getElementById(nextBtnId);
+
+            if (prevBtn) {
+                prevBtn.addEventListener('click', () => {
+                    if (appState[pageKey] > 1) {
+                        appState[pageKey] -= 1;
+                        renderPresetsView(config);
+                    }
+                });
+            }
+
+            if (nextBtn) {
+                nextBtn.addEventListener('click', () => {
+                    if (appState[pageKey] < totalPages) {
+                        appState[pageKey] += 1;
+                        renderPresetsView(config);
+                    }
+                });
+            }
+
+            paginationEl.querySelectorAll('.preset-page-num').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    appState[pageKey] = Number(btn.dataset.page);
+                    renderPresetsView(config);
+                });
+            });
+        }
+
+        function renderPresetsSection() {
+            renderPresetsView({
+                filterBarId: 'preset-filter-bar',
+                gridId: 'presets-grid',
+                paginationId: 'presets-pagination',
+                filterKey: 'presetFilter',
+                pageKey: 'presetPage',
+                prevBtnId: 'btn-preset-prev',
+                nextBtnId: 'btn-preset-next'
+            });
+        }
+
+        function renderCatalogPresetsSection() {
+            renderPresetsView({
+                filterBarId: 'catalog-preset-filter-bar',
+                gridId: 'catalog-presets-grid',
+                paginationId: 'catalog-presets-pagination',
+                filterKey: 'catalogPresetFilter',
+                pageKey: 'catalogPresetPage',
+                prevBtnId: 'btn-catalog-preset-prev',
+                nextBtnId: 'btn-catalog-preset-next'
+            });
+        }
+
+        function formatDelta(val, unit) {
+            const sign = val > 0 ? '+' : '';
+            return `${sign}${val} ${unit}`;
+        }
+
+        /**
+         * Инициализация на събитията и зареждане на началната страница
+         */
+        window.addEventListener('DOMContentLoaded', () => {
+            const brandBtn = document.getElementById('btn-brand-home');
+            const backBtn = document.getElementById('btn-back-catalog');
+            const searchInput = document.getElementById('catalog-search-input');
+            const solveBtn = document.getElementById('btn-solve-optimum');
+            const resetBtn = document.getElementById('btn-reset');
+
+            if (brandBtn) {
+                brandBtn.addEventListener('click', () => openCatalogPage(true));
+            }
+            if (backBtn) {
+                backBtn.addEventListener('click', () => openCatalogPage(true));
+            }
+            if (searchInput) {
+                searchInput.addEventListener('input', (e) => {
+                    appState.catalogSearch = e.target.value;
+                    renderCatalogPage();
+                });
+            }
+            if (solveBtn) {
+                solveBtn.addEventListener('click', () => solveSystemOptimum());
+            }
+            if (resetBtn) {
+                resetBtn.addEventListener('click', () => openSectorPage(appState.currentSectorId, null, null, false));
+            }
+
+            window.addEventListener('resize', () => {
+                if (appState.currentView === 'workspace') {
+                    updateSimulation();
+                }
+            });
+
+            openCatalogPage(false);
+        });
+    </script>
+</body>
+</html>
