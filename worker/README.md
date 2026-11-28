@@ -11,4 +11,7 @@ uv run python -m econet_worker seed-registries
 uv run python -m econet_worker seed-demo
 uv run python -m econet_worker sources
 uv run python -m econet_worker collect --source eurostat-nrg_pc_205
+uv run python -m econet_worker run
+uv run python -m econet_worker jobs list
+uv run python -m econet_worker jobs replay --job-id <uuid>
 ```

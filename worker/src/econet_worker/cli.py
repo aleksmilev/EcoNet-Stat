@@ -7,6 +7,9 @@ from econet_worker.db.connection import get_db
 from econet_worker.db.init_db import init_database, seed_database
 from econet_worker.db.migrations.runner import run_migrations
 from econet_worker.db.seed_demo import seed_demo_observations
+from econet_worker.jobs.loop import run_claim_loop
+from econet_worker.jobs.repository import JobRepository, SchedulerStateRepository
+from econet_worker.jobs.scheduler import _enqueue_enabled_sources, build_scheduler
 from econet_worker.log_util import log
 from econet_worker.mongo import ping_mongo
 from econet_worker.registry.validate import validate_registries
@@ -55,6 +58,56 @@ def cmd_collect(source_id: str, force: bool) -> int:
     return 0
 
 
+def cmd_run() -> int:
+    db = get_db()
+    run_migrations(db)
+    _enqueue_enabled_sources(db)
+    scheduler = build_scheduler(db)
+    scheduler.start()
+    log("info", "scheduler started", paused=SchedulerStateRepository(db).is_paused())
+    try:
+        run_claim_loop(db)
+    finally:
+        scheduler.shutdown(wait=False)
+    return 0
+
+
+def cmd_jobs_list(status: str | None) -> int:
+    db = get_db()
+    run_migrations(db)
+    repo = JobRepository(db)
+    for job in repo.list_jobs(limit=50, status=status):
+        log(
+            "info",
+            "job",
+            job_id=job["job_id"],
+            status=job["status"],
+            resource_id=job["resource_id"],
+            attempt=job.get("attempt"),
+            last_error=job.get("last_error"),
+        )
+    return 0
+
+
+def cmd_jobs_replay(job_id: str) -> int:
+    db = get_db()
+    run_migrations(db)
+    repo = JobRepository(db)
+    if not repo.replay(job_id):
+        log("error", "replay failed", job_id=job_id)
+        return 1
+    log("info", "job replayed", job_id=job_id)
+    return 0
+
+
+def cmd_scheduler_pause(paused: bool) -> int:
+    db = get_db()
+    run_migrations(db)
+    SchedulerStateRepository(db).set_paused(paused)
+    log("info", "scheduler state", paused=paused)
+    return 0
+
+
 def cmd_health() -> int:
     if ping_mongo():
         log("info", "health check ok", mongo="ok")
@@ -67,7 +120,8 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="econet_worker")
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("health", help="Verify MongoDB connectivity")
-    sub.add_parser("idle", help="Keep worker container running (Phase 01)")
+    sub.add_parser("idle", help="Keep worker container running without scheduler")
+    sub.add_parser("run", help="Start scheduler and job claim loop")
     sub.add_parser("init-db", help="Apply pending schema migrations")
     sub.add_parser("seed-registries", help="Upsert config/ registries into MongoDB")
     sub.add_parser("seed-demo", help="Ingest DEMO observation fixtures via normalization pipeline")
@@ -82,6 +136,16 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="Collect verified sources even if enabled=false",
     )
+    jobs = sub.add_parser("jobs", help="Job queue commands")
+    jobs_sub = jobs.add_subparsers(dest="jobs_command", required=True)
+    jobs_list = jobs_sub.add_parser("list", help="List recent jobs")
+    jobs_list.add_argument("--status", default=None)
+    jobs_replay = jobs_sub.add_parser("replay", help="Replay a dead-letter job")
+    jobs_replay.add_argument("--job-id", required=True)
+    scheduler = sub.add_parser("scheduler", help="Scheduler controls")
+    scheduler_sub = scheduler.add_subparsers(dest="scheduler_command", required=True)
+    scheduler_sub.add_parser("pause", help="Pause automatic enqueue")
+    scheduler_sub.add_parser("resume", help="Resume automatic enqueue")
     return parser
 
 
@@ -102,12 +166,22 @@ def main(argv: list[str] | None = None) -> int:
         return cmd_health()
     if args.command == "idle":
         return cmd_idle()
+    if args.command == "run":
+        return cmd_run()
     if args.command == "registry" and args.registry_command == "validate":
         return cmd_registry_validate()
     if args.command == "sources":
         return cmd_sources_list()
     if args.command == "collect":
         return cmd_collect(args.source, args.force)
+    if args.command == "jobs" and args.jobs_command == "list":
+        return cmd_jobs_list(args.status)
+    if args.command == "jobs" and args.jobs_command == "replay":
+        return cmd_jobs_replay(args.job_id)
+    if args.command == "scheduler" and args.scheduler_command == "pause":
+        return cmd_scheduler_pause(True)
+    if args.command == "scheduler" and args.scheduler_command == "resume":
+        return cmd_scheduler_pause(False)
 
     parser.error(f"unknown command: {args.command}")
     return 2

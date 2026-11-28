@@ -13,4 +13,4 @@ COPY tests ./tests
 
 RUN uv sync --locked --no-dev
 
-CMD ["uv", "run", "python", "-m", "econet_worker", "idle"]
+CMD ["uv", "run", "python", "-m", "econet_worker", "run"]

@@ -46,6 +46,14 @@ docker compose exec worker uv run python -m econet_worker sources
 docker compose exec worker uv run python -m econet_worker collect --source eurostat-nrg_pc_205
 ```
 
+Worker container runs `econet_worker run` (scheduler + job loop). Manual ops:
+
+```bash
+docker compose exec worker uv run python -m econet_worker jobs list
+docker compose exec worker uv run python -m econet_worker scheduler pause
+docker compose exec worker uv run python -m econet_worker scheduler resume
+```
+
 ### Registry validation (Phase 02+)
 
 ```bash
