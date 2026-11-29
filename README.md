@@ -102,6 +102,8 @@ python3 scripts/derive_sector_links.py --fetch   # omit --fetch to reuse researc
 
 ## Architecture
 
+![EcoNet Stat system architecture — frontend, Next.js API, worker collection/validation, jobs, and MongoDB](diagram.png)
+
 ```text
 Browser ──► React/Vite frontend (:5173, 127.0.0.1 only)
                 │  same-origin proxy /api/v1/*
@@ -145,6 +147,7 @@ Package managers: independent `npm` apps for frontend/backend; `uv` for the work
 ```text
 econet-stat/
   demo-v1.html                 # immutable visual reference (not served by Compose)
+  diagram.png                  # system architecture diagram (embedded in README)
   README.md
   AI-USAGE.md                  # AI disclosure index
   ai-audit/                    # chronological AI session logs

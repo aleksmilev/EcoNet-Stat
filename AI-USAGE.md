@@ -20,6 +20,9 @@ Detailed chronological logs live under [`ai-audit/`](ai-audit/). Append new sess
 | [`ai-audit/08-implementation-rev-4.md`](ai-audit/08-implementation-rev-4.md) | Claude Code sessions: full-project logical review and fixes for critical findings (demo UX, env pass-through, quarantine, HTML parser, Gemini evidence verification, Workflow C gating) (rev 4) |
 | [`ai-audit/09-data-refinement.md`](ai-audit/09-data-refinement.md) | Claude Code session: DEMO scope retired, sector links derived from Eurostat evidence (rev 5) |
 | [`ai-audit/10-ux-ui-professional-craft.md`](ai-audit/10-ux-ui-professional-craft.md) | Cursor session: Phase 19 frontend UX/UI craft polish (Mid+ functional + anti-AI design findings) |
+| [`ai-audit/11-project-documentation-rev-1.md`](ai-audit/11-project-documentation-rev-1.md) | Gemini: early theme brainstorming, EcoNexus/EcoNet Stat prototype and project documentation (rev 1) |
+| [`ai-audit/12-project-documentation-rev-2.md`](ai-audit/12-project-documentation-rev-2.md) | ChatGPT: Word documentation refresh, hackathon presentation, and related prompts (rev 2) |
+| [`ai-audit/13-project-documentation-rev-3.md`](ai-audit/13-project-documentation-rev-3.md) | Cursor: full-catalog README rewrite and architecture diagram embed (rev 3) |
 
 ## Entry template (for new sessions)
 
@@ -47,3 +50,5 @@ Demo-ready audit remediation (P0–P4) is recorded in [`ai-audit/07-implementati
 Full-project logical review and critical-issue fixes are recorded in [`ai-audit/08-implementation-rev-4.md`](ai-audit/08-implementation-rev-4.md).
 
 Phase 19 UX/UI professional craft (frontend-only) is recorded in [`ai-audit/10-ux-ui-professional-craft.md`](ai-audit/10-ux-ui-professional-craft.md).
+
+Project documentation disclosure continues in [`ai-audit/11-project-documentation-rev-1.md`](ai-audit/11-project-documentation-rev-1.md) (Gemini), [`ai-audit/12-project-documentation-rev-2.md`](ai-audit/12-project-documentation-rev-2.md) (ChatGPT), and [`ai-audit/13-project-documentation-rev-3.md`](ai-audit/13-project-documentation-rev-3.md) (Cursor README + diagram).
