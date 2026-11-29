@@ -142,7 +142,7 @@ export function TopologyDiagram({ sectorId, sim, selectedElementId, onSelect }: 
         .attr("x", pillW / 2)
         .attr("y", 15.5)
         .attr("text-anchor", "middle")
-        .attr("font-family", "JetBrains Mono, monospace")
+        .attr("font-family", "IBM Plex Mono, monospace")
         .attr("font-size", "10px")
         .attr("font-weight", "600")
         .attr("fill", st.text)
@@ -194,18 +194,18 @@ export function TopologyDiagram({ sectorId, sim, selectedElementId, onSelect }: 
       g.append("text")
         .attr("x", 15)
         .attr("y", rows.scope)
-        .attr("font-family", "Inter, sans-serif")
+        .attr("font-family", "IBM Plex Sans, sans-serif")
         .attr("font-size", "10.5px")
         .attr("font-weight", "600")
         .attr("fill", "#71717a")
         .text(node.scope);
 
       const title =
-        node.title.length > 29 ? `${node.title.slice(0, 28)}…` : node.title;
+        node.title.length > 34 ? `${node.title.slice(0, 33)}…` : node.title;
       g.append("text")
         .attr("x", 15)
         .attr("y", rows.title)
-        .attr("font-family", "Plus Jakarta Sans, Inter, sans-serif")
+        .attr("font-family", "IBM Plex Sans, sans-serif")
         .attr("font-size", isFocal ? "13.5px" : "12.5px")
         .attr("font-weight", "700")
         .attr("fill", "#09090b")
@@ -222,7 +222,7 @@ export function TopologyDiagram({ sectorId, sim, selectedElementId, onSelect }: 
           g.append("text")
             .attr("x", 15)
             .attr("y", yPos)
-            .attr("font-family", "Inter, sans-serif")
+            .attr("font-family", "IBM Plex Sans, sans-serif")
             .attr("font-size", "11px")
             .attr("fill", "#52525b")
             .text(r.lbl);
@@ -230,7 +230,7 @@ export function TopologyDiagram({ sectorId, sim, selectedElementId, onSelect }: 
             .attr("x", pos.w - 15)
             .attr("y", yPos)
             .attr("text-anchor", "end")
-            .attr("font-family", "JetBrains Mono, monospace")
+            .attr("font-family", "IBM Plex Mono, monospace")
             .attr("font-size", "12px")
             .attr("font-weight", "700")
             .attr("fill", metricColor)
@@ -243,11 +243,11 @@ export function TopologyDiagram({ sectorId, sim, selectedElementId, onSelect }: 
           .attr("y2", 138)
           .attr("stroke", "#f4f4f5");
         const footer =
-          node.footer.length > 36 ? `${node.footer.slice(0, 35)}…` : node.footer;
+          node.footer.length > 42 ? `${node.footer.slice(0, 41)}…` : node.footer;
         g.append("text")
           .attr("x", 15)
           .attr("y", 158)
-          .attr("font-family", "Inter, sans-serif")
+          .attr("font-family", "IBM Plex Sans, sans-serif")
           .attr("font-size", "10.5px")
           .attr("fill", "#71717a")
           .text(footer);
@@ -255,7 +255,7 @@ export function TopologyDiagram({ sectorId, sim, selectedElementId, onSelect }: 
         g.append("text")
           .attr("x", 15)
           .attr("y", rows.metrics)
-          .attr("font-family", "JetBrains Mono, monospace")
+          .attr("font-family", "IBM Plex Mono, monospace")
           .attr("font-size", "11.5px")
           .attr("font-weight", "700")
           .attr("fill", metricColor)
@@ -268,7 +268,7 @@ export function TopologyDiagram({ sectorId, sim, selectedElementId, onSelect }: 
         g.append("text")
           .attr("x", 15)
           .attr("y", rows.status)
-          .attr("font-family", "Inter, sans-serif")
+          .attr("font-family", "IBM Plex Sans, sans-serif")
           .attr("font-size", "10.5px")
           .attr("font-weight", "600")
           .attr("fill", metricColor)
@@ -276,11 +276,11 @@ export function TopologyDiagram({ sectorId, sim, selectedElementId, onSelect }: 
 
         if (rows.footer !== null) {
           const footer =
-            node.footer.length > 36 ? `${node.footer.slice(0, 35)}…` : node.footer;
+            node.footer.length > 42 ? `${node.footer.slice(0, 41)}…` : node.footer;
           g.append("text")
             .attr("x", 15)
             .attr("y", rows.footer)
-            .attr("font-family", "Inter, sans-serif")
+            .attr("font-family", "IBM Plex Sans, sans-serif")
             .attr("font-size", "10px")
             .attr("fill", "#71717a")
             .text(footer);

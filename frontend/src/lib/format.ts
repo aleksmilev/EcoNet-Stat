@@ -10,12 +10,13 @@ export function formatCoverageStatus(status: string | undefined): string {
   return status ? (map[status] ?? status) : "Неизвестно";
 }
 
+/** Catalog filter labels — aligned with sector.categoryLabel vocabulary. */
 export function formatCategory(category: string | undefined): string {
   const map: Record<string, string> = {
-    primary: "Първичен",
-    transport: "Транспорт",
-    buildings: "Сгради",
-    industry: "Индустрия",
+    primary: "Агро и ресурси",
+    transport: "Транспорт и вериги",
+    buildings: "Сгради и услуги",
+    industry: "Индустрия и строителство",
   };
   return category ? (map[category] ?? category) : "Други";
 }

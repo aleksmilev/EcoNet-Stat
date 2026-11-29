@@ -3,19 +3,21 @@
 @tailwind utilities;
 
 :root {
-  --bg-canvas: #f8f9fa;
+  --bg-canvas: #f4f4f5;
   --surface: #ffffff;
   --border-hairline: #e4e4e7;
-  --ink-primary: #09090b;
-  --ink-secondary: #52525b;
+  --ink-primary: #18181b;
+  --ink-secondary: #3f3f46;
   --ink-muted: #71717a;
+  --proof-ok: #0f766e;
+  --proof-bad: #b91c1c;
+  --header-h: 3.5rem;
 }
 
 body {
-  font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif;
   background-color: var(--bg-canvas);
   color: var(--ink-primary);
-  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   -webkit-font-smoothing: antialiased;
 }
 
@@ -23,8 +25,8 @@ h1,
 h2,
 h3,
 .font-display {
-  font-family: "Plus Jakarta Sans", Inter, sans-serif;
-  letter-spacing: -0.02em;
+  font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  letter-spacing: -0.015em;
 }
 
 .font-mono-num {
@@ -32,8 +34,12 @@ h3,
 }
 
 .font-code {
-  font-family: "JetBrains Mono", monospace;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
   font-variant-numeric: tabular-nums;
+}
+
+.scroll-under-header {
+  scroll-margin-top: calc(var(--header-h) + 0.75rem);
 }
 
 @keyframes flowStream {
@@ -56,7 +62,7 @@ input[type="range"] {
   -webkit-appearance: none;
   appearance: none;
   height: 4px;
-  border-radius: 999px;
+  border-radius: 2px;
   background: #e4e4e7;
   outline: none;
   cursor: pointer;
@@ -65,34 +71,26 @@ input[type="range"] {
 input[type="range"]::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  width: 15px;
-  height: 15px;
-  border-radius: 50%;
+  width: 14px;
+  height: 14px;
+  border-radius: 2px;
   background: #18181b;
-  border: 2.5px solid #ffffff;
-  box-shadow:
-    0 0 0 1px #18181b,
-    0 2px 4px rgba(0, 0, 0, 0.14);
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 0 1px #18181b;
   cursor: pointer;
-  transition:
-    transform 0.12s ease,
-    background-color 0.15s ease;
 }
 
 input[type="range"]::-webkit-slider-thumb:hover {
-  transform: scale(1.12);
   background: #09090b;
 }
 
 input[type="range"]::-moz-range-thumb {
-  width: 15px;
-  height: 15px;
-  border-radius: 50%;
+  width: 14px;
+  height: 14px;
+  border-radius: 2px;
   background: #18181b;
-  border: 2.5px solid #ffffff;
-  box-shadow:
-    0 0 0 1px #18181b,
-    0 2px 4px rgba(0, 0, 0, 0.14);
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 0 1px #18181b;
   cursor: pointer;
 }
 
@@ -110,14 +108,26 @@ input[type="range"]::-moz-range-thumb {
 }
 
 .sector-catalog-card {
-  transition:
-    transform 0.16s ease,
-    border-color 0.16s ease,
-    box-shadow 0.16s ease;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
 }
 
 .sector-catalog-card:hover {
-  transform: translateY(-2px);
   border-color: #18181b;
-  box-shadow: 0 8px 20px -6px rgba(9, 9, 11, 0.08);
+  background-color: #fafafa;
+}
+
+@keyframes pulseSoft {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+
+.skeleton {
+  animation: pulseSoft 1.4s ease-in-out infinite;
+  background: #e4e4e7;
+  border-radius: 4px;
 }

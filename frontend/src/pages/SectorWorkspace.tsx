@@ -32,15 +32,15 @@ const SLIDERS: {
 function pillarTone(clean: boolean) {
   return clean
     ? {
-        card: "rounded-lg border border-emerald-200/80 bg-emerald-50/40 p-3.5 space-y-1.5",
-        badge: "text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800",
-        neighbor: "text-emerald-700",
+        card: "border-l-2 border-teal-700 bg-zinc-50/80 p-3.5 space-y-1.5",
+        badge: "text-[11px] font-semibold text-teal-800",
+        neighbor: "text-teal-800",
         label: "Без прехвърляне",
       }
     : {
-        card: "rounded-lg border border-red-200/80 bg-red-50/40 p-3.5 space-y-1.5",
-        badge: "text-[11px] font-semibold px-2 py-0.5 rounded-full bg-red-100 text-red-800",
-        neighbor: "text-red-700",
+        card: "border-l-2 border-red-700 bg-zinc-50/80 p-3.5 space-y-1.5",
+        badge: "text-[11px] font-semibold text-red-800",
+        neighbor: "text-red-800",
         label: "Прехвърлена тежест",
       };
 }
@@ -126,8 +126,30 @@ export function SectorWorkspace() {
 
   if (!sector || !sim || !narrative) {
     return (
-      <main className="mx-auto flex w-full max-w-[1360px] flex-grow items-center justify-center px-4 py-16 text-sm text-zinc-500">
-        Зареждане на симулацията…
+      <main className="mx-auto w-full max-w-[1360px] flex-grow space-y-5 px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
+        <div className="space-y-4 border border-zinc-200 bg-white p-5">
+          <div className="skeleton h-4 w-48" />
+          <div className="skeleton h-7 w-80 max-w-full" />
+          <div className="skeleton h-12 w-full" />
+          <div className="grid grid-cols-3 gap-3 pt-2">
+            <div className="skeleton h-16 w-full" />
+            <div className="skeleton h-16 w-full" />
+            <div className="skeleton h-16 w-full" />
+          </div>
+        </div>
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+          <div className="space-y-3 border border-zinc-200 bg-white p-5 lg:col-span-4">
+            <div className="skeleton h-4 w-40" />
+            <div className="skeleton h-8 w-full" />
+            <div className="skeleton h-8 w-full" />
+            <div className="skeleton h-8 w-full" />
+          </div>
+          <div className="border border-zinc-200 bg-white p-5 lg:col-span-8">
+            <div className="skeleton mb-4 h-4 w-64" />
+            <div className="skeleton h-64 w-full" />
+          </div>
+        </div>
+        <p className="text-center text-xs text-zinc-500">Зареждане на симулацията…</p>
       </main>
     );
   }
@@ -139,75 +161,53 @@ export function SectorWorkspace() {
       {/* 1. Header + pillars */}
       <section
         aria-live="polite"
-        className="space-y-5 rounded-xl border border-zinc-200 bg-white p-5 sm:p-6"
+        className="scroll-under-header space-y-4 border border-zinc-200 bg-white p-5 sm:p-6"
       >
-        <div className="flex flex-col justify-between gap-4 xl:flex-row xl:items-center">
+        <div className="flex flex-col justify-between gap-4 xl:flex-row xl:items-start">
           <div className="max-w-2xl space-y-1.5">
-            <div className="flex flex-wrap items-center gap-2.5">
-              <span className={narrative.pillClass}>
-                <span
-                  className={`h-1.5 w-1.5 rounded-full ${
-                    sim.allClean && sim.hasReduction
-                      ? "bg-emerald-500"
-                      : sim.hasReduction
-                        ? "bg-red-500"
-                        : "bg-zinc-400"
-                  }`}
-                />
-                <span>{narrative.badge}</span>
-              </span>
-              <span className="text-xs font-medium text-zinc-400">
-                {sector.categoryLabel} · {sector.neighbors.length} свързани сектора
-              </span>
-            </div>
-            <h1 className="text-xl font-bold text-zinc-950 sm:text-2xl">{sector.fullName}</h1>
-            <p className="text-xs leading-relaxed text-zinc-600 sm:text-sm">{narrative.desc}</p>
+            <p className={narrative.pillClass}>{narrative.badge}</p>
+            <p className="text-xs text-zinc-500">
+              {sector.categoryLabel} · {sector.neighbors.length} свързани сектора
+            </p>
+            <h1 className="text-xl font-semibold text-zinc-950 sm:text-2xl">{sector.fullName}</h1>
+            <p className="text-sm leading-relaxed text-zinc-600">{narrative.desc}</p>
           </div>
 
           <div className="flex shrink-0 flex-col items-stretch gap-3 sm:flex-row sm:items-center">
             <button
               type="button"
               onClick={() => setAnnualOpen(!annualOpen)}
-              className={`inline-flex items-center justify-center gap-2 rounded-lg border px-4 py-3 text-xs font-semibold text-white transition ${
+              className={`inline-flex items-center justify-center gap-2 rounded border px-4 py-2.5 text-xs font-semibold transition ${
                 annualOpen
-                  ? "border-zinc-900 bg-zinc-800 ring-2 ring-zinc-900/20"
-                  : "border-zinc-900 bg-zinc-900 hover:bg-zinc-800"
+                  ? "border-zinc-900 bg-zinc-900 text-white"
+                  : "border-zinc-300 bg-white text-zinc-900 hover:border-zinc-900"
               }`}
             >
-              <svg className="h-4 w-4 shrink-0 text-emerald-400" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
-                />
-              </svg>
               <span>
-                {annualOpen
-                  ? "Скрий годишната / месечна разлика"
-                  : "Разлика за 1 година / По месеци (3 критерия)"}
+                {annualOpen ? "Скрий тренда по време" : "Покажи годишен / месечен тренд"}
               </span>
             </button>
 
-            <div className="grid shrink-0 grid-cols-3 divide-x divide-zinc-200 rounded-lg border border-zinc-200 bg-zinc-50/50">
-              <div className="px-3.5 py-2.5">
-                <div className="text-[11px] font-medium text-zinc-500">Обща енергия</div>
-                <div className={`mt-0.5 font-mono-num text-base font-bold sm:text-lg ${valClass(sim.totalEnergy)}`}>
+            <dl className="grid shrink-0 grid-cols-3 gap-4 border-l border-zinc-200 pl-4">
+              <div>
+                <dt className="text-[11px] text-zinc-500">Енергия</dt>
+                <dd className={`mt-0.5 text-base font-semibold tabular-nums ${valClass(sim.totalEnergy)}`}>
                   {fmt(sim.totalEnergy, "kWh")}
-                </div>
+                </dd>
               </div>
-              <div className="px-3.5 py-2.5">
-                <div className="text-[11px] font-medium text-zinc-500">Общи разходи</div>
-                <div className={`mt-0.5 font-mono-num text-base font-bold sm:text-lg ${valClass(sim.totalCost)}`}>
+              <div>
+                <dt className="text-[11px] text-zinc-500">Разходи</dt>
+                <dd className={`mt-0.5 text-base font-semibold tabular-nums ${valClass(sim.totalCost)}`}>
                   {fmt(sim.totalCost, "€")}
-                </div>
+                </dd>
               </div>
-              <div className="px-3.5 py-2.5">
-                <div className="text-[11px] font-medium text-zinc-500">Общи емисии</div>
-                <div className={`mt-0.5 font-mono-num text-base font-bold sm:text-lg ${valClass(sim.totalCo2)}`}>
+              <div>
+                <dt className="text-[11px] text-zinc-500">Емисии</dt>
+                <dd className={`mt-0.5 text-base font-semibold tabular-nums ${valClass(sim.totalCo2)}`}>
                   {fmt(sim.totalCo2, "kg")}
-                </div>
+                </dd>
               </div>
-            </div>
+            </dl>
           </div>
         </div>
 
@@ -228,11 +228,11 @@ export function SectorWorkspace() {
                 </div>
                 <div className="flex flex-wrap gap-3 text-xs">
                   <span className="text-zinc-500">
-                    Целеви: <strong className="text-zinc-900">{fmt(local, unit)}</strong>
+                    Целеви: <strong className="tabular-nums text-zinc-900">{fmt(local, unit)}</strong>
                   </span>
                   <span className="text-zinc-500">
                     Съседни:{" "}
-                    <strong className={tone.neighbor}>{fmt(neighbors, unit)}</strong>
+                    <strong className={`tabular-nums ${tone.neighbor}`}>{fmt(neighbors, unit)}</strong>
                   </span>
                 </div>
               </div>
@@ -243,13 +243,10 @@ export function SectorWorkspace() {
 
       {/* 2. Annual / monthly panel */}
       {annualOpen ? (
-        <section className="space-y-5 rounded-xl border-2 border-zinc-900 bg-white p-5 shadow-sm sm:p-6">
+        <section className="scroll-under-header space-y-5 border border-zinc-900 bg-white p-5 sm:p-6">
           <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-start">
             <div className="space-y-1">
-              <span className="inline-block rounded bg-zinc-900 px-2 py-0.5 font-code text-[10px] font-medium text-white">
-                ДОКАЗАТЕЛСТВО ЗА ДИНАМИКА ВЪВ ВРЕМЕТО
-              </span>
-              <h2 className="text-base font-bold text-zinc-950 sm:text-lg">
+              <h2 className="text-base font-semibold text-zinc-950 sm:text-lg">
                 Годишна и месечна разлика — {sector.shortName}
               </h2>
               <p className="text-xs leading-relaxed text-zinc-600 sm:text-sm">
@@ -385,14 +382,12 @@ export function SectorWorkspace() {
 
       {/* 3. Controls + topology */}
       <div className="grid grid-cols-1 items-stretch gap-5 lg:grid-cols-12">
-        <aside className="flex flex-col justify-between rounded-xl border border-zinc-200 bg-white lg:col-span-4">
+        <aside className="scroll-under-header flex flex-col justify-between border border-zinc-200 bg-white lg:col-span-4">
           <div>
             <div className="border-b border-zinc-100 px-5 py-4">
               <div className="flex items-center justify-between gap-2">
-                <h2 className="text-sm font-bold text-zinc-900">Манипулиране на параметрите</h2>
-                <span className="rounded bg-zinc-100 px-2 py-0.5 text-[11px] font-medium text-zinc-600">
-                  {sector.categoryLabel}
-                </span>
+                <h2 className="text-sm font-semibold text-zinc-900">Параметри</h2>
+                <span className="text-[11px] font-medium text-zinc-500">{sector.categoryLabel}</span>
               </div>
               <p className="mt-1 text-xs leading-relaxed text-zinc-500">{sector.subtitle}</p>
             </div>
@@ -411,7 +406,7 @@ export function SectorWorkspace() {
                       <label className="text-xs font-semibold text-zinc-800" htmlFor={`slider-${ctrl.key}`}>
                         {ctrl.label}
                       </label>
-                      <span className="rounded bg-zinc-100 px-2 py-0.5 font-mono-num text-[11px] font-semibold text-zinc-800">
+                      <span className="text-[11px] font-semibold tabular-nums text-zinc-800">
                         {value}
                         {ctrl.unit}
                       </span>
@@ -438,50 +433,34 @@ export function SectorWorkspace() {
               })}
             </div>
           </div>
-          <div className="rounded-b-xl border-t border-zinc-100 bg-zinc-50/40 p-5 pt-4">
+          <div className="border-t border-zinc-100 p-5 pt-4">
             <button
               type="button"
               onClick={() => resetParams(sector.id)}
-              className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-zinc-200 bg-white px-3.5 py-2.5 text-xs font-semibold text-zinc-800 transition hover:bg-zinc-100"
+              className="inline-flex w-full items-center justify-center gap-1.5 rounded border border-zinc-200 bg-white px-3.5 py-2.5 text-xs font-semibold text-zinc-800 transition hover:bg-zinc-50"
             >
-              <svg className="h-3.5 w-3.5 text-zinc-500" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"
-                />
-              </svg>
               <span>Нулирай параметрите</span>
             </button>
           </div>
         </aside>
 
-        <section className="flex flex-col justify-between rounded-xl border border-zinc-200 bg-white lg:col-span-8">
+        <section className="scroll-under-header flex flex-col justify-between border border-zinc-200 bg-white lg:col-span-8">
           <div className="flex flex-col justify-between gap-2 border-b border-zinc-100 px-5 py-4 sm:flex-row sm:items-center">
             <div>
-              <h2 className="text-sm font-bold text-zinc-900">Топология на междусекторните потоци и зависимости</h2>
+              <h2 className="text-sm font-semibold text-zinc-900">Топология на потоците</h2>
               <p className="mt-0.5 text-xs text-zinc-500">
-                Едновременно проследяване на <strong className="font-medium text-zinc-700">Енергия (kWh)</strong>,{" "}
-                <strong className="font-medium text-zinc-700">Разходи (€)</strong> и{" "}
-                <strong className="font-medium text-zinc-700">Емисии (CO₂)</strong> · връзки по данни на
-                Евростат (таблици „Ресурси–използване“ и енергийни сметки)
+                Енергия, разходи и емисии · връзки по Евростат
               </p>
             </div>
-            <div className="flex shrink-0 items-center gap-3.5 text-[11px] font-medium text-zinc-500">
-              <span className="inline-flex items-center gap-1.5">
-                <span className="h-2 w-2 rounded-full bg-emerald-500" /> Без прехвърляне (≤ 0)
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <span className="h-2 w-2 rounded-full bg-amber-500" /> Частичен трансфер
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <span className="h-2 w-2 rounded-full bg-red-500" /> Прехвърлена тежест
-              </span>
+            <div className="flex shrink-0 flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-zinc-500">
+              <span className="text-teal-800">≤0 без прехвърляне</span>
+              <span className="text-amber-700">частичен</span>
+              <span className="text-red-800">прехвърляне</span>
             </div>
           </div>
 
           <div className="flex flex-grow items-center justify-center p-4 sm:p-5">
-            <div className="w-full overflow-hidden rounded-lg border border-zinc-200/80 bg-[#fafafa]">
+            <div className="w-full overflow-hidden border border-zinc-100 bg-zinc-50">
               <TopologyDiagram
                 sectorId={sector.id}
                 sim={sim}
@@ -491,7 +470,7 @@ export function SectorWorkspace() {
             </div>
           </div>
 
-          <div className="flex flex-col justify-between gap-3 rounded-b-xl border-t border-zinc-100 bg-zinc-50/50 px-5 py-3.5 md:flex-row md:items-center">
+          <div className="flex flex-col justify-between gap-3 border-t border-zinc-100 bg-zinc-50/50 px-5 py-3.5 md:flex-row md:items-center">
             <div className="min-w-0 space-y-0.5">
               <div className="flex items-center gap-2">
                 <span className="font-code text-[11px] font-medium text-zinc-500">
@@ -526,10 +505,10 @@ export function SectorWorkspace() {
       {/* 4. Charts + table */}
       <section className="space-y-5">
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
-          <div className="flex flex-col justify-between rounded-xl border border-zinc-200 bg-white p-5 lg:col-span-6">
+          <div className="flex flex-col justify-between border border-zinc-200 bg-white p-5 lg:col-span-6">
             <div className="mb-3 flex flex-col justify-between gap-2 sm:flex-row sm:items-start">
               <div>
-                <h3 className="text-sm font-bold text-zinc-900">
+                <h3 className="text-sm font-semibold text-zinc-900">
                   Намаление в целевия сектор срещу съседните сектори
                 </h3>
                 <p className="mt-0.5 text-xs text-zinc-500">
@@ -561,7 +540,7 @@ export function SectorWorkspace() {
             <div className="mt-3 flex items-center justify-between border-t border-zinc-100 pt-3 text-xs text-zinc-500">
               <span>
                 Целеви сектор:{" "}
-                <strong className="font-mono-num text-zinc-900">
+                <strong className="tabular-nums text-zinc-900">
                   {fmt(
                     Math.round(sim.focal[barMetric]),
                     barMetric === "energy" ? "kWh" : barMetric === "cost" ? "€" : "kg",
@@ -570,7 +549,7 @@ export function SectorWorkspace() {
               </span>
               <span>
                 Сума съседни сектори:{" "}
-                <strong className="font-mono-num text-zinc-900">
+                <strong className="tabular-nums text-zinc-900">
                   {fmt(
                     barMetric === "energy"
                       ? sim.neighborsEnergy
@@ -584,10 +563,10 @@ export function SectorWorkspace() {
             </div>
           </div>
 
-          <div className="flex flex-col justify-between rounded-xl border border-zinc-200 bg-white p-5 lg:col-span-6">
+          <div className="flex flex-col justify-between border border-zinc-200 bg-white p-5 lg:col-span-6">
             <div className="mb-3 flex items-start justify-between gap-2">
               <div>
-                <h3 className="text-sm font-bold text-zinc-900">
+                <h3 className="text-sm font-semibold text-zinc-900">
                   24-часов товаров профил — {sector.shortName}
                 </h3>
                 <p className="mt-0.5 text-xs text-zinc-500">
@@ -617,7 +596,7 @@ export function SectorWorkspace() {
             ) : null}
             <div className="mt-3 flex items-center justify-between border-t border-zinc-100 pt-3 text-xs text-zinc-500">
               <span>
-                Пикова мощност: <strong className="font-mono-num text-zinc-900">{peak} kW</strong>
+                Пикова мощност: <strong className="tabular-nums text-zinc-900">{peak} kW</strong>
               </span>
               <span>
                 Режим на работа:{" "}
@@ -629,23 +608,24 @@ export function SectorWorkspace() {
           </div>
         </div>
 
-        <div className="overflow-hidden rounded-xl border border-zinc-200 bg-white">
+        <div className="border border-zinc-200 bg-white">
           <div className="flex flex-col justify-between gap-1 border-b border-zinc-100 px-5 py-4 sm:flex-row sm:items-center">
             <div>
-              <h3 className="text-sm font-bold text-zinc-900">Количествена ведомост по звена и трите показателя</h3>
+              <h3 className="text-sm font-semibold text-zinc-900">Ведомост по звена</h3>
               <p className="mt-0.5 text-xs text-zinc-500">
-                Сравнение на промените в енергията, разходите и емисиите за целевия и съседните сектори
+                Енергия, разходи и емисии за целевия и съседните сектори
               </p>
             </div>
-            <span className="font-code text-[11px] text-zinc-400">
-              Условие за липса на прехвърляне: ΔСъседни ≤ 0
-            </span>
+            <span className="text-[11px] text-zinc-400">ΔСъседни ≤ 0 = без прехвърляне</span>
           </div>
+          <p className="border-b border-zinc-100 px-5 py-1.5 text-[11px] text-zinc-400 md:hidden">
+            Плъзнете хоризонтално за всички колони →
+          </p>
           <div className="overflow-x-auto">
-            <table className="w-full border-collapse text-left text-xs sm:text-sm">
+            <table className="w-full min-w-[640px] border-collapse text-left text-xs sm:text-sm">
               <thead>
                 <tr className="border-b border-zinc-200 bg-zinc-50/60 text-[11px] font-medium uppercase tracking-wider text-zinc-500">
-                  <th className="px-5 py-3">Сектор / Звено</th>
+                  <th className="sticky left-0 z-10 bg-zinc-50 px-5 py-3">Сектор / Звено</th>
                   <th className="px-4 py-3">Роля</th>
                   <th className="px-4 py-3 text-right">Енергия (kWh)</th>
                   <th className="px-4 py-3 text-right">Разходи (€)</th>
@@ -653,20 +633,22 @@ export function SectorWorkspace() {
                   <th className="px-5 py-3 text-right">Статус</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-zinc-100 font-mono-num">
+              <tbody className="divide-y divide-zinc-100">
                 <tr className="bg-zinc-50/60 font-semibold">
-                  <td className="px-5 py-2.5 font-sans text-zinc-950">{sim.focal.title}</td>
-                  <td className="px-4 py-2.5 font-sans text-zinc-600">Целеви</td>
-                  <td className={`px-4 py-2.5 text-right ${valClass(Math.round(sim.focal.energy))}`}>
+                  <td className="sticky left-0 z-10 bg-zinc-50 px-5 py-2.5 text-zinc-950">
+                    {sim.focal.title}
+                  </td>
+                  <td className="px-4 py-2.5 text-zinc-600">Целеви</td>
+                  <td className={`px-4 py-2.5 text-right tabular-nums ${valClass(Math.round(sim.focal.energy))}`}>
                     {fmt(Math.round(sim.focal.energy), "kWh")}
                   </td>
-                  <td className={`px-4 py-2.5 text-right ${valClass(Math.round(sim.focal.cost))}`}>
+                  <td className={`px-4 py-2.5 text-right tabular-nums ${valClass(Math.round(sim.focal.cost))}`}>
                     {fmt(Math.round(sim.focal.cost), "€")}
                   </td>
-                  <td className={`px-4 py-2.5 text-right ${valClass(Math.round(sim.focal.co2))}`}>
+                  <td className={`px-4 py-2.5 text-right tabular-nums ${valClass(Math.round(sim.focal.co2))}`}>
                     {fmt(Math.round(sim.focal.co2), "kg")}
                   </td>
-                  <td className="px-5 py-2.5 text-right font-sans text-xs text-zinc-600">Намаление</td>
+                  <td className="px-5 py-2.5 text-right text-xs text-zinc-600">Намаление</td>
                 </tr>
                 {sim.related.map((rel) => {
                   const clean =
@@ -675,53 +657,47 @@ export function SectorWorkspace() {
                     Math.round(rel.co2) <= 0;
                   return (
                     <tr key={rel.id} className="transition hover:bg-zinc-50/60">
-                      <td className="px-5 py-2.5 font-sans text-zinc-700">{rel.title}</td>
-                      <td className="px-4 py-2.5 font-sans text-zinc-500">Съседен</td>
-                      <td className={`px-4 py-2.5 text-right ${valClass(Math.round(rel.energy))}`}>
+                      <td className="sticky left-0 z-10 bg-white px-5 py-2.5 text-zinc-700">
+                        {rel.title}
+                      </td>
+                      <td className="px-4 py-2.5 text-zinc-500">Съседен</td>
+                      <td className={`px-4 py-2.5 text-right tabular-nums ${valClass(Math.round(rel.energy))}`}>
                         {fmt(Math.round(rel.energy), "kWh")}
                       </td>
-                      <td className={`px-4 py-2.5 text-right ${valClass(Math.round(rel.cost))}`}>
+                      <td className={`px-4 py-2.5 text-right tabular-nums ${valClass(Math.round(rel.cost))}`}>
                         {fmt(Math.round(rel.cost), "€")}
                       </td>
-                      <td className={`px-4 py-2.5 text-right ${valClass(Math.round(rel.co2))}`}>
+                      <td className={`px-4 py-2.5 text-right tabular-nums ${valClass(Math.round(rel.co2))}`}>
                         {fmt(Math.round(rel.co2), "kg")}
                       </td>
                       <td className="px-5 py-2.5 text-right">
                         {clean ? (
-                          <span className="inline-flex items-center rounded-full bg-emerald-50 px-2 py-0.5 font-sans text-[11px] font-medium text-emerald-700">
-                            ✓ Не отива тук
-                          </span>
+                          <span className="text-[11px] font-medium text-teal-800">Не отива тук</span>
                         ) : (
-                          <span className="inline-flex items-center rounded-full bg-red-50 px-2 py-0.5 font-sans text-[11px] font-medium text-red-700">
-                            ⚠ Прехвърлено
-                          </span>
+                          <span className="text-[11px] font-medium text-red-800">Прехвърлено</span>
                         )}
                       </td>
                     </tr>
                   );
                 })}
                 <tr className="border-t border-zinc-200 bg-zinc-50 font-bold">
-                  <td className="px-5 py-3 font-sans text-zinc-950" colSpan={2}>
+                  <td className="sticky left-0 z-10 bg-zinc-50 px-5 py-3 text-zinc-950" colSpan={2}>
                     Общо система (целеви + съседни)
                   </td>
-                  <td className={`px-4 py-3 text-right ${valClass(sim.totalEnergy)}`}>
+                  <td className={`px-4 py-3 text-right tabular-nums ${valClass(sim.totalEnergy)}`}>
                     {fmt(sim.totalEnergy, "kWh")}
                   </td>
-                  <td className={`px-4 py-3 text-right ${valClass(sim.totalCost)}`}>
+                  <td className={`px-4 py-3 text-right tabular-nums ${valClass(sim.totalCost)}`}>
                     {fmt(sim.totalCost, "€")}
                   </td>
-                  <td className={`px-4 py-3 text-right ${valClass(sim.totalCo2)}`}>
+                  <td className={`px-4 py-3 text-right tabular-nums ${valClass(sim.totalCo2)}`}>
                     {fmt(sim.totalCo2, "kg")}
                   </td>
                   <td className="px-5 py-3 text-right">
                     {sim.allClean ? (
-                      <span className="inline-flex rounded-full bg-emerald-100 px-2 py-0.5 font-sans text-[11px] font-semibold text-emerald-800">
-                        ✓ Доказано
-                      </span>
+                      <span className="text-[11px] font-semibold text-teal-800">Доказано</span>
                     ) : (
-                      <span className="inline-flex rounded-full bg-red-100 px-2 py-0.5 font-sans text-[11px] font-semibold text-red-800">
-                        ⚠ Прехвърляне
-                      </span>
+                      <span className="text-[11px] font-semibold text-red-800">Прехвърляне</span>
                     )}
                   </td>
                 </tr>

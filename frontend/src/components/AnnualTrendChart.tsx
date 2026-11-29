@@ -86,7 +86,7 @@ export function AnnualTrendChart({
       .call((ax) => ax.select(".domain").remove())
       .call((ax) => ax.selectAll("line").attr("stroke", "#f4f4f5"))
       .call((ax) =>
-        ax.selectAll("text").attr("font-family", "JetBrains Mono, monospace").attr("font-size", "10px").attr("fill", "#71717a"),
+        ax.selectAll("text").attr("font-family", "IBM Plex Mono, monospace").attr("font-size", "10px").attr("fill", "#71717a"),
       );
 
     g.append("line")
@@ -119,7 +119,7 @@ export function AnnualTrendChart({
       .call((ax) =>
         ax
           .selectAll("text")
-          .attr("font-family", "JetBrains Mono, monospace")
+          .attr("font-family", "IBM Plex Mono, monospace")
           .attr("font-size", "10.5px")
           .attr("fill", "#52525b"),
       );

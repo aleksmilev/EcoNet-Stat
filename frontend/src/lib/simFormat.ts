@@ -5,8 +5,8 @@ export function formatSigned(val: number, unit: string): string {
 }
 
 export function valClass(v: number): string {
-  if (v > 0) return "text-red-600 font-semibold";
-  if (v < 0) return "text-emerald-700 font-semibold";
+  if (v > 0) return "text-red-700 font-semibold";
+  if (v < 0) return "text-teal-800 font-semibold";
   return "text-zinc-700";
 }
 
@@ -17,24 +17,24 @@ export function statusNarrative(sim: EvaluationResult): {
 } {
   if (!sim.hasReduction) {
     return {
-      badge: "Базово състояние (без промяна)",
-      desc: "Задайте намаление на енергията, разходите или емисиите в левия панел, за да проверите дали те се прехвърлят.",
+      badge: "Базово състояние",
+      desc: "Задайте намаление на енергия, разходи или емисии, за да проверите прехвърлянето към съседни сектори.",
       pillClass:
-        "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-zinc-100 text-zinc-700 border border-zinc-200",
+        "inline-flex items-center border-l-2 border-zinc-400 pl-2 text-xs font-medium text-zinc-700",
     };
   }
   if (sim.allClean) {
     return {
-      badge: "Доказано: Няма прехвърляне към съседни сектори",
-      desc: `Намаляването на енергията (${formatSigned(Math.round(sim.focal.energy), "kWh")}), разходите (${formatSigned(Math.round(sim.focal.cost), "€")}) и емисиите (${formatSigned(Math.round(sim.focal.co2), "kg")}) в целевия сектор не води до нарастване в нито един съседен сектор.`,
+      badge: "Няма прехвърляне към съседни сектори",
+      desc: `Намалението в целевия сектор (${formatSigned(Math.round(sim.focal.energy), "kWh")}, ${formatSigned(Math.round(sim.focal.cost), "€")}, ${formatSigned(Math.round(sim.focal.co2), "kg")}) не увеличава нито един съсед.`,
       pillClass:
-        "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200/80",
+        "inline-flex items-center border-l-2 border-teal-700 pl-2 text-xs font-semibold text-teal-800",
     };
   }
   return {
-    badge: "Предупреждение: Открито прехвърляне на тежест",
-    desc: `Намаленията в целевия сектор се прехвърлят към съседните сектори (${formatSigned(sim.neighborsEnergy, "kWh")}, ${formatSigned(sim.neighborsCost, "€")}, ${formatSigned(sim.neighborsCo2, "kg CO₂")}). Увеличете междусекторната координация.`,
+    badge: "Открито прехвърляне на тежест",
+    desc: `Съседните сектори нарастват (${formatSigned(sim.neighborsEnergy, "kWh")}, ${formatSigned(sim.neighborsCost, "€")}, ${formatSigned(sim.neighborsCo2, "kg CO₂")}). Увеличете координацията (синхрон).`,
     pillClass:
-      "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-50 text-red-700 border border-red-200/80",
+      "inline-flex items-center border-l-2 border-red-700 pl-2 text-xs font-semibold text-red-800",
   };
 }

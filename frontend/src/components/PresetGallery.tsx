@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 
@@ -16,8 +16,17 @@ export function PresetGallery({
 }) {
   const navigate = useNavigate();
   const { applyPreset, activePresetId, sectors } = useSimulation();
-  const [filter, setFilter] = useState<string>("all");
+  const [filter, setFilter] = useState<string>(() =>
+    variant === "workspace" && activeSectorId ? activeSectorId : "all",
+  );
   const [page, setPage] = useState(0);
+
+  useEffect(() => {
+    if (variant === "workspace" && activeSectorId) {
+      setFilter(activeSectorId);
+      setPage(0);
+    }
+  }, [variant, activeSectorId]);
 
   const presetsQuery = useQuery({
     queryKey: ["simulation-presets"],
@@ -59,20 +68,22 @@ export function PresetGallery({
   return (
     <section
       id={sectionId}
-      className="space-y-5 rounded-xl border border-zinc-200 bg-white p-5 sm:p-6"
+      className="scroll-under-header space-y-5 border-t border-zinc-200 pt-6"
     >
-      <div className="flex flex-col justify-between gap-3 border-b border-zinc-100 pb-4 md:flex-row md:items-center">
+      <div className="flex flex-col justify-between gap-3 md:flex-row md:items-end">
         <div>
-          <h2 className="text-base font-bold text-zinc-950 sm:text-lg">
-            Готови конфигурирани сценарии по сектори
-          </h2>
+          <h2 className="text-base font-semibold text-zinc-950 sm:text-lg">Готови сценарии</h2>
           <p className="mt-0.5 text-xs text-zinc-500 sm:text-sm">
             {variant === "catalog"
-              ? "Изберете предварително настроен модел по сектор, за да отворите директно неговата топология и доказателство за непрехвърляне."
-              : "Изберете предварително настроен модел по сектор, за да заредите неговите параметри и да проверите дали намаленията се прехвърлят."}
+              ? "Заредете предварителна конфигурация и отворете топологията на сектора."
+              : "Приложете конфигурация към текущите параметри или отворете друг сектор."}
           </p>
         </div>
-        <div className="flex flex-wrap items-center gap-1.5">
+        <div
+          className="flex flex-wrap items-center gap-1"
+          role="group"
+          aria-label="Филтър на сценарии по сектор"
+        >
           {filterOptions.map((opt) => {
             const active = filter === opt.id;
             return (
@@ -83,7 +94,7 @@ export function PresetGallery({
                   setFilter(opt.id);
                   setPage(0);
                 }}
-                className={`rounded-md border px-2.5 py-1 text-xs font-medium transition ${
+                className={`rounded border px-2.5 py-1 text-xs font-medium transition ${
                   active
                     ? "border-zinc-900 bg-zinc-900 text-white"
                     : "border-zinc-200 bg-white text-zinc-600 hover:border-zinc-400"
@@ -99,14 +110,14 @@ export function PresetGallery({
       <div className="space-y-6">
         {visible.map(({ sector, presets: sectorPresets }) => (
           <div key={sector.id} className="space-y-3">
-            <div className="flex items-center gap-2">
-              <span className="rounded bg-zinc-900 px-2 py-0.5 font-code text-[11px] font-medium text-white">
-                {sector.code}
-              </span>
+            <div className="flex flex-wrap items-baseline gap-2">
+              <span className="font-code text-[11px] font-medium text-zinc-500">{sector.code}</span>
               <span className="text-sm font-semibold text-zinc-900">{sector.fullName}</span>
-              <span className="text-[11px] text-zinc-400">{sectorPresets.length} конфигурации</span>
+              <span className="text-[11px] text-zinc-400">
+                {sectorPresets.length} конфигурации
+              </span>
             </div>
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
               {sectorPresets.map((preset) => {
                 const selected = activePresetId === preset.id && activeSectorId === sector.id;
                 const good = preset.statusType === "good";
@@ -115,8 +126,6 @@ export function PresetGallery({
                     key={preset.id}
                     type="button"
                     onClick={() => {
-                      // Presets of another sector open that sector's workspace;
-                      // applying them in place would mix two sectors on one page.
                       if (variant === "catalog" || sector.id !== activeSectorId) {
                         navigate(`/sectors/${sector.id}`, {
                           state: { presetId: preset.id, params: preset.params },
@@ -125,38 +134,26 @@ export function PresetGallery({
                         applyPreset(sector.id, preset.params, preset.id);
                       }
                     }}
-                    className={`flex cursor-pointer flex-col justify-between space-y-3.5 rounded-xl border p-4 text-left transition ${
+                    className={`flex cursor-pointer flex-col justify-between space-y-3 border p-4 text-left transition ${
                       selected
-                        ? "border-zinc-900 bg-zinc-50/70 ring-1 ring-zinc-900"
+                        ? "border-zinc-900 bg-zinc-50"
                         : "border-zinc-200 bg-white hover:border-zinc-400"
                     }`}
                   >
                     <div className="space-y-2">
-                      <div className="flex items-center gap-2">
-                        <span
-                          className={`inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[11px] font-medium ${
-                            good
-                              ? "bg-emerald-50 text-emerald-700"
-                              : "bg-red-50 text-red-700"
-                          }`}
-                        >
-                          <span
-                            className={`h-1.5 w-1.5 rounded-full ${good ? "bg-emerald-500" : "bg-red-500"}`}
-                          />
-                          {preset.badge}
-                        </span>
-                      </div>
-                      <h3 className="text-sm font-bold text-zinc-950">{preset.title}</h3>
+                      <p
+                        className={`text-[11px] font-semibold ${
+                          good ? "text-teal-800" : "text-red-800"
+                        }`}
+                      >
+                        {preset.badge}
+                      </p>
+                      <h3 className="text-sm font-semibold text-zinc-950">{preset.title}</h3>
                       <p className="text-xs leading-relaxed text-zinc-600">{preset.summary}</p>
                     </div>
-                    <div className="flex flex-wrap gap-1.5 border-t border-zinc-100 pt-3">
+                    <div className="flex flex-wrap gap-x-2 gap-y-1 border-t border-zinc-100 pt-3 text-[11px] text-zinc-500">
                       {preset.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="rounded border border-zinc-200/80 bg-zinc-50 px-2 py-0.5 font-code text-[11px] text-zinc-700"
-                        >
-                          {tag}
-                        </span>
+                        <span key={tag}>{tag}</span>
                       ))}
                     </div>
                   </button>
@@ -179,7 +176,7 @@ export function PresetGallery({
             type="button"
             disabled={pageSafe <= 0}
             onClick={() => setPage((p) => Math.max(0, p - 1))}
-            className="h-8 rounded-md border border-zinc-200 bg-white px-3 text-xs font-medium text-zinc-700 transition hover:border-zinc-400 hover:text-zinc-950 disabled:pointer-events-none disabled:opacity-40"
+            className="h-8 rounded border border-zinc-200 bg-white px-3 text-xs font-medium text-zinc-700 transition hover:border-zinc-400 hover:text-zinc-950 disabled:pointer-events-none disabled:opacity-40"
           >
             Назад
           </button>
@@ -188,7 +185,7 @@ export function PresetGallery({
               key={i}
               type="button"
               onClick={() => setPage(i)}
-              className={`h-8 w-8 rounded-md border font-code text-xs font-medium transition ${
+              className={`h-8 w-8 rounded border font-code text-xs font-medium transition ${
                 i === pageSafe
                   ? "border-zinc-900 bg-zinc-900 text-white"
                   : "border-zinc-200 bg-white text-zinc-700 hover:border-zinc-400"
@@ -201,7 +198,7 @@ export function PresetGallery({
             type="button"
             disabled={pageSafe >= pageCount - 1}
             onClick={() => setPage((p) => Math.min(pageCount - 1, p + 1))}
-            className="h-8 rounded-md border border-zinc-200 bg-white px-3 text-xs font-medium text-zinc-700 transition hover:border-zinc-400 hover:text-zinc-950 disabled:pointer-events-none disabled:opacity-40"
+            className="h-8 rounded border border-zinc-200 bg-white px-3 text-xs font-medium text-zinc-700 transition hover:border-zinc-400 hover:text-zinc-950 disabled:pointer-events-none disabled:opacity-40"
           >
             Напред
           </button>

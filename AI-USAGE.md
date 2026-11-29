@@ -19,6 +19,7 @@ Detailed chronological logs live under [`ai-audit/`](ai-audit/). Append new sess
 | [`ai-audit/07-implementation-rev-3.md`](ai-audit/07-implementation-rev-3.md) | Cursor sessions: demo-ready audit remediation (simulation honesty, UX, worker leases, smoke/CI) (rev 3) |
 | [`ai-audit/08-implementation-rev-4.md`](ai-audit/08-implementation-rev-4.md) | Claude Code sessions: full-project logical review and fixes for critical findings (demo UX, env pass-through, quarantine, HTML parser, Gemini evidence verification, Workflow C gating) (rev 4) |
 | [`ai-audit/09-data-refinement.md`](ai-audit/09-data-refinement.md) | Claude Code session: DEMO scope retired, sector links derived from Eurostat evidence (rev 5) |
+| [`ai-audit/10-ux-ui-professional-craft.md`](ai-audit/10-ux-ui-professional-craft.md) | Cursor session: Phase 19 frontend UX/UI craft polish (Mid+ functional + anti-AI design findings) |
 
 ## Entry template (for new sessions)
 
@@ -44,3 +45,5 @@ Presentation DEMO seed, demo-v1 React parity, and the DB-backed simulation pipel
 Demo-ready audit remediation (P0–P4) is recorded in [`ai-audit/07-implementation-rev-3.md`](ai-audit/07-implementation-rev-3.md).
 
 Full-project logical review and critical-issue fixes are recorded in [`ai-audit/08-implementation-rev-4.md`](ai-audit/08-implementation-rev-4.md).
+
+Phase 19 UX/UI professional craft (frontend-only) is recorded in [`ai-audit/10-ux-ui-professional-craft.md`](ai-audit/10-ux-ui-professional-craft.md).
