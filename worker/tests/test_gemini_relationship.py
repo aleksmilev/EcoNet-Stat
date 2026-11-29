@@ -56,12 +56,6 @@ def _seed_live_relationship(mongo_db) -> str:
     return rel_id
 
 
-def test_refuses_demo_scope(mongo_db) -> None:
-    run_migrations(mongo_db)
-    with pytest.raises(ValueError, match="DEMO"):
-        workflow_b.propose_relationship(mongo_db, relationship_id="x", dataset_scope="DEMO")
-
-
 def test_live_relationship_not_found(mongo_db) -> None:
     run_migrations(mongo_db)
     with pytest.raises(ValueError, match="not found"):

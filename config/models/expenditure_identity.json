@@ -2,10 +2,10 @@
   "version": 1,
   "models": [
     {
-      "id": "demo_expenditure_identity_v1",
+      "id": "expenditure_identity_v1",
       "version": 1,
-      "dataset_scope": "DEMO",
-      "relationship_id": "demo_accounting_identity_note",
+      "dataset_scope": "LIVE",
+      "relationship_id": "accounting_identity_expenditure",
       "status": "approved",
       "model_type": "accounting_identity",
       "template": "electricity_expenditure_v1",
@@ -21,7 +21,7 @@
       "output_unit": "EUR",
       "approval": "config_reviewed",
       "assumptions_en": ["Constant effective price P.", "Final electricity consumption boundary for E."],
-      "limitations_en": ["Accounting identity for demonstration; not a causal elasticity."]
+      "limitations_en": ["Accounting identity; not a causal elasticity."]
     }
   ]
 }

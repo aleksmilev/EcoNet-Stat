@@ -1,5 +1,5 @@
 ---
-description: EcoNet Stat dual-plan authority, LIVE/DEMO integrity, local hackathon constraints
+description: EcoNet Stat dual-plan authority, data integrity, local hackathon constraints
 alwaysApply: true
 ---
 
@@ -8,7 +8,7 @@ alwaysApply: true
 - Read both `/plans/00-master-project-plan.md` (product) and `/plans/01-master-project-plan.md` (hackathon implementation). Where `01` explicitly narrows or overrides `00`, follow `01`. Process: `/docs/development-workflow.md`.
 - UX: `/demo-v1.html` — never modify, move, rename, delete, bundle or deploy as production UI. Frontend code under `/frontend`.
 - Local Docker Compose only; production hosting blank. npm + uv; pin versions; no floating `latest`.
-- LIVE vs DEMO: mandatory `dataset_scope`; no mixing; DEMO is labelled synthetic presentation data only; missing ≠ zero; never invent LIVE stats.
+- Data: single `dataset_scope` LIVE (DEMO retired, migration 010); missing ≠ zero; never invent stats; sector links come only from `scripts/derive_sector_links.py` (Eurostat evidence).
 - Browser/API user requests never call Gemini or scrapers. No full scraped bodies persisted. Core must run with providers `DISABLED`.
 - One phase at a time. Prefer partial/deferred honesty over unfinished breadth. No optimizer, multi-hop, admin UI, or extra datastores without an approved ADR.
 - Secrets only via `.env` / `.env.example` — never commit keys or expose them to Vite public env.

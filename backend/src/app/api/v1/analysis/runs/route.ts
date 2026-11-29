@@ -11,7 +11,7 @@ export async function GET(request: Request) {
   const url = new URL(request.url);
   const scopeResult = scopeSchema.safeParse(url.searchParams.get("scope") ?? undefined);
   if (!scopeResult.success) {
-    return apiError("INVALID_INPUT", "Invalid scope; use LIVE or DEMO", 400, id);
+    return apiError("INVALID_INPUT", "Invalid scope; use LIVE", 400, id);
   }
   const limitResult = paginationSchema.safeParse({ limit: url.searchParams.get("limit") ?? undefined });
   if (!limitResult.success) {

@@ -64,10 +64,10 @@ def validate_registries() -> ValidationResult:
         loaded[rel] = data
         _validate_schema(data, schema, result, rel)
 
-    rel_path = root / "relationships" / "demo_edges.json"
+    rel_path = root / "relationships" / "sector_links.json"
     if rel_path.is_file():
         rel_data = _load_json(rel_path)
-        _validate_schema(rel_data, "relationships.schema.json", result, "relationships/demo_edges.json")
+        _validate_schema(rel_data, "relationships.schema.json", result, "relationships/sector_links.json")
         rel_ids = {r["id"] for r in rel_data.get("relationships", [])}
         for ev in rel_data.get("evidence", []):
             rid = ev.get("relationship_id")

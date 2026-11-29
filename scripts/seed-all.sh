@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Apply schema + registries + presentation DEMO dump + relationships + simulation + models.
+# Apply schema + registries + baseline series + sector links + simulation registry + models.
 # Run from repo root with Compose stack up.
 set -euo pipefail
 
@@ -24,13 +24,13 @@ run_worker init-db
 echo "==> seed-registries (sectors, activities, indicators, sources)"
 run_worker seed-registries
 
-echo "==> seed-demo (presentation catalog via ingest pipeline)"
-run_worker seed-demo
+echo "==> seed-baseline (sector energy baseline series via ingest pipeline)"
+run_worker seed-baseline
 
-echo "==> seed-relationships"
+echo "==> seed-relationships (sector links from config/relationships/sector_links.json)"
 run_worker seed-relationships
 
-echo "==> seed-simulation (DEMO sector profiles, neighbors, presets, hourly)"
+echo "==> seed-simulation (sector profiles, measured neighbour links, presets, hourly)"
 run_worker seed-simulation
 
 echo "==> seed-models"

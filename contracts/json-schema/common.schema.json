@@ -16,7 +16,7 @@
     },
     "datasetScope": {
       "type": "string",
-      "enum": ["LIVE", "DEMO"]
+      "enum": ["LIVE"]
     },
     "missingReason": {
       "type": "string",

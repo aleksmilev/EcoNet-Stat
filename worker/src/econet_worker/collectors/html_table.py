@@ -180,8 +180,8 @@ def parse_html_table(
     if number_locale not in {"bg", "en"}:
         msg = "invalid html_parse.number_locale"
         raise ValueError(msg)
-    scope = source.get("default_dataset_scope", "DEMO")
-    if scope not in {"LIVE", "DEMO"}:
+    scope = source.get("default_dataset_scope", "LIVE")
+    if scope != "LIVE":
         msg = "invalid default_dataset_scope"
         raise ValueError(msg)
 

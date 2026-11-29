@@ -35,7 +35,7 @@ paths:
           in: query
           schema:
             type: string
-            enum: [LIVE, DEMO]
+            enum: [LIVE]
             default: LIVE
   /api/v1/sectors/{id}/indicators:
     get:
@@ -50,7 +50,7 @@ paths:
           in: query
           schema:
             type: string
-            enum: [LIVE, DEMO]
+            enum: [LIVE]
   /api/v1/observations:
     get:
       summary: Published observation series
@@ -59,7 +59,7 @@ paths:
           in: query
           schema:
             type: string
-            enum: [LIVE, DEMO]
+            enum: [LIVE]
         - name: indicator_id
           in: query
           schema:
@@ -82,7 +82,7 @@ paths:
           in: query
           schema:
             type: string
-            enum: [LIVE, DEMO]
+            enum: [LIVE]
             default: LIVE
         - name: sector_id
           in: query
@@ -101,7 +101,7 @@ paths:
           in: query
           schema:
             type: string
-            enum: [LIVE, DEMO]
+            enum: [LIVE]
             default: LIVE
   /api/v1/scenarios/templates:
     get:
@@ -111,7 +111,7 @@ paths:
           in: query
           schema:
             type: string
-            enum: [LIVE, DEMO]
+            enum: [LIVE]
             default: LIVE
         - name: sector_id
           in: query
@@ -123,17 +123,17 @@ paths:
       summary: Evaluate bounded scenario (stateless)
   /api/v1/simulation/sectors:
     get:
-      summary: DEMO simulation sector packs (profiles + neighbors)
+      summary: Simulation sector packs (profiles + measured neighbour links, ordered by rank)
       parameters:
         - name: scope
           in: query
           schema:
             type: string
-            enum: [DEMO]
-            default: DEMO
+            enum: [LIVE]
+            default: LIVE
   /api/v1/simulation/sectors/{id}:
     get:
-      summary: Single DEMO simulation sector pack
+      summary: Single simulation sector pack
       parameters:
         - name: id
           in: path
@@ -144,38 +144,38 @@ paths:
           in: query
           schema:
             type: string
-            enum: [DEMO]
-            default: DEMO
+            enum: [LIVE]
+            default: LIVE
   /api/v1/simulation/presets:
     get:
-      summary: DEMO simulation presets
+      summary: Simulation presets
       parameters:
         - name: scope
           in: query
           schema:
             type: string
-            enum: [DEMO]
-            default: DEMO
+            enum: [LIVE]
+            default: LIVE
         - name: sector_id
           in: query
           schema:
             type: string
   /api/v1/simulation/evaluate:
     post:
-      summary: Evaluate DEMO sector simulation (stateless)
+      summary: Evaluate sector simulation (stateless)
   /api/v1/simulation/evaluate-annual:
     post:
-      summary: Evaluate DEMO annual/monthly simulation (stateless)
+      summary: Evaluate annual/monthly simulation (stateless)
   /api/v1/simulation/hourly:
     get:
-      summary: DEMO hourly load profile for sector params
+      summary: Hourly load profile for sector params
       parameters:
         - name: scope
           in: query
           schema:
             type: string
-            enum: [DEMO]
-            default: DEMO
+            enum: [LIVE]
+            default: LIVE
         - name: sector_id
           in: query
           required: true
@@ -211,7 +211,7 @@ paths:
           in: query
           schema:
             type: string
-            enum: [LIVE, DEMO]
+            enum: [LIVE]
             default: LIVE
   /api/v1/models/evaluate:
     post:
@@ -224,7 +224,7 @@ paths:
           in: query
           schema:
             type: string
-            enum: [LIVE, DEMO]
+            enum: [LIVE]
             default: LIVE
         - name: method
           in: query
@@ -250,7 +250,7 @@ paths:
           in: query
           schema:
             type: string
-            enum: [LIVE, DEMO]
+            enum: [LIVE]
             default: LIVE
   /api/v1/topology:
     get:
@@ -260,7 +260,7 @@ paths:
           in: query
           schema:
             type: string
-            enum: [LIVE, DEMO]
+            enum: [LIVE]
             default: LIVE
         - name: sector_id
           in: query

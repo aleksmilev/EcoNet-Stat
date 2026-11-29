@@ -54,7 +54,7 @@ def test_gemini_neighbor_quarantine_without_evidence(mongo_db):
 
 
 def test_gemini_candidate_never_overwrites_registry(mongo_db):
-    """Even with a valid excerpt, AI-proposed numbers must not replace curated DEMO rows."""
+    """Even with a valid excerpt, AI-proposed numbers must not replace curated registry rows."""
     run_migrations(mongo_db)
     curated = PresetCandidate(
         id="agri-preset-curated",

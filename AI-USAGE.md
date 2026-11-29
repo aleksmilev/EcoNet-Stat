@@ -18,6 +18,7 @@ Detailed chronological logs live under [`ai-audit/`](ai-audit/). Append new sess
 | [`ai-audit/06-implementation-rev-2.md`](ai-audit/06-implementation-rev-2.md) | Cursor sessions: DEMO presentation seed, demo-v1 React parity, dynamic simulation registry (rev 2) |
 | [`ai-audit/07-implementation-rev-3.md`](ai-audit/07-implementation-rev-3.md) | Cursor sessions: demo-ready audit remediation (simulation honesty, UX, worker leases, smoke/CI) (rev 3) |
 | [`ai-audit/08-implementation-rev-4.md`](ai-audit/08-implementation-rev-4.md) | Claude Code sessions: full-project logical review and fixes for critical findings (demo UX, env pass-through, quarantine, HTML parser, Gemini evidence verification, Workflow C gating) (rev 4) |
+| [`ai-audit/09-data-refinement.md`](ai-audit/09-data-refinement.md) | Claude Code session: DEMO scope retired, sector links derived from Eurostat evidence (rev 5) |
 
 ## Entry template (for new sessions)
 

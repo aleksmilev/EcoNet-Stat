@@ -29,7 +29,7 @@ If smoke fails on empty DB, run the seed chain below, then smoke again.
 
 ## Database migrations and seeds
 
-Presentation DEMO dump (all eight sectors, 2020–2025 history, relationships) is applied through the normal ingest pipeline — not a raw `mongorestore`. After schema:
+The baseline series (all eight sectors, 2020–2025 history), sector links and simulation registry are applied through the normal ingest pipeline — not a raw `mongorestore`. After schema:
 
 ```bash
 ./scripts/seed-all.sh
@@ -40,15 +40,30 @@ Or step by step:
 ```bash
 docker compose exec worker uv run python -m econet_worker init-db
 docker compose exec worker uv run python -m econet_worker seed-registries
-docker compose exec worker uv run python -m econet_worker seed-demo
+docker compose exec worker uv run python -m econet_worker seed-baseline
 docker compose exec worker uv run python -m econet_worker seed-relationships
 docker compose exec worker uv run python -m econet_worker seed-simulation
 docker compose exec worker uv run python -m econet_worker seed-models
 ```
 
-`seed-demo` expands `contracts/fixtures/demo_presentation_catalog.json` (plus any `candidate_demo_*.json`) via `ingest_candidate`. Research notes: `reports/BG DEMO sector energy baselines.md`.
+`seed-baseline` expands `contracts/fixtures/sector_baseline_catalog.json` via `ingest_candidate`. Research notes: `reports/BG sector energy baselines.md`.
 
-`seed-simulation` upserts the DEMO simulation registry from `config/demo/` (`sector_profiles`, `neighbor_effects`, `presets`, `hourly_templates`) used by `/api/v1/simulation/*`.
+`seed-simulation` replaces the simulation registry from `config/simulation/` (`sector_profiles`, `neighbor_effects`, `presets`, `hourly_templates`) used by `/api/v1/simulation/*`; documents no longer in the config (e.g. retired links) are deleted. `seed-relationships` does the same for `config/relationships/sector_links.json`.
+
+### Sector links (neighbour registry)
+
+Links between sectors are derived from Eurostat statistics, not hand-authored. To refresh them:
+
+```bash
+python3 scripts/derive_sector_links.py --fetch   # omit --fetch to reuse research_notes/sector-links/raw/
+cd backend && npx esbuild scripts/generate-simulation-golden.ts --bundle --platform=node \
+  --tsconfig=tsconfig.json --outfile=/tmp/gen-golden.cjs && node /tmp/gen-golden.cjs
+./scripts/seed-all.sh
+```
+
+Method and per-link evidence: [`research_notes/sector-links/README.md`](../research_notes/sector-links/README.md).
+
+Upgrading an existing database: `init-db` applies migration `010_retire_demo_scope`, which deletes all documents of the retired DEMO dataset scope; then run the seed chain.
 
 Simulation registry ingest (collectors / Gemini Workflow C):
 
@@ -66,9 +81,8 @@ docker compose exec worker uv run python -m econet_worker collect --source euros
 
 ## Presentation mode
 
-The product UI uses a single dataset (API scope `DEMO` under the hood; no LIVE/DEMO toggle).
+The application serves a single dataset (API scope `LIVE`).
 Walkthrough: **Промишлено производство** → scenario (−10%) → expenditure/consumption deltas.
-Seeded series are presentation-scaled — not official national totals.
 
 ## Backup (MongoDB)
 

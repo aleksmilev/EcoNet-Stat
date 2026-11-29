@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
 
 const bodySchema = z.object({
-  dataset_scope: z.enum(["LIVE", "DEMO"]),
+  dataset_scope: z.literal("LIVE").default("LIVE"),
   model_id: z.string().min(1),
   bindings: z.record(z.coerce.number().finite()),
 });

@@ -13,7 +13,7 @@ from econet_worker.registry.paths import config_dir
 
 
 def _models_path() -> Path:
-    return config_dir() / "models" / "demo_expenditure_identity.json"
+    return config_dir() / "models" / "expenditure_identity.json"
 
 
 def seed_models(db: Database) -> dict[str, int]:
@@ -24,8 +24,8 @@ def seed_models(db: Database) -> dict[str, int]:
     counts = {"models": 0, "activated": 0}
 
     for raw in data.get("models", []):
-        if raw.get("dataset_scope") != "DEMO":
-            msg = "Phase 15 seed only supports DEMO models"
+        if raw.get("dataset_scope") != "LIVE":
+            msg = "model seed expects dataset_scope LIVE"
             raise ValueError(msg)
         allowed_vars = {row["id"] for row in raw.get("inputs", [])}
         expr = raw["expression"]
@@ -38,14 +38,14 @@ def seed_models(db: Database) -> dict[str, int]:
             "created_at": now,
         }
         db["relationship_models"].replace_one(
-            {"id": raw["id"], "version": raw["version"], "dataset_scope": "DEMO"},
+            {"id": raw["id"], "version": raw["version"], "dataset_scope": "LIVE"},
             doc,
             upsert=True,
         )
         counts["models"] += 1
 
         rel_id = raw["relationship_id"]
-        rel = db["relationships"].find_one({"id": rel_id, "dataset_scope": "DEMO"})
+        rel = db["relationships"].find_one({"id": rel_id, "dataset_scope": "LIVE"})
         if not rel:
             msg = f"relationship {rel_id} not seeded"
             raise ValueError(msg)
@@ -53,7 +53,7 @@ def seed_models(db: Database) -> dict[str, int]:
         activated = activate_model_pointer(
             db,
             relationship_id=rel_id,
-            dataset_scope="DEMO",
+            dataset_scope="LIVE",
             model_id=raw["id"],
             version=int(raw["version"]),
             expected_previous=prior,
@@ -62,7 +62,7 @@ def seed_models(db: Database) -> dict[str, int]:
             activated = activate_model_pointer(
                 db,
                 relationship_id=rel_id,
-                dataset_scope="DEMO",
+                dataset_scope="LIVE",
                 model_id=raw["id"],
                 version=int(raw["version"]),
                 expected_previous=None,

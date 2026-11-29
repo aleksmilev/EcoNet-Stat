@@ -1,40 +1,40 @@
 import { describe, expect, it } from "vitest";
 
 import {
-  parseDemoScopeParam,
+  parseScopeParam,
   sectorParamsSchema,
   simulationEvaluateBodySchema,
 } from "@/lib/simulationSchemas";
 
 describe("simulationSchemas", () => {
-  it("defaults missing scope to DEMO", () => {
-    expect(parseDemoScopeParam(null)).toEqual({ ok: true, scope: "DEMO" });
+  it("defaults missing scope to LIVE", () => {
+    expect(parseScopeParam(null)).toEqual({ ok: true, scope: "LIVE" });
   });
 
-  it("accepts DEMO", () => {
-    expect(parseDemoScopeParam("DEMO")).toEqual({ ok: true, scope: "DEMO" });
+  it("accepts LIVE", () => {
+    expect(parseScopeParam("LIVE")).toEqual({ ok: true, scope: "LIVE" });
   });
 
-  it("rejects LIVE scope", () => {
-    expect(parseDemoScopeParam("LIVE")).toEqual({ ok: false });
+  it("rejects the retired DEMO scope", () => {
+    expect(parseScopeParam("DEMO")).toEqual({ ok: false });
   });
 
-  it("rejects LIVE evaluate body", () => {
+  it("accepts evaluate body without explicit scope", () => {
     const parsed = simulationEvaluateBodySchema.safeParse({
-      dataset_scope: "LIVE",
       sector_id: "manufacturing",
       params: { energyCut: 10, costCut: 0, co2Cut: 0, sync: 50 },
     });
-    expect(parsed.success).toBe(false);
+    expect(parsed.success).toBe(true);
+    if (parsed.success) expect(parsed.data.dataset_scope).toBe("LIVE");
   });
 
-  it("accepts DEMO evaluate body", () => {
+  it("rejects DEMO evaluate body", () => {
     const parsed = simulationEvaluateBodySchema.safeParse({
       dataset_scope: "DEMO",
       sector_id: "manufacturing",
       params: { energyCut: 10, costCut: 0, co2Cut: 0, sync: 50 },
     });
-    expect(parsed.success).toBe(true);
+    expect(parsed.success).toBe(false);
   });
 
   it("coerces hourly query params", () => {

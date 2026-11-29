@@ -1,15 +1,12 @@
 import { useEffect } from "react";
 import { Navigate, useLocation, useNavigate, useParams } from "react-router-dom";
-import { useQuery } from "@tanstack/react-query";
 
-import { fetchSectorState, fetchTopology } from "@/api/client";
 import { AnnualTrendChart } from "@/components/AnnualTrendChart";
 import { HourlyLoadChart } from "@/components/HourlyLoadChart";
 import { ImpactBarChart } from "@/components/ImpactBarChart";
 import { PresetGallery } from "@/components/PresetGallery";
 import { TopologyDiagram } from "@/components/TopologyDiagram";
 import { useSimulation } from "@/context/SimulationContext";
-import { APP_DATASET_SCOPE } from "@/context/ScopeProvider";
 import { formatSigned as fmt, statusNarrative, valClass } from "@/lib/simFormat";
 import type { SectorParams } from "@/lib/simulationTypes";
 
@@ -104,22 +101,15 @@ export function SectorWorkspace() {
 
   const narrative = sim ? statusNarrative(sim) : null;
 
-  const stateQuery = useQuery({
-    queryKey: ["sector-state", sectorId, APP_DATASET_SCOPE],
-    queryFn: () => fetchSectorState(sectorId, APP_DATASET_SCOPE),
-    enabled: Boolean(sectorId),
-  });
-  const topologyQuery = useQuery({
-    queryKey: ["topology", sectorId, APP_DATASET_SCOPE],
-    queryFn: () => fetchTopology(sectorId, APP_DATASET_SCOPE),
-    enabled: Boolean(sectorId),
-  });
-
   const selectedEdge = sim?.edges.find((e) => e.id === selectedElementId);
   const selectedNode =
     selectedElementId === "focal"
       ? sim?.focal
       : sim?.related.find((r) => r.id === selectedElementId);
+  const selectedBasis =
+    selectedEdge?.basis ??
+    (selectedNode && "basis" in selectedNode ? selectedNode.basis : null) ??
+    null;
 
   if (!sectorsLoading && !sector) {
     return <Navigate to="/" replace />;
@@ -168,7 +158,6 @@ export function SectorWorkspace() {
               </span>
               <span className="text-xs font-medium text-zinc-400">
                 {sector.categoryLabel} · {sector.neighbors.length} свързани сектора
-                {stateQuery.data ? " · данни от API" : ""}
               </span>
             </div>
             <h1 className="text-xl font-bold text-zinc-950 sm:text-2xl">{sector.fullName}</h1>
@@ -474,10 +463,8 @@ export function SectorWorkspace() {
               <p className="mt-0.5 text-xs text-zinc-500">
                 Едновременно проследяване на <strong className="font-medium text-zinc-700">Енергия (kWh)</strong>,{" "}
                 <strong className="font-medium text-zinc-700">Разходи (€)</strong> и{" "}
-                <strong className="font-medium text-zinc-700">Емисии (CO₂)</strong>
-                {topologyQuery.data?.data?.edges?.length
-                  ? ` · API връзки: ${topologyQuery.data.data.edges.length}`
-                  : ""}
+                <strong className="font-medium text-zinc-700">Емисии (CO₂)</strong> · връзки по данни на
+                Евростат (таблици „Ресурси–използване“ и енергийни сметки)
               </p>
             </div>
             <div className="flex shrink-0 items-center gap-3.5 text-[11px] font-medium text-zinc-500">
@@ -520,6 +507,11 @@ export function SectorWorkspace() {
                   selectedNode?.footer ??
                   "Кликнете върху някоя от кривите между възлите, за да видите детайлите."}
               </p>
+              {selectedBasis ? (
+                <p className="text-[11px] leading-relaxed text-zinc-400">
+                  <span className="font-medium text-zinc-500">Основание за връзката:</span> {selectedBasis}
+                </p>
+              ) : null}
             </div>
             <div className="shrink-0 rounded-md border border-zinc-200 bg-white px-3 py-1.5">
               <div className="text-[10px] font-medium text-zinc-400">Балансово условие</div>

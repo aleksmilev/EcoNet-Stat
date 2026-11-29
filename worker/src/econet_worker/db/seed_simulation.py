@@ -34,7 +34,7 @@ def _latest_obs_value(
     *,
     activity_id: str,
     indicator_id: str,
-    dataset_scope: str = "DEMO",
+    dataset_scope: str = "LIVE",
 ) -> float | None:
     cursor = (
         db["observations"]
@@ -60,8 +60,13 @@ def _latest_obs_value(
         return None
 
 
+def _prune(db: Database, collection: str, dataset_scope: str, key: str, keep: list[str]) -> int:
+    result = db[collection].delete_many({"dataset_scope": dataset_scope, key: {"$nin": keep}})
+    return int(result.deleted_count)
+
+
 def seed_simulation(db: Database) -> dict[str, int]:
-    root = config_dir() / "demo"
+    root = config_dir() / "simulation"
     profiles_path = root / "sector_profiles.json"
     neighbors_path = root / "neighbor_effects.json"
     presets_path = root / "presets.json"
@@ -77,7 +82,7 @@ def seed_simulation(db: Database) -> dict[str, int]:
     presets_data = _load_json(presets_path)
     hourly_data = _load_json(hourly_path)
 
-    dataset_scope = str(profiles_data.get("dataset_scope", "DEMO"))
+    dataset_scope = str(profiles_data.get("dataset_scope", "LIVE"))
     version = int(profiles_data.get("version", 1))
     now = datetime.now(UTC)
     activity_map = _primary_activity_map(db)
@@ -112,8 +117,7 @@ def seed_simulation(db: Database) -> dict[str, int]:
             if cost is not None:
                 bridge["observation_cost"] = cost
             bridge["activity_id"] = activity_id
-            # Keep presentation `base` from config for evaluate parity; attach bridge metadata.
-            # When CO₂ observations exist later, co2 can follow the same pattern.
+            # `base` stays from config for evaluate parity; observations are attached as a bridge.
 
         payload = {
             **doc,
@@ -172,9 +176,30 @@ def seed_simulation(db: Database) -> dict[str, int]:
         )
         counts["simulation_hourly_templates"] += 1
 
+    # The config is the full registry: drop documents (e.g. retired sector links) it no longer lists.
+    removed = {
+        "simulation_sector_profiles": _prune(
+            db, "simulation_sector_profiles", dataset_scope, "id",
+            [d["id"] for d in profiles_data.get("profiles", [])],
+        ),
+        "simulation_neighbor_effects": _prune(
+            db, "simulation_neighbor_effects", dataset_scope, "id",
+            [d["id"] for d in neighbors_data.get("effects", [])],
+        ),
+        "simulation_presets": _prune(
+            db, "simulation_presets", dataset_scope, "id",
+            [d["id"] for d in presets_data.get("presets", [])],
+        ),
+        "simulation_hourly_templates": _prune(
+            db, "simulation_hourly_templates", dataset_scope, "sector_id",
+            [d["sector_id"] for d in hourly_data.get("templates", [])],
+        ),
+    }
+
     db["audit_events"].insert_one(
         {
             "type": "seed_simulation",
+            "removed": removed,
             "at": now,
             "counts": counts,
             "config_path": str(root),

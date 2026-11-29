@@ -6,8 +6,8 @@ describe("scopeSchema", () => {
   it("defaults to LIVE", () => {
     expect(scopeSchema.parse(undefined)).toBe("LIVE");
   });
-  it("accepts DEMO", () => {
-    expect(scopeSchema.parse("DEMO")).toBe("DEMO");
+  it("rejects the retired DEMO scope", () => {
+    expect(scopeSchema.safeParse("DEMO").success).toBe(false);
   });
   it("rejects invalid", () => {
     expect(scopeSchema.safeParse("INVALID").success).toBe(false);

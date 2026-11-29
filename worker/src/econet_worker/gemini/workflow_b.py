@@ -30,12 +30,8 @@ def propose_relationship(
     db: Database,
     *,
     relationship_id: str,
-    dataset_scope: Literal["LIVE", "DEMO"] = "LIVE",
+    dataset_scope: Literal["LIVE"] = "LIVE",
 ) -> dict[str, Any]:
-    if dataset_scope != "LIVE":
-        msg = "Workflow B refuses DEMO context; use LIVE scope only"
-        raise ValueError(msg)
-
     prior = db["model_proposals"].find_one({"relationship_id": relationship_id, "dataset_scope": "LIVE"})
     context, allowed_ids, context_hash = build_live_context(db, relationship_id)
 

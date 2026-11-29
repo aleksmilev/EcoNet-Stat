@@ -9,9 +9,9 @@ describe("scenario golden math", () => {
     args: [{ var: "E" }, { var: "P" }],
   };
   const model = {
-    id: "demo",
+    id: "identity",
     version: 1,
-    dataset_scope: "DEMO" as const,
+    dataset_scope: "LIVE" as const,
     relationship_id: "x",
     status: "approved",
     expression,

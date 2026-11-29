@@ -1,6 +1,6 @@
-# BG DEMO sector energy baselines
+# BG sector energy baselines
 
-Presentation DEMO seed for EcoNet-Stat, grounded in NSI 2024 electricity disaggregations and Eurostat `nrg_pc_205` (BG, `MWH20-499`, `I_TAX`).
+Baseline series for EcoNet-Stat, grounded in NSI 2024 electricity disaggregations and Eurostat `nrg_pc_205` (BG, `MWH20-499`, `I_TAX`).
 
 ## Price path (EUR/MWh, all taxes)
 
@@ -15,9 +15,9 @@ Presentation DEMO seed for EcoNet-Stat, grounded in NSI 2024 electricity disaggr
 
 Source: Eurostat `nrg_pc_205` band IB / `I_TAX` (EcoNet LIVE slice). 2022 peak reflects the energy crisis; retail bills rose less than wholesale IBEX because of state compensation (~BGN 250/MWh ceiling).
 
-## Sector electricity ranks (national 2024 → DEMO scale 1/1000)
+## Sector electricity ranks (national 2024 → site scale 1/1000)
 
-| Sector | NACE proxy | National GWh | DEMO semi-annual MWh |
+| Sector | NACE proxy | National GWh | Semi-annual MWh (site scale) |
 |--------|------------|-------------:|---------------------:|
 | manufacturing | C | ~7,663 | ~3,830 |
 | retail | G47 | ~1,415 | ~707 |
@@ -30,11 +30,11 @@ Source: Eurostat `nrg_pc_205` band IB / `I_TAX` (EcoNet LIVE slice). 2022 peak r
 
 Sources: NSI industry/services disaggregated electricity 2024; energy-balance electricity for agri/transport.
 
-## How DEMO uses this
+## How the application uses this
 
-- Values are **presentation-scaled** (national ÷ 1000 ÷ 2) so charts stay readable; relative ranks match official orders of magnitude.
+- Values are **site-scaled** (national ÷ 1000 ÷ 2); relative ranks match official orders of magnitude.
 - Mild year factors (COVID dip, 2022 stress, 2024–25 recovery) and seasonal skew for agri/hospitality.
-- `energy_expenditure ≈ electricity_consumption × electricity_price` stored as published DEMO observations; manufacturing retains the scenario accounting identity.
-- All candidates go through `ingest_candidate` via `seed-demo` (same pipeline as LIVE collect).
+- `energy_expenditure ≈ electricity_consumption × electricity_price` stored as published observations; manufacturing retains the scenario accounting identity.
+- All candidates go through `ingest_candidate` via `seed-baseline` (same pipeline as the Eurostat collectors).
 
-Research notes: `research_notes/BG DEMO sector energy baselines/`.
+Research notes: `research_notes/BG sector energy baselines/`. Sector links: `research_notes/sector-links/README.md`.

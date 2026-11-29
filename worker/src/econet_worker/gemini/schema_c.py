@@ -4,7 +4,7 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, Field
 
-WORKFLOW_C_PROMPT = """You extract EcoNet DEMO simulation registry proposals from the source text.
+WORKFLOW_C_PROMPT = """You extract EcoNet simulation registry proposals from the source text.
 Return JSON matching the schema. Rules:
 - Propose CO2 intensity factors (kg CO2 per MWh) only with evidence excerpts from the text.
 - Propose neighbor spill/benefit ranges with evidence excerpts.

@@ -1,17 +1,9 @@
 import * as d3 from "d3";
-import { useEffect, useRef } from "react";
+import { useEffect, useMemo, useRef } from "react";
 
 import { formatSigned } from "@/lib/simFormat";
+import { topologyLayout, type NodePos } from "@/lib/topologyLayout";
 import type { EvaluationResult } from "@/lib/simulationTypes";
-
-type NodePos = { x: number; y: number; w: number; h: number };
-
-const NODE_POSITIONS: Record<string, NodePos> = {
-  focal: { x: 28, y: 120, w: 268, h: 180 },
-  "rel-1": { x: 522, y: 20, w: 272, h: 112 },
-  "rel-2": { x: 522, y: 154, w: 272, h: 112 },
-  "rel-3": { x: 522, y: 288, w: 272, h: 112 },
-};
 
 type EdgeStyle = {
   stroke: string;
@@ -54,6 +46,8 @@ type Props = {
 
 export function TopologyDiagram({ sectorId, sim, selectedElementId, onSelect }: Props) {
   const svgRef = useRef<SVGSVGElement>(null);
+  const neighborKey = sim.related.map((r) => r.id).join("|");
+  const layout = useMemo(() => topologyLayout(neighborKey ? neighborKey.split("|") : []), [neighborKey]);
 
   useEffect(() => {
     const svgEl = svgRef.current;
@@ -74,20 +68,20 @@ export function TopologyDiagram({ sectorId, sim, selectedElementId, onSelect }: 
 
     pattern.append("circle").attr("cx", 2).attr("cy", 2).attr("r", 1).attr("fill", "#e4e4e7");
 
-    svg.append("rect").attr("width", 820).attr("height", 420).attr("fill", `url(#${patternId})`);
+    svg.append("rect").attr("width", layout.width).attr("height", layout.height).attr("fill", `url(#${patternId})`);
 
     const edgesGroup = svg.append("g");
 
     sim.edges.forEach((edge, idx) => {
-      const src = NODE_POSITIONS[edge.from];
-      const dst = NODE_POSITIONS[edge.to];
+      const src = layout.positions[edge.from];
+      const dst = layout.positions[edge.to];
       if (!src || !dst) return;
 
       const st = getEdgeStyle(edge);
       const isSelected = selectedElementId === edge.id;
 
       const x1 = src.x + src.w;
-      const y1 = src.y + 56 + idx * 34;
+      const y1 = src.y + layout.edgeStartOffset(idx);
       const x2 = dst.x;
       const y2 = dst.y + dst.h / 2;
       const cx = (x1 + x2) / 2;
@@ -190,9 +184,16 @@ export function TopologyDiagram({ sectorId, sim, selectedElementId, onSelect }: 
         .attr("rx", 2)
         .attr("fill", accentColor);
 
+      // Neighbour cards shrink when a sector has many measured links.
+      const rows = isFocal || !layout.compact
+        ? { scope: 22, title: 42, metrics: 66, status: 85, footer: 101 as number | null }
+        : pos.h >= 88
+          ? { scope: 19, title: 37, metrics: 57, status: 74, footer: null }
+          : { scope: 17, title: 34, metrics: 52, status: 67, footer: null };
+
       g.append("text")
         .attr("x", 15)
-        .attr("y", 22)
+        .attr("y", rows.scope)
         .attr("font-family", "Inter, sans-serif")
         .attr("font-size", "10.5px")
         .attr("font-weight", "600")
@@ -203,7 +204,7 @@ export function TopologyDiagram({ sectorId, sim, selectedElementId, onSelect }: 
         node.title.length > 29 ? `${node.title.slice(0, 28)}…` : node.title;
       g.append("text")
         .attr("x", 15)
-        .attr("y", 42)
+        .attr("y", rows.title)
         .attr("font-family", "Plus Jakarta Sans, Inter, sans-serif")
         .attr("font-size", isFocal ? "13.5px" : "12.5px")
         .attr("font-weight", "700")
@@ -253,7 +254,7 @@ export function TopologyDiagram({ sectorId, sim, selectedElementId, onSelect }: 
       } else {
         g.append("text")
           .attr("x", 15)
-          .attr("y", 66)
+          .attr("y", rows.metrics)
           .attr("font-family", "JetBrains Mono, monospace")
           .attr("font-size", "11.5px")
           .attr("font-weight", "700")
@@ -266,40 +267,42 @@ export function TopologyDiagram({ sectorId, sim, selectedElementId, onSelect }: 
             : `✗ Прехвърлени ${badCount}/3 показателя`;
         g.append("text")
           .attr("x", 15)
-          .attr("y", 85)
+          .attr("y", rows.status)
           .attr("font-family", "Inter, sans-serif")
           .attr("font-size", "10.5px")
           .attr("font-weight", "600")
           .attr("fill", metricColor)
           .text(statusText);
 
-        const footer =
-          node.footer.length > 36 ? `${node.footer.slice(0, 35)}…` : node.footer;
-        g.append("text")
-          .attr("x", 15)
-          .attr("y", 101)
-          .attr("font-family", "Inter, sans-serif")
-          .attr("font-size", "10px")
-          .attr("fill", "#71717a")
-          .text(footer);
+        if (rows.footer !== null) {
+          const footer =
+            node.footer.length > 36 ? `${node.footer.slice(0, 35)}…` : node.footer;
+          g.append("text")
+            .attr("x", 15)
+            .attr("y", rows.footer)
+            .attr("font-family", "Inter, sans-serif")
+            .attr("font-size", "10px")
+            .attr("fill", "#71717a")
+            .text(footer);
+        }
       }
     };
 
-    drawNodeCard(sim.focal, NODE_POSITIONS.focal, true);
+    drawNodeCard(sim.focal, layout.positions.focal!, true);
     sim.related.forEach((rel) => {
-      const pos = NODE_POSITIONS[rel.id];
+      const pos = layout.positions[rel.id];
       if (pos) drawNodeCard(rel, pos, false);
     });
 
     return () => {
       svg.selectAll("*").remove();
     };
-  }, [sectorId, sim, selectedElementId, onSelect]);
+  }, [sectorId, sim, selectedElementId, onSelect, layout]);
 
   return (
     <svg
       ref={svgRef}
-      viewBox="0 0 820 420"
+      viewBox={`0 0 ${layout.width} ${layout.height}`}
       className="w-full h-auto block"
       aria-label="Топология на зависимости"
     />

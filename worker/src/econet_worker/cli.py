@@ -8,7 +8,7 @@ from econet_worker.collectors.sources import list_source_configs
 from econet_worker.db.connection import get_db
 from econet_worker.db.init_db import init_database, seed_database
 from econet_worker.db.migrations.runner import run_migrations
-from econet_worker.db.seed_demo import seed_demo_observations
+from econet_worker.db.seed_baseline import seed_baseline_observations
 from econet_worker.db.seed_relationships import seed_relationships
 from econet_worker.db.seed_simulation import seed_simulation
 from econet_worker.gemini.workflow_b import propose_relationship
@@ -153,11 +153,11 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser("run", help="Start scheduler and job claim loop")
     sub.add_parser("init-db", help="Apply pending schema migrations")
     sub.add_parser("seed-registries", help="Upsert config/ registries into MongoDB")
-    sub.add_parser("seed-demo", help="Ingest DEMO observation fixtures via normalization pipeline")
-    sub.add_parser("seed-relationships", help="Upsert structural relationships from config/relationships/")
+    sub.add_parser("seed-baseline", help="Ingest sector energy baseline series via normalization pipeline")
+    sub.add_parser("seed-relationships", help="Replace structural relationships from config/relationships/")
     sub.add_parser(
         "seed-simulation",
-        help="Upsert DEMO simulation registry from config/demo/",
+        help="Replace simulation registry from config/simulation/",
     )
     registry = sub.add_parser("registry", help="Registry commands")
     registry_sub = registry.add_subparsers(dest="registry_command", required=True)
@@ -192,7 +192,7 @@ def build_parser() -> argparse.ArgumentParser:
     scheduler_sub.add_parser("pause", help="Pause automatic enqueue")
     scheduler_sub.add_parser("resume", help="Resume automatic enqueue")
     analyze = sub.add_parser("analyze-association", help="Align series and compute association (writes analysis_runs)")
-    analyze.add_argument("--scope", required=True, choices=["LIVE", "DEMO"])
+    analyze.add_argument("--scope", default="LIVE", choices=["LIVE"])
     analyze.add_argument("--geo", default="BG")
     analyze.add_argument("--entity-kind-a", required=True, choices=["economic_activity", "supporting_sector"])
     analyze.add_argument("--entity-a", required=True)
@@ -201,18 +201,23 @@ def build_parser() -> argparse.ArgumentParser:
     analyze.add_argument("--entity-b", required=True)
     analyze.add_argument("--indicator-b", required=True)
     analyze.add_argument("--method", default="pearson", choices=["pearson", "spearman"])
-    propose = sub.add_parser("propose-relationship", help="Workflow B relationship proposal (LIVE only)")
+    propose = sub.add_parser("propose-relationship", help="Workflow B relationship proposal")
     propose.add_argument("--relationship-id", required=True)
-    propose.add_argument("--scope", default="LIVE", choices=["LIVE", "DEMO"])
-    sub.add_parser("seed-models", help="Upsert DEMO relationship models from config/models/")
+    propose.add_argument("--scope", default="LIVE", choices=["LIVE"])
+    sub.add_parser("seed-models", help="Upsert relationship models from config/models/")
     validate_model = sub.add_parser("validate-model", help="Validate stored model AST")
     validate_model.add_argument("--id", required=True)
-    validate_model.add_argument("--scope", default="DEMO", choices=["LIVE", "DEMO"])
+    validate_model.add_argument("--scope", default="LIVE", choices=["LIVE"])
     rollback = sub.add_parser("rollback-model", help="Rollback active model pointer")
     rollback.add_argument("--relationship-id", required=True)
     rollback.add_argument("--model-id", required=True)
     rollback.add_argument("--to-version", type=int, required=True)
-    rollback.add_argument("--scope", default="DEMO", choices=["LIVE", "DEMO"])
+    rollback.add_argument("--scope", default="LIVE", choices=["LIVE"])
+    rollback.add_argument(
+        "--confirm",
+        action="store_true",
+        help="Required: rollback changes the active production model pointer",
+    )
     return parser
 
 
@@ -224,10 +229,10 @@ def main(argv: list[str] | None = None) -> int:
         return init_database()
     if args.command == "seed-registries":
         return seed_database()
-    if args.command == "seed-demo":
+    if args.command == "seed-baseline":
         db = get_db()
         run_migrations(db)
-        seed_demo_observations(db)
+        seed_baseline_observations(db)
         return 0
     if args.command == "seed-relationships":
         db = get_db()
@@ -256,11 +261,8 @@ def main(argv: list[str] | None = None) -> int:
         log("info", "model AST ok", id=args.id)
         return 0
     if args.command == "rollback-model":
-        if args.scope == "LIVE":
-            log(
-                "error",
-                "rollback-model refuses LIVE scope; DEMO only without explicit allow",
-            )
+        if not args.confirm:
+            log("error", "rollback-model changes the active model pointer; pass --confirm")
             return 1
         db = get_db()
         run_migrations(db)

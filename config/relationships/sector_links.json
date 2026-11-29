@@ -1,0 +1,2075 @@
+{
+  "version": 3,
+  "relationships": [
+    {
+      "id": "cost_price_to_manufacturing_expenditure",
+      "dataset_scope": "LIVE",
+      "type": "COST_TRANSMISSION",
+      "status": "DOCUMENTED",
+      "scenario_supported": false,
+      "direction": "directed",
+      "weight": null,
+      "weight_unit": null,
+      "reference_period": null,
+      "source": {
+        "entity_id": "energy_supply",
+        "entity_kind": "supporting_sector",
+        "indicator_id": "electricity_price"
+      },
+      "target": {
+        "entity_id": "nace_rev2_C",
+        "entity_kind": "economic_activity",
+        "indicator_id": "energy_expenditure"
+      },
+      "related_presentation_sector_ids": [
+        "manufacturing"
+      ],
+      "description_bg": "Документирана връзка цена → разход. Не е причинна еластичност.",
+      "description_en": "Documented price-to-expenditure link. Not a causal elasticity.",
+      "limitations_en": "National price band, not sector-specific marginal cost."
+    },
+    {
+      "id": "accounting_identity_expenditure",
+      "dataset_scope": "LIVE",
+      "type": "STRUCTURAL_ECONOMIC_FLOW",
+      "status": "DOCUMENTED",
+      "scenario_supported": true,
+      "direction": "directed",
+      "weight": null,
+      "weight_unit": null,
+      "reference_period": null,
+      "source": {
+        "entity_id": "nace_rev2_C",
+        "entity_kind": "economic_activity",
+        "indicator_id": "electricity_consumption"
+      },
+      "target": {
+        "entity_id": "nace_rev2_C",
+        "entity_kind": "economic_activity",
+        "indicator_id": "energy_expenditure"
+      },
+      "related_presentation_sector_ids": [
+        "manufacturing"
+      ],
+      "description_bg": "Счетоводна идентичност: разход ≈ потребление × цена.",
+      "description_en": "Accounting identity: expenditure ≈ consumption × price.",
+      "limitations_en": "Accounting identity, not a structural input-output coefficient."
+    },
+    {
+      "id": "cost_price_to_agri_expenditure",
+      "dataset_scope": "LIVE",
+      "type": "COST_TRANSMISSION",
+      "status": "DOCUMENTED",
+      "scenario_supported": false,
+      "direction": "directed",
+      "weight": null,
+      "weight_unit": null,
+      "reference_period": null,
+      "source": {
+        "entity_id": "energy_supply",
+        "entity_kind": "supporting_sector",
+        "indicator_id": "electricity_price"
+      },
+      "target": {
+        "entity_id": "nace_rev2_A",
+        "entity_kind": "economic_activity",
+        "indicator_id": "energy_expenditure"
+      },
+      "related_presentation_sector_ids": [
+        "agri"
+      ],
+      "description_bg": "Цена → разход за земеделие.",
+      "description_en": "Price → agriculture energy expenditure.",
+      "limitations_en": "Accounting link only; not a causal elasticity."
+    },
+    {
+      "id": "cost_price_to_logistics_expenditure",
+      "dataset_scope": "LIVE",
+      "type": "COST_TRANSMISSION",
+      "status": "DOCUMENTED",
+      "scenario_supported": false,
+      "direction": "directed",
+      "weight": null,
+      "weight_unit": null,
+      "reference_period": null,
+      "source": {
+        "entity_id": "energy_supply",
+        "entity_kind": "supporting_sector",
+        "indicator_id": "electricity_price"
+      },
+      "target": {
+        "entity_id": "nace_rev2_H52",
+        "entity_kind": "economic_activity",
+        "indicator_id": "energy_expenditure"
+      },
+      "related_presentation_sector_ids": [
+        "logistics"
+      ],
+      "description_bg": "Цена → разход за логистика.",
+      "description_en": "Price → logistics energy expenditure.",
+      "limitations_en": "Accounting link only."
+    },
+    {
+      "id": "cost_price_to_buildings_expenditure",
+      "dataset_scope": "LIVE",
+      "type": "COST_TRANSMISSION",
+      "status": "DOCUMENTED",
+      "scenario_supported": false,
+      "direction": "directed",
+      "weight": null,
+      "weight_unit": null,
+      "reference_period": null,
+      "source": {
+        "entity_id": "energy_supply",
+        "entity_kind": "supporting_sector",
+        "indicator_id": "electricity_price"
+      },
+      "target": {
+        "entity_id": "nace_rev2_O",
+        "entity_kind": "economic_activity",
+        "indicator_id": "energy_expenditure"
+      },
+      "related_presentation_sector_ids": [
+        "buildings"
+      ],
+      "description_bg": "Цена → разход за обществени сгради.",
+      "description_en": "Price → public buildings energy expenditure.",
+      "limitations_en": "Accounting link only."
+    },
+    {
+      "id": "cost_price_to_construction_expenditure",
+      "dataset_scope": "LIVE",
+      "type": "COST_TRANSMISSION",
+      "status": "DOCUMENTED",
+      "scenario_supported": false,
+      "direction": "directed",
+      "weight": null,
+      "weight_unit": null,
+      "reference_period": null,
+      "source": {
+        "entity_id": "energy_supply",
+        "entity_kind": "supporting_sector",
+        "indicator_id": "electricity_price"
+      },
+      "target": {
+        "entity_id": "nace_rev2_F",
+        "entity_kind": "economic_activity",
+        "indicator_id": "energy_expenditure"
+      },
+      "related_presentation_sector_ids": [
+        "construction"
+      ],
+      "description_bg": "Цена → разход за строителство.",
+      "description_en": "Price → construction energy expenditure.",
+      "limitations_en": "Accounting link only."
+    },
+    {
+      "id": "cost_price_to_hospitality_expenditure",
+      "dataset_scope": "LIVE",
+      "type": "COST_TRANSMISSION",
+      "status": "DOCUMENTED",
+      "scenario_supported": false,
+      "direction": "directed",
+      "weight": null,
+      "weight_unit": null,
+      "reference_period": null,
+      "source": {
+        "entity_id": "energy_supply",
+        "entity_kind": "supporting_sector",
+        "indicator_id": "electricity_price"
+      },
+      "target": {
+        "entity_id": "nace_rev2_I55",
+        "entity_kind": "economic_activity",
+        "indicator_id": "energy_expenditure"
+      },
+      "related_presentation_sector_ids": [
+        "hospitality"
+      ],
+      "description_bg": "Цена → разход за хотели.",
+      "description_en": "Price → hotel energy expenditure.",
+      "limitations_en": "Primary hospitality monetary edge; hospitals tracked separately in series."
+    },
+    {
+      "id": "cost_price_to_retail_expenditure",
+      "dataset_scope": "LIVE",
+      "type": "COST_TRANSMISSION",
+      "status": "DOCUMENTED",
+      "scenario_supported": false,
+      "direction": "directed",
+      "weight": null,
+      "weight_unit": null,
+      "reference_period": null,
+      "source": {
+        "entity_id": "energy_supply",
+        "entity_kind": "supporting_sector",
+        "indicator_id": "electricity_price"
+      },
+      "target": {
+        "entity_id": "nace_rev2_G47",
+        "entity_kind": "economic_activity",
+        "indicator_id": "energy_expenditure"
+      },
+      "related_presentation_sector_ids": [
+        "retail"
+      ],
+      "description_bg": "Цена → разход за търговия на дребно.",
+      "description_en": "Price → retail energy expenditure.",
+      "limitations_en": "Accounting link only."
+    },
+    {
+      "id": "cost_price_to_transport_expenditure",
+      "dataset_scope": "LIVE",
+      "type": "COST_TRANSMISSION",
+      "status": "DOCUMENTED",
+      "scenario_supported": false,
+      "direction": "directed",
+      "weight": null,
+      "weight_unit": null,
+      "reference_period": null,
+      "source": {
+        "entity_id": "energy_supply",
+        "entity_kind": "supporting_sector",
+        "indicator_id": "electricity_price"
+      },
+      "target": {
+        "entity_id": "nace_rev2_H49",
+        "entity_kind": "economic_activity",
+        "indicator_id": "energy_expenditure"
+      },
+      "related_presentation_sector_ids": [
+        "transport"
+      ],
+      "description_bg": "Цена → разход за електротранспорт.",
+      "description_en": "Price → electric transport energy expenditure.",
+      "limitations_en": "Accounting link only."
+    },
+    {
+      "id": "io_chemicals_to_agri",
+      "dataset_scope": "LIVE",
+      "type": "SUPPLY_CHAIN",
+      "status": "DOCUMENTED",
+      "scenario_supported": false,
+      "direction": "directed",
+      "weight": 0.2238,
+      "weight_unit": "share_of_buyer_intermediate_consumption",
+      "reference_period": "2020/2022",
+      "source": {
+        "entity_id": "nace_rev2_C20",
+        "entity_kind": "economic_activity",
+        "indicator_id": "intermediate_use"
+      },
+      "target": {
+        "entity_id": "nace_rev2_A",
+        "entity_kind": "economic_activity",
+        "indicator_id": "intermediate_use"
+      },
+      "related_presentation_sector_ids": [
+        "agri"
+      ],
+      "description_bg": "Междуотраслов поток (Евростат, таблица „Ресурси–използване“): A01: покупки 22.4% (2020–22), 35.0% (2022).",
+      "description_en": "Chemicals supplies agri; mean share 22.4% over 2020–2022, flow 1905.5 MEUR in 2022.",
+      "limitations_en": "Monetary flow at basic prices incl. imports; structural, not a causal elasticity."
+    },
+    {
+      "id": "io_agri_to_food_mfg",
+      "dataset_scope": "LIVE",
+      "type": "SUPPLY_CHAIN",
+      "status": "DOCUMENTED",
+      "scenario_supported": false,
+      "direction": "directed",
+      "weight": 0.2102,
+      "weight_unit": "share_of_supplier_total_use",
+      "reference_period": "2020/2022",
+      "source": {
+        "entity_id": "nace_rev2_A",
+        "entity_kind": "economic_activity",
+        "indicator_id": "intermediate_use"
+      },
+      "target": {
+        "entity_id": "nace_rev2_C10_12",
+        "entity_kind": "economic_activity",
+        "indicator_id": "intermediate_use"
+      },
+      "related_presentation_sector_ids": [
+        "agri"
+      ],
+      "description_bg": "Междуотраслов поток (Евростат, таблица „Ресурси–използване“): A01: продажби 21.0% (2020–22), 16.9% (2022).",
+      "description_en": "agri supplies Food and beverages; mean share 21.0% over 2020–2022, flow 1890.6 MEUR in 2022.",
+      "limitations_en": "Monetary flow at basic prices incl. imports; structural, not a causal elasticity."
+    },
+    {
+      "id": "phys_fuels_to_agri",
+      "dataset_scope": "LIVE",
+      "type": "RESOURCE_DEPENDENCY",
+      "status": "DOCUMENTED",
+      "scenario_supported": false,
+      "direction": "directed",
+      "weight": 0.6576,
+      "weight_unit": "diesel_gasoil_share_of_energy_use",
+      "reference_period": "2023",
+      "source": {
+        "entity_id": "nace_rev2_C19",
+        "entity_kind": "economic_activity",
+        "indicator_id": "energy_final"
+      },
+      "target": {
+        "entity_id": "nace_rev2_A",
+        "entity_kind": "economic_activity",
+        "indicator_id": "energy_final"
+      },
+      "related_presentation_sector_ids": [
+        "agri"
+      ],
+      "description_bg": "Физическа енергийна зависимост: дизел и газьол 65.8% от енергийното потребление (2023).",
+      "description_en": "Physical energy dependence of agri on Coke and refined petroleum (PEFA 2023).",
+      "limitations_en": "Share of energy use, not a monetary flow or causal elasticity."
+    },
+    {
+      "id": "io_rubber_plastic_to_agri",
+      "dataset_scope": "LIVE",
+      "type": "SUPPLY_CHAIN",
+      "status": "DOCUMENTED",
+      "scenario_supported": false,
+      "direction": "directed",
+      "weight": 0.0406,
+      "weight_unit": "share_of_buyer_intermediate_consumption",
+      "reference_period": "2020/2022",
+      "source": {
+        "entity_id": "nace_rev2_C22",
+        "entity_kind": "economic_activity",
+        "indicator_id": "intermediate_use"
+      },
+      "target": {
+        "entity_id": "nace_rev2_A",
+        "entity_kind": "economic_activity",
+        "indicator_id": "intermediate_use"
+      },
+      "related_presentation_sector_ids": [
+        "agri"
+      ],
+      "description_bg": "Междуотраслов поток (Евростат, таблица „Ресурси–използване“): A01: покупки 4.1% (2020–22), 2.4% (2022).",
+      "description_en": "Rubber and plastics supplies agri; mean share 4.1% over 2020–2022, flow 132.3 MEUR in 2022.",
+      "limitations_en": "Monetary flow at basic prices incl. imports; structural, not a causal elasticity."
+    },
+    {
+      "id": "io_agri_to_wholesale",
+      "dataset_scope": "LIVE",
+      "type": "SUPPLY_CHAIN",
+      "status": "DOCUMENTED",
+      "scenario_supported": false,
+      "direction": "directed",
+      "weight": 0.0345,
+      "weight_unit": "share_of_supplier_total_use",
+      "reference_period": "2020/2022",
+      "source": {
+        "entity_id": "nace_rev2_A",
+        "entity_kind": "economic_activity",
+        "indicator_id": "intermediate_use"
+      },
+      "target": {
+        "entity_id": "nace_rev2_G46",
+        "entity_kind": "economic_activity",
+        "indicator_id": "intermediate_use"
+      },
+      "related_presentation_sector_ids": [
+        "agri"
+      ],
+      "description_bg": "Междуотраслов поток (Евростат, таблица „Ресурси–използване“): A01: продажби 3.5% (2020–22), 4.1% (2022).",
+      "description_en": "agri supplies Wholesale trade; mean share 3.4% over 2020–2022, flow 456.6 MEUR in 2022.",
+      "limitations_en": "Monetary flow at basic prices incl. imports; structural, not a causal elasticity."
+    },
+    {
+      "id": "io_real_estate_to_agri",
+      "dataset_scope": "LIVE",
+      "type": "SUPPLY_CHAIN",
+      "status": "DOCUMENTED",
+      "scenario_supported": false,
+      "direction": "directed",
+      "weight": 0.0325,
+      "weight_unit": "share_of_buyer_intermediate_consumption",
+      "reference_period": "2020/2022",
+      "source": {
+        "entity_id": "nace_rev2_L68",
+        "entity_kind": "economic_activity",
+        "indicator_id": "intermediate_use"
+      },
+      "target": {
+        "entity_id": "nace_rev2_A",
+        "entity_kind": "economic_activity",
+        "indicator_id": "intermediate_use"
+      },
+      "related_presentation_sector_ids": [
+        "agri"
+      ],
+      "description_bg": "Междуотраслов поток (Евростат, таблица „Ресурси–използване“): A01: покупки 3.2% (2020–22), 2.0% (2022).",
+      "description_en": "Real estate supplies agri; mean share 3.3% over 2020–2022, flow 110.3 MEUR in 2022.",
+      "limitations_en": "Monetary flow at basic prices incl. imports; structural, not a causal elasticity."
+    },
+    {
+      "id": "io_logistics_to_wholesale",
+      "dataset_scope": "LIVE",
+      "type": "SUPPLY_CHAIN",
+      "status": "DOCUMENTED",
+      "scenario_supported": false,
+      "direction": "directed",
+      "weight": 0.335,
+      "weight_unit": "share_of_supplier_total_use",
+      "reference_period": "2020/2022",
+      "source": {
+        "entity_id": "nace_rev2_H52",
+        "entity_kind": "economic_activity",
+        "indicator_id": "intermediate_use"
+      },
+      "target": {
+        "entity_id": "nace_rev2_G46",
+        "entity_kind": "economic_activity",
+        "indicator_id": "intermediate_use"
+      },
+      "related_presentation_sector_ids": [
+        "logistics"
+      ],
+      "description_bg": "Междуотраслов поток (Евростат, таблица „Ресурси–използване“): H52: продажби 33.5% (2020–22), 35.3% (2022).",
+      "description_en": "logistics supplies Wholesale trade; mean share 33.5% over 2020–2022, flow 1416.4 MEUR in 2022.",
+      "limitations_en": "Monetary flow at basic prices incl. imports; structural, not a causal elasticity."
+    },
+    {
+      "id": "io_land_transport_to_logistics",
+      "dataset_scope": "LIVE",
+      "type": "SUPPLY_CHAIN",
+      "status": "DOCUMENTED",
+      "scenario_supported": false,
+      "direction": "directed",
+      "weight": 0.3346,
+      "weight_unit": "share_of_buyer_intermediate_consumption",
+      "reference_period": "2020/2022",
+      "source": {
+        "entity_id": "nace_rev2_H49",
+        "entity_kind": "economic_activity",
+        "indicator_id": "intermediate_use"
+      },
+      "target": {
+        "entity_id": "nace_rev2_H52",
+        "entity_kind": "economic_activity",
+        "indicator_id": "intermediate_use"
+      },
+      "related_presentation_sector_ids": [
+        "logistics",
+        "transport"
+      ],
+      "description_bg": "Междуотраслов поток (Евростат, таблица „Ресурси–използване“): H52: покупки 33.5% (2020–22), 33.1% (2022).",
+      "description_en": "Land transport supplies logistics; mean share 33.5% over 2020–2022, flow 937.9 MEUR in 2022.",
+      "limitations_en": "Monetary flow at basic prices incl. imports; structural, not a causal elasticity."
+    },
+    {
+      "id": "io_logistics_to_retail",
+      "dataset_scope": "LIVE",
+      "type": "SUPPLY_CHAIN",
+      "status": "DOCUMENTED",
+      "scenario_supported": false,
+      "direction": "directed",
+      "weight": 0.1598,
+      "weight_unit": "share_of_supplier_total_use",
+      "reference_period": "2020/2022",
+      "source": {
+        "entity_id": "nace_rev2_H52",
+        "entity_kind": "economic_activity",
+        "indicator_id": "intermediate_use"
+      },
+      "target": {
+        "entity_id": "nace_rev2_G47",
+        "entity_kind": "economic_activity",
+        "indicator_id": "intermediate_use"
+      },
+      "related_presentation_sector_ids": [
+        "logistics",
+        "retail"
+      ],
+      "description_bg": "Междуотраслов поток (Евростат, таблица „Ресурси–използване“): H52: продажби 16.0% (2020–22), 16.3% (2022).",
+      "description_en": "logistics supplies Retail trade; mean share 16.0% over 2020–2022, flow 653.9 MEUR in 2022.",
+      "limitations_en": "Monetary flow at basic prices incl. imports; structural, not a causal elasticity."
+    },
+    {
+      "id": "phys_energy_grid_to_logistics",
+      "dataset_scope": "LIVE",
+      "type": "RESOURCE_DEPENDENCY",
+      "status": "DOCUMENTED",
+      "scenario_supported": false,
+      "direction": "directed",
+      "weight": 0.6562,
+      "weight_unit": "electricity_heat_share_of_energy_use",
+      "reference_period": "2023",
+      "source": {
+        "entity_id": "nace_rev2_D35",
+        "entity_kind": "economic_activity",
+        "indicator_id": "energy_final"
+      },
+      "target": {
+        "entity_id": "nace_rev2_H52",
+        "entity_kind": "economic_activity",
+        "indicator_id": "energy_final"
+      },
+      "related_presentation_sector_ids": [
+        "logistics"
+      ],
+      "description_bg": "Физическа енергийна зависимост: ел. + топлоенергия 65.6% от енергийното потребление (2023).",
+      "description_en": "Physical energy dependence of logistics on Electricity, gas, steam supply (PEFA 2023).",
+      "limitations_en": "Share of energy use, not a monetary flow or causal elasticity."
+    },
+    {
+      "id": "io_rubber_plastic_to_logistics",
+      "dataset_scope": "LIVE",
+      "type": "SUPPLY_CHAIN",
+      "status": "DOCUMENTED",
+      "scenario_supported": false,
+      "direction": "directed",
+      "weight": 0.0451,
+      "weight_unit": "share_of_buyer_intermediate_consumption",
+      "reference_period": "2020/2022",
+      "source": {
+        "entity_id": "nace_rev2_C22",
+        "entity_kind": "economic_activity",
+        "indicator_id": "intermediate_use"
+      },
+      "target": {
+        "entity_id": "nace_rev2_H52",
+        "entity_kind": "economic_activity",
+        "indicator_id": "intermediate_use"
+      },
+      "related_presentation_sector_ids": [
+        "logistics"
+      ],
+      "description_bg": "Междуотраслов поток (Евростат, таблица „Ресурси–използване“): H52: покупки 4.5% (2020–22), 5.7% (2022).",
+      "description_en": "Rubber and plastics supplies logistics; mean share 4.5% over 2020–2022, flow 160.2 MEUR in 2022.",
+      "limitations_en": "Monetary flow at basic prices incl. imports; structural, not a causal elasticity."
+    },
+    {
+      "id": "io_construction_to_logistics",
+      "dataset_scope": "LIVE",
+      "type": "SUPPLY_CHAIN",
+      "status": "DOCUMENTED",
+      "scenario_supported": false,
+      "direction": "directed",
+      "weight": 0.0394,
+      "weight_unit": "share_of_buyer_intermediate_consumption",
+      "reference_period": "2020/2022",
+      "source": {
+        "entity_id": "nace_rev2_F",
+        "entity_kind": "economic_activity",
+        "indicator_id": "intermediate_use"
+      },
+      "target": {
+        "entity_id": "nace_rev2_H52",
+        "entity_kind": "economic_activity",
+        "indicator_id": "intermediate_use"
+      },
+      "related_presentation_sector_ids": [
+        "construction",
+        "logistics"
+      ],
+      "description_bg": "Междуотраслов поток (Евростат, таблица „Ресурси–използване“): H52: покупки 3.9% (2020–22), 3.7% (2022).",
+      "description_en": "Construction supplies logistics; mean share 3.9% over 2020–2022, flow 105.5 MEUR in 2022.",
+      "limitations_en": "Monetary flow at basic prices incl. imports; structural, not a causal elasticity."
+    },
+    {
+      "id": "io_real_estate_to_logistics",
+      "dataset_scope": "LIVE",
+      "type": "SUPPLY_CHAIN",
+      "status": "DOCUMENTED",
+      "scenario_supported": false,
+      "direction": "directed",
+      "weight": 0.0356,
+      "weight_unit": "share_of_buyer_intermediate_consumption",
+      "reference_period": "2020/2022",
+      "source": {
+        "entity_id": "nace_rev2_L68",
+        "entity_kind": "economic_activity",
+        "indicator_id": "intermediate_use"
+      },
+      "target": {
+        "entity_id": "nace_rev2_H52",
+        "entity_kind": "economic_activity",
+        "indicator_id": "intermediate_use"
+      },
+      "related_presentation_sector_ids": [
+        "logistics"
+      ],
+      "description_bg": "Междуотраслов поток (Евростат, таблица „Ресурси–използване“): H52: покупки 3.6% (2020–22), 2.7% (2022).",
+      "description_en": "Real estate supplies logistics; mean share 3.6% over 2020–2022, flow 75.5 MEUR in 2022.",
+      "limitations_en": "Monetary flow at basic prices incl. imports; structural, not a causal elasticity."
+    },
+    {
+      "id": "io_logistics_to_metals",
+      "dataset_scope": "LIVE",
+      "type": "SUPPLY_CHAIN",
+      "status": "DOCUMENTED",
+      "scenario_supported": false,
+      "direction": "directed",
+      "weight": 0.0351,
+      "weight_unit": "share_of_supplier_total_use",
+      "reference_period": "2020/2022",
+      "source": {
+        "entity_id": "nace_rev2_H52",
+        "entity_kind": "economic_activity",
+        "indicator_id": "intermediate_use"
+      },
+      "target": {
+        "entity_id": "nace_rev2_C24_25",
+        "entity_kind": "economic_activity",
+        "indicator_id": "intermediate_use"
+      },
+      "related_presentation_sector_ids": [
+        "logistics"
+      ],
+      "description_bg": "Междуотраслов поток (Евростат, таблица „Ресурси–използване“): H52: продажби 3.5% (2020–22), 3.4% (2022).",
+      "description_en": "logistics supplies Basic and fabricated metals; mean share 3.5% over 2020–2022, flow 135.9 MEUR in 2022.",
+      "limitations_en": "Monetary flow at basic prices incl. imports; structural, not a causal elasticity."
+    },
+    {
+      "id": "io_construction_to_buildings",
+      "dataset_scope": "LIVE",
+      "type": "SUPPLY_CHAIN",
+      "status": "DOCUMENTED",
+      "scenario_supported": false,
+      "direction": "directed",
+      "weight": 0.2835,
+      "weight_unit": "share_of_buyer_intermediate_consumption",
+      "reference_period": "2020/2022",
+      "source": {
+        "entity_id": "nace_rev2_F",
+        "entity_kind": "economic_activity",
+        "indicator_id": "intermediate_use"
+      },
+      "target": {
+        "entity_id": "nace_rev2_O",
+        "entity_kind": "economic_activity",
+        "indicator_id": "intermediate_use"
+      },
+      "related_presentation_sector_ids": [
+        "buildings",
+        "construction"
+      ],
+      "description_bg": "Междуотраслов поток (Евростат, таблица „Ресурси–използване“): O: покупки 36.3% (2020–22), 40.7% (2022); P: покупки 3.9% (2020–22), 3.9% (2022).",
+      "description_en": "Construction supplies buildings; mean share 28.4% over 2020–2022, flow 898.9 MEUR in 2022.",
+      "limitations_en": "Monetary flow at basic prices incl. imports; structural, not a causal elasticity."
+    },
+    {
+      "id": "io_energy_grid_to_buildings",
+      "dataset_scope": "LIVE",
+      "type": "SUPPLY_CHAIN",
+      "status": "DOCUMENTED",
+      "scenario_supported": false,
+      "direction": "directed",
+      "weight": 0.0757,
+      "weight_unit": "share_of_buyer_intermediate_consumption",
+      "reference_period": "2020/2022",
+      "source": {
+        "entity_id": "nace_rev2_D35",
+        "entity_kind": "economic_activity",
+        "indicator_id": "intermediate_use"
+      },
+      "target": {
+        "entity_id": "nace_rev2_O",
+        "entity_kind": "economic_activity",
+        "indicator_id": "intermediate_use"
+      },
+      "related_presentation_sector_ids": [
+        "buildings"
+      ],
+      "description_bg": "Междуотраслов поток (Евростат, таблица „Ресурси–използване“): O: покупки 6.3% (2020–22), 6.5% (2022); P: покупки 11.6% (2020–22), 14.9% (2022); ел. + топлоенергия 54.3% от енергийното потребление (2023).",
+      "description_en": "Electricity, gas, steam supply supplies buildings; mean share 7.6% over 2020–2022, flow 245.0 MEUR in 2022.",
+      "limitations_en": "Monetary flow at basic prices incl. imports; structural, not a causal elasticity."
+    },
+    {
+      "id": "io_fuels_to_buildings",
+      "dataset_scope": "LIVE",
+      "type": "SUPPLY_CHAIN",
+      "status": "DOCUMENTED",
+      "scenario_supported": false,
+      "direction": "directed",
+      "weight": 0.0471,
+      "weight_unit": "share_of_buyer_intermediate_consumption",
+      "reference_period": "2020/2022",
+      "source": {
+        "entity_id": "nace_rev2_C19",
+        "entity_kind": "economic_activity",
+        "indicator_id": "intermediate_use"
+      },
+      "target": {
+        "entity_id": "nace_rev2_O",
+        "entity_kind": "economic_activity",
+        "indicator_id": "intermediate_use"
+      },
+      "related_presentation_sector_ids": [
+        "buildings"
+      ],
+      "description_bg": "Междуотраслов поток (Евростат, таблица „Ресурси–използване“): O: покупки 4.5% (2020–22), 4.7% (2022); P: покупки 5.3% (2020–22), 7.4% (2022).",
+      "description_en": "Coke and refined petroleum supplies buildings; mean share 4.7% over 2020–2022, flow 152.5 MEUR in 2022.",
+      "limitations_en": "Monetary flow at basic prices incl. imports; structural, not a causal elasticity."
+    },
+    {
+      "id": "io_paper_to_buildings",
+      "dataset_scope": "LIVE",
+      "type": "SUPPLY_CHAIN",
+      "status": "DOCUMENTED",
+      "scenario_supported": false,
+      "direction": "directed",
+      "weight": 0.0312,
+      "weight_unit": "share_of_buyer_intermediate_consumption",
+      "reference_period": "2020/2022",
+      "source": {
+        "entity_id": "nace_rev2_C17",
+        "entity_kind": "economic_activity",
+        "indicator_id": "intermediate_use"
+      },
+      "target": {
+        "entity_id": "nace_rev2_O",
+        "entity_kind": "economic_activity",
+        "indicator_id": "intermediate_use"
+      },
+      "related_presentation_sector_ids": [
+        "buildings"
+      ],
+      "description_bg": "Междуотраслов поток (Евростат, таблица „Ресурси–използване“): P: покупки 6.2% (2020–22), 5.9% (2022).",
+      "description_en": "Paper products supplies buildings; mean share 3.1% over 2020–2022, flow 69.2 MEUR in 2022.",
+      "limitations_en": "Monetary flow at basic prices incl. imports; structural, not a causal elasticity."
+    },
+    {
+      "id": "io_food_mfg_to_buildings",
+      "dataset_scope": "LIVE",
+      "type": "SUPPLY_CHAIN",
+      "status": "DOCUMENTED",
+      "scenario_supported": false,
+      "direction": "directed",
+      "weight": 0.028,
+      "weight_unit": "share_of_buyer_intermediate_consumption",
+      "reference_period": "2020/2022",
+      "source": {
+        "entity_id": "nace_rev2_C10_12",
+        "entity_kind": "economic_activity",
+        "indicator_id": "intermediate_use"
+      },
+      "target": {
+        "entity_id": "nace_rev2_O",
+        "entity_kind": "economic_activity",
+        "indicator_id": "intermediate_use"
+      },
+      "related_presentation_sector_ids": [
+        "buildings"
+      ],
+      "description_bg": "Междуотраслов поток (Евростат, таблица „Ресурси–използване“): P: покупки 7.6% (2020–22), 8.9% (2022).",
+      "description_en": "Food and beverages supplies buildings; mean share 2.8% over 2020–2022, flow 87.5 MEUR in 2022.",
+      "limitations_en": "Monetary flow at basic prices incl. imports; structural, not a causal elasticity."
+    },
+    {
+      "id": "io_minerals_to_construction",
+      "dataset_scope": "LIVE",
+      "type": "SUPPLY_CHAIN",
+      "status": "DOCUMENTED",
+      "scenario_supported": false,
+      "direction": "directed",
+      "weight": 0.1285,
+      "weight_unit": "share_of_buyer_intermediate_consumption",
+      "reference_period": "2020/2022",
+      "source": {
+        "entity_id": "nace_rev2_C23",
+        "entity_kind": "economic_activity",
+        "indicator_id": "intermediate_use"
+      },
+      "target": {
+        "entity_id": "nace_rev2_F",
+        "entity_kind": "economic_activity",
+        "indicator_id": "intermediate_use"
+      },
+      "related_presentation_sector_ids": [
+        "construction"
+      ],
+      "description_bg": "Междуотраслов поток (Евростат, таблица „Ресурси–използване“): F: покупки 12.8% (2020–22), 12.4% (2022).",
+      "description_en": "Non-metallic minerals supplies construction; mean share 12.9% over 2020–2022, flow 1125.1 MEUR in 2022.",
+      "limitations_en": "Monetary flow at basic prices incl. imports; structural, not a causal elasticity."
+    },
+    {
+      "id": "io_metals_to_construction",
+      "dataset_scope": "LIVE",
+      "type": "SUPPLY_CHAIN",
+      "status": "DOCUMENTED",
+      "scenario_supported": false,
+      "direction": "directed",
+      "weight": 0.0713,
+      "weight_unit": "share_of_buyer_intermediate_consumption",
+      "reference_period": "2020/2022",
+      "source": {
+        "entity_id": "nace_rev2_C24_25",
+        "entity_kind": "economic_activity",
+        "indicator_id": "intermediate_use"
+      },
+      "target": {
+        "entity_id": "nace_rev2_F",
+        "entity_kind": "economic_activity",
+        "indicator_id": "intermediate_use"
+      },
+      "related_presentation_sector_ids": [
+        "construction"
+      ],
+      "description_bg": "Междуотраслов поток (Евростат, таблица „Ресурси–използване“): F: покупки 7.1% (2020–22), 4.6% (2022).",
+      "description_en": "Basic and fabricated metals supplies construction; mean share 7.1% over 2020–2022, flow 420.9 MEUR in 2022.",
+      "limitations_en": "Monetary flow at basic prices incl. imports; structural, not a causal elasticity."
+    },
+    {
+      "id": "io_construction_to_public_admin",
+      "dataset_scope": "LIVE",
+      "type": "SUPPLY_CHAIN",
+      "status": "DOCUMENTED",
+      "scenario_supported": false,
+      "direction": "directed",
+      "weight": 0.0517,
+      "weight_unit": "share_of_supplier_total_use",
+      "reference_period": "2020/2022",
+      "source": {
+        "entity_id": "nace_rev2_F",
+        "entity_kind": "economic_activity",
+        "indicator_id": "intermediate_use"
+      },
+      "target": {
+        "entity_id": "nace_rev2_O",
+        "entity_kind": "economic_activity",
+        "indicator_id": "intermediate_use"
+      },
+      "related_presentation_sector_ids": [
+        "buildings",
+        "construction"
+      ],
+      "description_bg": "Междуотраслов поток (Евростат, таблица „Ресурси–използване“): F: продажби 5.2% (2020–22), 6.8% (2022).",
+      "description_en": "construction supplies Public administration; mean share 5.2% over 2020–2022, flow 871.2 MEUR in 2022.",
+      "limitations_en": "Monetary flow at basic prices incl. imports; structural, not a causal elasticity."
+    },
+    {
+      "id": "io_machinery_to_construction",
+      "dataset_scope": "LIVE",
+      "type": "SUPPLY_CHAIN",
+      "status": "DOCUMENTED",
+      "scenario_supported": false,
+      "direction": "directed",
+      "weight": 0.0469,
+      "weight_unit": "share_of_buyer_intermediate_consumption",
+      "reference_period": "2020/2022",
+      "source": {
+        "entity_id": "nace_rev2_C27_28",
+        "entity_kind": "economic_activity",
+        "indicator_id": "intermediate_use"
+      },
+      "target": {
+        "entity_id": "nace_rev2_F",
+        "entity_kind": "economic_activity",
+        "indicator_id": "intermediate_use"
+      },
+      "related_presentation_sector_ids": [
+        "construction"
+      ],
+      "description_bg": "Междуотраслов поток (Евростат, таблица „Ресурси–използване“): F: покупки 4.7% (2020–22), 7.8% (2022).",
+      "description_en": "Machinery and electrical equipment supplies construction; mean share 4.7% over 2020–2022, flow 709.1 MEUR in 2022.",
+      "limitations_en": "Monetary flow at basic prices incl. imports; structural, not a causal elasticity."
+    },
+    {
+      "id": "io_construction_to_land_transport",
+      "dataset_scope": "LIVE",
+      "type": "SUPPLY_CHAIN",
+      "status": "DOCUMENTED",
+      "scenario_supported": false,
+      "direction": "directed",
+      "weight": 0.0437,
+      "weight_unit": "share_of_supplier_total_use",
+      "reference_period": "2020/2022",
+      "source": {
+        "entity_id": "nace_rev2_F",
+        "entity_kind": "economic_activity",
+        "indicator_id": "intermediate_use"
+      },
+      "target": {
+        "entity_id": "nace_rev2_H49",
+        "entity_kind": "economic_activity",
+        "indicator_id": "intermediate_use"
+      },
+      "related_presentation_sector_ids": [
+        "construction",
+        "transport"
+      ],
+      "description_bg": "Междуотраслов поток (Евростат, таблица „Ресурси–използване“): F: продажби 4.4% (2020–22), 5.6% (2022).",
+      "description_en": "construction supplies Land transport; mean share 4.4% over 2020–2022, flow 711.4 MEUR in 2022.",
+      "limitations_en": "Monetary flow at basic prices incl. imports; structural, not a causal elasticity."
+    },
+    {
+      "id": "io_energy_grid_to_hospitality",
+      "dataset_scope": "LIVE",
+      "type": "SUPPLY_CHAIN",
+      "status": "DOCUMENTED",
+      "scenario_supported": false,
+      "direction": "directed",
+      "weight": 0.0652,
+      "weight_unit": "share_of_buyer_intermediate_consumption",
+      "reference_period": "2020/2022",
+      "source": {
+        "entity_id": "nace_rev2_D35",
+        "entity_kind": "economic_activity",
+        "indicator_id": "intermediate_use"
+      },
+      "target": {
+        "entity_id": "nace_rev2_I55",
+        "entity_kind": "economic_activity",
+        "indicator_id": "intermediate_use"
+      },
+      "related_presentation_sector_ids": [
+        "hospitality"
+      ],
+      "description_bg": "Междуотраслов поток (Евростат, таблица „Ресурси–използване“): I55: покупки 12.8% (2020–22), 23.5% (2022); Q86: покупки 4.7% (2020–22), 5.5% (2022); ел. + топлоенергия 60.8% от енергийното потребление (2023).",
+      "description_en": "Electricity, gas, steam supply supplies hospitality; mean share 6.5% over 2020–2022, flow 375.6 MEUR in 2022.",
+      "limitations_en": "Monetary flow at basic prices incl. imports; structural, not a causal elasticity."
+    },
+    {
+      "id": "io_food_mfg_to_hospitality",
+      "dataset_scope": "LIVE",
+      "type": "SUPPLY_CHAIN",
+      "status": "DOCUMENTED",
+      "scenario_supported": false,
+      "direction": "directed",
+      "weight": 0.0354,
+      "weight_unit": "share_of_buyer_intermediate_consumption",
+      "reference_period": "2020/2022",
+      "source": {
+        "entity_id": "nace_rev2_C10_12",
+        "entity_kind": "economic_activity",
+        "indicator_id": "intermediate_use"
+      },
+      "target": {
+        "entity_id": "nace_rev2_I55",
+        "entity_kind": "economic_activity",
+        "indicator_id": "intermediate_use"
+      },
+      "related_presentation_sector_ids": [
+        "hospitality"
+      ],
+      "description_bg": "Междуотраслов поток (Евростат, таблица „Ресурси–използване“): I55: покупки 13.3% (2020–22), 10.5% (2022).",
+      "description_en": "Food and beverages supplies hospitality; mean share 3.5% over 2020–2022, flow 111.0 MEUR in 2022.",
+      "limitations_en": "Monetary flow at basic prices incl. imports; structural, not a causal elasticity."
+    },
+    {
+      "id": "io_land_transport_to_hospitality",
+      "dataset_scope": "LIVE",
+      "type": "SUPPLY_CHAIN",
+      "status": "DOCUMENTED",
+      "scenario_supported": false,
+      "direction": "directed",
+      "weight": 0.0248,
+      "weight_unit": "share_of_buyer_intermediate_consumption",
+      "reference_period": "2020/2022",
+      "source": {
+        "entity_id": "nace_rev2_H49",
+        "entity_kind": "economic_activity",
+        "indicator_id": "intermediate_use"
+      },
+      "target": {
+        "entity_id": "nace_rev2_I55",
+        "entity_kind": "economic_activity",
+        "indicator_id": "intermediate_use"
+      },
+      "related_presentation_sector_ids": [
+        "hospitality",
+        "transport"
+      ],
+      "description_bg": "Междуотраслов поток (Евростат, таблица „Ресурси–използване“): I55: покупки 5.6% (2020–22), 5.6% (2022).",
+      "description_en": "Land transport supplies hospitality; mean share 2.5% over 2020–2022, flow 65.5 MEUR in 2022.",
+      "limitations_en": "Monetary flow at basic prices incl. imports; structural, not a causal elasticity."
+    },
+    {
+      "id": "io_construction_to_hospitality",
+      "dataset_scope": "LIVE",
+      "type": "SUPPLY_CHAIN",
+      "status": "DOCUMENTED",
+      "scenario_supported": false,
+      "direction": "directed",
+      "weight": 0.0205,
+      "weight_unit": "share_of_buyer_intermediate_consumption",
+      "reference_period": "2020/2022",
+      "source": {
+        "entity_id": "nace_rev2_F",
+        "entity_kind": "economic_activity",
+        "indicator_id": "intermediate_use"
+      },
+      "target": {
+        "entity_id": "nace_rev2_I55",
+        "entity_kind": "economic_activity",
+        "indicator_id": "intermediate_use"
+      },
+      "related_presentation_sector_ids": [
+        "construction",
+        "hospitality"
+      ],
+      "description_bg": "Междуотраслов поток (Евростат, таблица „Ресурси–използване“): I55: покупки 4.6% (2020–22), 4.9% (2022).",
+      "description_en": "Construction supplies hospitality; mean share 2.1% over 2020–2022, flow 75.7 MEUR in 2022.",
+      "limitations_en": "Monetary flow at basic prices incl. imports; structural, not a causal elasticity."
+    },
+    {
+      "id": "io_warehousing_to_hospitality",
+      "dataset_scope": "LIVE",
+      "type": "SUPPLY_CHAIN",
+      "status": "DOCUMENTED",
+      "scenario_supported": false,
+      "direction": "directed",
+      "weight": 0.02,
+      "weight_unit": "share_of_buyer_intermediate_consumption",
+      "reference_period": "2020/2022",
+      "source": {
+        "entity_id": "nace_rev2_H52",
+        "entity_kind": "economic_activity",
+        "indicator_id": "intermediate_use"
+      },
+      "target": {
+        "entity_id": "nace_rev2_I55",
+        "entity_kind": "economic_activity",
+        "indicator_id": "intermediate_use"
+      },
+      "related_presentation_sector_ids": [
+        "hospitality",
+        "logistics"
+      ],
+      "description_bg": "Междуотраслов поток (Евростат, таблица „Ресурси–използване“): I55: покупки 4.8% (2020–22), 5.4% (2022).",
+      "description_en": "Warehousing supplies hospitality; mean share 2.0% over 2020–2022, flow 59.2 MEUR in 2022.",
+      "limitations_en": "Monetary flow at basic prices incl. imports; structural, not a causal elasticity."
+    },
+    {
+      "id": "io_warehousing_to_retail",
+      "dataset_scope": "LIVE",
+      "type": "SUPPLY_CHAIN",
+      "status": "DOCUMENTED",
+      "scenario_supported": false,
+      "direction": "directed",
+      "weight": 0.2212,
+      "weight_unit": "share_of_buyer_intermediate_consumption",
+      "reference_period": "2020/2022",
+      "source": {
+        "entity_id": "nace_rev2_H52",
+        "entity_kind": "economic_activity",
+        "indicator_id": "intermediate_use"
+      },
+      "target": {
+        "entity_id": "nace_rev2_G47",
+        "entity_kind": "economic_activity",
+        "indicator_id": "intermediate_use"
+      },
+      "related_presentation_sector_ids": [
+        "logistics",
+        "retail"
+      ],
+      "description_bg": "Междуотраслов поток (Евростат, таблица „Ресурси–използване“): G47: покупки 22.1% (2020–22), 21.6% (2022).",
+      "description_en": "Warehousing supplies retail; mean share 22.1% over 2020–2022, flow 653.9 MEUR in 2022.",
+      "limitations_en": "Monetary flow at basic prices incl. imports; structural, not a causal elasticity."
+    },
+    {
+      "id": "io_real_estate_to_retail",
+      "dataset_scope": "LIVE",
+      "type": "SUPPLY_CHAIN",
+      "status": "DOCUMENTED",
+      "scenario_supported": false,
+      "direction": "directed",
+      "weight": 0.1054,
+      "weight_unit": "share_of_buyer_intermediate_consumption",
+      "reference_period": "2020/2022",
+      "source": {
+        "entity_id": "nace_rev2_L68",
+        "entity_kind": "economic_activity",
+        "indicator_id": "intermediate_use"
+      },
+      "target": {
+        "entity_id": "nace_rev2_G47",
+        "entity_kind": "economic_activity",
+        "indicator_id": "intermediate_use"
+      },
+      "related_presentation_sector_ids": [
+        "retail"
+      ],
+      "description_bg": "Междуотраслов поток (Евростат, таблица „Ресурси–използване“): G47: покупки 10.5% (2020–22), 9.6% (2022).",
+      "description_en": "Real estate supplies retail; mean share 10.5% over 2020–2022, flow 289.8 MEUR in 2022.",
+      "limitations_en": "Monetary flow at basic prices incl. imports; structural, not a causal elasticity."
+    },
+    {
+      "id": "io_energy_grid_to_retail",
+      "dataset_scope": "LIVE",
+      "type": "SUPPLY_CHAIN",
+      "status": "DOCUMENTED",
+      "scenario_supported": false,
+      "direction": "directed",
+      "weight": 0.0658,
+      "weight_unit": "share_of_buyer_intermediate_consumption",
+      "reference_period": "2020/2022",
+      "source": {
+        "entity_id": "nace_rev2_D35",
+        "entity_kind": "economic_activity",
+        "indicator_id": "intermediate_use"
+      },
+      "target": {
+        "entity_id": "nace_rev2_G47",
+        "entity_kind": "economic_activity",
+        "indicator_id": "intermediate_use"
+      },
+      "related_presentation_sector_ids": [
+        "retail"
+      ],
+      "description_bg": "Междуотраслов поток (Евростат, таблица „Ресурси–използване“): G47: покупки 6.6% (2020–22), 9.9% (2022); ел. + топлоенергия 62.4% от енергийното потребление (2023).",
+      "description_en": "Electricity, gas, steam supply supplies retail; mean share 6.6% over 2020–2022, flow 298.9 MEUR in 2022.",
+      "limitations_en": "Monetary flow at basic prices incl. imports; structural, not a causal elasticity."
+    },
+    {
+      "id": "io_land_transport_to_retail",
+      "dataset_scope": "LIVE",
+      "type": "SUPPLY_CHAIN",
+      "status": "DOCUMENTED",
+      "scenario_supported": false,
+      "direction": "directed",
+      "weight": 0.0521,
+      "weight_unit": "share_of_buyer_intermediate_consumption",
+      "reference_period": "2020/2022",
+      "source": {
+        "entity_id": "nace_rev2_H49",
+        "entity_kind": "economic_activity",
+        "indicator_id": "intermediate_use"
+      },
+      "target": {
+        "entity_id": "nace_rev2_G47",
+        "entity_kind": "economic_activity",
+        "indicator_id": "intermediate_use"
+      },
+      "related_presentation_sector_ids": [
+        "retail",
+        "transport"
+      ],
+      "description_bg": "Междуотраслов поток (Евростат, таблица „Ресурси–използване“): G47: покупки 5.2% (2020–22), 6.0% (2022).",
+      "description_en": "Land transport supplies retail; mean share 5.2% over 2020–2022, flow 182.4 MEUR in 2022.",
+      "limitations_en": "Monetary flow at basic prices incl. imports; structural, not a causal elasticity."
+    },
+    {
+      "id": "io_vehicles_to_transport",
+      "dataset_scope": "LIVE",
+      "type": "SUPPLY_CHAIN",
+      "status": "DOCUMENTED",
+      "scenario_supported": false,
+      "direction": "directed",
+      "weight": 0.1742,
+      "weight_unit": "share_of_buyer_intermediate_consumption",
+      "reference_period": "2020/2022",
+      "source": {
+        "entity_id": "nace_rev2_C29_30",
+        "entity_kind": "economic_activity",
+        "indicator_id": "intermediate_use"
+      },
+      "target": {
+        "entity_id": "nace_rev2_H49",
+        "entity_kind": "economic_activity",
+        "indicator_id": "intermediate_use"
+      },
+      "related_presentation_sector_ids": [
+        "transport"
+      ],
+      "description_bg": "Междуотраслов поток (Евростат, таблица „Ресурси–използване“): H49: покупки 18.8% (2020–22), 18.8% (2022).",
+      "description_en": "Motor vehicles and transport equipment supplies transport; mean share 17.4% over 2020–2022, flow 1069.7 MEUR in 2022.",
+      "limitations_en": "Monetary flow at basic prices incl. imports; structural, not a causal elasticity."
+    },
+    {
+      "id": "io_fuels_to_transport",
+      "dataset_scope": "LIVE",
+      "type": "SUPPLY_CHAIN",
+      "status": "DOCUMENTED",
+      "scenario_supported": false,
+      "direction": "directed",
+      "weight": 0.1704,
+      "weight_unit": "share_of_buyer_intermediate_consumption",
+      "reference_period": "2020/2022",
+      "source": {
+        "entity_id": "nace_rev2_C19",
+        "entity_kind": "economic_activity",
+        "indicator_id": "intermediate_use"
+      },
+      "target": {
+        "entity_id": "nace_rev2_H49",
+        "entity_kind": "economic_activity",
+        "indicator_id": "intermediate_use"
+      },
+      "related_presentation_sector_ids": [
+        "transport"
+      ],
+      "description_bg": "Междуотраслов поток (Евростат, таблица „Ресурси–използване“): H49: покупки 18.4% (2020–22), 13.6% (2022); дизел и газьол 81.5% от енергийното потребление (2023).",
+      "description_en": "Coke and refined petroleum supplies transport; mean share 17.0% over 2020–2022, flow 785.3 MEUR in 2022.",
+      "limitations_en": "Monetary flow at basic prices incl. imports; structural, not a causal elasticity."
+    },
+    {
+      "id": "io_construction_to_transport",
+      "dataset_scope": "LIVE",
+      "type": "SUPPLY_CHAIN",
+      "status": "DOCUMENTED",
+      "scenario_supported": false,
+      "direction": "directed",
+      "weight": 0.1111,
+      "weight_unit": "share_of_buyer_intermediate_consumption",
+      "reference_period": "2020/2022",
+      "source": {
+        "entity_id": "nace_rev2_F",
+        "entity_kind": "economic_activity",
+        "indicator_id": "intermediate_use"
+      },
+      "target": {
+        "entity_id": "nace_rev2_H49",
+        "entity_kind": "economic_activity",
+        "indicator_id": "intermediate_use"
+      },
+      "related_presentation_sector_ids": [
+        "construction",
+        "transport"
+      ],
+      "description_bg": "Междуотраслов поток (Евростат, таблица „Ресурси–използване“): H49: покупки 12.0% (2020–22), 12.6% (2022); H49: продажби 3.4% (2020–22), 3.2% (2022).",
+      "description_en": "Construction supplies transport; mean share 11.1% over 2020–2022, flow 714.1 MEUR in 2022.",
+      "limitations_en": "Monetary flow at basic prices incl. imports; structural, not a causal elasticity."
+    },
+    {
+      "id": "io_transport_to_warehousing",
+      "dataset_scope": "LIVE",
+      "type": "SUPPLY_CHAIN",
+      "status": "DOCUMENTED",
+      "scenario_supported": false,
+      "direction": "directed",
+      "weight": 0.1098,
+      "weight_unit": "share_of_supplier_total_use",
+      "reference_period": "2020/2022",
+      "source": {
+        "entity_id": "nace_rev2_H49",
+        "entity_kind": "economic_activity",
+        "indicator_id": "intermediate_use"
+      },
+      "target": {
+        "entity_id": "nace_rev2_H52",
+        "entity_kind": "economic_activity",
+        "indicator_id": "intermediate_use"
+      },
+      "related_presentation_sector_ids": [
+        "logistics",
+        "transport"
+      ],
+      "description_bg": "Междуотраслов поток (Евростат, таблица „Ресурси–използване“): H49: продажби 12.2% (2020–22), 12.7% (2022).",
+      "description_en": "transport supplies Warehousing; mean share 11.0% over 2020–2022, flow 943.4 MEUR in 2022.",
+      "limitations_en": "Monetary flow at basic prices incl. imports; structural, not a causal elasticity."
+    },
+    {
+      "id": "io_transport_to_wholesale",
+      "dataset_scope": "LIVE",
+      "type": "SUPPLY_CHAIN",
+      "status": "DOCUMENTED",
+      "scenario_supported": false,
+      "direction": "directed",
+      "weight": 0.0919,
+      "weight_unit": "share_of_supplier_total_use",
+      "reference_period": "2020/2022",
+      "source": {
+        "entity_id": "nace_rev2_H49",
+        "entity_kind": "economic_activity",
+        "indicator_id": "intermediate_use"
+      },
+      "target": {
+        "entity_id": "nace_rev2_G46",
+        "entity_kind": "economic_activity",
+        "indicator_id": "intermediate_use"
+      },
+      "related_presentation_sector_ids": [
+        "transport"
+      ],
+      "description_bg": "Междуотраслов поток (Евростат, таблица „Ресурси–използване“): H49: продажби 9.8% (2020–22), 11.1% (2022); H53: продажби 4.1% (2020–22), 4.5% (2022).",
+      "description_en": "transport supplies Wholesale trade; mean share 9.2% over 2020–2022, flow 860.9 MEUR in 2022.",
+      "limitations_en": "Monetary flow at basic prices incl. imports; structural, not a causal elasticity."
+    },
+    {
+      "id": "io_energy_grid_to_transport",
+      "dataset_scope": "LIVE",
+      "type": "SUPPLY_CHAIN",
+      "status": "DOCUMENTED",
+      "scenario_supported": false,
+      "direction": "directed",
+      "weight": 0.0651,
+      "weight_unit": "share_of_buyer_intermediate_consumption",
+      "reference_period": "2020/2022",
+      "source": {
+        "entity_id": "nace_rev2_D35",
+        "entity_kind": "economic_activity",
+        "indicator_id": "intermediate_use"
+      },
+      "target": {
+        "entity_id": "nace_rev2_H49",
+        "entity_kind": "economic_activity",
+        "indicator_id": "intermediate_use"
+      },
+      "related_presentation_sector_ids": [
+        "transport"
+      ],
+      "description_bg": "Междуотраслов поток (Евростат, таблица „Ресурси–използване“): H49: покупки 6.9% (2020–22), 10.9% (2022).",
+      "description_en": "Electricity, gas, steam supply supplies transport; mean share 6.5% over 2020–2022, flow 629.7 MEUR in 2022.",
+      "limitations_en": "Monetary flow at basic prices incl. imports; structural, not a causal elasticity."
+    },
+    {
+      "id": "io_transport_to_retail",
+      "dataset_scope": "LIVE",
+      "type": "SUPPLY_CHAIN",
+      "status": "DOCUMENTED",
+      "scenario_supported": false,
+      "direction": "directed",
+      "weight": 0.0233,
+      "weight_unit": "share_of_supplier_total_use",
+      "reference_period": "2020/2022",
+      "source": {
+        "entity_id": "nace_rev2_H49",
+        "entity_kind": "economic_activity",
+        "indicator_id": "intermediate_use"
+      },
+      "target": {
+        "entity_id": "nace_rev2_G47",
+        "entity_kind": "economic_activity",
+        "indicator_id": "intermediate_use"
+      },
+      "related_presentation_sector_ids": [
+        "retail",
+        "transport"
+      ],
+      "description_bg": "Междуотраслов поток (Евростат, таблица „Ресурси–използване“): H53: продажби 4.7% (2020–22), 4.7% (2022).",
+      "description_en": "transport supplies Retail trade; mean share 2.3% over 2020–2022, flow 222.9 MEUR in 2022.",
+      "limitations_en": "Monetary flow at basic prices incl. imports; structural, not a causal elasticity."
+    },
+    {
+      "id": "io_mining_to_manufacturing",
+      "dataset_scope": "LIVE",
+      "type": "SUPPLY_CHAIN",
+      "status": "DOCUMENTED",
+      "scenario_supported": false,
+      "direction": "directed",
+      "weight": 0.1393,
+      "weight_unit": "share_of_buyer_intermediate_consumption",
+      "reference_period": "2020/2022",
+      "source": {
+        "entity_id": "nace_rev2_B",
+        "entity_kind": "economic_activity",
+        "indicator_id": "intermediate_use"
+      },
+      "target": {
+        "entity_id": "nace_rev2_C",
+        "entity_kind": "economic_activity",
+        "indicator_id": "intermediate_use"
+      },
+      "related_presentation_sector_ids": [
+        "manufacturing"
+      ],
+      "description_bg": "Междуотраслов поток (Евростат, таблица „Ресурси–използване“): C: покупки 13.9% (2020–22), 15.2% (2022).",
+      "description_en": "Mining and quarrying supplies manufacturing; mean share 13.9% over 2020–2022, flow 5756.9 MEUR in 2022.",
+      "limitations_en": "Monetary flow at basic prices incl. imports; structural, not a causal elasticity."
+    },
+    {
+      "id": "io_agri_to_manufacturing",
+      "dataset_scope": "LIVE",
+      "type": "SUPPLY_CHAIN",
+      "status": "DOCUMENTED",
+      "scenario_supported": false,
+      "direction": "directed",
+      "weight": 0.0661,
+      "weight_unit": "share_of_buyer_intermediate_consumption",
+      "reference_period": "2020/2022",
+      "source": {
+        "entity_id": "nace_rev2_A",
+        "entity_kind": "economic_activity",
+        "indicator_id": "intermediate_use"
+      },
+      "target": {
+        "entity_id": "nace_rev2_C",
+        "entity_kind": "economic_activity",
+        "indicator_id": "intermediate_use"
+      },
+      "related_presentation_sector_ids": [
+        "agri",
+        "manufacturing"
+      ],
+      "description_bg": "Междуотраслов поток (Евростат, таблица „Ресурси–използване“): C: покупки 6.6% (2020–22), 5.3% (2022).",
+      "description_en": "Agriculture supplies manufacturing; mean share 6.6% over 2020–2022, flow 1995.5 MEUR in 2022.",
+      "limitations_en": "Monetary flow at basic prices incl. imports; structural, not a causal elasticity."
+    },
+    {
+      "id": "io_energy_grid_to_manufacturing",
+      "dataset_scope": "LIVE",
+      "type": "SUPPLY_CHAIN",
+      "status": "DOCUMENTED",
+      "scenario_supported": false,
+      "direction": "directed",
+      "weight": 0.0601,
+      "weight_unit": "share_of_buyer_intermediate_consumption",
+      "reference_period": "2020/2022",
+      "source": {
+        "entity_id": "nace_rev2_D35",
+        "entity_kind": "economic_activity",
+        "indicator_id": "intermediate_use"
+      },
+      "target": {
+        "entity_id": "nace_rev2_C",
+        "entity_kind": "economic_activity",
+        "indicator_id": "intermediate_use"
+      },
+      "related_presentation_sector_ids": [
+        "manufacturing"
+      ],
+      "description_bg": "Междуотраслов поток (Евростат, таблица „Ресурси–използване“): C: покупки 6.0% (2020–22), 6.7% (2022).",
+      "description_en": "Electricity, gas, steam supply supplies manufacturing; mean share 6.0% over 2020–2022, flow 2529.7 MEUR in 2022.",
+      "limitations_en": "Monetary flow at basic prices incl. imports; structural, not a causal elasticity."
+    },
+    {
+      "id": "io_manufacturing_to_construction",
+      "dataset_scope": "LIVE",
+      "type": "SUPPLY_CHAIN",
+      "status": "DOCUMENTED",
+      "scenario_supported": false,
+      "direction": "directed",
+      "weight": 0.0327,
+      "weight_unit": "share_of_supplier_total_use",
+      "reference_period": "2020/2022",
+      "source": {
+        "entity_id": "nace_rev2_C",
+        "entity_kind": "economic_activity",
+        "indicator_id": "intermediate_use"
+      },
+      "target": {
+        "entity_id": "nace_rev2_F",
+        "entity_kind": "economic_activity",
+        "indicator_id": "intermediate_use"
+      },
+      "related_presentation_sector_ids": [
+        "construction",
+        "manufacturing"
+      ],
+      "description_bg": "Междуотраслов поток (Евростат, таблица „Ресурси–използване“): C: продажби 3.3% (2020–22), 2.6% (2022).",
+      "description_en": "manufacturing supplies Construction; mean share 3.3% over 2020–2022, flow 3028.2 MEUR in 2022.",
+      "limitations_en": "Monetary flow at basic prices incl. imports; structural, not a causal elasticity."
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev_cost_price",
+      "relationship_id": "cost_price_to_manufacturing_expenditure",
+      "dataset_scope": "LIVE",
+      "stance": "supports",
+      "excerpt_en": "non-household electricity price feeds expenditure calculations.",
+      "excerpt_bg": "цената на електроенергия участва в сметките за разход в наблюденията.",
+      "source_locator": {
+        "url": "https://ec.europa.eu/eurostat/web/energy",
+        "label": "Eurostat energy dissemination"
+      },
+      "published_at": "2026-01-01"
+    },
+    {
+      "id": "ev_accounting",
+      "relationship_id": "accounting_identity_expenditure",
+      "dataset_scope": "LIVE",
+      "stance": "qualifies",
+      "excerpt_en": "expenditure = consumption × unit price (accounting, not causal simulation).",
+      "excerpt_bg": "разход = потребление × единична цена (счетоводство, не причинно моделиране).",
+      "source_locator": {
+        "url": "file://plans/01-master-project-plan.md",
+        "label": "Companion plan §9.1"
+      }
+    },
+    {
+      "id": "ev_eurostat_prices",
+      "relationship_id": "cost_price_to_manufacturing_expenditure",
+      "dataset_scope": "LIVE",
+      "stance": "supports",
+      "excerpt_en": "Eurostat nrg_pc_205 BG MWH20-499 I_TAX: 111.7 EUR/MWh (2020-S1) to 243.1 peak (2022-S2).",
+      "excerpt_bg": "Eurostat nrg_pc_205 BG MWH20-499 I_TAX: 111,7 EUR/MWh (2020-S1) до пик 243,1 (2022-S2).",
+      "source_locator": {
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_205",
+        "label": "Eurostat nrg_pc_205"
+      },
+      "published_at": "2026-10-19"
+    },
+    {
+      "id": "ev_io_chemicals_to_agri",
+      "relationship_id": "io_chemicals_to_agri",
+      "dataset_scope": "LIVE",
+      "stance": "supports",
+      "excerpt_en": "A01 upstream: mean 22.4%, 2022 35.0%, 1905.5 MEUR",
+      "excerpt_bg": "A01: покупки 22.4% (2020–22), 35.0% (2022)",
+      "source_locator": {
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/naio_10_cp16/default/table?lang=en",
+        "label": "Eurostat naio_10_cp16 (BG)"
+      },
+      "published_at": "2022"
+    },
+    {
+      "id": "ev_io_agri_to_food_mfg",
+      "relationship_id": "io_agri_to_food_mfg",
+      "dataset_scope": "LIVE",
+      "stance": "supports",
+      "excerpt_en": "A01 downstream: mean 21.0%, 2022 16.9%, 1890.6 MEUR",
+      "excerpt_bg": "A01: продажби 21.0% (2020–22), 16.9% (2022)",
+      "source_locator": {
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/naio_10_cp16/default/table?lang=en",
+        "label": "Eurostat naio_10_cp16 (BG)"
+      },
+      "published_at": "2022"
+    },
+    {
+      "id": "ev_phys_fuels_to_agri",
+      "relationship_id": "phys_fuels_to_agri",
+      "dataset_scope": "LIVE",
+      "stance": "supports",
+      "excerpt_en": "diesel_gasoil_share = 65.8% of energy use (2023).",
+      "excerpt_bg": "дизел и газьол 65.8% от енергийното потребление (2023)",
+      "source_locator": {
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/env_ac_pefasu/default/table?lang=en",
+        "label": "Eurostat env_ac_pefasu (BG)"
+      },
+      "published_at": "2023"
+    },
+    {
+      "id": "ev_io_rubber_plastic_to_agri",
+      "relationship_id": "io_rubber_plastic_to_agri",
+      "dataset_scope": "LIVE",
+      "stance": "supports",
+      "excerpt_en": "A01 upstream: mean 4.1%, 2022 2.4%, 132.3 MEUR",
+      "excerpt_bg": "A01: покупки 4.1% (2020–22), 2.4% (2022)",
+      "source_locator": {
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/naio_10_cp16/default/table?lang=en",
+        "label": "Eurostat naio_10_cp16 (BG)"
+      },
+      "published_at": "2022"
+    },
+    {
+      "id": "ev_io_agri_to_wholesale",
+      "relationship_id": "io_agri_to_wholesale",
+      "dataset_scope": "LIVE",
+      "stance": "supports",
+      "excerpt_en": "A01 downstream: mean 3.5%, 2022 4.1%, 456.6 MEUR",
+      "excerpt_bg": "A01: продажби 3.5% (2020–22), 4.1% (2022)",
+      "source_locator": {
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/naio_10_cp16/default/table?lang=en",
+        "label": "Eurostat naio_10_cp16 (BG)"
+      },
+      "published_at": "2022"
+    },
+    {
+      "id": "ev_io_real_estate_to_agri",
+      "relationship_id": "io_real_estate_to_agri",
+      "dataset_scope": "LIVE",
+      "stance": "supports",
+      "excerpt_en": "A01 upstream: mean 3.2%, 2022 2.0%, 110.3 MEUR",
+      "excerpt_bg": "A01: покупки 3.2% (2020–22), 2.0% (2022)",
+      "source_locator": {
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/naio_10_cp16/default/table?lang=en",
+        "label": "Eurostat naio_10_cp16 (BG)"
+      },
+      "published_at": "2022"
+    },
+    {
+      "id": "ev_io_logistics_to_wholesale",
+      "relationship_id": "io_logistics_to_wholesale",
+      "dataset_scope": "LIVE",
+      "stance": "supports",
+      "excerpt_en": "H52 downstream: mean 33.5%, 2022 35.3%, 1416.4 MEUR",
+      "excerpt_bg": "H52: продажби 33.5% (2020–22), 35.3% (2022)",
+      "source_locator": {
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/naio_10_cp16/default/table?lang=en",
+        "label": "Eurostat naio_10_cp16 (BG)"
+      },
+      "published_at": "2022"
+    },
+    {
+      "id": "ev_io_land_transport_to_logistics",
+      "relationship_id": "io_land_transport_to_logistics",
+      "dataset_scope": "LIVE",
+      "stance": "supports",
+      "excerpt_en": "H52 upstream: mean 33.5%, 2022 33.1%, 937.9 MEUR",
+      "excerpt_bg": "H52: покупки 33.5% (2020–22), 33.1% (2022)",
+      "source_locator": {
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/naio_10_cp16/default/table?lang=en",
+        "label": "Eurostat naio_10_cp16 (BG)"
+      },
+      "published_at": "2022"
+    },
+    {
+      "id": "ev_io_logistics_to_retail",
+      "relationship_id": "io_logistics_to_retail",
+      "dataset_scope": "LIVE",
+      "stance": "supports",
+      "excerpt_en": "H52 downstream: mean 16.0%, 2022 16.3%, 653.9 MEUR",
+      "excerpt_bg": "H52: продажби 16.0% (2020–22), 16.3% (2022)",
+      "source_locator": {
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/naio_10_cp16/default/table?lang=en",
+        "label": "Eurostat naio_10_cp16 (BG)"
+      },
+      "published_at": "2022"
+    },
+    {
+      "id": "ev_phys_energy_grid_to_logistics",
+      "relationship_id": "phys_energy_grid_to_logistics",
+      "dataset_scope": "LIVE",
+      "stance": "supports",
+      "excerpt_en": "electricity_heat_share = 65.6% of energy use (2023).",
+      "excerpt_bg": "ел. + топлоенергия 65.6% от енергийното потребление (2023)",
+      "source_locator": {
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/env_ac_pefasu/default/table?lang=en",
+        "label": "Eurostat env_ac_pefasu (BG)"
+      },
+      "published_at": "2023"
+    },
+    {
+      "id": "ev_io_rubber_plastic_to_logistics",
+      "relationship_id": "io_rubber_plastic_to_logistics",
+      "dataset_scope": "LIVE",
+      "stance": "supports",
+      "excerpt_en": "H52 upstream: mean 4.5%, 2022 5.7%, 160.2 MEUR",
+      "excerpt_bg": "H52: покупки 4.5% (2020–22), 5.7% (2022)",
+      "source_locator": {
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/naio_10_cp16/default/table?lang=en",
+        "label": "Eurostat naio_10_cp16 (BG)"
+      },
+      "published_at": "2022"
+    },
+    {
+      "id": "ev_io_construction_to_logistics",
+      "relationship_id": "io_construction_to_logistics",
+      "dataset_scope": "LIVE",
+      "stance": "supports",
+      "excerpt_en": "H52 upstream: mean 3.9%, 2022 3.7%, 105.5 MEUR",
+      "excerpt_bg": "H52: покупки 3.9% (2020–22), 3.7% (2022)",
+      "source_locator": {
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/naio_10_cp16/default/table?lang=en",
+        "label": "Eurostat naio_10_cp16 (BG)"
+      },
+      "published_at": "2022"
+    },
+    {
+      "id": "ev_io_real_estate_to_logistics",
+      "relationship_id": "io_real_estate_to_logistics",
+      "dataset_scope": "LIVE",
+      "stance": "supports",
+      "excerpt_en": "H52 upstream: mean 3.6%, 2022 2.7%, 75.5 MEUR",
+      "excerpt_bg": "H52: покупки 3.6% (2020–22), 2.7% (2022)",
+      "source_locator": {
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/naio_10_cp16/default/table?lang=en",
+        "label": "Eurostat naio_10_cp16 (BG)"
+      },
+      "published_at": "2022"
+    },
+    {
+      "id": "ev_io_logistics_to_metals",
+      "relationship_id": "io_logistics_to_metals",
+      "dataset_scope": "LIVE",
+      "stance": "supports",
+      "excerpt_en": "H52 downstream: mean 3.5%, 2022 3.4%, 135.9 MEUR",
+      "excerpt_bg": "H52: продажби 3.5% (2020–22), 3.4% (2022)",
+      "source_locator": {
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/naio_10_cp16/default/table?lang=en",
+        "label": "Eurostat naio_10_cp16 (BG)"
+      },
+      "published_at": "2022"
+    },
+    {
+      "id": "ev_io_construction_to_buildings",
+      "relationship_id": "io_construction_to_buildings",
+      "dataset_scope": "LIVE",
+      "stance": "supports",
+      "excerpt_en": "O upstream: mean 36.3%, 2022 40.7%, 871.2 MEUR; P upstream: mean 3.9%, 2022 3.9%, 27.7 MEUR",
+      "excerpt_bg": "O: покупки 36.3% (2020–22), 40.7% (2022); P: покупки 3.9% (2020–22), 3.9% (2022)",
+      "source_locator": {
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/naio_10_cp16/default/table?lang=en",
+        "label": "Eurostat naio_10_cp16 (BG)"
+      },
+      "published_at": "2022"
+    },
+    {
+      "id": "ev_io_energy_grid_to_buildings",
+      "relationship_id": "io_energy_grid_to_buildings",
+      "dataset_scope": "LIVE",
+      "stance": "supports",
+      "excerpt_en": "O upstream: mean 6.3%, 2022 6.5%, 139.5 MEUR; P upstream: mean 11.6%, 2022 14.9%, 105.4 MEUR",
+      "excerpt_bg": "O: покупки 6.3% (2020–22), 6.5% (2022); P: покупки 11.6% (2020–22), 14.9% (2022); ел. + топлоенергия 54.3% от енергийното потребление (2023)",
+      "source_locator": {
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/naio_10_cp16/default/table?lang=en",
+        "label": "Eurostat naio_10_cp16 (BG)"
+      },
+      "published_at": "2022"
+    },
+    {
+      "id": "ev_io_fuels_to_buildings",
+      "relationship_id": "io_fuels_to_buildings",
+      "dataset_scope": "LIVE",
+      "stance": "supports",
+      "excerpt_en": "O upstream: mean 4.5%, 2022 4.7%, 100.3 MEUR; P upstream: mean 5.3%, 2022 7.4%, 52.2 MEUR",
+      "excerpt_bg": "O: покупки 4.5% (2020–22), 4.7% (2022); P: покупки 5.3% (2020–22), 7.4% (2022)",
+      "source_locator": {
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/naio_10_cp16/default/table?lang=en",
+        "label": "Eurostat naio_10_cp16 (BG)"
+      },
+      "published_at": "2022"
+    },
+    {
+      "id": "ev_io_paper_to_buildings",
+      "relationship_id": "io_paper_to_buildings",
+      "dataset_scope": "LIVE",
+      "stance": "supports",
+      "excerpt_en": "P upstream: mean 6.2%, 2022 5.9%, 42.2 MEUR",
+      "excerpt_bg": "P: покупки 6.2% (2020–22), 5.9% (2022)",
+      "source_locator": {
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/naio_10_cp16/default/table?lang=en",
+        "label": "Eurostat naio_10_cp16 (BG)"
+      },
+      "published_at": "2022"
+    },
+    {
+      "id": "ev_io_food_mfg_to_buildings",
+      "relationship_id": "io_food_mfg_to_buildings",
+      "dataset_scope": "LIVE",
+      "stance": "supports",
+      "excerpt_en": "P upstream: mean 7.6%, 2022 8.9%, 62.9 MEUR",
+      "excerpt_bg": "P: покупки 7.6% (2020–22), 8.9% (2022)",
+      "source_locator": {
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/naio_10_cp16/default/table?lang=en",
+        "label": "Eurostat naio_10_cp16 (BG)"
+      },
+      "published_at": "2022"
+    },
+    {
+      "id": "ev_io_minerals_to_construction",
+      "relationship_id": "io_minerals_to_construction",
+      "dataset_scope": "LIVE",
+      "stance": "supports",
+      "excerpt_en": "F upstream: mean 12.8%, 2022 12.4%, 1125.1 MEUR",
+      "excerpt_bg": "F: покупки 12.8% (2020–22), 12.4% (2022)",
+      "source_locator": {
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/naio_10_cp16/default/table?lang=en",
+        "label": "Eurostat naio_10_cp16 (BG)"
+      },
+      "published_at": "2022"
+    },
+    {
+      "id": "ev_io_metals_to_construction",
+      "relationship_id": "io_metals_to_construction",
+      "dataset_scope": "LIVE",
+      "stance": "supports",
+      "excerpt_en": "F upstream: mean 7.1%, 2022 4.6%, 420.9 MEUR",
+      "excerpt_bg": "F: покупки 7.1% (2020–22), 4.6% (2022)",
+      "source_locator": {
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/naio_10_cp16/default/table?lang=en",
+        "label": "Eurostat naio_10_cp16 (BG)"
+      },
+      "published_at": "2022"
+    },
+    {
+      "id": "ev_io_construction_to_public_admin",
+      "relationship_id": "io_construction_to_public_admin",
+      "dataset_scope": "LIVE",
+      "stance": "supports",
+      "excerpt_en": "F downstream: mean 5.2%, 2022 6.8%, 871.2 MEUR",
+      "excerpt_bg": "F: продажби 5.2% (2020–22), 6.8% (2022)",
+      "source_locator": {
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/naio_10_cp16/default/table?lang=en",
+        "label": "Eurostat naio_10_cp16 (BG)"
+      },
+      "published_at": "2022"
+    },
+    {
+      "id": "ev_io_machinery_to_construction",
+      "relationship_id": "io_machinery_to_construction",
+      "dataset_scope": "LIVE",
+      "stance": "supports",
+      "excerpt_en": "F upstream: mean 4.7%, 2022 7.8%, 709.1 MEUR",
+      "excerpt_bg": "F: покупки 4.7% (2020–22), 7.8% (2022)",
+      "source_locator": {
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/naio_10_cp16/default/table?lang=en",
+        "label": "Eurostat naio_10_cp16 (BG)"
+      },
+      "published_at": "2022"
+    },
+    {
+      "id": "ev_io_construction_to_land_transport",
+      "relationship_id": "io_construction_to_land_transport",
+      "dataset_scope": "LIVE",
+      "stance": "supports",
+      "excerpt_en": "F downstream: mean 4.4%, 2022 5.6%, 711.4 MEUR",
+      "excerpt_bg": "F: продажби 4.4% (2020–22), 5.6% (2022)",
+      "source_locator": {
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/naio_10_cp16/default/table?lang=en",
+        "label": "Eurostat naio_10_cp16 (BG)"
+      },
+      "published_at": "2022"
+    },
+    {
+      "id": "ev_io_energy_grid_to_hospitality",
+      "relationship_id": "io_energy_grid_to_hospitality",
+      "dataset_scope": "LIVE",
+      "stance": "supports",
+      "excerpt_en": "I55 upstream: mean 12.8%, 2022 23.5%, 208.7 MEUR; Q86 upstream: mean 4.7%, 2022 5.5%, 166.9 MEUR",
+      "excerpt_bg": "I55: покупки 12.8% (2020–22), 23.5% (2022); Q86: покупки 4.7% (2020–22), 5.5% (2022); ел. + топлоенергия 60.8% от енергийното потребление (2023)",
+      "source_locator": {
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/naio_10_cp16/default/table?lang=en",
+        "label": "Eurostat naio_10_cp16 (BG)"
+      },
+      "published_at": "2022"
+    },
+    {
+      "id": "ev_io_food_mfg_to_hospitality",
+      "relationship_id": "io_food_mfg_to_hospitality",
+      "dataset_scope": "LIVE",
+      "stance": "supports",
+      "excerpt_en": "I55 upstream: mean 13.3%, 2022 10.5%, 93.7 MEUR",
+      "excerpt_bg": "I55: покупки 13.3% (2020–22), 10.5% (2022)",
+      "source_locator": {
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/naio_10_cp16/default/table?lang=en",
+        "label": "Eurostat naio_10_cp16 (BG)"
+      },
+      "published_at": "2022"
+    },
+    {
+      "id": "ev_io_land_transport_to_hospitality",
+      "relationship_id": "io_land_transport_to_hospitality",
+      "dataset_scope": "LIVE",
+      "stance": "supports",
+      "excerpt_en": "I55 upstream: mean 5.6%, 2022 5.6%, 50.2 MEUR",
+      "excerpt_bg": "I55: покупки 5.6% (2020–22), 5.6% (2022)",
+      "source_locator": {
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/naio_10_cp16/default/table?lang=en",
+        "label": "Eurostat naio_10_cp16 (BG)"
+      },
+      "published_at": "2022"
+    },
+    {
+      "id": "ev_io_construction_to_hospitality",
+      "relationship_id": "io_construction_to_hospitality",
+      "dataset_scope": "LIVE",
+      "stance": "supports",
+      "excerpt_en": "I55 upstream: mean 4.6%, 2022 4.9%, 43.4 MEUR",
+      "excerpt_bg": "I55: покупки 4.6% (2020–22), 4.9% (2022)",
+      "source_locator": {
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/naio_10_cp16/default/table?lang=en",
+        "label": "Eurostat naio_10_cp16 (BG)"
+      },
+      "published_at": "2022"
+    },
+    {
+      "id": "ev_io_warehousing_to_hospitality",
+      "relationship_id": "io_warehousing_to_hospitality",
+      "dataset_scope": "LIVE",
+      "stance": "supports",
+      "excerpt_en": "I55 upstream: mean 4.8%, 2022 5.4%, 47.7 MEUR",
+      "excerpt_bg": "I55: покупки 4.8% (2020–22), 5.4% (2022)",
+      "source_locator": {
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/naio_10_cp16/default/table?lang=en",
+        "label": "Eurostat naio_10_cp16 (BG)"
+      },
+      "published_at": "2022"
+    },
+    {
+      "id": "ev_io_warehousing_to_retail",
+      "relationship_id": "io_warehousing_to_retail",
+      "dataset_scope": "LIVE",
+      "stance": "supports",
+      "excerpt_en": "G47 upstream: mean 22.1%, 2022 21.6%, 653.9 MEUR",
+      "excerpt_bg": "G47: покупки 22.1% (2020–22), 21.6% (2022)",
+      "source_locator": {
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/naio_10_cp16/default/table?lang=en",
+        "label": "Eurostat naio_10_cp16 (BG)"
+      },
+      "published_at": "2022"
+    },
+    {
+      "id": "ev_io_real_estate_to_retail",
+      "relationship_id": "io_real_estate_to_retail",
+      "dataset_scope": "LIVE",
+      "stance": "supports",
+      "excerpt_en": "G47 upstream: mean 10.5%, 2022 9.6%, 289.8 MEUR",
+      "excerpt_bg": "G47: покупки 10.5% (2020–22), 9.6% (2022)",
+      "source_locator": {
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/naio_10_cp16/default/table?lang=en",
+        "label": "Eurostat naio_10_cp16 (BG)"
+      },
+      "published_at": "2022"
+    },
+    {
+      "id": "ev_io_energy_grid_to_retail",
+      "relationship_id": "io_energy_grid_to_retail",
+      "dataset_scope": "LIVE",
+      "stance": "supports",
+      "excerpt_en": "G47 upstream: mean 6.6%, 2022 9.9%, 298.9 MEUR",
+      "excerpt_bg": "G47: покупки 6.6% (2020–22), 9.9% (2022); ел. + топлоенергия 62.4% от енергийното потребление (2023)",
+      "source_locator": {
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/naio_10_cp16/default/table?lang=en",
+        "label": "Eurostat naio_10_cp16 (BG)"
+      },
+      "published_at": "2022"
+    },
+    {
+      "id": "ev_io_land_transport_to_retail",
+      "relationship_id": "io_land_transport_to_retail",
+      "dataset_scope": "LIVE",
+      "stance": "supports",
+      "excerpt_en": "G47 upstream: mean 5.2%, 2022 6.0%, 182.4 MEUR",
+      "excerpt_bg": "G47: покупки 5.2% (2020–22), 6.0% (2022)",
+      "source_locator": {
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/naio_10_cp16/default/table?lang=en",
+        "label": "Eurostat naio_10_cp16 (BG)"
+      },
+      "published_at": "2022"
+    },
+    {
+      "id": "ev_io_vehicles_to_transport",
+      "relationship_id": "io_vehicles_to_transport",
+      "dataset_scope": "LIVE",
+      "stance": "supports",
+      "excerpt_en": "H49 upstream: mean 18.8%, 2022 18.8%, 1064.3 MEUR",
+      "excerpt_bg": "H49: покупки 18.8% (2020–22), 18.8% (2022)",
+      "source_locator": {
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/naio_10_cp16/default/table?lang=en",
+        "label": "Eurostat naio_10_cp16 (BG)"
+      },
+      "published_at": "2022"
+    },
+    {
+      "id": "ev_io_fuels_to_transport",
+      "relationship_id": "io_fuels_to_transport",
+      "dataset_scope": "LIVE",
+      "stance": "supports",
+      "excerpt_en": "H49 upstream: mean 18.4%, 2022 13.6%, 771.7 MEUR",
+      "excerpt_bg": "H49: покупки 18.4% (2020–22), 13.6% (2022); дизел и газьол 81.5% от енергийното потребление (2023)",
+      "source_locator": {
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/naio_10_cp16/default/table?lang=en",
+        "label": "Eurostat naio_10_cp16 (BG)"
+      },
+      "published_at": "2022"
+    },
+    {
+      "id": "ev_io_construction_to_transport",
+      "relationship_id": "io_construction_to_transport",
+      "dataset_scope": "LIVE",
+      "stance": "supports",
+      "excerpt_en": "H49 upstream: mean 12.0%, 2022 12.6%, 711.4 MEUR; H49 downstream: mean 3.4%, 2022 3.2%, 235.2 MEUR",
+      "excerpt_bg": "H49: покупки 12.0% (2020–22), 12.6% (2022); H49: продажби 3.4% (2020–22), 3.2% (2022)",
+      "source_locator": {
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/naio_10_cp16/default/table?lang=en",
+        "label": "Eurostat naio_10_cp16 (BG)"
+      },
+      "published_at": "2022"
+    },
+    {
+      "id": "ev_io_transport_to_warehousing",
+      "relationship_id": "io_transport_to_warehousing",
+      "dataset_scope": "LIVE",
+      "stance": "supports",
+      "excerpt_en": "H49 downstream: mean 12.2%, 2022 12.7%, 937.9 MEUR",
+      "excerpt_bg": "H49: продажби 12.2% (2020–22), 12.7% (2022)",
+      "source_locator": {
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/naio_10_cp16/default/table?lang=en",
+        "label": "Eurostat naio_10_cp16 (BG)"
+      },
+      "published_at": "2022"
+    },
+    {
+      "id": "ev_io_transport_to_wholesale",
+      "relationship_id": "io_transport_to_wholesale",
+      "dataset_scope": "LIVE",
+      "stance": "supports",
+      "excerpt_en": "H49 downstream: mean 9.8%, 2022 11.1%, 822.1 MEUR; H53 downstream: mean 4.1%, 2022 4.5%, 38.8 MEUR",
+      "excerpt_bg": "H49: продажби 9.8% (2020–22), 11.1% (2022); H53: продажби 4.1% (2020–22), 4.5% (2022)",
+      "source_locator": {
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/naio_10_cp16/default/table?lang=en",
+        "label": "Eurostat naio_10_cp16 (BG)"
+      },
+      "published_at": "2022"
+    },
+    {
+      "id": "ev_io_energy_grid_to_transport",
+      "relationship_id": "io_energy_grid_to_transport",
+      "dataset_scope": "LIVE",
+      "stance": "supports",
+      "excerpt_en": "H49 upstream: mean 6.9%, 2022 10.9%, 616.1 MEUR",
+      "excerpt_bg": "H49: покупки 6.9% (2020–22), 10.9% (2022)",
+      "source_locator": {
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/naio_10_cp16/default/table?lang=en",
+        "label": "Eurostat naio_10_cp16 (BG)"
+      },
+      "published_at": "2022"
+    },
+    {
+      "id": "ev_io_transport_to_retail",
+      "relationship_id": "io_transport_to_retail",
+      "dataset_scope": "LIVE",
+      "stance": "supports",
+      "excerpt_en": "H53 downstream: mean 4.7%, 2022 4.7%, 40.5 MEUR",
+      "excerpt_bg": "H53: продажби 4.7% (2020–22), 4.7% (2022)",
+      "source_locator": {
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/naio_10_cp16/default/table?lang=en",
+        "label": "Eurostat naio_10_cp16 (BG)"
+      },
+      "published_at": "2022"
+    },
+    {
+      "id": "ev_io_mining_to_manufacturing",
+      "relationship_id": "io_mining_to_manufacturing",
+      "dataset_scope": "LIVE",
+      "stance": "supports",
+      "excerpt_en": "C upstream: mean 13.9%, 2022 15.2%, 5756.9 MEUR",
+      "excerpt_bg": "C: покупки 13.9% (2020–22), 15.2% (2022)",
+      "source_locator": {
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/naio_10_cp16/default/table?lang=en",
+        "label": "Eurostat naio_10_cp16 (BG)"
+      },
+      "published_at": "2022"
+    },
+    {
+      "id": "ev_io_agri_to_manufacturing",
+      "relationship_id": "io_agri_to_manufacturing",
+      "dataset_scope": "LIVE",
+      "stance": "supports",
+      "excerpt_en": "C upstream: mean 6.6%, 2022 5.3%, 1995.5 MEUR",
+      "excerpt_bg": "C: покупки 6.6% (2020–22), 5.3% (2022)",
+      "source_locator": {
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/naio_10_cp16/default/table?lang=en",
+        "label": "Eurostat naio_10_cp16 (BG)"
+      },
+      "published_at": "2022"
+    },
+    {
+      "id": "ev_io_energy_grid_to_manufacturing",
+      "relationship_id": "io_energy_grid_to_manufacturing",
+      "dataset_scope": "LIVE",
+      "stance": "supports",
+      "excerpt_en": "C upstream: mean 6.0%, 2022 6.7%, 2529.7 MEUR",
+      "excerpt_bg": "C: покупки 6.0% (2020–22), 6.7% (2022)",
+      "source_locator": {
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/naio_10_cp16/default/table?lang=en",
+        "label": "Eurostat naio_10_cp16 (BG)"
+      },
+      "published_at": "2022"
+    },
+    {
+      "id": "ev_io_manufacturing_to_construction",
+      "relationship_id": "io_manufacturing_to_construction",
+      "dataset_scope": "LIVE",
+      "stance": "supports",
+      "excerpt_en": "C downstream: mean 3.3%, 2022 2.6%, 3028.2 MEUR",
+      "excerpt_bg": "C: продажби 3.3% (2020–22), 2.6% (2022)",
+      "source_locator": {
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/naio_10_cp16/default/table?lang=en",
+        "label": "Eurostat naio_10_cp16 (BG)"
+      },
+      "published_at": "2022"
+    }
+  ],
+  "measurements": [
+    {
+      "id": "meas_expenditure_identity",
+      "relationship_id": "accounting_identity_expenditure",
+      "dataset_scope": "LIVE",
+      "label_en": "Accounting identity note",
+      "label_bg": "Счетоводна идентичност",
+      "formula_note_en": "energy_expenditure ≈ electricity_consumption × electricity_price.",
+      "is_causal": false
+    }
+  ]
+}

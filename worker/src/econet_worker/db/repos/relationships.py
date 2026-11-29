@@ -4,7 +4,7 @@ from typing import Any, Literal
 
 from pymongo.database import Database
 
-DatasetScope = Literal["LIVE", "DEMO"]
+DatasetScope = Literal["LIVE"]
 
 
 class RelationshipRepository:

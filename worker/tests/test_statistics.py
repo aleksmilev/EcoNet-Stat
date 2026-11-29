@@ -3,7 +3,7 @@ from __future__ import annotations
 import math
 
 from econet_worker.db.migrations.runner import run_migrations
-from econet_worker.db.seed_demo import seed_demo_observations
+from econet_worker.db.seed_baseline import seed_baseline_observations
 from econet_worker.statistics.align import align_observation_series
 from econet_worker.statistics.association import association_coefficient
 from econet_worker.statistics.run import analyze_association
@@ -49,25 +49,25 @@ def test_alignment_n_too_small() -> None:
     assert "n_too_small" in out.reasons
 
 
-def test_demo_analyze_after_seed(mongo_db) -> None:
+def test_analyze_after_baseline_seed(mongo_db) -> None:
     run_migrations(mongo_db)
-    seed_demo_observations(mongo_db)
+    seed_baseline_observations(mongo_db)
     result = analyze_association(
         mongo_db,
-        dataset_scope="DEMO",
+        dataset_scope="LIVE",
         geo="BG",
         series_a=SeriesRef("supporting_sector", "energy_supply", "electricity_price"),
         series_b=SeriesRef("economic_activity", "nace_rev2_C", "electricity_consumption"),
         method="pearson",
     )
     assert result["status"] == "OK"
-    assert result["dataset_scope"] == "DEMO"
+    assert result["dataset_scope"] == "LIVE"
     assert result["association"] is not None
     assert result["aligned_n"] >= 10
     # Presentation catalog uses research-backed price + mild consumption drift (not r=1).
     coef = result["association"]["coefficient"]
     assert coef is not None and math.isfinite(coef)
-    stored = mongo_db["analysis_runs"].find_one({"id": result["id"], "dataset_scope": "DEMO"})
+    stored = mongo_db["analysis_runs"].find_one({"id": result["id"], "dataset_scope": "LIVE"})
     assert stored is not None
 
 

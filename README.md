@@ -33,13 +33,13 @@ cp .env.example .env
 docker compose up --build -d
 docker compose ps
 curl -fsS http://127.0.0.1:5173/api/v1/health/ready
-curl -fsS 'http://127.0.0.1:5173/api/v1/simulation/sectors?scope=DEMO'
+curl -fsS 'http://127.0.0.1:5173/api/v1/simulation/sectors'
 docker compose exec worker uv run python -m econet_worker health
 ```
 
 `mongodb-init` runs once to initiate `rs0` and create application users. Restart it if init failed after MongoDB became healthy: `docker compose up mongodb-init`.
 
-The product UI is **fixed to DEMO** (no LIVE/DEMO toggle). Observation APIs still accept `scope=LIVE|DEMO` for data work.
+All APIs serve a single dataset scope, `LIVE` (the default; the former `DEMO` scope is retired and rejected).
 
 ### Database init (Phase 03+)
 
@@ -49,7 +49,7 @@ docker compose exec worker uv run python -m econet_worker init-db
 ./scripts/seed-all.sh
 # or manually:
 # docker compose exec worker uv run python -m econet_worker seed-registries
-# docker compose exec worker uv run python -m econet_worker seed-demo
+# docker compose exec worker uv run python -m econet_worker seed-baseline
 # docker compose exec worker uv run python -m econet_worker seed-relationships
 # docker compose exec worker uv run python -m econet_worker seed-models
 # docker compose exec worker uv run python -m econet_worker seed-simulation
@@ -99,7 +99,9 @@ cd frontend && npx playwright install chromium && npm run test:e2e
 
 Gemini/Firecrawl remain disabled until configured (zero caps in `.env` = `DISABLED`). Set `COLLECTION_ENABLED=false` to stop the worker scheduler from enqueueing collects.
 
-LIVE = verified current official BG data (API/worker); DEMO = presentation simulation + synthetic fixtures (product UI).
+### Sector links
+
+Links between the eight sectors (4–8 per sector, 44 in total) are derived from Eurostat statistics for Bulgaria — use tables 2020–2022 (`naio_10_cp16`), physical energy flow accounts 2023 (`env_ac_pefasu`) and air-emission accounts 2024 (`env_ac_ainah_r2`) — by [`scripts/derive_sector_links.py`](scripts/derive_sector_links.py). Method, thresholds and per-link evidence: [`research_notes/sector-links/README.md`](research_notes/sector-links/README.md).
 
 Owner reviews, tests, commits and pushes; Cursor may suggest commit messages only.
 

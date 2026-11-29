@@ -2,6 +2,7 @@ import copy
 import json
 
 import pytest
+from pydantic import ValidationError
 
 from econet_worker.db.migrations.runner import run_migrations
 from econet_worker.db.repos.observations import ObservationRepository
@@ -16,24 +17,24 @@ def _fixture(name: str) -> ObservationCandidate:
     return ObservationCandidate.model_validate(json.loads(path.read_text(encoding="utf-8")))
 
 
-def test_ingest_demo_price_publishes(mongo_db) -> None:
+def test_ingest_price_publishes(mongo_db) -> None:
     run_migrations(mongo_db)
-    candidate = _fixture("candidate_demo_electricity_price.json")
+    candidate = _fixture("candidate_electricity_price.json")
     result = ingest_candidate(mongo_db, candidate)
     assert result.outcome == IngestOutcome.VALIDATED
     assert result.observation is not None
     assert result.observation["value"] == pytest.approx(164.4)
     assert result.observation["source_locator"]["url"].startswith("https://")
-    assert result.observation["dataset_scope"] == "DEMO"
+    assert result.observation["dataset_scope"] == "LIVE"
 
 
 def test_repeat_ingest_unchanged(mongo_db) -> None:
     run_migrations(mongo_db)
-    candidate = _fixture("candidate_demo_electricity_price.json")
+    candidate = _fixture("candidate_electricity_price.json")
     ingest_candidate(mongo_db, candidate)
     second = ingest_candidate(mongo_db, candidate)
     assert second.outcome == IngestOutcome.UNCHANGED
-    assert mongo_db["observations"].count_documents({"dataset_scope": "DEMO"}) == 1
+    assert mongo_db["observations"].count_documents({"dataset_scope": "LIVE"}) == 1
 
 
 def test_quarantine_unknown_unit(mongo_db) -> None:
@@ -66,7 +67,7 @@ def test_missing_not_zero(mongo_db) -> None:
 
 def test_revision_on_value_change(mongo_db) -> None:
     run_migrations(mongo_db)
-    candidate = _fixture("candidate_demo_electricity_price.json")
+    candidate = _fixture("candidate_electricity_price.json")
     first = ingest_candidate(mongo_db, candidate)
     assert first.observation is not None
     identity = first.observation["identity_hash"]
@@ -76,7 +77,7 @@ def test_revision_on_value_change(mongo_db) -> None:
     second = ingest_candidate(mongo_db, revised)
     assert second.outcome == IngestOutcome.VALIDATED_WITH_WARNING
     repo = ObservationRepository(mongo_db)
-    assert len(repo.list_revisions("DEMO", identity)) == 2
+    assert len(repo.list_revisions("LIVE", identity)) == 2
 
 
 def test_quarantine_missing_reason(mongo_db) -> None:
@@ -87,9 +88,9 @@ def test_quarantine_missing_reason(mongo_db) -> None:
     assert result.outcome == IngestOutcome.QUARANTINED
 
 
-def test_live_scope_isolated_from_demo(mongo_db) -> None:
-    run_migrations(mongo_db)
-    demo = _fixture("candidate_demo_electricity_price.json")
-    ingest_candidate(mongo_db, demo)
-    live_count = mongo_db["observations"].count_documents({"dataset_scope": "LIVE"})
-    assert live_count == 0
+def test_demo_scope_rejected() -> None:
+    path = repo_root() / "contracts" / "fixtures" / "candidate_electricity_price.json"
+    raw = json.loads(path.read_text(encoding="utf-8"))
+    raw["dataset_scope"] = "DEMO"
+    with pytest.raises(ValidationError):
+        ObservationCandidate.model_validate(raw)

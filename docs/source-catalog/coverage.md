@@ -59,7 +59,7 @@ Path A is the first LIVE collection target in Phase 05. Path B remains registere
 
 **Phase 05 note:** Search alternate Eurostat energy-final datasets for sector electricity before enabling consumption mapping; do not backfill or interpolate.
 
-**DEMO presentation:** Until PEFA (or an alternate LIVE feed) unblocks, `contracts/fixtures/demo_presentation_catalog.json` remains the consumption source. Annual `co2_direct` DEMO series are derived as consumption × intensity factors in that catalog (presentation-scale, not official NACE CO₂).
+**Baseline series:** Until PEFA (or an alternate feed) unblocks the electricity slice, `contracts/fixtures/sector_baseline_catalog.json` remains the consumption source. Annual `co2_direct` series are derived as consumption × intensity factors in that catalog. PEFA totals by NACE (product `P00`, `P26`, `P27`, `P17`) are used for sector links — see Phase 11.
 
 ---
 
@@ -67,14 +67,14 @@ Path A is the first LIVE collection target in Phase 05. Path B remains registere
 
 | Field | Value |
 |---|---|
-| Source id | `html-demo-price-table` |
+| Source id | `html-price-table` |
 | Adapter | `html_table` (direct HTTPS; no Firecrawl in Compose) |
 | Coverage | `indicative_only`, `enabled: false` |
-| Dataset scope | `DEMO` only — do not treat as LIVE |
+| Dataset scope | `LIVE` (source disabled; test fixture only) |
 | Fixture | `worker/tests/fixtures/html/sample_price_table.html` |
 | Live URL | `https://www.eea.europa.eu/...` (placeholder; live fetch optional, may 404) |
 | Firecrawl | **DISABLED** — stub only; requires `FIRECRAWL_ENABLED` + base URL + request cap to enable (not deployed) |
-| Config | [`config/sources/html-demo-price-table.json`](../../config/sources/html-demo-price-table.json) |
+| Config | [`config/sources/html-price-table.json`](../../config/sources/html-price-table.json) |
 
 **Retention:** HTML body is not stored in Mongo; `source_documents` keep hash + short text excerpt only.
 
@@ -84,28 +84,31 @@ Path A is the first LIVE collection target in Phase 05. Path B remains registere
 
 | Field | Value |
 |---|---|
-| Source id | `html-gemini-extract-demo` |
+| Source id | `html-gemini-price-extract` |
 | Adapter | `gemini_extract` (HTTPS fetch + Gemini A parse) |
 | Coverage | `indicative_only`, `enabled: false` |
 | Default | **Gemini DISABLED** until `GEMINI_ENABLED`, key, model, and positive caps |
-| CLI | `econet_worker extract --source html-gemini-extract-demo` |
+| CLI | `econet_worker extract --source html-gemini-price-extract` |
 | Audit | `ai_runs` collection (no full prompts/sources stored) |
-| Config | [`config/sources/html-gemini-extract-demo.json`](../../config/sources/html-gemini-extract-demo.json) |
+| Config | [`config/sources/html-gemini-price-extract.json`](../../config/sources/html-gemini-price-extract.json) |
 
 Eurostat and deterministic `html_table` (without `gemini_fallback`) never call Gemini.
 
 ---
 
-## Phase 11 — Structural relationships (DEMO)
+## Phase 11 — Structural relationships (sector links)
 
 | Field | Value |
 |---|---|
-| Seed | `econet_worker seed-relationships` |
-| Config | [`config/relationships/demo_edges.json`](../../config/relationships/demo_edges.json) |
-| LIVE edges | **0** (honest empty API) |
-| DEMO edges | 3 documented, `scenario_supported: false`, `weight: null` |
+| Seed | `econet_worker seed-relationships` (replaces the set) |
+| Config | [`config/relationships/sector_links.json`](../../config/relationships/sector_links.json) |
+| Derivation | [`scripts/derive_sector_links.py`](../../scripts/derive_sector_links.py) → `io_*` / `phys_*` entries |
+| Sources | Eurostat `naio_10_cp16` (BG use tables 2020–2022), `env_ac_pefasu` (2023), `env_ac_ainah_r2` (CO₂ 2024), `sts_*_m` (activity check to 2026-10) |
+| Edges | 44 measured sector links (4–8 per sector) + 9 cost-transmission / identity links |
 | FIGARO | **DEFERRED** |
-| API | `GET /api/v1/relationships?scope=DEMO&sector_id=manufacturing` |
+| API | `GET /api/v1/relationships?scope=LIVE&sector_id=manufacturing` |
+
+Evidence and method: [`research_notes/sector-links/README.md`](../../research_notes/sector-links/README.md).
 
 ---
 

@@ -11,12 +11,25 @@ export type SectorParams = {
   sync: number;
 };
 
+export type LinkDirection = "upstream" | "downstream" | "physical";
+
+export type NeighborLinkage = {
+  weight: number;
+  basis: string[];
+  summary_bg: string;
+  reference_period?: string | null;
+  source_ids?: string[];
+};
+
 export type NeighborEffect = {
   id: string;
   neighbor_id: string;
+  rank?: number;
   code: string;
   title: string;
   scope: string;
+  direction?: LinkDirection | null;
+  linkage?: NeighborLinkage | null;
   spill: MetricTriple;
   benefit: MetricTriple;
   good_footer: string;
@@ -82,6 +95,9 @@ export type RelatedImpact = {
   cost: number;
   co2: number;
   formula: string;
+  direction: LinkDirection | null;
+  weight: number | null;
+  basis: string | null;
 };
 
 export type EdgeImpact = {
@@ -96,6 +112,7 @@ export type EdgeImpact = {
   formula: string;
   title: string;
   desc: string;
+  basis: string | null;
 };
 
 export type EvaluationResult = {

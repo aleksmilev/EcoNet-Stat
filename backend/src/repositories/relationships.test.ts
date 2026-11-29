@@ -5,8 +5,8 @@ import type { RelationshipDoc } from "@/repositories/relationships";
 describe("relationship presentation", () => {
   it("preserves null weight (not zero)", () => {
     const row: RelationshipDoc = {
-      id: "demo_edge",
-      dataset_scope: "DEMO",
+      id: "cost_edge",
+      dataset_scope: "LIVE",
       type: "COST_TRANSMISSION",
       status: "DOCUMENTED",
       scenario_supported: false,

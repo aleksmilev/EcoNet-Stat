@@ -22,7 +22,7 @@ class SourceLocatorModel(BaseModel):
 
 
 class ObservationCandidate(BaseModel):
-    dataset_scope: Literal["LIVE", "DEMO"]
+    dataset_scope: Literal["LIVE"]
     activity_id: str
     indicator_id: str
     geo: str

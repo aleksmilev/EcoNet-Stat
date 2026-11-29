@@ -1,6 +1,6 @@
 import type { Db } from "mongodb";
 
-export type DatasetScope = "LIVE" | "DEMO";
+export type DatasetScope = "LIVE";
 
 export type RelationshipEndpoint = {
   entity_id: string;

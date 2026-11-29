@@ -16,7 +16,7 @@ import type {
   SimulationPreset,
 } from "@/lib/simulation/types";
 
-export type DatasetScope = "LIVE" | "DEMO";
+export type DatasetScope = "LIVE";
 
 const PROFILE_PROJ = {
   _id: 0,
@@ -63,7 +63,7 @@ export async function listNeighborEffects(
       { dataset_scope: datasetScope, sector_id: sectorId },
       { projection: { _id: 0, seeded_at: 0, registry_version: 0, dataset_id: 0, dataset_scope: 0 } },
     )
-    .sort({ neighbor_id: 1 })
+    .sort({ rank: 1, neighbor_id: 1 })
     .toArray();
 }
 

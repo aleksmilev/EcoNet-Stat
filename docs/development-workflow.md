@@ -20,7 +20,7 @@ This document defines the collaboration loop for sequential implementation. Wher
 4. Owner owns Git — Cursor never commits, pushes, merges, or rewrites history. It may suggest a commit message when asked.
 5. Prefer a complete small vertical slice over unfinished breadth. Use `COMPLETED`, `PARTIAL`, `BLOCKED`, or `DEFERRED` honestly.
 6. Preserve `/demo-v1.html` unchanged. Keep its visual design; replace hardcoded data, optimizer and unsupported formulas.
-7. LIVE vs DEMO isolation is mandatory — synthetic history is presentation-only and must never leak into LIVE.
+7. Single LIVE dataset scope (DEMO retired). Sector links come only from `scripts/derive_sector_links.py`; never hand-author link counts or coefficients.
 8. Scientific integrity — no fabricated LIVE statistics; missing ≠ zero; browser/API never call Gemini or scrapers on user requests.
 9. Auditability — record substantive Cursor interactions in `/AI-USAGE.md` and/or `/ai-audit/` when the owner requests it.
 
@@ -106,7 +106,7 @@ Typical checks:
 
 - Documented local Compose startup works; no public MongoDB; no secrets in Git
 - Health/readiness and phase tests pass
-- LIVE and DEMO remain isolated; missing stays null
+- Single LIVE scope; missing stays null
 - `/demo-v1.html` unchanged; no optimizer in production UI
 
 ### 3.5 Git (owner only)
@@ -135,7 +135,7 @@ Suggested naming under `/ai-audit/`: continue the numbered style (`04-<topic>.md
 | Runtime | `compose.yaml`: frontend `:5173`, backend private `3000`, MongoDB private, worker no inbound; optional Firecrawl profile |
 | Tooling | Independent npm apps; Python uv; pinned runtimes — no floating `latest` |
 | Secrets | `.env` from `.env.example`; zero AI/Firecrawl caps = disabled |
-| Data | LIVE = verified current official BG data; DEMO = labelled synthetic history only |
+| Data | Single LIVE scope; sector links derived from Eurostat statistics with recorded evidence |
 | Retention | Metadata/excerpts/locators only — no full scraped bodies in MongoDB |
 | Production | Intentionally blank (Phase 18 = local hardening / documentation only) |
 
@@ -162,7 +162,7 @@ If the prototype conflicts with the specs: keep the design where possible; imple
 - Implement all 18 phases or the whole app in one session
 - Confuse `01-master-project-plan.md` with `01-project-foundation.md`
 - Modify or deploy `/demo-v1.html` as production UI
-- Fabricate LIVE data; mix LIVE and DEMO; use DEMO to fit LIVE coefficients
+- Fabricate data or hand-author sector links without statistical evidence
 - Persist full source response bodies; backfill real historical LIVE series
 - Call Gemini/scrapers from ordinary frontend/API requests
 - Commit, push, merge or rewrite Git history from Cursor

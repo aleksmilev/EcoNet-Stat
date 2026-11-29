@@ -1,5 +1,5 @@
 {
-  "dataset_scope": "DEMO",
+  "dataset_scope": "LIVE",
   "activity_id": "nace_rev2_C",
   "indicator_id": "electricity_price",
   "geo": "BG",
@@ -22,11 +22,11 @@
   "value_type": "missing",
   "missing_reason": "NOT_REPORTED",
   "quality_flags": [],
-  "source_id": "demo-fixture",
-  "dataset_id": "DEMO_MISSING",
-  "source_document_id": "demo-doc-missing",
+  "source_id": "test-fixture",
+  "dataset_id": "TEST_MISSING",
+  "source_document_id": "test-doc-missing",
   "source_locator": {
-    "url": "https://example.invalid/demo/missing"
+    "url": "https://example.invalid/test/missing"
   },
   "retrieved_at": "2026-11-28T12:00:00Z",
   "number_locale": "en"

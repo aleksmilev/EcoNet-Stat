@@ -30,7 +30,7 @@ def _load_gemini_fixture(name: str) -> ExtractionResponse:
 
 def _html_result() -> CollectionResult:
     html = _fixture_html()
-    source = get_source_config("html-gemini-extract-demo")
+    source = get_source_config("html-gemini-price-extract")
     body = html.encode()
     return CollectionResult(
         source_id=source["id"],
@@ -60,7 +60,7 @@ def test_gemini_disabled_by_default(monkeypatch: pytest.MonkeyPatch) -> None:
 def test_workflow_disabled_raises(mongo_db, monkeypatch: pytest.MonkeyPatch) -> None:
     run_migrations(mongo_db)
     monkeypatch.delenv("GEMINI_ENABLED", raising=False)
-    source = get_source_config("html-gemini-extract-demo")
+    source = get_source_config("html-gemini-price-extract")
     with pytest.raises(RuntimeError, match="DISABLED"):
         workflow_a.extract_candidates(mongo_db, source, _html_result())
 
@@ -68,7 +68,7 @@ def test_workflow_disabled_raises(mongo_db, monkeypatch: pytest.MonkeyPatch) -> 
 def test_valid_extraction_ingests(mongo_db, gemini_env_enabled) -> None:
     run_migrations(mongo_db)
     set_extraction_client(MockExtractionClient(_load_gemini_fixture("valid_extraction.json")))
-    source = get_source_config("html-gemini-extract-demo")
+    source = get_source_config("html-gemini-price-extract")
     candidates = workflow_a.extract_candidates(mongo_db, source, _html_result())
     assert len(candidates) == 1
     outcome = ingest_candidate(mongo_db, candidates[0])
@@ -79,7 +79,7 @@ def test_valid_extraction_ingests(mongo_db, gemini_env_enabled) -> None:
 def test_invalid_excerpt_quarantines(mongo_db, gemini_env_enabled) -> None:
     run_migrations(mongo_db)
     set_extraction_client(MockExtractionClient(_load_gemini_fixture("invalid_extraction.json")))
-    source = get_source_config("html-gemini-extract-demo")
+    source = get_source_config("html-gemini-price-extract")
     candidates = workflow_a.extract_candidates(mongo_db, source, _html_result())
     outcome = ingest_candidate(mongo_db, candidates[0])
     assert outcome.outcome == IngestOutcome.QUARANTINED
@@ -99,7 +99,7 @@ def test_live_gemini_smoke(mongo_db, gemini_env_enabled) -> None:
         pytest.skip("real GEMINI_API_KEY required")
     run_migrations(mongo_db)
     set_extraction_client(None)  # use live client
-    source = get_source_config("html-gemini-extract-demo")
+    source = get_source_config("html-gemini-price-extract")
     try:
         workflow_a.extract_candidates(mongo_db, source, _html_result())
     except RuntimeError as exc:
@@ -132,7 +132,7 @@ def _obs(**overrides):
 def test_verify_extraction_requires_full_association(overrides, reason) -> None:
     from econet_worker.gemini.evidence import verify_extraction
 
-    source = get_source_config("html-gemini-extract-demo")
+    source = get_source_config("html-gemini-price-extract")
     segment = _fixture_html()
     got = verify_extraction(
         segment, _obs(**overrides), mapping=source["indicator_mappings"][0], expected_geo="BG"

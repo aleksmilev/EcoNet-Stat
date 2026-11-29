@@ -23,7 +23,7 @@ def _fixture_html() -> str:
 
 def _html_result(html: str | None = None) -> CollectionResult:
     body = (html or _fixture_html()).encode("utf-8")
-    source = get_source_config("html-demo-price-table")
+    source = get_source_config("html-price-table")
     return CollectionResult(
         source_id=source["id"],
         url=source["url"],
@@ -35,10 +35,10 @@ def _html_result(html: str | None = None) -> CollectionResult:
 
 
 def test_parse_html_fixture_rows() -> None:
-    source = get_source_config("html-demo-price-table")
+    source = get_source_config("html-price-table")
     candidates = html_table.parse_html_table(_html_result(), source)
     assert len(candidates) == 2
-    assert candidates[0].dataset_scope == "DEMO"
+    assert candidates[0].dataset_scope == "LIVE"
     assert candidates[0].value == pytest.approx(210.5)
     assert candidates[0].period.start == "2026-01-01"
     assert candidates[1].value is None
@@ -59,7 +59,7 @@ def test_firecrawl_disabled(monkeypatch) -> None:
 
 
 def test_html_collect_mocked(monkeypatch) -> None:
-    source = get_source_config("html-demo-price-table")
+    source = get_source_config("html-price-table")
     html = _fixture_html()
 
     def fake_fetch(*_args, **_kwargs) -> tuple[bytes, int, dict[str, str]]:
@@ -73,13 +73,13 @@ def test_html_collect_mocked(monkeypatch) -> None:
     assert len(candidates) == 2
 
 
-def test_ingest_demo_html_candidate(mongo_db) -> None:
+def test_ingest_html_candidate(mongo_db) -> None:
     run_migrations(mongo_db)
-    source = get_source_config("html-demo-price-table")
+    source = get_source_config("html-price-table")
     candidate = html_table.parse_html_table(_html_result(), source)[0]
     outcome = ingest_candidate(mongo_db, candidate)
     assert outcome.outcome in (IngestOutcome.VALIDATED, IngestOutcome.VALIDATED_WITH_WARNING)
-    assert mongo_db["observations"].count_documents({"dataset_scope": "DEMO"}) >= 1
+    assert mongo_db["observations"].count_documents({"dataset_scope": "LIVE"}) >= 1
 
 
 def test_runner_refuses_indicative_force(mongo_db) -> None:
@@ -87,7 +87,7 @@ def test_runner_refuses_indicative_force(mongo_db) -> None:
     from econet_worker.collectors.runner import run_collect
 
     with pytest.raises(RuntimeError, match="verified"):
-        run_collect(mongo_db, "html-demo-price-table", force=True)
+        run_collect(mongo_db, "html-price-table", force=True)
 
 
 def test_eurostat_still_json_only_path() -> None:
@@ -97,7 +97,7 @@ def test_eurostat_still_json_only_path() -> None:
 
 
 def test_source_config_registered() -> None:
-    assert get_source_config("html-demo-price-table")["adapter"] == "html_table"
+    assert get_source_config("html-price-table")["adapter"] == "html_table"
 
 def test_html_cell_parsing_uses_locale_and_registered_reasons() -> None:
     assert html_table._parse_float_or_missing("1 234,5", "bg") == (1234.5, None, "reported")
@@ -109,7 +109,7 @@ def test_html_cell_parsing_uses_locale_and_registered_reasons() -> None:
 
 def test_ingest_html_missing_cell_published_as_null(mongo_db) -> None:
     run_migrations(mongo_db)
-    source = get_source_config("html-demo-price-table")
+    source = get_source_config("html-price-table")
     candidate = html_table.parse_html_table(_html_result(), source)[1]
     outcome = ingest_candidate(mongo_db, candidate)
     assert outcome.outcome in (IngestOutcome.VALIDATED, IngestOutcome.VALIDATED_WITH_WARNING)

@@ -8,7 +8,7 @@ export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
 
 const bodySchema = z.object({
-  dataset_scope: z.enum(["LIVE", "DEMO"]),
+  dataset_scope: z.literal("LIVE").default("LIVE"),
   geo: z.string().default("BG"),
   sector_id: z.string().min(1),
   indicator_id: z.string().min(1),
@@ -28,14 +28,6 @@ export async function POST(request: Request) {
   const parsed = bodySchema.safeParse(body);
   if (!parsed.success) {
     return apiError("INVALID_INPUT", "Invalid scenario payload", 400, traceId);
-  }
-  if (parsed.data.dataset_scope === "LIVE") {
-    return apiError(
-      "INVALID_INPUT",
-      "LIVE scenario evaluate is not available yet; use dataset_scope=DEMO",
-      400,
-      traceId,
-    );
   }
   const db = await requireMongo(traceId);
   if (db instanceof Response) {

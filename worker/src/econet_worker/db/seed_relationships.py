@@ -17,7 +17,7 @@ def _load_json(path: Path) -> dict:
 
 def seed_relationships(db: Database) -> dict[str, int]:
     root = config_dir() / "relationships"
-    path = root / "demo_edges.json"
+    path = root / "sector_links.json"
     if not path.is_file():
         msg = f"missing {path}"
         raise FileNotFoundError(msg)
@@ -33,7 +33,7 @@ def seed_relationships(db: Database) -> dict[str, int]:
             "registry_version": version,
             "seeded_at": now,
         }
-        scope = doc.get("dataset_scope", "DEMO")
+        scope = doc.get("dataset_scope", "LIVE")
         db["relationships"].replace_one(
             {"id": doc["id"], "dataset_scope": scope},
             payload,
@@ -43,7 +43,7 @@ def seed_relationships(db: Database) -> dict[str, int]:
 
     for doc in data.get("evidence", []):
         payload = {**doc, "registry_version": version, "seeded_at": now}
-        scope = doc.get("dataset_scope", "DEMO")
+        scope = doc.get("dataset_scope", "LIVE")
         db["relationship_evidence"].replace_one(
             {"id": doc["id"], "dataset_scope": scope},
             payload,
@@ -53,7 +53,7 @@ def seed_relationships(db: Database) -> dict[str, int]:
 
     for doc in data.get("measurements", []):
         payload = {**doc, "registry_version": version, "seeded_at": now}
-        scope = doc.get("dataset_scope", "DEMO")
+        scope = doc.get("dataset_scope", "LIVE")
         db["relationship_measurements"].replace_one(
             {"id": doc["id"], "dataset_scope": scope},
             payload,
@@ -61,9 +61,24 @@ def seed_relationships(db: Database) -> dict[str, int]:
         )
         counts["relationship_measurements"] += 1
 
+    # The config is the full registry for each scope it covers: remove retired entries.
+    removed: dict[str, int] = {}
+    for coll, key in (
+        ("relationships", "relationships"),
+        ("relationship_evidence", "evidence"),
+        ("relationship_measurements", "measurements"),
+    ):
+        docs = data.get(key, [])
+        removed[coll] = 0
+        for scope in {d.get("dataset_scope", "LIVE") for d in docs} or {"LIVE"}:
+            keep = [d["id"] for d in docs if d.get("dataset_scope", "LIVE") == scope]
+            result = db[coll].delete_many({"dataset_scope": scope, "id": {"$nin": keep}})
+            removed[coll] += int(result.deleted_count)
+
     db["audit_events"].insert_one(
         {
             "type": "seed_relationships",
+            "removed": removed,
             "at": now,
             "counts": counts,
             "config_path": str(path),

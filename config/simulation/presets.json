@@ -1,15 +1,15 @@
 {
   "version": 1,
-  "dataset_scope": "DEMO",
+  "dataset_scope": "LIVE",
   "presets": [
     {
       "id": "agri-trap",
-      "dataset_scope": "DEMO",
+      "dataset_scope": "LIVE",
       "sector_id": "agri",
       "badge": "Прехвърлена тежест",
       "status_type": "danger",
       "title": "Изолирано обедно поливане (12:00–15:00)",
-      "summary": "Спестява ток и разходи в земеделието, но 40% изпарение прехвърля енергия, разходи и емисии към транспорта.",
+      "summary": "Спестява ток и разходи в земеделието, но загубите от изпарение се компенсират с повече торове, дизелови помпи и пикови доставки към преработвателите.",
       "params": {
         "energyCut": 30,
         "costCut": 30,
@@ -24,11 +24,11 @@
     },
     {
       "id": "agri-opt",
-      "dataset_scope": "DEMO",
+      "dataset_scope": "LIVE",
       "sector_id": "agri",
       "badge": "Доказано непрехвърляне",
       "status_type": "good",
-      "title": "Сутрешен режим (04:00) + депо зареждане",
+      "title": "Сутрешен режим (04:00) + прецизно торене",
       "summary": "Намалява едновременно енергията, разходите и емисиите в земеделието при ΔСъседни ≤ 0 по всички 3 показателя.",
       "params": {
         "energyCut": 25,
@@ -44,12 +44,12 @@
     },
     {
       "id": "log-trap",
-      "dataset_scope": "DEMO",
+      "dataset_scope": "LIVE",
       "sector_id": "logistics",
       "badge": "Прехвърлена тежест",
       "status_type": "danger",
       "title": "Изключване на хладилни агрегати в пика",
-      "summary": "Сваля разходите в склада, но покачва температурата и прехвърля +4.2% брак и разходи към супермаркетите.",
+      "summary": "Сваля разходите в склада, но покачва температурата и прехвърля брак и разходи към търговците на едро и супермаркетите.",
       "params": {
         "energyCut": 35,
         "costCut": 35,
@@ -64,7 +64,7 @@
     },
     {
       "id": "log-opt",
-      "dataset_scope": "DEMO",
+      "dataset_scope": "LIVE",
       "sector_id": "logistics",
       "badge": "Доказано непрехвърляне",
       "status_type": "good",
@@ -84,7 +84,7 @@
     },
     {
       "id": "bld-trap",
-      "dataset_scope": "DEMO",
+      "dataset_scope": "LIVE",
       "sector_id": "buildings",
       "badge": "Прехвърлена тежест",
       "status_type": "danger",
@@ -104,7 +104,7 @@
     },
     {
       "id": "bld-opt",
-      "dataset_scope": "DEMO",
+      "dataset_scope": "LIVE",
       "sector_id": "buildings",
       "badge": "Доказано непрехвърляне",
       "status_type": "good",
@@ -124,7 +124,7 @@
     },
     {
       "id": "const-trap",
-      "dataset_scope": "DEMO",
+      "dataset_scope": "LIVE",
       "sector_id": "construction",
       "badge": "Прехвърлена тежест",
       "status_type": "danger",
@@ -144,12 +144,12 @@
     },
     {
       "id": "const-opt",
-      "dataset_scope": "DEMO",
+      "dataset_scope": "LIVE",
       "sector_id": "construction",
       "badge": "Доказано непрехвърляне",
       "status_type": "good",
       "title": "Регионални материали (<45 км) + сортиране",
-      "summary": "Намалява енергията, бюджета и емисиите на обекта без транспортно и депо претоварване.",
+      "summary": "Намалява енергията, бюджета и емисиите на обекта без претоварване на транспорта и производството на материали.",
       "params": {
         "energyCut": 25,
         "costCut": 25,
@@ -164,12 +164,12 @@
     },
     {
       "id": "hosp-trap",
-      "dataset_scope": "DEMO",
+      "dataset_scope": "LIVE",
       "sector_id": "hospitality",
       "badge": "Прехвърлена тежест",
       "status_type": "danger",
       "title": "Пране на 30°C без топлообменник",
-      "summary": "Спестява ток за бойлерите, но 22% неизпрани партиди прехвърлят разходи към ВиК, химия и повторен транспорт.",
+      "summary": "Спестява ток за бойлерите, но неизпраните партиди връщат товара към мрежата, повторния транспорт и поддръжката на инсталациите.",
       "params": {
         "energyCut": 35,
         "costCut": 30,
@@ -184,7 +184,7 @@
     },
     {
       "id": "hosp-opt",
-      "dataset_scope": "DEMO",
+      "dataset_scope": "LIVE",
       "sector_id": "hospitality",
       "badge": "Доказано непрехвърляне",
       "status_type": "good",
@@ -204,7 +204,7 @@
     },
     {
       "id": "ret-trap",
-      "dataset_scope": "DEMO",
+      "dataset_scope": "LIVE",
       "sector_id": "retail",
       "badge": "Прехвърлена тежест",
       "status_type": "danger",
@@ -224,12 +224,12 @@
     },
     {
       "id": "ret-opt",
-      "dataset_scope": "DEMO",
+      "dataset_scope": "LIVE",
       "sector_id": "retail",
       "badge": "Доказано непрехвърляне",
       "status_type": "good",
       "title": "Затворени витрини + ранни динамични отстъпки",
-      "summary": "Понижава енергията, разходите и емисиите в магазина без натоварване на ОВК, трафика и депата.",
+      "summary": "Понижава енергията, разходите и емисиите в магазина без натоварване на ОВК, складовете и доставките.",
       "params": {
         "energyCut": 25,
         "costCut": 25,
@@ -244,12 +244,12 @@
     },
     {
       "id": "trans-trap",
-      "dataset_scope": "DEMO",
+      "dataset_scope": "LIVE",
       "sector_id": "transport",
       "badge": "Прехвърлена тежест",
       "status_type": "danger",
       "title": "Отклонение +8 км до евтина зарядна станция",
-      "summary": "Сваля цената на kWh в автопарка, но празният пробег и пиковият заряд натоварват мрежата и трафика.",
+      "summary": "Сваля цената на kWh в автопарка, но празният пробег и пиковият заряд натоварват мрежата, горивата и товарните терминали.",
       "params": {
         "energyCut": 20,
         "costCut": 35,
@@ -264,7 +264,7 @@
     },
     {
       "id": "trans-opt",
-      "dataset_scope": "DEMO",
+      "dataset_scope": "LIVE",
       "sector_id": "transport",
       "badge": "Доказано непрехвърляне",
       "status_type": "good",
@@ -284,12 +284,12 @@
     },
     {
       "id": "mfg-trap",
-      "dataset_scope": "DEMO",
+      "dataset_scope": "LIVE",
       "sector_id": "manufacturing",
       "badge": "Прехвърлена тежест",
       "status_type": "danger",
       "title": "Свръхпроизводство в нощни серии",
-      "summary": "Намалява единичния разход в цеха, но прехвърля енергия и разходи към складовите буфери и логистиката.",
+      "summary": "Намалява единичния разход в цеха, но прехвърля енергия и разходи към добива на суровини, мрежата и строителните клиенти.",
       "params": {
         "energyCut": 30,
         "costCut": 35,
@@ -304,12 +304,12 @@
     },
     {
       "id": "mfg-opt",
-      "dataset_scope": "DEMO",
+      "dataset_scope": "LIVE",
       "sector_id": "manufacturing",
       "badge": "Доказано непрехвърляне",
       "status_type": "good",
       "title": "Дневен ВЕИ цикъл + рекуперация на топлина",
-      "summary": "Намалява и трите показателя в цеха при синхронизирани партиди без натрупване в складовете.",
+      "summary": "Намалява и трите показателя в цеха при синхронизирани партиди без преразход на суровини.",
       "params": {
         "energyCut": 25,
         "costCut": 25,

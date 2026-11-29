@@ -1,22 +1,22 @@
 {
-  "id": "html-gemini-extract-demo",
+  "id": "html-price-table",
   "enabled": false,
   "provider": "fixture",
-  "adapter": "gemini_extract",
+  "adapter": "html_table",
   "url": "https://www.eea.europa.eu/themes/policy/indicative-price-table.html",
   "allowed_hosts": ["www.eea.europa.eu"],
   "geo": "BG",
-  "dataset_id": "HTML_GEMINI_DEMO",
+  "dataset_id": "HTML_PRICE",
   "frequency": "semi_annual",
-  "default_dataset_scope": "DEMO",
+  "default_dataset_scope": "LIVE",
   "timeout_seconds": 20,
   "max_bytes": 524288,
-  "max_attempts": 1,
-  "source_priority": 5,
-  "license_note": "Gemini Workflow A demo; requires GEMINI_* caps. Do not enable for LIVE without verification.",
+  "max_attempts": 2,
+  "source_priority": 10,
+  "license_note": "Fixture-backed Phase 09 smoke; swap URL after licensing review — never publish as LIVE without verification.",
   "parser_version": "1",
   "coverage_status": "indicative_only",
-  "notes_en": "Collect via HTTPS; parse via Gemini A with evidence verification.",
+  "notes_en": "Indicative HTML table path for unstructured collection tests; disabled for scheduler.",
   "html_parse": {
     "table_id": "indicative-price-table",
     "header_row_index": 0,
@@ -27,7 +27,7 @@
   "indicator_mappings": [
     {
       "indicator_id": "electricity_price",
-      "dataset_id": "HTML_GEMINI_DEMO",
+      "dataset_id": "HTML_PRICE",
       "activity_id": "nace_rev2_C",
       "target_unit_id": "EUR_per_MWh"
     }

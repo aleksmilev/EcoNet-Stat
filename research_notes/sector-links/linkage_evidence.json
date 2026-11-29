@@ -1,0 +1,2942 @@
+{
+  "version": 1,
+  "generated_by": "scripts/derive_sector_links.py",
+  "geo": "BG",
+  "method": {
+    "rule_A_io_monetary": {
+      "dataset": "naio_10_cp16 (use table at basic prices, total = domestic + imports)",
+      "years": [
+        "2020",
+        "2021",
+        "2022"
+      ],
+      "upstream_share": "purchases of counterpart products / sub-industry intermediate consumption (P2_ADJ)",
+      "downstream_share": "counterpart purchases of focal products / total use of focal products (TU)",
+      "threshold": {
+        "mean": 0.03,
+        "latest_year": 0.02
+      },
+      "dataset_updated": "2026-11-24T11:00:00+0100",
+      "note": "2022 is the latest year Eurostat publishes for BG; 2023 returns no values."
+    },
+    "rule_B_pefa_physical": {
+      "dataset": "env_ac_pefasu (physical energy flow accounts, use)",
+      "year": "2023",
+      "grid_threshold_electricity_heat_share": 0.3,
+      "fuel_threshold_diesel_gasoil_share": 0.5
+    },
+    "intensities": {
+      "energy": "PEFA P00 TJ 2023 / output (P1) 2022",
+      "co2": "AEA CO₂ kt 2024 (env_ac_ainah_r2) / output (P1) 2022"
+    },
+    "coefficients": {
+      "spill_budget_share_of_base": 0.65,
+      "coupling": "clamp(0.55 + 0.5 × Σ link weights, 0.6, 1.25)",
+      "allocation": "weight × sqrt(counterpart intensity / median intensity of the sector's links)",
+      "benefit_ratio": 0.22,
+      "physical_floor": "link weight ≥ 0.1 × physical share for rule-B links"
+    },
+    "recent_activity_window": [
+      "2025-11",
+      "2026-10"
+    ],
+    "universe_exclusions": {
+      "pharma": "Medicines are a real cost input for hospitals and administration, but there is no energy, cost or CO₂ burden-transfer channel from the focal sector's efficiency measures."
+    },
+    "link_exclusions": {
+      "transport:mining": "H49 includes pipeline transport; its 2022 natural-gas purchases (B06) belong to gas transmission, not to the urban electric / courier fleet."
+    }
+  },
+  "sectors": {
+    "agri": {
+      "sub_industries": {
+        "A01": [
+          "A01"
+        ]
+      },
+      "intermediate_consumption_meur_2022": 5439.0,
+      "energy_mix_pefa": {
+        "energy_use_tj": 10078.3,
+        "electricity_heat_share": 0.1413,
+        "diesel_gasoil_share": 0.6576
+      },
+      "recent_activity": null,
+      "links": [
+        {
+          "counterpart": "chemicals",
+          "direction": "upstream",
+          "aggregate_shares": {
+            "upstream": {
+              "mean_2020_2022": 0.2238,
+              "by_year": {
+                "2020": 0.1521,
+                "2021": 0.1691,
+                "2022": 0.3503
+              },
+              "flow_meur_2022": 1905.5
+            },
+            "downstream": {
+              "mean_2020_2022": 0.0069,
+              "by_year": {
+                "2020": 0.0094,
+                "2021": 0.0067,
+                "2022": 0.0046
+              },
+              "flow_meur_2022": 51.8
+            }
+          },
+          "qualified_by": [
+            {
+              "rule": "A_io_monetary",
+              "sub_industry": "A01",
+              "direction": "upstream",
+              "mean_2020_2022": 0.2238,
+              "share_2022": 0.3503,
+              "flow_meur_2022": 1905.5
+            }
+          ],
+          "counterpart_intensity": {
+            "output_meur_2022": 2530.6,
+            "energy_tj_per_meur": 13.127,
+            "co2_t_per_meur": 929.65
+          },
+          "spill": {
+            "energy": 174,
+            "cost": 98,
+            "co2": 95
+          },
+          "benefit": {
+            "energy": -38,
+            "cost": -22,
+            "co2": -21
+          },
+          "coupling": 0.854,
+          "rank": 1,
+          "weight": 0.2238
+        },
+        {
+          "counterpart": "food_mfg",
+          "direction": "downstream",
+          "aggregate_shares": {
+            "upstream": {
+              "mean_2020_2022": 0.0039,
+              "by_year": {
+                "2020": 0.0018,
+                "2021": 0.0058,
+                "2022": 0.0041
+              },
+              "flow_meur_2022": 22.2
+            },
+            "downstream": {
+              "mean_2020_2022": 0.2102,
+              "by_year": {
+                "2020": 0.2318,
+                "2021": 0.2297,
+                "2022": 0.1689
+              },
+              "flow_meur_2022": 1890.6
+            }
+          },
+          "qualified_by": [
+            {
+              "rule": "A_io_monetary",
+              "sub_industry": "A01",
+              "direction": "downstream",
+              "mean_2020_2022": 0.2102,
+              "share_2022": 0.1689,
+              "flow_meur_2022": 1890.6
+            }
+          ],
+          "counterpart_intensity": {
+            "output_meur_2022": 8947.0,
+            "energy_tj_per_meur": 1.531,
+            "co2_t_per_meur": 51.46
+          },
+          "spill": {
+            "energy": 84,
+            "cost": 92,
+            "co2": 49
+          },
+          "benefit": {
+            "energy": -18,
+            "cost": -20,
+            "co2": -11
+          },
+          "coupling": 0.854,
+          "rank": 2,
+          "weight": 0.2102
+        },
+        {
+          "counterpart": "fuels",
+          "direction": "physical",
+          "aggregate_shares": {
+            "upstream": {
+              "mean_2020_2022": 0.0552,
+              "by_year": {
+                "2020": 0.1302,
+                "2021": 0.0194,
+                "2022": 0.0161
+              },
+              "flow_meur_2022": 87.8
+            },
+            "downstream": {
+              "mean_2020_2022": 0.0,
+              "by_year": {
+                "2020": 0.0,
+                "2021": 0.0,
+                "2022": 0.0001
+              },
+              "flow_meur_2022": 1.5
+            }
+          },
+          "qualified_by": [
+            {
+              "rule": "B_pefa_physical",
+              "metric": "diesel_gasoil_share",
+              "value": 0.6576,
+              "year": "2023"
+            }
+          ],
+          "counterpart_intensity": {
+            "output_meur_2022": 2282.6,
+            "energy_tj_per_meur": 155.84,
+            "co2_t_per_meur": 674.36
+          },
+          "spill": {
+            "energy": 51,
+            "cost": 29,
+            "co2": 28
+          },
+          "benefit": {
+            "energy": -11,
+            "cost": -6,
+            "co2": -6
+          },
+          "coupling": 0.854,
+          "rank": 3,
+          "weight": 0.0658
+        },
+        {
+          "counterpart": "rubber_plastic",
+          "direction": "upstream",
+          "aggregate_shares": {
+            "upstream": {
+              "mean_2020_2022": 0.0406,
+              "by_year": {
+                "2020": 0.0027,
+                "2021": 0.0948,
+                "2022": 0.0243
+              },
+              "flow_meur_2022": 132.3
+            },
+            "downstream": {
+              "mean_2020_2022": 0.0,
+              "by_year": {
+                "2020": 0.0,
+                "2021": 0.0,
+                "2022": 0.0
+              },
+              "flow_meur_2022": 0.0
+            }
+          },
+          "qualified_by": [
+            {
+              "rule": "A_io_monetary",
+              "sub_industry": "A01",
+              "direction": "upstream",
+              "mean_2020_2022": 0.0406,
+              "share_2022": 0.0243,
+              "flow_meur_2022": 132.3
+            }
+          ],
+          "counterpart_intensity": {
+            "output_meur_2022": 2552.2,
+            "energy_tj_per_meur": 1.36,
+            "co2_t_per_meur": 27.35
+          },
+          "spill": {
+            "energy": 15,
+            "cost": 18,
+            "co2": 7
+          },
+          "benefit": {
+            "energy": -3,
+            "cost": -4,
+            "co2": -2
+          },
+          "coupling": 0.854,
+          "rank": 4,
+          "weight": 0.0406
+        },
+        {
+          "counterpart": "wholesale",
+          "direction": "downstream",
+          "aggregate_shares": {
+            "upstream": {
+              "mean_2020_2022": 0.0,
+              "by_year": {
+                "2020": 0.0,
+                "2021": 0.0,
+                "2022": 0.0
+              },
+              "flow_meur_2022": 0.0
+            },
+            "downstream": {
+              "mean_2020_2022": 0.0345,
+              "by_year": {
+                "2020": 0.0367,
+                "2021": 0.0259,
+                "2022": 0.0408
+              },
+              "flow_meur_2022": 456.6
+            }
+          },
+          "qualified_by": [
+            {
+              "rule": "A_io_monetary",
+              "sub_industry": "A01",
+              "direction": "downstream",
+              "mean_2020_2022": 0.0345,
+              "share_2022": 0.0408,
+              "flow_meur_2022": 456.6
+            }
+          ],
+          "counterpart_intensity": {
+            "output_meur_2022": 13446.8,
+            "energy_tj_per_meur": 0.953,
+            "co2_t_per_meur": 35.82
+          },
+          "spill": {
+            "energy": 11,
+            "cost": 15,
+            "co2": 7
+          },
+          "benefit": {
+            "energy": -2,
+            "cost": -3,
+            "co2": -2
+          },
+          "coupling": 0.854,
+          "rank": 5,
+          "weight": 0.0345
+        },
+        {
+          "counterpart": "real_estate",
+          "direction": "upstream",
+          "aggregate_shares": {
+            "upstream": {
+              "mean_2020_2022": 0.0325,
+              "by_year": {
+                "2020": 0.0485,
+                "2021": 0.0287,
+                "2022": 0.0203
+              },
+              "flow_meur_2022": 110.3
+            },
+            "downstream": {
+              "mean_2020_2022": 0.0001,
+              "by_year": {
+                "2020": 0.0001,
+                "2021": 0.0001,
+                "2022": 0.0001
+              },
+              "flow_meur_2022": 0.9
+            }
+          },
+          "qualified_by": [
+            {
+              "rule": "A_io_monetary",
+              "sub_industry": "A01",
+              "direction": "upstream",
+              "mean_2020_2022": 0.0325,
+              "share_2022": 0.0203,
+              "flow_meur_2022": 110.3
+            }
+          ],
+          "counterpart_intensity": {
+            "output_meur_2022": 3096.3,
+            "energy_tj_per_meur": 0.837,
+            "co2_t_per_meur": 7.98
+          },
+          "spill": {
+            "energy": 10,
+            "cost": 14,
+            "co2": 3
+          },
+          "benefit": {
+            "energy": -2,
+            "cost": -3,
+            "co2": -1
+          },
+          "coupling": 0.854,
+          "rank": 6,
+          "weight": 0.0325
+        }
+      ],
+      "excluded": [],
+      "previous_registry": [
+        {
+          "title": "Електроенергийна мрежа",
+          "counterpart": "energy_grid",
+          "status": "not_confirmed",
+          "aggregate_share_max": 0.021,
+          "note": null
+        },
+        {
+          "title": "Хладилни складове",
+          "counterpart": "warehousing",
+          "status": "not_confirmed",
+          "aggregate_share_max": 0.0248,
+          "note": null
+        },
+        {
+          "title": "Хладилен електротранспорт",
+          "counterpart": "land_transport",
+          "status": "not_confirmed",
+          "aggregate_share_max": 0.006,
+          "note": null
+        }
+      ],
+      "preset_checks": [
+        {
+          "id": "agri-trap",
+          "status_type": "danger",
+          "all_clean": false,
+          "consistent": true
+        },
+        {
+          "id": "agri-opt",
+          "status_type": "good",
+          "all_clean": true,
+          "consistent": true
+        }
+      ]
+    },
+    "logistics": {
+      "sub_industries": {
+        "H52": [
+          "H52"
+        ]
+      },
+      "intermediate_consumption_meur_2022": 2837.1,
+      "energy_mix_pefa": {
+        "energy_use_tj": 2886.3,
+        "electricity_heat_share": 0.6562,
+        "diesel_gasoil_share": 0.2615
+      },
+      "recent_activity": null,
+      "links": [
+        {
+          "counterpart": "wholesale",
+          "direction": "downstream",
+          "aggregate_shares": {
+            "upstream": {
+              "mean_2020_2022": 0.0,
+              "by_year": {
+                "2020": 0.0,
+                "2021": 0.0,
+                "2022": 0.0
+              },
+              "flow_meur_2022": 0.0
+            },
+            "downstream": {
+              "mean_2020_2022": 0.335,
+              "by_year": {
+                "2020": 0.3119,
+                "2021": 0.3397,
+                "2022": 0.3533
+              },
+              "flow_meur_2022": 1416.4
+            }
+          },
+          "qualified_by": [
+            {
+              "rule": "A_io_monetary",
+              "sub_industry": "H52",
+              "direction": "downstream",
+              "mean_2020_2022": 0.335,
+              "share_2022": 0.3533,
+              "flow_meur_2022": 1416.4
+            }
+          ],
+          "counterpart_intensity": {
+            "output_meur_2022": 13446.8,
+            "energy_tj_per_meur": 0.953,
+            "co2_t_per_meur": 35.82
+          },
+          "spill": {
+            "energy": 100,
+            "cost": 116,
+            "co2": 59
+          },
+          "benefit": {
+            "energy": -22,
+            "cost": -26,
+            "co2": -13
+          },
+          "coupling": 1.075,
+          "rank": 1,
+          "weight": 0.335
+        },
+        {
+          "counterpart": "land_transport",
+          "direction": "upstream",
+          "aggregate_shares": {
+            "upstream": {
+              "mean_2020_2022": 0.3346,
+              "by_year": {
+                "2020": 0.3382,
+                "2021": 0.335,
+                "2022": 0.3306
+              },
+              "flow_meur_2022": 937.9
+            },
+            "downstream": {
+              "mean_2020_2022": 0.007,
+              "by_year": {
+                "2020": 0.0054,
+                "2021": 0.0077,
+                "2022": 0.0079
+              },
+              "flow_meur_2022": 31.6
+            }
+          },
+          "qualified_by": [
+            {
+              "rule": "A_io_monetary",
+              "sub_industry": "H52",
+              "direction": "upstream",
+              "mean_2020_2022": 0.3346,
+              "share_2022": 0.3306,
+              "flow_meur_2022": 937.9
+            }
+          ],
+          "counterpart_intensity": {
+            "output_meur_2022": 7405.2,
+            "energy_tj_per_meur": 7.464,
+            "co2_t_per_meur": 596.88
+          },
+          "spill": {
+            "energy": 228,
+            "cost": 116,
+            "co2": 120
+          },
+          "benefit": {
+            "energy": -50,
+            "cost": -26,
+            "co2": -26
+          },
+          "coupling": 1.075,
+          "rank": 2,
+          "weight": 0.3346
+        },
+        {
+          "counterpart": "retail",
+          "direction": "downstream",
+          "aggregate_shares": {
+            "upstream": {
+              "mean_2020_2022": 0.0,
+              "by_year": {
+                "2020": 0.0,
+                "2021": 0.0,
+                "2022": 0.0
+              },
+              "flow_meur_2022": 0.0
+            },
+            "downstream": {
+              "mean_2020_2022": 0.1598,
+              "by_year": {
+                "2020": 0.1448,
+                "2021": 0.1716,
+                "2022": 0.1631
+              },
+              "flow_meur_2022": 653.9
+            }
+          },
+          "qualified_by": [
+            {
+              "rule": "A_io_monetary",
+              "sub_industry": "H52",
+              "direction": "downstream",
+              "mean_2020_2022": 0.1598,
+              "share_2022": 0.1631,
+              "flow_meur_2022": 653.9
+            }
+          ],
+          "counterpart_intensity": {
+            "output_meur_2022": 6957.9,
+            "energy_tj_per_meur": 1.077,
+            "co2_t_per_meur": 23.84
+          },
+          "spill": {
+            "energy": 51,
+            "cost": 55,
+            "co2": 23
+          },
+          "benefit": {
+            "energy": -11,
+            "cost": -12,
+            "co2": -5
+          },
+          "coupling": 1.075,
+          "rank": 3,
+          "weight": 0.1598
+        },
+        {
+          "counterpart": "energy_grid",
+          "direction": "physical",
+          "aggregate_shares": {
+            "upstream": {
+              "mean_2020_2022": 0.0188,
+              "by_year": {
+                "2020": 0.0147,
+                "2021": 0.0185,
+                "2022": 0.0232
+              },
+              "flow_meur_2022": 65.9
+            },
+            "downstream": {
+              "mean_2020_2022": 0.0,
+              "by_year": {
+                "2020": 0.0,
+                "2021": 0.0,
+                "2022": 0.0
+              },
+              "flow_meur_2022": 0.0
+            }
+          },
+          "qualified_by": [
+            {
+              "rule": "B_pefa_physical",
+              "metric": "electricity_heat_share",
+              "value": 0.6562,
+              "year": "2023"
+            }
+          ],
+          "counterpart_intensity": {
+            "output_meur_2022": 13491.4,
+            "energy_tj_per_meur": 29.419,
+            "co2_t_per_meur": 1005.55
+          },
+          "spill": {
+            "energy": 45,
+            "cost": 23,
+            "co2": 24
+          },
+          "benefit": {
+            "energy": -10,
+            "cost": -5,
+            "co2": -5
+          },
+          "coupling": 1.075,
+          "rank": 4,
+          "weight": 0.0656
+        },
+        {
+          "counterpart": "rubber_plastic",
+          "direction": "upstream",
+          "aggregate_shares": {
+            "upstream": {
+              "mean_2020_2022": 0.0451,
+              "by_year": {
+                "2020": 0.0017,
+                "2021": 0.0773,
+                "2022": 0.0565
+              },
+              "flow_meur_2022": 160.2
+            },
+            "downstream": {
+              "mean_2020_2022": 0.007,
+              "by_year": {
+                "2020": 0.0075,
+                "2021": 0.0071,
+                "2022": 0.0065
+              },
+              "flow_meur_2022": 26.1
+            }
+          },
+          "qualified_by": [
+            {
+              "rule": "A_io_monetary",
+              "sub_industry": "H52",
+              "direction": "upstream",
+              "mean_2020_2022": 0.0451,
+              "share_2022": 0.0565,
+              "flow_meur_2022": 160.2
+            }
+          ],
+          "counterpart_intensity": {
+            "output_meur_2022": 2552.2,
+            "energy_tj_per_meur": 1.36,
+            "co2_t_per_meur": 27.35
+          },
+          "spill": {
+            "energy": 16,
+            "cost": 16,
+            "co2": 7
+          },
+          "benefit": {
+            "energy": -4,
+            "cost": -4,
+            "co2": -2
+          },
+          "coupling": 1.075,
+          "rank": 5,
+          "weight": 0.0451
+        },
+        {
+          "counterpart": "construction",
+          "direction": "upstream",
+          "aggregate_shares": {
+            "upstream": {
+              "mean_2020_2022": 0.0394,
+              "by_year": {
+                "2020": 0.0355,
+                "2021": 0.0455,
+                "2022": 0.0372
+              },
+              "flow_meur_2022": 105.5
+            },
+            "downstream": {
+              "mean_2020_2022": 0.0257,
+              "by_year": {
+                "2020": 0.0267,
+                "2021": 0.0258,
+                "2022": 0.0245
+              },
+              "flow_meur_2022": 98.2
+            }
+          },
+          "qualified_by": [
+            {
+              "rule": "A_io_monetary",
+              "sub_industry": "H52",
+              "direction": "upstream",
+              "mean_2020_2022": 0.0394,
+              "share_2022": 0.0372,
+              "flow_meur_2022": 105.5
+            }
+          ],
+          "counterpart_intensity": {
+            "output_meur_2022": 12483.2,
+            "energy_tj_per_meur": 1.1,
+            "co2_t_per_meur": 37.81
+          },
+          "spill": {
+            "energy": 13,
+            "cost": 14,
+            "co2": 7
+          },
+          "benefit": {
+            "energy": -3,
+            "cost": -3,
+            "co2": -2
+          },
+          "coupling": 1.075,
+          "rank": 6,
+          "weight": 0.0394
+        },
+        {
+          "counterpart": "real_estate",
+          "direction": "upstream",
+          "aggregate_shares": {
+            "upstream": {
+              "mean_2020_2022": 0.0356,
+              "by_year": {
+                "2020": 0.0385,
+                "2021": 0.0416,
+                "2022": 0.0266
+              },
+              "flow_meur_2022": 75.5
+            },
+            "downstream": {
+              "mean_2020_2022": 0.0258,
+              "by_year": {
+                "2020": 0.0327,
+                "2021": 0.0223,
+                "2022": 0.0225
+              },
+              "flow_meur_2022": 90.1
+            }
+          },
+          "qualified_by": [
+            {
+              "rule": "A_io_monetary",
+              "sub_industry": "H52",
+              "direction": "upstream",
+              "mean_2020_2022": 0.0356,
+              "share_2022": 0.0266,
+              "flow_meur_2022": 75.5
+            }
+          ],
+          "counterpart_intensity": {
+            "output_meur_2022": 3096.3,
+            "energy_tj_per_meur": 0.837,
+            "co2_t_per_meur": 7.98
+          },
+          "spill": {
+            "energy": 10,
+            "cost": 12,
+            "co2": 3
+          },
+          "benefit": {
+            "energy": -2,
+            "cost": -3,
+            "co2": -1
+          },
+          "coupling": 1.075,
+          "rank": 7,
+          "weight": 0.0356
+        },
+        {
+          "counterpart": "metals",
+          "direction": "downstream",
+          "aggregate_shares": {
+            "upstream": {
+              "mean_2020_2022": 0.0044,
+              "by_year": {
+                "2020": 0.0044,
+                "2021": 0.0069,
+                "2022": 0.0019
+              },
+              "flow_meur_2022": 5.4
+            },
+            "downstream": {
+              "mean_2020_2022": 0.0351,
+              "by_year": {
+                "2020": 0.0376,
+                "2021": 0.0338,
+                "2022": 0.0339
+              },
+              "flow_meur_2022": 135.9
+            }
+          },
+          "qualified_by": [
+            {
+              "rule": "A_io_monetary",
+              "sub_industry": "H52",
+              "direction": "downstream",
+              "mean_2020_2022": 0.0351,
+              "share_2022": 0.0339,
+              "flow_meur_2022": 135.9
+            }
+          ],
+          "counterpart_intensity": {
+            "output_meur_2022": 11522.2,
+            "energy_tj_per_meur": 1.417,
+            "co2_t_per_meur": 56.63
+          },
+          "spill": {
+            "energy": 13,
+            "cost": 12,
+            "co2": 8
+          },
+          "benefit": {
+            "energy": -3,
+            "cost": -3,
+            "co2": -2
+          },
+          "coupling": 1.075,
+          "rank": 8,
+          "weight": 0.0351
+        }
+      ],
+      "excluded": [],
+      "previous_registry": [
+        {
+          "title": "Електроенергийна мрежа",
+          "counterpart": "energy_grid",
+          "status": "confirmed",
+          "aggregate_share_max": 0.0188,
+          "note": null
+        },
+        {
+          "title": "Търговска мрежа и супермаркети",
+          "counterpart": "retail",
+          "status": "confirmed",
+          "aggregate_share_max": 0.1598,
+          "note": null
+        },
+        {
+          "title": "Градски дистрибуционен транспорт",
+          "counterpart": "land_transport",
+          "status": "confirmed",
+          "aggregate_share_max": 0.3346,
+          "note": null
+        }
+      ],
+      "preset_checks": [
+        {
+          "id": "log-trap",
+          "status_type": "danger",
+          "all_clean": false,
+          "consistent": true
+        },
+        {
+          "id": "log-opt",
+          "status_type": "good",
+          "all_clean": true,
+          "consistent": true
+        }
+      ]
+    },
+    "buildings": {
+      "sub_industries": {
+        "O": [
+          "O"
+        ],
+        "P": [
+          "P"
+        ]
+      },
+      "intermediate_consumption_meur_2022": 2852.1,
+      "energy_mix_pefa": {
+        "energy_use_tj": 8398.3,
+        "electricity_heat_share": 0.5431,
+        "diesel_gasoil_share": 0.1803
+      },
+      "recent_activity": null,
+      "links": [
+        {
+          "counterpart": "construction",
+          "direction": "upstream",
+          "aggregate_shares": {
+            "upstream": {
+              "mean_2020_2022": 0.2835,
+              "by_year": {
+                "2020": 0.2907,
+                "2021": 0.2446,
+                "2022": 0.3152
+              },
+              "flow_meur_2022": 898.9
+            },
+            "downstream": {
+              "mean_2020_2022": 0.0001,
+              "by_year": {
+                "2020": 0.0001,
+                "2021": 0.0001,
+                "2022": 0.0002
+              },
+              "flow_meur_2022": 1.7
+            }
+          },
+          "qualified_by": [
+            {
+              "rule": "A_io_monetary",
+              "sub_industry": "O",
+              "direction": "upstream",
+              "mean_2020_2022": 0.3626,
+              "share_2022": 0.4066,
+              "flow_meur_2022": 871.2
+            },
+            {
+              "rule": "A_io_monetary",
+              "sub_industry": "P",
+              "direction": "upstream",
+              "mean_2020_2022": 0.039,
+              "share_2022": 0.039,
+              "flow_meur_2022": 27.7
+            }
+          ],
+          "counterpart_intensity": {
+            "output_meur_2022": 12483.2,
+            "energy_tj_per_meur": 1.1,
+            "co2_t_per_meur": 37.81
+          },
+          "spill": {
+            "energy": 97,
+            "cost": 143,
+            "co2": 68
+          },
+          "benefit": {
+            "energy": -21,
+            "cost": -31,
+            "co2": -15
+          },
+          "coupling": 0.783,
+          "rank": 1,
+          "weight": 0.2835
+        },
+        {
+          "counterpart": "energy_grid",
+          "direction": "upstream",
+          "aggregate_shares": {
+            "upstream": {
+              "mean_2020_2022": 0.0757,
+              "by_year": {
+                "2020": 0.0654,
+                "2021": 0.0757,
+                "2022": 0.0859
+              },
+              "flow_meur_2022": 245.0
+            },
+            "downstream": {
+              "mean_2020_2022": 0.0,
+              "by_year": {
+                "2020": 0.0,
+                "2021": 0.0,
+                "2022": 0.0
+              },
+              "flow_meur_2022": 0.0
+            }
+          },
+          "qualified_by": [
+            {
+              "rule": "A_io_monetary",
+              "sub_industry": "O",
+              "direction": "upstream",
+              "mean_2020_2022": 0.0627,
+              "share_2022": 0.0651,
+              "flow_meur_2022": 139.5
+            },
+            {
+              "rule": "A_io_monetary",
+              "sub_industry": "P",
+              "direction": "upstream",
+              "mean_2020_2022": 0.1155,
+              "share_2022": 0.1487,
+              "flow_meur_2022": 105.4
+            },
+            {
+              "rule": "B_pefa_physical",
+              "metric": "electricity_heat_share",
+              "value": 0.5431,
+              "year": "2023"
+            }
+          ],
+          "counterpart_intensity": {
+            "output_meur_2022": 13491.4,
+            "energy_tj_per_meur": 29.419,
+            "co2_t_per_meur": 1005.55
+          },
+          "spill": {
+            "energy": 103,
+            "cost": 38,
+            "co2": 48
+          },
+          "benefit": {
+            "energy": -23,
+            "cost": -8,
+            "co2": -11
+          },
+          "coupling": 0.783,
+          "rank": 2,
+          "weight": 0.0757
+        },
+        {
+          "counterpart": "fuels",
+          "direction": "upstream",
+          "aggregate_shares": {
+            "upstream": {
+              "mean_2020_2022": 0.0471,
+              "by_year": {
+                "2020": 0.0386,
+                "2021": 0.0493,
+                "2022": 0.0535
+              },
+              "flow_meur_2022": 152.5
+            },
+            "downstream": {
+              "mean_2020_2022": 0.0,
+              "by_year": {
+                "2020": 0.0,
+                "2021": 0.0,
+                "2022": 0.0
+              },
+              "flow_meur_2022": 0.0
+            }
+          },
+          "qualified_by": [
+            {
+              "rule": "A_io_monetary",
+              "sub_industry": "O",
+              "direction": "upstream",
+              "mean_2020_2022": 0.0451,
+              "share_2022": 0.0468,
+              "flow_meur_2022": 100.3
+            },
+            {
+              "rule": "A_io_monetary",
+              "sub_industry": "P",
+              "direction": "upstream",
+              "mean_2020_2022": 0.0532,
+              "share_2022": 0.0736,
+              "flow_meur_2022": 52.2
+            }
+          ],
+          "counterpart_intensity": {
+            "output_meur_2022": 2282.6,
+            "energy_tj_per_meur": 155.84,
+            "co2_t_per_meur": 674.36
+          },
+          "spill": {
+            "energy": 64,
+            "cost": 24,
+            "co2": 30
+          },
+          "benefit": {
+            "energy": -14,
+            "cost": -5,
+            "co2": -7
+          },
+          "coupling": 0.783,
+          "rank": 3,
+          "weight": 0.0471
+        },
+        {
+          "counterpart": "paper",
+          "direction": "upstream",
+          "aggregate_shares": {
+            "upstream": {
+              "mean_2020_2022": 0.0312,
+              "by_year": {
+                "2020": 0.026,
+                "2021": 0.0435,
+                "2022": 0.0243
+              },
+              "flow_meur_2022": 69.2
+            },
+            "downstream": {
+              "mean_2020_2022": 0.0,
+              "by_year": {
+                "2020": 0.0,
+                "2021": 0.0,
+                "2022": 0.0
+              },
+              "flow_meur_2022": 0.0
+            }
+          },
+          "qualified_by": [
+            {
+              "rule": "A_io_monetary",
+              "sub_industry": "P",
+              "direction": "upstream",
+              "mean_2020_2022": 0.0621,
+              "share_2022": 0.0594,
+              "flow_meur_2022": 42.2
+            }
+          ],
+          "counterpart_intensity": {
+            "output_meur_2022": 977.0,
+            "energy_tj_per_meur": 6.918,
+            "co2_t_per_meur": 65.65
+          },
+          "spill": {
+            "energy": 21,
+            "cost": 16,
+            "co2": 10
+          },
+          "benefit": {
+            "energy": -5,
+            "cost": -4,
+            "co2": -2
+          },
+          "coupling": 0.783,
+          "rank": 4,
+          "weight": 0.0312
+        },
+        {
+          "counterpart": "food_mfg",
+          "direction": "upstream",
+          "aggregate_shares": {
+            "upstream": {
+              "mean_2020_2022": 0.028,
+              "by_year": {
+                "2020": 0.0216,
+                "2021": 0.0318,
+                "2022": 0.0307
+              },
+              "flow_meur_2022": 87.5
+            },
+            "downstream": {
+              "mean_2020_2022": 0.0,
+              "by_year": {
+                "2020": 0.0,
+                "2021": 0.0,
+                "2022": 0.0
+              },
+              "flow_meur_2022": 0.0
+            }
+          },
+          "qualified_by": [
+            {
+              "rule": "A_io_monetary",
+              "sub_industry": "P",
+              "direction": "upstream",
+              "mean_2020_2022": 0.0762,
+              "share_2022": 0.0887,
+              "flow_meur_2022": 62.9
+            }
+          ],
+          "counterpart_intensity": {
+            "output_meur_2022": 8947.0,
+            "energy_tj_per_meur": 1.531,
+            "co2_t_per_meur": 51.46
+          },
+          "spill": {
+            "energy": 10,
+            "cost": 14,
+            "co2": 8
+          },
+          "benefit": {
+            "energy": -2,
+            "cost": -3,
+            "co2": -2
+          },
+          "coupling": 0.783,
+          "rank": 5,
+          "weight": 0.028
+        }
+      ],
+      "excluded": [
+        {
+          "counterpart": "pharma",
+          "reason": "Medicines are a real cost input for hospitals and administration, but there is no energy, cost or CO₂ burden-transfer channel from the focal sector's efficiency measures.",
+          "would_qualify_by": [
+            {
+              "rule": "A_io_monetary",
+              "sub_industry": "O",
+              "direction": "upstream",
+              "mean_2020_2022": 0.0493,
+              "share_2022": 0.0462,
+              "flow_meur_2022": 99.0
+            }
+          ]
+        }
+      ],
+      "previous_registry": [
+        {
+          "title": "Електро- и топлопреносна мрежа",
+          "counterpart": "energy_grid",
+          "status": "confirmed",
+          "aggregate_share_max": 0.0757,
+          "note": null
+        },
+        {
+          "title": "Сградна поддръжка и конструкции",
+          "counterpart": "construction",
+          "status": "confirmed",
+          "aggregate_share_max": 0.2835,
+          "note": null
+        },
+        {
+          "title": "Образователни и общински услуги",
+          "counterpart": "education",
+          "status": "not_confirmed",
+          "aggregate_share_max": null,
+          "note": "Counterpart is part of the focal sector itself (internal flow)."
+        }
+      ],
+      "preset_checks": [
+        {
+          "id": "bld-trap",
+          "status_type": "danger",
+          "all_clean": false,
+          "consistent": true
+        },
+        {
+          "id": "bld-opt",
+          "status_type": "good",
+          "all_clean": true,
+          "consistent": true
+        }
+      ]
+    },
+    "construction": {
+      "sub_industries": {
+        "F": [
+          "F"
+        ]
+      },
+      "intermediate_consumption_meur_2022": 9063.3,
+      "energy_mix_pefa": {
+        "energy_use_tj": 13736.2,
+        "electricity_heat_share": 0.0571,
+        "diesel_gasoil_share": 0.3825
+      },
+      "recent_activity": {
+        "dataset": "sts_copr_m",
+        "nace": "F",
+        "unit": "index 2021=100, seasonally and calendar adjusted",
+        "window": "2025-11…2026-09",
+        "months": 11,
+        "mean_index": 114.6,
+        "prior_12m_mean_index": 109.3,
+        "yoy_change": 0.0485,
+        "note": "Activity check only; 11–12 monthly points are too few to infer linkage."
+      },
+      "links": [
+        {
+          "counterpart": "minerals",
+          "direction": "upstream",
+          "aggregate_shares": {
+            "upstream": {
+              "mean_2020_2022": 0.1285,
+              "by_year": {
+                "2020": 0.1051,
+                "2021": 0.1564,
+                "2022": 0.1241
+              },
+              "flow_meur_2022": 1125.1
+            },
+            "downstream": {
+              "mean_2020_2022": 0.0005,
+              "by_year": {
+                "2020": 0.0007,
+                "2021": 0.0004,
+                "2022": 0.0005
+              },
+              "flow_meur_2022": 6.8
+            }
+          },
+          "qualified_by": [
+            {
+              "rule": "A_io_monetary",
+              "sub_industry": "F",
+              "direction": "upstream",
+              "mean_2020_2022": 0.1285,
+              "share_2022": 0.1241,
+              "flow_meur_2022": 1125.1
+            }
+          ],
+          "counterpart_intensity": {
+            "output_meur_2022": 2383.3,
+            "energy_tj_per_meur": 8.843,
+            "co2_t_per_meur": 1175.01
+          },
+          "spill": {
+            "energy": 159,
+            "cost": 95,
+            "co2": 99
+          },
+          "benefit": {
+            "energy": -35,
+            "cost": -21,
+            "co2": -22
+          },
+          "coupling": 0.721,
+          "rank": 1,
+          "weight": 0.1285
+        },
+        {
+          "counterpart": "metals",
+          "direction": "upstream",
+          "aggregate_shares": {
+            "upstream": {
+              "mean_2020_2022": 0.0713,
+              "by_year": {
+                "2020": 0.1061,
+                "2021": 0.0613,
+                "2022": 0.0464
+              },
+              "flow_meur_2022": 420.9
+            },
+            "downstream": {
+              "mean_2020_2022": 0.0012,
+              "by_year": {
+                "2020": 0.0011,
+                "2021": 0.0012,
+                "2022": 0.0014
+              },
+              "flow_meur_2022": 18.2
+            }
+          },
+          "qualified_by": [
+            {
+              "rule": "A_io_monetary",
+              "sub_industry": "F",
+              "direction": "upstream",
+              "mean_2020_2022": 0.0713,
+              "share_2022": 0.0464,
+              "flow_meur_2022": 420.9
+            }
+          ],
+          "counterpart_intensity": {
+            "output_meur_2022": 11522.2,
+            "energy_tj_per_meur": 1.417,
+            "co2_t_per_meur": 56.63
+          },
+          "spill": {
+            "energy": 44,
+            "cost": 53,
+            "co2": 28
+          },
+          "benefit": {
+            "energy": -10,
+            "cost": -12,
+            "co2": -6
+          },
+          "coupling": 0.721,
+          "rank": 2,
+          "weight": 0.0713
+        },
+        {
+          "counterpart": "public_admin",
+          "direction": "downstream",
+          "aggregate_shares": {
+            "upstream": {
+              "mean_2020_2022": 0.0,
+              "by_year": {
+                "2020": 0.0,
+                "2021": 0.0,
+                "2022": 0.0001
+              },
+              "flow_meur_2022": 0.5
+            },
+            "downstream": {
+              "mean_2020_2022": 0.0517,
+              "by_year": {
+                "2020": 0.0432,
+                "2021": 0.0439,
+                "2022": 0.0681
+              },
+              "flow_meur_2022": 871.2
+            }
+          },
+          "qualified_by": [
+            {
+              "rule": "A_io_monetary",
+              "sub_industry": "F",
+              "direction": "downstream",
+              "mean_2020_2022": 0.0517,
+              "share_2022": 0.0681,
+              "flow_meur_2022": 871.2
+            }
+          ],
+          "counterpart_intensity": {
+            "output_meur_2022": 6880.6,
+            "energy_tj_per_meur": 0.817,
+            "co2_t_per_meur": 19.46
+          },
+          "spill": {
+            "energy": 24,
+            "cost": 38,
+            "co2": 12
+          },
+          "benefit": {
+            "energy": -5,
+            "cost": -8,
+            "co2": -3
+          },
+          "coupling": 0.721,
+          "rank": 3,
+          "weight": 0.0517
+        },
+        {
+          "counterpart": "machinery",
+          "direction": "upstream",
+          "aggregate_shares": {
+            "upstream": {
+              "mean_2020_2022": 0.0469,
+              "by_year": {
+                "2020": 0.0372,
+                "2021": 0.0252,
+                "2022": 0.0782
+              },
+              "flow_meur_2022": 709.1
+            },
+            "downstream": {
+              "mean_2020_2022": 0.0009,
+              "by_year": {
+                "2020": 0.0008,
+                "2021": 0.0009,
+                "2022": 0.001
+              },
+              "flow_meur_2022": 12.7
+            }
+          },
+          "qualified_by": [
+            {
+              "rule": "A_io_monetary",
+              "sub_industry": "F",
+              "direction": "upstream",
+              "mean_2020_2022": 0.0469,
+              "share_2022": 0.0782,
+              "flow_meur_2022": 709.1
+            }
+          ],
+          "counterpart_intensity": {
+            "output_meur_2022": 5036.6,
+            "energy_tj_per_meur": 0.606,
+            "co2_t_per_meur": 18.01
+          },
+          "spill": {
+            "energy": 19,
+            "cost": 35,
+            "co2": 10
+          },
+          "benefit": {
+            "energy": -4,
+            "cost": -8,
+            "co2": -2
+          },
+          "coupling": 0.721,
+          "rank": 4,
+          "weight": 0.0469
+        },
+        {
+          "counterpart": "land_transport",
+          "direction": "downstream",
+          "aggregate_shares": {
+            "upstream": {
+              "mean_2020_2022": 0.0221,
+              "by_year": {
+                "2020": 0.0184,
+                "2021": 0.0221,
+                "2022": 0.0259
+              },
+              "flow_meur_2022": 235.2
+            },
+            "downstream": {
+              "mean_2020_2022": 0.0437,
+              "by_year": {
+                "2020": 0.0267,
+                "2021": 0.0487,
+                "2022": 0.0556
+              },
+              "flow_meur_2022": 711.4
+            }
+          },
+          "qualified_by": [
+            {
+              "rule": "A_io_monetary",
+              "sub_industry": "F",
+              "direction": "downstream",
+              "mean_2020_2022": 0.0437,
+              "share_2022": 0.0556,
+              "flow_meur_2022": 711.4
+            }
+          ],
+          "counterpart_intensity": {
+            "output_meur_2022": 7405.2,
+            "energy_tj_per_meur": 7.464,
+            "co2_t_per_meur": 596.88
+          },
+          "spill": {
+            "energy": 54,
+            "cost": 32,
+            "co2": 34
+          },
+          "benefit": {
+            "energy": -12,
+            "cost": -7,
+            "co2": -7
+          },
+          "coupling": 0.721,
+          "rank": 5,
+          "weight": 0.0437
+        }
+      ],
+      "excluded": [],
+      "previous_registry": [
+        {
+          "title": "Заводи за строителни материали",
+          "counterpart": "minerals",
+          "status": "confirmed",
+          "aggregate_share_max": 0.1285,
+          "note": null
+        },
+        {
+          "title": "Тежкотоварен транспорт",
+          "counterpart": "land_transport",
+          "status": "confirmed",
+          "aggregate_share_max": 0.0437,
+          "note": null
+        },
+        {
+          "title": "Рециклиране и строителни депа",
+          "counterpart": "waste",
+          "status": "not_confirmed",
+          "aggregate_share_max": 0.0013,
+          "note": null
+        }
+      ],
+      "preset_checks": [
+        {
+          "id": "const-trap",
+          "status_type": "danger",
+          "all_clean": false,
+          "consistent": true
+        },
+        {
+          "id": "const-opt",
+          "status_type": "good",
+          "all_clean": true,
+          "consistent": true
+        }
+      ]
+    },
+    "hospitality": {
+      "sub_industries": {
+        "I55": [
+          "I55"
+        ],
+        "Q86": [
+          "Q86"
+        ]
+      },
+      "intermediate_consumption_meur_2022": 3949.4,
+      "energy_mix_pefa": {
+        "energy_use_tj": 12947.8,
+        "electricity_heat_share": 0.608,
+        "diesel_gasoil_share": 0.0457
+      },
+      "recent_activity": null,
+      "links": [
+        {
+          "counterpart": "energy_grid",
+          "direction": "upstream",
+          "aggregate_shares": {
+            "upstream": {
+              "mean_2020_2022": 0.0652,
+              "by_year": {
+                "2020": 0.0405,
+                "2021": 0.06,
+                "2022": 0.0951
+              },
+              "flow_meur_2022": 375.6
+            },
+            "downstream": {
+              "mean_2020_2022": 0.0004,
+              "by_year": {
+                "2020": 0.0002,
+                "2021": 0.0003,
+                "2022": 0.0007
+              },
+              "flow_meur_2022": 5.8
+            }
+          },
+          "qualified_by": [
+            {
+              "rule": "A_io_monetary",
+              "sub_industry": "I55",
+              "direction": "upstream",
+              "mean_2020_2022": 0.1283,
+              "share_2022": 0.2346,
+              "flow_meur_2022": 208.7
+            },
+            {
+              "rule": "A_io_monetary",
+              "sub_industry": "Q86",
+              "direction": "upstream",
+              "mean_2020_2022": 0.0467,
+              "share_2022": 0.0546,
+              "flow_meur_2022": 166.9
+            },
+            {
+              "rule": "B_pefa_physical",
+              "metric": "electricity_heat_share",
+              "value": 0.608,
+              "year": "2023"
+            }
+          ],
+          "counterpart_intensity": {
+            "output_meur_2022": 13491.4,
+            "energy_tj_per_meur": 29.419,
+            "co2_t_per_meur": 1005.55
+          },
+          "spill": {
+            "energy": 122,
+            "cost": 73,
+            "co2": 68
+          },
+          "benefit": {
+            "energy": -27,
+            "cost": -16,
+            "co2": -15
+          },
+          "coupling": 0.633,
+          "rank": 1,
+          "weight": 0.0652
+        },
+        {
+          "counterpart": "food_mfg",
+          "direction": "upstream",
+          "aggregate_shares": {
+            "upstream": {
+              "mean_2020_2022": 0.0354,
+              "by_year": {
+                "2020": 0.0348,
+                "2021": 0.0432,
+                "2022": 0.0281
+              },
+              "flow_meur_2022": 111.0
+            },
+            "downstream": {
+              "mean_2020_2022": 0.001,
+              "by_year": {
+                "2020": 0.0008,
+                "2021": 0.0013,
+                "2022": 0.0009
+              },
+              "flow_meur_2022": 7.6
+            }
+          },
+          "qualified_by": [
+            {
+              "rule": "A_io_monetary",
+              "sub_industry": "I55",
+              "direction": "upstream",
+              "mean_2020_2022": 0.1334,
+              "share_2022": 0.1054,
+              "flow_meur_2022": 93.7
+            }
+          ],
+          "counterpart_intensity": {
+            "output_meur_2022": 8947.0,
+            "energy_tj_per_meur": 1.531,
+            "co2_t_per_meur": 51.46
+          },
+          "spill": {
+            "energy": 33,
+            "cost": 39,
+            "co2": 19
+          },
+          "benefit": {
+            "energy": -7,
+            "cost": -9,
+            "co2": -4
+          },
+          "coupling": 0.633,
+          "rank": 2,
+          "weight": 0.0354
+        },
+        {
+          "counterpart": "land_transport",
+          "direction": "upstream",
+          "aggregate_shares": {
+            "upstream": {
+              "mean_2020_2022": 0.0164,
+              "by_year": {
+                "2020": 0.0128,
+                "2021": 0.02,
+                "2022": 0.0166
+              },
+              "flow_meur_2022": 65.5
+            },
+            "downstream": {
+              "mean_2020_2022": 0.0248,
+              "by_year": {
+                "2020": 0.0189,
+                "2021": 0.0365,
+                "2022": 0.0189
+              },
+              "flow_meur_2022": 152.7
+            }
+          },
+          "qualified_by": [
+            {
+              "rule": "A_io_monetary",
+              "sub_industry": "I55",
+              "direction": "upstream",
+              "mean_2020_2022": 0.0556,
+              "share_2022": 0.0564,
+              "flow_meur_2022": 50.2
+            }
+          ],
+          "counterpart_intensity": {
+            "output_meur_2022": 7405.2,
+            "energy_tj_per_meur": 7.464,
+            "co2_t_per_meur": 596.88
+          },
+          "spill": {
+            "energy": 46,
+            "cost": 28,
+            "co2": 26
+          },
+          "benefit": {
+            "energy": -10,
+            "cost": -6,
+            "co2": -6
+          },
+          "coupling": 0.633,
+          "rank": 3,
+          "weight": 0.0248
+        },
+        {
+          "counterpart": "construction",
+          "direction": "upstream",
+          "aggregate_shares": {
+            "upstream": {
+              "mean_2020_2022": 0.0205,
+              "by_year": {
+                "2020": 0.0142,
+                "2021": 0.0282,
+                "2022": 0.0192
+              },
+              "flow_meur_2022": 75.7
+            },
+            "downstream": {
+              "mean_2020_2022": 0.0043,
+              "by_year": {
+                "2020": 0.004,
+                "2021": 0.0052,
+                "2022": 0.0037
+              },
+              "flow_meur_2022": 29.7
+            }
+          },
+          "qualified_by": [
+            {
+              "rule": "A_io_monetary",
+              "sub_industry": "I55",
+              "direction": "upstream",
+              "mean_2020_2022": 0.0461,
+              "share_2022": 0.0488,
+              "flow_meur_2022": 43.4
+            }
+          ],
+          "counterpart_intensity": {
+            "output_meur_2022": 12483.2,
+            "energy_tj_per_meur": 1.1,
+            "co2_t_per_meur": 37.81
+          },
+          "spill": {
+            "energy": 16,
+            "cost": 23,
+            "co2": 9
+          },
+          "benefit": {
+            "energy": -4,
+            "cost": -5,
+            "co2": -2
+          },
+          "coupling": 0.633,
+          "rank": 4,
+          "weight": 0.0205
+        },
+        {
+          "counterpart": "warehousing",
+          "direction": "upstream",
+          "aggregate_shares": {
+            "upstream": {
+              "mean_2020_2022": 0.0139,
+              "by_year": {
+                "2020": 0.0104,
+                "2021": 0.0164,
+                "2022": 0.015
+              },
+              "flow_meur_2022": 59.2
+            },
+            "downstream": {
+              "mean_2020_2022": 0.0008,
+              "by_year": {
+                "2020": 0.0006,
+                "2021": 0.001,
+                "2022": 0.0009
+              },
+              "flow_meur_2022": 6.9
+            }
+          },
+          "qualified_by": [
+            {
+              "rule": "A_io_monetary",
+              "sub_industry": "I55",
+              "direction": "upstream",
+              "mean_2020_2022": 0.0477,
+              "share_2022": 0.0536,
+              "flow_meur_2022": 47.7
+            }
+          ],
+          "counterpart_intensity": {
+            "output_meur_2022": 3919.1,
+            "energy_tj_per_meur": 0.736,
+            "co2_t_per_meur": 14.79
+          },
+          "spill": {
+            "energy": 13,
+            "cost": 22,
+            "co2": 6
+          },
+          "benefit": {
+            "energy": -3,
+            "cost": -5,
+            "co2": -1
+          },
+          "coupling": 0.633,
+          "rank": 5,
+          "weight": 0.02
+        }
+      ],
+      "excluded": [
+        {
+          "counterpart": "pharma",
+          "reason": "Medicines are a real cost input for hospitals and administration, but there is no energy, cost or CO₂ burden-transfer channel from the focal sector's efficiency measures.",
+          "would_qualify_by": [
+            {
+              "rule": "A_io_monetary",
+              "sub_industry": "Q86",
+              "direction": "upstream",
+              "mean_2020_2022": 0.2216,
+              "share_2022": 0.1853,
+              "flow_meur_2022": 567.0
+            }
+          ]
+        }
+      ],
+      "previous_registry": [
+        {
+          "title": "ВиК и пречиствателни станции",
+          "counterpart": "water",
+          "status": "not_confirmed",
+          "aggregate_share_max": 0.0029,
+          "note": null
+        },
+        {
+          "title": "Химическа индустрия и препарати",
+          "counterpart": "chemicals",
+          "status": "not_confirmed",
+          "aggregate_share_max": 0.0122,
+          "note": null
+        },
+        {
+          "title": "Текстилна логистика и повторни цикли",
+          "counterpart": "land_transport",
+          "status": "confirmed",
+          "aggregate_share_max": 0.0248,
+          "note": null
+        }
+      ],
+      "preset_checks": [
+        {
+          "id": "hosp-trap",
+          "status_type": "danger",
+          "all_clean": false,
+          "consistent": true
+        },
+        {
+          "id": "hosp-opt",
+          "status_type": "good",
+          "all_clean": true,
+          "consistent": true
+        }
+      ]
+    },
+    "retail": {
+      "sub_industries": {
+        "G47": [
+          "G47"
+        ]
+      },
+      "intermediate_consumption_meur_2022": 3027.4,
+      "energy_mix_pefa": {
+        "energy_use_tj": 7491.7,
+        "electricity_heat_share": 0.6242,
+        "diesel_gasoil_share": 0.2551
+      },
+      "recent_activity": {
+        "dataset": "sts_trtu_m",
+        "nace": "G47",
+        "unit": "index 2021=100, seasonally and calendar adjusted",
+        "window": "2025-11…2026-09",
+        "months": 11,
+        "mean_index": 127.4,
+        "prior_12m_mean_index": 119.4,
+        "yoy_change": 0.0672,
+        "note": "Activity check only; 11–12 monthly points are too few to infer linkage."
+      },
+      "links": [
+        {
+          "counterpart": "warehousing",
+          "direction": "upstream",
+          "aggregate_shares": {
+            "upstream": {
+              "mean_2020_2022": 0.2212,
+              "by_year": {
+                "2020": 0.2012,
+                "2021": 0.2465,
+                "2022": 0.216
+              },
+              "flow_meur_2022": 653.9
+            },
+            "downstream": {
+              "mean_2020_2022": 0.0,
+              "by_year": {
+                "2020": 0.0,
+                "2021": 0.0,
+                "2022": 0.0
+              },
+              "flow_meur_2022": 0.0
+            }
+          },
+          "qualified_by": [
+            {
+              "rule": "A_io_monetary",
+              "sub_industry": "G47",
+              "direction": "upstream",
+              "mean_2020_2022": 0.2212,
+              "share_2022": 0.216,
+              "flow_meur_2022": 653.9
+            }
+          ],
+          "counterpart_intensity": {
+            "output_meur_2022": 3919.1,
+            "energy_tj_per_meur": 0.736,
+            "co2_t_per_meur": 14.79
+          },
+          "spill": {
+            "energy": 91,
+            "cost": 122,
+            "co2": 52
+          },
+          "benefit": {
+            "energy": -20,
+            "cost": -27,
+            "co2": -11
+          },
+          "coupling": 0.772,
+          "rank": 1,
+          "weight": 0.2212
+        },
+        {
+          "counterpart": "real_estate",
+          "direction": "upstream",
+          "aggregate_shares": {
+            "upstream": {
+              "mean_2020_2022": 0.1054,
+              "by_year": {
+                "2020": 0.1206,
+                "2021": 0.1,
+                "2022": 0.0957
+              },
+              "flow_meur_2022": 289.8
+            },
+            "downstream": {
+              "mean_2020_2022": 0.0,
+              "by_year": {
+                "2020": 0.0,
+                "2021": 0.0,
+                "2022": 0.0
+              },
+              "flow_meur_2022": 0.0
+            }
+          },
+          "qualified_by": [
+            {
+              "rule": "A_io_monetary",
+              "sub_industry": "G47",
+              "direction": "upstream",
+              "mean_2020_2022": 0.1054,
+              "share_2022": 0.0957,
+              "flow_meur_2022": 289.8
+            }
+          ],
+          "counterpart_intensity": {
+            "output_meur_2022": 3096.3,
+            "energy_tj_per_meur": 0.837,
+            "co2_t_per_meur": 7.98
+          },
+          "spill": {
+            "energy": 44,
+            "cost": 58,
+            "co2": 25
+          },
+          "benefit": {
+            "energy": -10,
+            "cost": -13,
+            "co2": -6
+          },
+          "coupling": 0.772,
+          "rank": 2,
+          "weight": 0.1054
+        },
+        {
+          "counterpart": "energy_grid",
+          "direction": "upstream",
+          "aggregate_shares": {
+            "upstream": {
+              "mean_2020_2022": 0.0658,
+              "by_year": {
+                "2020": 0.0494,
+                "2021": 0.0493,
+                "2022": 0.0987
+              },
+              "flow_meur_2022": 298.9
+            },
+            "downstream": {
+              "mean_2020_2022": 0.0,
+              "by_year": {
+                "2020": 0.0,
+                "2021": 0.0,
+                "2022": 0.0
+              },
+              "flow_meur_2022": 0.0
+            }
+          },
+          "qualified_by": [
+            {
+              "rule": "A_io_monetary",
+              "sub_industry": "G47",
+              "direction": "upstream",
+              "mean_2020_2022": 0.0658,
+              "share_2022": 0.0987,
+              "flow_meur_2022": 298.9
+            },
+            {
+              "rule": "B_pefa_physical",
+              "metric": "electricity_heat_share",
+              "value": 0.6242,
+              "year": "2023"
+            }
+          ],
+          "counterpart_intensity": {
+            "output_meur_2022": 13491.4,
+            "energy_tj_per_meur": 29.419,
+            "co2_t_per_meur": 1005.55
+          },
+          "spill": {
+            "energy": 109,
+            "cost": 36,
+            "co2": 56
+          },
+          "benefit": {
+            "energy": -24,
+            "cost": -8,
+            "co2": -12
+          },
+          "coupling": 0.772,
+          "rank": 3,
+          "weight": 0.0658
+        },
+        {
+          "counterpart": "land_transport",
+          "direction": "upstream",
+          "aggregate_shares": {
+            "upstream": {
+              "mean_2020_2022": 0.0521,
+              "by_year": {
+                "2020": 0.0561,
+                "2021": 0.0398,
+                "2022": 0.0603
+              },
+              "flow_meur_2022": 182.4
+            },
+            "downstream": {
+              "mean_2020_2022": 0.0,
+              "by_year": {
+                "2020": 0.0,
+                "2021": 0.0,
+                "2022": 0.0
+              },
+              "flow_meur_2022": 0.0
+            }
+          },
+          "qualified_by": [
+            {
+              "rule": "A_io_monetary",
+              "sub_industry": "G47",
+              "direction": "upstream",
+              "mean_2020_2022": 0.0521,
+              "share_2022": 0.0603,
+              "flow_meur_2022": 182.4
+            }
+          ],
+          "counterpart_intensity": {
+            "output_meur_2022": 7405.2,
+            "energy_tj_per_meur": 7.464,
+            "co2_t_per_meur": 596.88
+          },
+          "spill": {
+            "energy": 58,
+            "cost": 29,
+            "co2": 34
+          },
+          "benefit": {
+            "energy": -13,
+            "cost": -6,
+            "co2": -7
+          },
+          "coupling": 0.772,
+          "rank": 4,
+          "weight": 0.0521
+        }
+      ],
+      "excluded": [],
+      "previous_registry": [
+        {
+          "title": "Сградна климатизация и електромрежа",
+          "counterpart": "energy_grid",
+          "status": "confirmed",
+          "aggregate_share_max": 0.0658,
+          "note": null
+        },
+        {
+          "title": "Градска логистика и хладилни бусове",
+          "counterpart": "land_transport",
+          "status": "confirmed",
+          "aggregate_share_max": 0.0521,
+          "note": null
+        },
+        {
+          "title": "Преработка на биоотпадъци и депа",
+          "counterpart": "waste",
+          "status": "not_confirmed",
+          "aggregate_share_max": 0.0024,
+          "note": null
+        }
+      ],
+      "preset_checks": [
+        {
+          "id": "ret-trap",
+          "status_type": "danger",
+          "all_clean": false,
+          "consistent": true
+        },
+        {
+          "id": "ret-opt",
+          "status_type": "good",
+          "all_clean": true,
+          "consistent": true
+        }
+      ]
+    },
+    "transport": {
+      "sub_industries": {
+        "H49": [
+          "H49"
+        ],
+        "H53": [
+          "H53"
+        ]
+      },
+      "intermediate_consumption_meur_2022": 6094.7,
+      "energy_mix_pefa": {
+        "energy_use_tj": 55800.5,
+        "electricity_heat_share": 0.0274,
+        "diesel_gasoil_share": 0.8148
+      },
+      "recent_activity": null,
+      "links": [
+        {
+          "counterpart": "vehicles",
+          "direction": "upstream",
+          "aggregate_shares": {
+            "upstream": {
+              "mean_2020_2022": 0.1742,
+              "by_year": {
+                "2020": 0.1989,
+                "2021": 0.1482,
+                "2022": 0.1755
+              },
+              "flow_meur_2022": 1069.7
+            },
+            "downstream": {
+              "mean_2020_2022": 0.0075,
+              "by_year": {
+                "2020": 0.0078,
+                "2021": 0.0071,
+                "2022": 0.0074
+              },
+              "flow_meur_2022": 61.0
+            }
+          },
+          "qualified_by": [
+            {
+              "rule": "A_io_monetary",
+              "sub_industry": "H49",
+              "direction": "upstream",
+              "mean_2020_2022": 0.1883,
+              "share_2022": 0.1878,
+              "flow_meur_2022": 1064.3
+            }
+          ],
+          "counterpart_intensity": {
+            "output_meur_2022": 3178.2,
+            "energy_tj_per_meur": 0.313,
+            "co2_t_per_meur": 8.96
+          },
+          "spill": {
+            "energy": 42,
+            "cost": 71,
+            "co2": 21
+          },
+          "benefit": {
+            "energy": -9,
+            "cost": -16,
+            "co2": -5
+          },
+          "coupling": 0.923,
+          "rank": 1,
+          "weight": 0.1742
+        },
+        {
+          "counterpart": "fuels",
+          "direction": "upstream",
+          "aggregate_shares": {
+            "upstream": {
+              "mean_2020_2022": 0.1704,
+              "by_year": {
+                "2020": 0.2427,
+                "2021": 0.1397,
+                "2022": 0.1289
+              },
+              "flow_meur_2022": 785.3
+            },
+            "downstream": {
+              "mean_2020_2022": 0.0005,
+              "by_year": {
+                "2020": 0.0008,
+                "2021": 0.0002,
+                "2022": 0.0003
+              },
+              "flow_meur_2022": 2.9
+            }
+          },
+          "qualified_by": [
+            {
+              "rule": "A_io_monetary",
+              "sub_industry": "H49",
+              "direction": "upstream",
+              "mean_2020_2022": 0.1838,
+              "share_2022": 0.1362,
+              "flow_meur_2022": 771.7
+            },
+            {
+              "rule": "B_pefa_physical",
+              "metric": "diesel_gasoil_share",
+              "value": 0.8148,
+              "year": "2023"
+            }
+          ],
+          "counterpart_intensity": {
+            "output_meur_2022": 2282.6,
+            "energy_tj_per_meur": 155.84,
+            "co2_t_per_meur": 674.36
+          },
+          "spill": {
+            "energy": 154,
+            "cost": 70,
+            "co2": 84
+          },
+          "benefit": {
+            "energy": -34,
+            "cost": -15,
+            "co2": -18
+          },
+          "coupling": 0.923,
+          "rank": 2,
+          "weight": 0.1704
+        },
+        {
+          "counterpart": "construction",
+          "direction": "upstream",
+          "aggregate_shares": {
+            "upstream": {
+              "mean_2020_2022": 0.1111,
+              "by_year": {
+                "2020": 0.0877,
+                "2021": 0.1283,
+                "2022": 0.1172
+              },
+              "flow_meur_2022": 714.1
+            },
+            "downstream": {
+              "mean_2020_2022": 0.0309,
+              "by_year": {
+                "2020": 0.0332,
+                "2021": 0.0303,
+                "2022": 0.0293
+              },
+              "flow_meur_2022": 241.8
+            }
+          },
+          "qualified_by": [
+            {
+              "rule": "A_io_monetary",
+              "sub_industry": "H49",
+              "direction": "upstream",
+              "mean_2020_2022": 0.1203,
+              "share_2022": 0.1255,
+              "flow_meur_2022": 711.4
+            },
+            {
+              "rule": "A_io_monetary",
+              "sub_industry": "H49",
+              "direction": "downstream",
+              "mean_2020_2022": 0.0337,
+              "share_2022": 0.0319,
+              "flow_meur_2022": 235.2
+            }
+          ],
+          "counterpart_intensity": {
+            "output_meur_2022": 12483.2,
+            "energy_tj_per_meur": 1.1,
+            "co2_t_per_meur": 37.81
+          },
+          "spill": {
+            "energy": 51,
+            "cost": 46,
+            "co2": 28
+          },
+          "benefit": {
+            "energy": -11,
+            "cost": -10,
+            "co2": -6
+          },
+          "coupling": 0.923,
+          "rank": 3,
+          "weight": 0.1111
+        },
+        {
+          "counterpart": "warehousing",
+          "direction": "downstream",
+          "aggregate_shares": {
+            "upstream": {
+              "mean_2020_2022": 0.0049,
+              "by_year": {
+                "2020": 0.0037,
+                "2021": 0.0057,
+                "2022": 0.0052
+              },
+              "flow_meur_2022": 31.6
+            },
+            "downstream": {
+              "mean_2020_2022": 0.1098,
+              "by_year": {
+                "2020": 0.1074,
+                "2021": 0.1075,
+                "2022": 0.1144
+              },
+              "flow_meur_2022": 943.4
+            }
+          },
+          "qualified_by": [
+            {
+              "rule": "A_io_monetary",
+              "sub_industry": "H49",
+              "direction": "downstream",
+              "mean_2020_2022": 0.1224,
+              "share_2022": 0.1271,
+              "flow_meur_2022": 937.9
+            }
+          ],
+          "counterpart_intensity": {
+            "output_meur_2022": 3919.1,
+            "energy_tj_per_meur": 0.736,
+            "co2_t_per_meur": 14.79
+          },
+          "spill": {
+            "energy": 41,
+            "cost": 45,
+            "co2": 17
+          },
+          "benefit": {
+            "energy": -9,
+            "cost": -10,
+            "co2": -4
+          },
+          "coupling": 0.923,
+          "rank": 4,
+          "weight": 0.1098
+        },
+        {
+          "counterpart": "wholesale",
+          "direction": "downstream",
+          "aggregate_shares": {
+            "upstream": {
+              "mean_2020_2022": 0.0,
+              "by_year": {
+                "2020": 0.0,
+                "2021": 0.0,
+                "2022": 0.0
+              },
+              "flow_meur_2022": 0.0
+            },
+            "downstream": {
+              "mean_2020_2022": 0.0919,
+              "by_year": {
+                "2020": 0.0895,
+                "2021": 0.0817,
+                "2022": 0.1044
+              },
+              "flow_meur_2022": 860.9
+            }
+          },
+          "qualified_by": [
+            {
+              "rule": "A_io_monetary",
+              "sub_industry": "H49",
+              "direction": "downstream",
+              "mean_2020_2022": 0.098,
+              "share_2022": 0.1114,
+              "flow_meur_2022": 822.1
+            },
+            {
+              "rule": "A_io_monetary",
+              "sub_industry": "H53",
+              "direction": "downstream",
+              "mean_2020_2022": 0.0413,
+              "share_2022": 0.0449,
+              "flow_meur_2022": 38.8
+            }
+          ],
+          "counterpart_intensity": {
+            "output_meur_2022": 13446.8,
+            "energy_tj_per_meur": 0.953,
+            "co2_t_per_meur": 35.82
+          },
+          "spill": {
+            "energy": 39,
+            "cost": 38,
+            "co2": 23
+          },
+          "benefit": {
+            "energy": -9,
+            "cost": -8,
+            "co2": -5
+          },
+          "coupling": 0.923,
+          "rank": 5,
+          "weight": 0.0919
+        },
+        {
+          "counterpart": "energy_grid",
+          "direction": "upstream",
+          "aggregate_shares": {
+            "upstream": {
+              "mean_2020_2022": 0.0651,
+              "by_year": {
+                "2020": 0.0214,
+                "2021": 0.0706,
+                "2022": 0.1033
+              },
+              "flow_meur_2022": 629.7
+            },
+            "downstream": {
+              "mean_2020_2022": 0.0067,
+              "by_year": {
+                "2020": 0.0049,
+                "2021": 0.0029,
+                "2022": 0.0123
+              },
+              "flow_meur_2022": 101.4
+            }
+          },
+          "qualified_by": [
+            {
+              "rule": "A_io_monetary",
+              "sub_industry": "H49",
+              "direction": "upstream",
+              "mean_2020_2022": 0.069,
+              "share_2022": 0.1087,
+              "flow_meur_2022": 616.1
+            }
+          ],
+          "counterpart_intensity": {
+            "output_meur_2022": 13491.4,
+            "energy_tj_per_meur": 29.419,
+            "co2_t_per_meur": 1005.55
+          },
+          "spill": {
+            "energy": 59,
+            "cost": 27,
+            "co2": 32
+          },
+          "benefit": {
+            "energy": -13,
+            "cost": -6,
+            "co2": -7
+          },
+          "coupling": 0.923,
+          "rank": 6,
+          "weight": 0.0651
+        },
+        {
+          "counterpart": "retail",
+          "direction": "downstream",
+          "aggregate_shares": {
+            "upstream": {
+              "mean_2020_2022": 0.0,
+              "by_year": {
+                "2020": 0.0,
+                "2021": 0.0,
+                "2022": 0.0
+              },
+              "flow_meur_2022": 0.0
+            },
+            "downstream": {
+              "mean_2020_2022": 0.0233,
+              "by_year": {
+                "2020": 0.0236,
+                "2021": 0.0193,
+                "2022": 0.027
+              },
+              "flow_meur_2022": 222.9
+            }
+          },
+          "qualified_by": [
+            {
+              "rule": "A_io_monetary",
+              "sub_industry": "H53",
+              "direction": "downstream",
+              "mean_2020_2022": 0.0472,
+              "share_2022": 0.0468,
+              "flow_meur_2022": 40.5
+            }
+          ],
+          "counterpart_intensity": {
+            "output_meur_2022": 6957.9,
+            "energy_tj_per_meur": 1.077,
+            "co2_t_per_meur": 23.84
+          },
+          "spill": {
+            "energy": 11,
+            "cost": 10,
+            "co2": 5
+          },
+          "benefit": {
+            "energy": -2,
+            "cost": -2,
+            "co2": -1
+          },
+          "coupling": 0.923,
+          "rank": 7,
+          "weight": 0.0233
+        }
+      ],
+      "excluded": [
+        {
+          "counterpart": "mining",
+          "reason": "H49 includes pipeline transport; its 2022 natural-gas purchases (B06) belong to gas transmission, not to the urban electric / courier fleet.",
+          "would_qualify_by": [
+            {
+              "rule": "A_io_monetary",
+              "sub_industry": "H49",
+              "direction": "upstream",
+              "mean_2020_2022": 0.0889,
+              "share_2022": 0.1883,
+              "flow_meur_2022": 1067.2
+            }
+          ]
+        }
+      ],
+      "previous_registry": [
+        {
+          "title": "Градска електроразпределителна мрежа",
+          "counterpart": "energy_grid",
+          "status": "confirmed",
+          "aggregate_share_max": 0.0651,
+          "note": null
+        },
+        {
+          "title": "Градска мобилност и трафик",
+          "counterpart": null,
+          "status": "not_confirmed",
+          "aggregate_share_max": null,
+          "note": "No statistical counterpart (traffic congestion is not an industry)."
+        },
+        {
+          "title": "Търговски и куриерски хъбове",
+          "counterpart": "warehousing",
+          "status": "confirmed",
+          "aggregate_share_max": 0.1098,
+          "note": null
+        }
+      ],
+      "preset_checks": [
+        {
+          "id": "trans-trap",
+          "status_type": "danger",
+          "all_clean": false,
+          "consistent": true
+        },
+        {
+          "id": "trans-opt",
+          "status_type": "good",
+          "all_clean": true,
+          "consistent": true
+        }
+      ]
+    },
+    "manufacturing": {
+      "sub_industries": {
+        "C": [
+          "C10-12",
+          "C13-15",
+          "C16",
+          "C17",
+          "C18",
+          "C19",
+          "C20",
+          "C21",
+          "C22",
+          "C23",
+          "C24",
+          "C25",
+          "C26",
+          "C27",
+          "C28",
+          "C29",
+          "C30",
+          "C31_32",
+          "C33"
+        ]
+      },
+      "intermediate_consumption_meur_2022": 37942.6,
+      "energy_mix_pefa": {
+        "energy_use_tj": 464506.2,
+        "electricity_heat_share": 0.0809,
+        "diesel_gasoil_share": 0.0394
+      },
+      "recent_activity": {
+        "dataset": "sts_inpr_m",
+        "nace": "C",
+        "unit": "index 2021=100, seasonally and calendar adjusted",
+        "window": "2025-11…2026-09",
+        "months": 11,
+        "mean_index": 99.2,
+        "prior_12m_mean_index": 102.2,
+        "yoy_change": -0.0299,
+        "note": "Activity check only; 11–12 monthly points are too few to infer linkage."
+      },
+      "links": [
+        {
+          "counterpart": "mining",
+          "direction": "upstream",
+          "aggregate_shares": {
+            "upstream": {
+              "mean_2020_2022": 0.1393,
+              "by_year": {
+                "2020": 0.1512,
+                "2021": 0.115,
+                "2022": 0.1517
+              },
+              "flow_meur_2022": 5756.9
+            },
+            "downstream": {
+              "mean_2020_2022": 0.004,
+              "by_year": {
+                "2020": 0.0033,
+                "2021": 0.005,
+                "2022": 0.0036
+              },
+              "flow_meur_2022": 416.7
+            }
+          },
+          "qualified_by": [
+            {
+              "rule": "A_io_monetary",
+              "sub_industry": "C",
+              "direction": "upstream",
+              "mean_2020_2022": 0.1393,
+              "share_2022": 0.1517,
+              "flow_meur_2022": 5756.9
+            }
+          ],
+          "counterpart_intensity": {
+            "output_meur_2022": 2453.8,
+            "energy_tj_per_meur": 4.438,
+            "co2_t_per_meur": 67.38
+          },
+          "spill": {
+            "energy": 159,
+            "cost": 119,
+            "co2": 73
+          },
+          "benefit": {
+            "energy": -35,
+            "cost": -26,
+            "co2": -16
+          },
+          "coupling": 0.699,
+          "rank": 1,
+          "weight": 0.1393
+        },
+        {
+          "counterpart": "agri",
+          "direction": "upstream",
+          "aggregate_shares": {
+            "upstream": {
+              "mean_2020_2022": 0.0661,
+              "by_year": {
+                "2020": 0.0711,
+                "2021": 0.0745,
+                "2022": 0.0526
+              },
+              "flow_meur_2022": 1995.5
+            },
+            "downstream": {
+              "mean_2020_2022": 0.0157,
+              "by_year": {
+                "2020": 0.0115,
+                "2021": 0.0134,
+                "2022": 0.0223
+              },
+              "flow_meur_2022": 2568.6
+            }
+          },
+          "qualified_by": [
+            {
+              "rule": "A_io_monetary",
+              "sub_industry": "C",
+              "direction": "upstream",
+              "mean_2020_2022": 0.0661,
+              "share_2022": 0.0526,
+              "flow_meur_2022": 1995.5
+            }
+          ],
+          "counterpart_intensity": {
+            "output_meur_2022": 8400.2,
+            "energy_tj_per_meur": 1.2,
+            "co2_t_per_meur": 73.46
+          },
+          "spill": {
+            "energy": 39,
+            "cost": 56,
+            "co2": 36
+          },
+          "benefit": {
+            "energy": -9,
+            "cost": -12,
+            "co2": -8
+          },
+          "coupling": 0.699,
+          "rank": 2,
+          "weight": 0.0661
+        },
+        {
+          "counterpart": "energy_grid",
+          "direction": "upstream",
+          "aggregate_shares": {
+            "upstream": {
+              "mean_2020_2022": 0.0601,
+              "by_year": {
+                "2020": 0.0382,
+                "2021": 0.0756,
+                "2022": 0.0667
+              },
+              "flow_meur_2022": 2529.7
+            },
+            "downstream": {
+              "mean_2020_2022": 0.01,
+              "by_year": {
+                "2020": 0.01,
+                "2021": 0.0117,
+                "2022": 0.0084
+              },
+              "flow_meur_2022": 964.5
+            }
+          },
+          "qualified_by": [
+            {
+              "rule": "A_io_monetary",
+              "sub_industry": "C",
+              "direction": "upstream",
+              "mean_2020_2022": 0.0601,
+              "share_2022": 0.0667,
+              "flow_meur_2022": 2529.7
+            }
+          ],
+          "counterpart_intensity": {
+            "output_meur_2022": 13491.4,
+            "energy_tj_per_meur": 29.419,
+            "co2_t_per_meur": 1005.55
+          },
+          "spill": {
+            "energy": 110,
+            "cost": 51,
+            "co2": 64
+          },
+          "benefit": {
+            "energy": -24,
+            "cost": -11,
+            "co2": -14
+          },
+          "coupling": 0.699,
+          "rank": 3,
+          "weight": 0.0601
+        },
+        {
+          "counterpart": "construction",
+          "direction": "downstream",
+          "aggregate_shares": {
+            "upstream": {
+              "mean_2020_2022": 0.0025,
+              "by_year": {
+                "2020": 0.003,
+                "2021": 0.0022,
+                "2022": 0.0024
+              },
+              "flow_meur_2022": 91.1
+            },
+            "downstream": {
+              "mean_2020_2022": 0.0327,
+              "by_year": {
+                "2020": 0.0431,
+                "2021": 0.0287,
+                "2022": 0.0263
+              },
+              "flow_meur_2022": 3028.2
+            }
+          },
+          "qualified_by": [
+            {
+              "rule": "A_io_monetary",
+              "sub_industry": "C",
+              "direction": "downstream",
+              "mean_2020_2022": 0.0327,
+              "share_2022": 0.0263,
+              "flow_meur_2022": 3028.2
+            }
+          ],
+          "counterpart_intensity": {
+            "output_meur_2022": 12483.2,
+            "energy_tj_per_meur": 1.1,
+            "co2_t_per_meur": 37.81
+          },
+          "spill": {
+            "energy": 19,
+            "cost": 28,
+            "co2": 13
+          },
+          "benefit": {
+            "energy": -4,
+            "cost": -6,
+            "co2": -3
+          },
+          "coupling": 0.699,
+          "rank": 4,
+          "weight": 0.0327
+        }
+      ],
+      "excluded": [],
+      "previous_registry": [
+        {
+          "title": "Енергийна и топлопреносна мрежа",
+          "counterpart": "energy_grid",
+          "status": "confirmed",
+          "aggregate_share_max": 0.0601,
+          "note": null
+        },
+        {
+          "title": "Складова логистика и буфери",
+          "counterpart": "warehousing",
+          "status": "not_confirmed",
+          "aggregate_share_max": 0.0126,
+          "note": null
+        },
+        {
+          "title": "Търговска мрежа и дистрибуция",
+          "counterpart": "retail",
+          "status": "not_confirmed",
+          "aggregate_share_max": 0.0043,
+          "note": null
+        }
+      ],
+      "preset_checks": [
+        {
+          "id": "mfg-trap",
+          "status_type": "danger",
+          "all_clean": false,
+          "consistent": true
+        },
+        {
+          "id": "mfg-opt",
+          "status_type": "good",
+          "all_clean": true,
+          "consistent": true
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,1640 @@
+{
+  "version": 2,
+  "dataset_scope": "LIVE",
+  "derived_by": "scripts/derive_sector_links.py",
+  "evidence": "research_notes/sector-links/linkage_evidence.json",
+  "effects": [
+    {
+      "id": "agri_chemicals",
+      "dataset_scope": "LIVE",
+      "sector_id": "agri",
+      "neighbor_id": "chemicals",
+      "rank": 1,
+      "code": "NACE C20",
+      "title": "Торове и препарати за растителна защита",
+      "scope": "Доставчик · индустриален сектор",
+      "direction": "upstream",
+      "spill": {
+        "energy": 174,
+        "cost": 98,
+        "co2": 95
+      },
+      "benefit": {
+        "energy": -38,
+        "cost": -22,
+        "co2": -21
+      },
+      "good_footer": "Прецизно торене без излишни дози",
+      "bad_footer": "Компенсиране на добива с повече азотни торове",
+      "formula": "ΔChem(E, C, CO₂) ≤ 0 при прецизно торене",
+      "linkage": {
+        "weight": 0.2238,
+        "basis": [
+          "A_io_monetary"
+        ],
+        "summary_bg": "A01: покупки 22.4% (2020–22), 35.0% (2022)",
+        "reference_period": "2020–2022",
+        "source_ids": [
+          "eurostat-naio_10_cp16",
+          "eurostat-env_ac_pefasu",
+          "eurostat-env_ac_ainah_r2"
+        ]
+      }
+    },
+    {
+      "id": "agri_food_mfg",
+      "dataset_scope": "LIVE",
+      "sector_id": "agri",
+      "neighbor_id": "food_mfg",
+      "rank": 2,
+      "code": "NACE C10-12",
+      "title": "Хранително-вкусова преработка",
+      "scope": "Клиент · хранителна индустрия",
+      "direction": "downstream",
+      "spill": {
+        "energy": 84,
+        "cost": 92,
+        "co2": 49
+      },
+      "benefit": {
+        "energy": -18,
+        "cost": -20,
+        "co2": -11
+      },
+      "good_footer": "Равномерни доставки към преработвателите",
+      "bad_footer": "Пикови доставки и охлаждане в цеховете",
+      "formula": "ΔFood(E, C, CO₂) ≤ 0 при планирана беритба",
+      "linkage": {
+        "weight": 0.2102,
+        "basis": [
+          "A_io_monetary"
+        ],
+        "summary_bg": "A01: продажби 21.0% (2020–22), 16.9% (2022)",
+        "reference_period": "2020–2022",
+        "source_ids": [
+          "eurostat-naio_10_cp16",
+          "eurostat-env_ac_pefasu",
+          "eurostat-env_ac_ainah_r2"
+        ]
+      }
+    },
+    {
+      "id": "agri_fuels",
+      "dataset_scope": "LIVE",
+      "sector_id": "agri",
+      "neighbor_id": "fuels",
+      "rank": 3,
+      "code": "NACE C19",
+      "title": "Дизел за селскостопанска техника",
+      "scope": "Енергийна зависимост · горивен сектор",
+      "direction": "physical",
+      "spill": {
+        "energy": 51,
+        "cost": 29,
+        "co2": 28
+      },
+      "benefit": {
+        "energy": -11,
+        "cost": -6,
+        "co2": -6
+      },
+      "good_footer": "Електрически помпи в сутрешния прозорец",
+      "bad_footer": "Дизелови помпи и агрегати на полето",
+      "formula": "ΔFuel(E, C, CO₂) ≤ 0 без дизелови агрегати",
+      "linkage": {
+        "weight": 0.0658,
+        "basis": [
+          "B_pefa_physical"
+        ],
+        "summary_bg": "дизел и газьол 65.8% от енергийното потребление (2023)",
+        "reference_period": "2020–2022",
+        "source_ids": [
+          "eurostat-naio_10_cp16",
+          "eurostat-env_ac_pefasu",
+          "eurostat-env_ac_ainah_r2"
+        ]
+      }
+    },
+    {
+      "id": "agri_rubber_plastic",
+      "dataset_scope": "LIVE",
+      "sector_id": "agri",
+      "neighbor_id": "rubber_plastic",
+      "rank": 4,
+      "code": "NACE C22",
+      "title": "Оранжерийно фолио и поливни тръби",
+      "scope": "Доставчик · индустриален сектор",
+      "direction": "upstream",
+      "spill": {
+        "energy": 15,
+        "cost": 18,
+        "co2": 7
+      },
+      "benefit": {
+        "energy": -3,
+        "cost": -4,
+        "co2": -2
+      },
+      "good_footer": "Дълготрайни поливни системи и фолио",
+      "bad_footer": "Подмяна на фолио и тръби след прегряване",
+      "formula": "ΔPlast(E, C, CO₂) ≤ 0 при сезонна подмяна",
+      "linkage": {
+        "weight": 0.0406,
+        "basis": [
+          "A_io_monetary"
+        ],
+        "summary_bg": "A01: покупки 4.1% (2020–22), 2.4% (2022)",
+        "reference_period": "2020–2022",
+        "source_ids": [
+          "eurostat-naio_10_cp16",
+          "eurostat-env_ac_pefasu",
+          "eurostat-env_ac_ainah_r2"
+        ]
+      }
+    },
+    {
+      "id": "agri_wholesale",
+      "dataset_scope": "LIVE",
+      "sector_id": "agri",
+      "neighbor_id": "wholesale",
+      "rank": 5,
+      "code": "NACE G46",
+      "title": "Изкупуване и търговия на едро",
+      "scope": "Клиент · търговски сектор",
+      "direction": "downstream",
+      "spill": {
+        "energy": 11,
+        "cost": 15,
+        "co2": 7
+      },
+      "benefit": {
+        "energy": -2,
+        "cost": -3,
+        "co2": -2
+      },
+      "good_footer": "Директни договори без междинно складиране",
+      "bad_footer": "Изкупуване на едро с допълнително съхранение",
+      "formula": "ΔWholesale(E, C, CO₂) ≤ 0 при директни договори",
+      "linkage": {
+        "weight": 0.0345,
+        "basis": [
+          "A_io_monetary"
+        ],
+        "summary_bg": "A01: продажби 3.5% (2020–22), 4.1% (2022)",
+        "reference_period": "2020–2022",
+        "source_ids": [
+          "eurostat-naio_10_cp16",
+          "eurostat-env_ac_pefasu",
+          "eurostat-env_ac_ainah_r2"
+        ]
+      }
+    },
+    {
+      "id": "agri_real_estate",
+      "dataset_scope": "LIVE",
+      "sector_id": "agri",
+      "neighbor_id": "real_estate",
+      "rank": 6,
+      "code": "NACE L68",
+      "title": "Аренда на земя и наем на постройки",
+      "scope": "Доставчик · сектор недвижими имоти",
+      "direction": "upstream",
+      "spill": {
+        "energy": 10,
+        "cost": 14,
+        "co2": 3
+      },
+      "benefit": {
+        "energy": -2,
+        "cost": -3,
+        "co2": -1
+      },
+      "good_footer": "Стабилни арендни договори",
+      "bad_footer": "Наемане на допълнителни площи и помещения",
+      "formula": "ΔLand(E, C, CO₂) ≤ 0 без допълнителни площи",
+      "linkage": {
+        "weight": 0.0325,
+        "basis": [
+          "A_io_monetary"
+        ],
+        "summary_bg": "A01: покупки 3.2% (2020–22), 2.0% (2022)",
+        "reference_period": "2020–2022",
+        "source_ids": [
+          "eurostat-naio_10_cp16",
+          "eurostat-env_ac_pefasu",
+          "eurostat-env_ac_ainah_r2"
+        ]
+      }
+    },
+    {
+      "id": "logistics_wholesale",
+      "dataset_scope": "LIVE",
+      "sector_id": "logistics",
+      "neighbor_id": "wholesale",
+      "rank": 1,
+      "code": "NACE G46",
+      "title": "Търговия на едро и дистрибутори",
+      "scope": "Клиент · търговски сектор",
+      "direction": "downstream",
+      "spill": {
+        "energy": 100,
+        "cost": 116,
+        "co2": 59
+      },
+      "benefit": {
+        "energy": -22,
+        "cost": -26,
+        "co2": -13
+      },
+      "good_footer": "Синхронизиран прием на палети",
+      "bad_footer": "Престой на камиони пред рампите",
+      "formula": "ΔWholesale(E, C, CO₂) ≤ 0 при слотове за прием",
+      "linkage": {
+        "weight": 0.335,
+        "basis": [
+          "A_io_monetary"
+        ],
+        "summary_bg": "H52: продажби 33.5% (2020–22), 35.3% (2022)",
+        "reference_period": "2020–2022",
+        "source_ids": [
+          "eurostat-naio_10_cp16",
+          "eurostat-env_ac_pefasu",
+          "eurostat-env_ac_ainah_r2"
+        ]
+      }
+    },
+    {
+      "id": "logistics_land_transport",
+      "dataset_scope": "LIVE",
+      "sector_id": "logistics",
+      "neighbor_id": "land_transport",
+      "rank": 2,
+      "code": "SEC-07",
+      "title": "Сухопътен товарен транспорт",
+      "scope": "Доставчик · транспортен сектор",
+      "direction": "upstream",
+      "spill": {
+        "energy": 228,
+        "cost": 116,
+        "co2": 120
+      },
+      "benefit": {
+        "energy": -50,
+        "cost": -26,
+        "co2": -26
+      },
+      "good_footer": "Консолидирани курсове по график",
+      "bad_footer": "Полупразни експресни курсове",
+      "formula": "ΔFreight(E, C, CO₂) ≤ 0 при запълване > 85%",
+      "linkage": {
+        "weight": 0.3346,
+        "basis": [
+          "A_io_monetary"
+        ],
+        "summary_bg": "H52: покупки 33.5% (2020–22), 33.1% (2022)",
+        "reference_period": "2020–2022",
+        "source_ids": [
+          "eurostat-naio_10_cp16",
+          "eurostat-env_ac_pefasu",
+          "eurostat-env_ac_ainah_r2"
+        ]
+      }
+    },
+    {
+      "id": "logistics_retail",
+      "dataset_scope": "LIVE",
+      "sector_id": "logistics",
+      "neighbor_id": "retail",
+      "rank": 3,
+      "code": "SEC-06",
+      "title": "Търговска мрежа и супермаркети",
+      "scope": "Клиент · търговски сектор",
+      "direction": "downstream",
+      "spill": {
+        "energy": 51,
+        "cost": 55,
+        "co2": 23
+      },
+      "benefit": {
+        "energy": -11,
+        "cost": -12,
+        "co2": -5
+      },
+      "good_footer": "Запазен срок на годност на рафта",
+      "bad_footer": "Брак и загуба на стока в магазините",
+      "formula": "ΔRetail(E, C, CO₂) ≤ 0 при ΔT < 1.5°C",
+      "linkage": {
+        "weight": 0.1598,
+        "basis": [
+          "A_io_monetary"
+        ],
+        "summary_bg": "H52: продажби 16.0% (2020–22), 16.3% (2022)",
+        "reference_period": "2020–2022",
+        "source_ids": [
+          "eurostat-naio_10_cp16",
+          "eurostat-env_ac_pefasu",
+          "eurostat-env_ac_ainah_r2"
+        ]
+      }
+    },
+    {
+      "id": "logistics_energy_grid",
+      "dataset_scope": "LIVE",
+      "sector_id": "logistics",
+      "neighbor_id": "energy_grid",
+      "rank": 4,
+      "code": "NACE D35",
+      "title": "Електроенергийна мрежа",
+      "scope": "Енергийна зависимост · енергиен сектор",
+      "direction": "physical",
+      "spill": {
+        "energy": 45,
+        "cost": 23,
+        "co2": 24
+      },
+      "benefit": {
+        "energy": -10,
+        "cost": -5,
+        "co2": -5
+      },
+      "good_footer": "Висок КПД в нощния прозорец",
+      "bad_footer": "Спад в КПД при наваксване",
+      "formula": "ΔGrid(E, C, CO₂) ≤ 0 при нощно охлаждане",
+      "linkage": {
+        "weight": 0.0656,
+        "basis": [
+          "B_pefa_physical"
+        ],
+        "summary_bg": "ел. + топлоенергия 65.6% от енергийното потребление (2023)",
+        "reference_period": "2020–2022",
+        "source_ids": [
+          "eurostat-naio_10_cp16",
+          "eurostat-env_ac_pefasu",
+          "eurostat-env_ac_ainah_r2"
+        ]
+      }
+    },
+    {
+      "id": "logistics_rubber_plastic",
+      "dataset_scope": "LIVE",
+      "sector_id": "logistics",
+      "neighbor_id": "rubber_plastic",
+      "rank": 5,
+      "code": "NACE C22",
+      "title": "Опаковки и стреч фолио",
+      "scope": "Доставчик · индустриален сектор",
+      "direction": "upstream",
+      "spill": {
+        "energy": 16,
+        "cost": 16,
+        "co2": 7
+      },
+      "benefit": {
+        "energy": -4,
+        "cost": -4,
+        "co2": -2
+      },
+      "good_footer": "Многократни опаковки и палети",
+      "bad_footer": "Допълнително фолио и еднократни опаковки",
+      "formula": "ΔPack(E, C, CO₂) ≤ 0 при многократни опаковки",
+      "linkage": {
+        "weight": 0.0451,
+        "basis": [
+          "A_io_monetary"
+        ],
+        "summary_bg": "H52: покупки 4.5% (2020–22), 5.7% (2022)",
+        "reference_period": "2020–2022",
+        "source_ids": [
+          "eurostat-naio_10_cp16",
+          "eurostat-env_ac_pefasu",
+          "eurostat-env_ac_ainah_r2"
+        ]
+      }
+    },
+    {
+      "id": "logistics_construction",
+      "dataset_scope": "LIVE",
+      "sector_id": "logistics",
+      "neighbor_id": "construction",
+      "rank": 6,
+      "code": "SEC-04",
+      "title": "Поддръжка на складови сгради",
+      "scope": "Доставчик · строителен сектор",
+      "direction": "upstream",
+      "spill": {
+        "energy": 13,
+        "cost": 14,
+        "co2": 7
+      },
+      "benefit": {
+        "energy": -3,
+        "cost": -3,
+        "co2": -2
+      },
+      "good_footer": "Планова поддръжка на изолацията",
+      "bad_footer": "Аварийни ремонти на хладилни камери",
+      "formula": "ΔMaint(E, C, CO₂) ≤ 0 при планова поддръжка",
+      "linkage": {
+        "weight": 0.0394,
+        "basis": [
+          "A_io_monetary"
+        ],
+        "summary_bg": "H52: покупки 3.9% (2020–22), 3.7% (2022)",
+        "reference_period": "2020–2022",
+        "source_ids": [
+          "eurostat-naio_10_cp16",
+          "eurostat-env_ac_pefasu",
+          "eurostat-env_ac_ainah_r2"
+        ]
+      }
+    },
+    {
+      "id": "logistics_real_estate",
+      "dataset_scope": "LIVE",
+      "sector_id": "logistics",
+      "neighbor_id": "real_estate",
+      "rank": 7,
+      "code": "NACE L68",
+      "title": "Наем на складови площи",
+      "scope": "Доставчик · сектор недвижими имоти",
+      "direction": "upstream",
+      "spill": {
+        "energy": 10,
+        "cost": 12,
+        "co2": 3
+      },
+      "benefit": {
+        "energy": -2,
+        "cost": -3,
+        "co2": -1
+      },
+      "good_footer": "Плътно използване на наетата площ",
+      "bad_footer": "Допълнителни наети площи за буфер",
+      "formula": "ΔSpace(E, C, CO₂) ≤ 0 при оборот < 14 д.",
+      "linkage": {
+        "weight": 0.0356,
+        "basis": [
+          "A_io_monetary"
+        ],
+        "summary_bg": "H52: покупки 3.6% (2020–22), 2.7% (2022)",
+        "reference_period": "2020–2022",
+        "source_ids": [
+          "eurostat-naio_10_cp16",
+          "eurostat-env_ac_pefasu",
+          "eurostat-env_ac_ainah_r2"
+        ]
+      }
+    },
+    {
+      "id": "logistics_metals",
+      "dataset_scope": "LIVE",
+      "sector_id": "logistics",
+      "neighbor_id": "metals",
+      "rank": 8,
+      "code": "NACE C24-25",
+      "title": "Металургия и метални изделия",
+      "scope": "Клиент · индустриален сектор",
+      "direction": "downstream",
+      "spill": {
+        "energy": 13,
+        "cost": 12,
+        "co2": 8
+      },
+      "benefit": {
+        "energy": -3,
+        "cost": -3,
+        "co2": -2
+      },
+      "good_footer": "Планирано складиране на метални продукти",
+      "bad_footer": "Задържане на продукция в складовете",
+      "formula": "ΔMetal(E, C, CO₂) ≤ 0 при планирано извозване",
+      "linkage": {
+        "weight": 0.0351,
+        "basis": [
+          "A_io_monetary"
+        ],
+        "summary_bg": "H52: продажби 3.5% (2020–22), 3.4% (2022)",
+        "reference_period": "2020–2022",
+        "source_ids": [
+          "eurostat-naio_10_cp16",
+          "eurostat-env_ac_pefasu",
+          "eurostat-env_ac_ainah_r2"
+        ]
+      }
+    },
+    {
+      "id": "buildings_construction",
+      "dataset_scope": "LIVE",
+      "sector_id": "buildings",
+      "neighbor_id": "construction",
+      "rank": 1,
+      "code": "SEC-04",
+      "title": "Ремонти и строителни дейности",
+      "scope": "Доставчик · строителен сектор",
+      "direction": "upstream",
+      "spill": {
+        "energy": 97,
+        "cost": 143,
+        "co2": 68
+      },
+      "benefit": {
+        "energy": -21,
+        "cost": -31,
+        "co2": -15
+      },
+      "good_footer": "Липса на конденз и амортизация",
+      "bad_footer": "Конденз и разходи за ремонти",
+      "formula": "ΔMaint(E, C, CO₂) ≤ 0 при T_стени > 14°C",
+      "linkage": {
+        "weight": 0.2835,
+        "basis": [
+          "A_io_monetary"
+        ],
+        "summary_bg": "O: покупки 36.3% (2020–22), 40.7% (2022); P: покупки 3.9% (2020–22), 3.9% (2022)",
+        "reference_period": "2020–2022",
+        "source_ids": [
+          "eurostat-naio_10_cp16",
+          "eurostat-env_ac_pefasu",
+          "eurostat-env_ac_ainah_r2"
+        ]
+      }
+    },
+    {
+      "id": "buildings_energy_grid",
+      "dataset_scope": "LIVE",
+      "sector_id": "buildings",
+      "neighbor_id": "energy_grid",
+      "rank": 2,
+      "code": "NACE D35",
+      "title": "Електро- и топлопреносна мрежа",
+      "scope": "Доставчик · енергиен сектор",
+      "direction": "upstream",
+      "spill": {
+        "energy": 103,
+        "cost": 38,
+        "co2": 48
+      },
+      "benefit": {
+        "energy": -23,
+        "cost": -8,
+        "co2": -11
+      },
+      "good_footer": "Плавно подгряване без сутрешен пик",
+      "bad_footer": "Пиков удар в понеделник 06:00–09:00",
+      "formula": "ΔGrid(E, C, CO₂) ≤ 0 при дежурен режим",
+      "linkage": {
+        "weight": 0.0757,
+        "basis": [
+          "A_io_monetary",
+          "B_pefa_physical"
+        ],
+        "summary_bg": "O: покупки 6.3% (2020–22), 6.5% (2022); P: покупки 11.6% (2020–22), 14.9% (2022); ел. + топлоенергия 54.3% от енергийното потребление (2023)",
+        "reference_period": "2020–2022",
+        "source_ids": [
+          "eurostat-naio_10_cp16",
+          "eurostat-env_ac_pefasu",
+          "eurostat-env_ac_ainah_r2"
+        ]
+      }
+    },
+    {
+      "id": "buildings_fuels",
+      "dataset_scope": "LIVE",
+      "sector_id": "buildings",
+      "neighbor_id": "fuels",
+      "rank": 3,
+      "code": "NACE C19",
+      "title": "Горива за котелни и служебен транспорт",
+      "scope": "Доставчик · горивен сектор",
+      "direction": "upstream",
+      "spill": {
+        "energy": 64,
+        "cost": 24,
+        "co2": 30
+      },
+      "benefit": {
+        "energy": -14,
+        "cost": -5,
+        "co2": -7
+      },
+      "good_footer": "Котелни в оптимален режим",
+      "bad_footer": "Догряване с котли на течно гориво",
+      "formula": "ΔFuel(E, C, CO₂) ≤ 0 без локални котли",
+      "linkage": {
+        "weight": 0.0471,
+        "basis": [
+          "A_io_monetary"
+        ],
+        "summary_bg": "O: покупки 4.5% (2020–22), 4.7% (2022); P: покупки 5.3% (2020–22), 7.4% (2022)",
+        "reference_period": "2020–2022",
+        "source_ids": [
+          "eurostat-naio_10_cp16",
+          "eurostat-env_ac_pefasu",
+          "eurostat-env_ac_ainah_r2"
+        ]
+      }
+    },
+    {
+      "id": "buildings_paper",
+      "dataset_scope": "LIVE",
+      "sector_id": "buildings",
+      "neighbor_id": "paper",
+      "rank": 4,
+      "code": "NACE C17",
+      "title": "Хартия и канцеларски материали",
+      "scope": "Доставчик · индустриален сектор",
+      "direction": "upstream",
+      "spill": {
+        "energy": 21,
+        "cost": 16,
+        "co2": 10
+      },
+      "benefit": {
+        "energy": -5,
+        "cost": -4,
+        "co2": -2
+      },
+      "good_footer": "Електронен документооборот",
+      "bad_footer": "Ръст на печат при изнесени процеси",
+      "formula": "ΔPaper(E, C, CO₂) ≤ 0 при е-документи",
+      "linkage": {
+        "weight": 0.0312,
+        "basis": [
+          "A_io_monetary"
+        ],
+        "summary_bg": "P: покупки 6.2% (2020–22), 5.9% (2022)",
+        "reference_period": "2020–2022",
+        "source_ids": [
+          "eurostat-naio_10_cp16",
+          "eurostat-env_ac_pefasu",
+          "eurostat-env_ac_ainah_r2"
+        ]
+      }
+    },
+    {
+      "id": "buildings_food_mfg",
+      "dataset_scope": "LIVE",
+      "sector_id": "buildings",
+      "neighbor_id": "food_mfg",
+      "rank": 5,
+      "code": "NACE C10-12",
+      "title": "Храна за училищни столове",
+      "scope": "Доставчик · хранителна индустрия",
+      "direction": "upstream",
+      "spill": {
+        "energy": 10,
+        "cost": 14,
+        "co2": 8
+      },
+      "benefit": {
+        "energy": -2,
+        "cost": -3,
+        "co2": -2
+      },
+      "good_footer": "Планирано меню без излишъци",
+      "bad_footer": "Излишна храна и допълнително охлаждане",
+      "formula": "ΔFood(E, C, CO₂) ≤ 0 при планирани порции",
+      "linkage": {
+        "weight": 0.028,
+        "basis": [
+          "A_io_monetary"
+        ],
+        "summary_bg": "P: покупки 7.6% (2020–22), 8.9% (2022)",
+        "reference_period": "2020–2022",
+        "source_ids": [
+          "eurostat-naio_10_cp16",
+          "eurostat-env_ac_pefasu",
+          "eurostat-env_ac_ainah_r2"
+        ]
+      }
+    },
+    {
+      "id": "construction_minerals",
+      "dataset_scope": "LIVE",
+      "sector_id": "construction",
+      "neighbor_id": "minerals",
+      "rank": 1,
+      "code": "NACE C23",
+      "title": "Цимент, бетон и керамика",
+      "scope": "Доставчик · индустриален сектор",
+      "direction": "upstream",
+      "spill": {
+        "energy": 159,
+        "cost": 95,
+        "co2": 99
+      },
+      "benefit": {
+        "energy": -35,
+        "cost": -21,
+        "co2": -22
+      },
+      "good_footer": "Рециклирани добавки без енергиен пик",
+      "bad_footer": "Енергоемък клинкер и допълнителни добавки",
+      "formula": "ΔMat(E, C, CO₂) ≤ 0 при локални суровини",
+      "linkage": {
+        "weight": 0.1285,
+        "basis": [
+          "A_io_monetary"
+        ],
+        "summary_bg": "F: покупки 12.8% (2020–22), 12.4% (2022)",
+        "reference_period": "2020–2022",
+        "source_ids": [
+          "eurostat-naio_10_cp16",
+          "eurostat-env_ac_pefasu",
+          "eurostat-env_ac_ainah_r2"
+        ]
+      }
+    },
+    {
+      "id": "construction_metals",
+      "dataset_scope": "LIVE",
+      "sector_id": "construction",
+      "neighbor_id": "metals",
+      "rank": 2,
+      "code": "NACE C24-25",
+      "title": "Арматура и метални конструкции",
+      "scope": "Доставчик · индустриален сектор",
+      "direction": "upstream",
+      "spill": {
+        "energy": 44,
+        "cost": 53,
+        "co2": 28
+      },
+      "benefit": {
+        "energy": -10,
+        "cost": -12,
+        "co2": -6
+      },
+      "good_footer": "Точно оразмерена арматура",
+      "bad_footer": "Преразход на стомана и отпадъчен метал",
+      "formula": "ΔSteel(E, C, CO₂) ≤ 0 при оптимизирано армиране",
+      "linkage": {
+        "weight": 0.0713,
+        "basis": [
+          "A_io_monetary"
+        ],
+        "summary_bg": "F: покупки 7.1% (2020–22), 4.6% (2022)",
+        "reference_period": "2020–2022",
+        "source_ids": [
+          "eurostat-naio_10_cp16",
+          "eurostat-env_ac_pefasu",
+          "eurostat-env_ac_ainah_r2"
+        ]
+      }
+    },
+    {
+      "id": "construction_public_admin",
+      "dataset_scope": "LIVE",
+      "sector_id": "construction",
+      "neighbor_id": "public_admin",
+      "rank": 3,
+      "code": "SEC-03",
+      "title": "Публични възложители и инвестиции",
+      "scope": "Клиент · публичен сектор",
+      "direction": "downstream",
+      "spill": {
+        "energy": 24,
+        "cost": 38,
+        "co2": 12
+      },
+      "benefit": {
+        "energy": -5,
+        "cost": -8,
+        "co2": -3
+      },
+      "good_footer": "Обекти по график без анекси",
+      "bad_footer": "Удължени срокове и допълнителни разходи",
+      "formula": "ΔPublic(E, C, CO₂) ≤ 0 без анекси",
+      "linkage": {
+        "weight": 0.0517,
+        "basis": [
+          "A_io_monetary"
+        ],
+        "summary_bg": "F: продажби 5.2% (2020–22), 6.8% (2022)",
+        "reference_period": "2020–2022",
+        "source_ids": [
+          "eurostat-naio_10_cp16",
+          "eurostat-env_ac_pefasu",
+          "eurostat-env_ac_ainah_r2"
+        ]
+      }
+    },
+    {
+      "id": "construction_machinery",
+      "dataset_scope": "LIVE",
+      "sector_id": "construction",
+      "neighbor_id": "machinery",
+      "rank": 4,
+      "code": "NACE C27-28",
+      "title": "Строителна техника и електрооборудване",
+      "scope": "Доставчик · индустриален сектор",
+      "direction": "upstream",
+      "spill": {
+        "energy": 19,
+        "cost": 35,
+        "co2": 10
+      },
+      "benefit": {
+        "energy": -4,
+        "cost": -8,
+        "co2": -2
+      },
+      "good_footer": "Споделено ползване на техниката",
+      "bad_footer": "Допълнителни агрегати на обекта",
+      "formula": "ΔEquip(E, C, CO₂) ≤ 0 при споделена техника",
+      "linkage": {
+        "weight": 0.0469,
+        "basis": [
+          "A_io_monetary"
+        ],
+        "summary_bg": "F: покупки 4.7% (2020–22), 7.8% (2022)",
+        "reference_period": "2020–2022",
+        "source_ids": [
+          "eurostat-naio_10_cp16",
+          "eurostat-env_ac_pefasu",
+          "eurostat-env_ac_ainah_r2"
+        ]
+      }
+    },
+    {
+      "id": "construction_land_transport",
+      "dataset_scope": "LIVE",
+      "sector_id": "construction",
+      "neighbor_id": "land_transport",
+      "rank": 5,
+      "code": "SEC-07",
+      "title": "Сухопътен транспорт и превози",
+      "scope": "Клиент · транспортен сектор",
+      "direction": "downstream",
+      "spill": {
+        "energy": 54,
+        "cost": 32,
+        "co2": 34
+      },
+      "benefit": {
+        "energy": -12,
+        "cost": -7,
+        "co2": -7
+      },
+      "good_footer": "Регионални доставки в радиус < 45 км",
+      "bad_footer": "Дълги курсове с тежкотоварни камиони",
+      "formula": "ΔFreight(E, C, CO₂) ≤ 0 при радиус < 45 км",
+      "linkage": {
+        "weight": 0.0437,
+        "basis": [
+          "A_io_monetary"
+        ],
+        "summary_bg": "F: продажби 4.4% (2020–22), 5.6% (2022)",
+        "reference_period": "2020–2022",
+        "source_ids": [
+          "eurostat-naio_10_cp16",
+          "eurostat-env_ac_pefasu",
+          "eurostat-env_ac_ainah_r2"
+        ]
+      }
+    },
+    {
+      "id": "hospitality_energy_grid",
+      "dataset_scope": "LIVE",
+      "sector_id": "hospitality",
+      "neighbor_id": "energy_grid",
+      "rank": 1,
+      "code": "NACE D35",
+      "title": "Електро- и топлоснабдяване",
+      "scope": "Доставчик · енергиен сектор",
+      "direction": "upstream",
+      "spill": {
+        "energy": 122,
+        "cost": 73,
+        "co2": 68
+      },
+      "benefit": {
+        "energy": -27,
+        "cost": -16,
+        "co2": -15
+      },
+      "good_footer": "Рекуперация на топлина от прането",
+      "bad_footer": "Електрически бойлери във върховия час",
+      "formula": "ΔGrid(E, C, CO₂) ≤ 0 при рекуперация",
+      "linkage": {
+        "weight": 0.0652,
+        "basis": [
+          "A_io_monetary",
+          "B_pefa_physical"
+        ],
+        "summary_bg": "I55: покупки 12.8% (2020–22), 23.5% (2022); Q86: покупки 4.7% (2020–22), 5.5% (2022); ел. + топлоенергия 60.8% от енергийното потребление (2023)",
+        "reference_period": "2020–2022",
+        "source_ids": [
+          "eurostat-naio_10_cp16",
+          "eurostat-env_ac_pefasu",
+          "eurostat-env_ac_ainah_r2"
+        ]
+      }
+    },
+    {
+      "id": "hospitality_food_mfg",
+      "dataset_scope": "LIVE",
+      "sector_id": "hospitality",
+      "neighbor_id": "food_mfg",
+      "rank": 2,
+      "code": "NACE C10-12",
+      "title": "Доставчици на храни",
+      "scope": "Доставчик · хранителна индустрия",
+      "direction": "upstream",
+      "spill": {
+        "energy": 33,
+        "cost": 39,
+        "co2": 19
+      },
+      "benefit": {
+        "energy": -7,
+        "cost": -9,
+        "co2": -4
+      },
+      "good_footer": "Поръчки според прогнозната заетост",
+      "bad_footer": "Изхвърлена храна и спешни доставки",
+      "formula": "ΔFood(E, C, CO₂) ≤ 0 при прогнозна заетост",
+      "linkage": {
+        "weight": 0.0354,
+        "basis": [
+          "A_io_monetary"
+        ],
+        "summary_bg": "I55: покупки 13.3% (2020–22), 10.5% (2022)",
+        "reference_period": "2020–2022",
+        "source_ids": [
+          "eurostat-naio_10_cp16",
+          "eurostat-env_ac_pefasu",
+          "eurostat-env_ac_ainah_r2"
+        ]
+      }
+    },
+    {
+      "id": "hospitality_land_transport",
+      "dataset_scope": "LIVE",
+      "sector_id": "hospitality",
+      "neighbor_id": "land_transport",
+      "rank": 3,
+      "code": "SEC-07",
+      "title": "Транспорт на гости и текстил",
+      "scope": "Доставчик · транспортен сектор",
+      "direction": "upstream",
+      "spill": {
+        "energy": 46,
+        "cost": 28,
+        "co2": 26
+      },
+      "benefit": {
+        "energy": -10,
+        "cost": -6,
+        "co2": -6
+      },
+      "good_footer": "Еднократен курс за чисто пране",
+      "bad_footer": "Повторни курсове за неизпрани партиди",
+      "formula": "ΔTrans(E, C, CO₂) ≤ 0 при брак < 2%",
+      "linkage": {
+        "weight": 0.0248,
+        "basis": [
+          "A_io_monetary"
+        ],
+        "summary_bg": "I55: покупки 5.6% (2020–22), 5.6% (2022)",
+        "reference_period": "2020–2022",
+        "source_ids": [
+          "eurostat-naio_10_cp16",
+          "eurostat-env_ac_pefasu",
+          "eurostat-env_ac_ainah_r2"
+        ]
+      }
+    },
+    {
+      "id": "hospitality_construction",
+      "dataset_scope": "LIVE",
+      "sector_id": "hospitality",
+      "neighbor_id": "construction",
+      "rank": 4,
+      "code": "SEC-04",
+      "title": "Ремонти и поддръжка на сградите",
+      "scope": "Доставчик · строителен сектор",
+      "direction": "upstream",
+      "spill": {
+        "energy": 16,
+        "cost": 23,
+        "co2": 9
+      },
+      "benefit": {
+        "energy": -4,
+        "cost": -5,
+        "co2": -2
+      },
+      "good_footer": "Планова поддръжка на ВиК и котли",
+      "bad_footer": "Аварийни ремонти от варовик и корозия",
+      "formula": "ΔMaint(E, C, CO₂) ≤ 0 при омекотена вода",
+      "linkage": {
+        "weight": 0.0205,
+        "basis": [
+          "A_io_monetary"
+        ],
+        "summary_bg": "I55: покупки 4.6% (2020–22), 4.9% (2022)",
+        "reference_period": "2020–2022",
+        "source_ids": [
+          "eurostat-naio_10_cp16",
+          "eurostat-env_ac_pefasu",
+          "eurostat-env_ac_ainah_r2"
+        ]
+      }
+    },
+    {
+      "id": "hospitality_warehousing",
+      "dataset_scope": "LIVE",
+      "sector_id": "hospitality",
+      "neighbor_id": "warehousing",
+      "rank": 5,
+      "code": "SEC-02",
+      "title": "Складиране на консумативи",
+      "scope": "Доставчик · складов сектор",
+      "direction": "upstream",
+      "spill": {
+        "energy": 13,
+        "cost": 22,
+        "co2": 6
+      },
+      "benefit": {
+        "energy": -3,
+        "cost": -5,
+        "co2": -1
+      },
+      "good_footer": "Запаси според заетостта",
+      "bad_footer": "Свръхзапаси на препарати и бельо",
+      "formula": "ΔStock(E, C, CO₂) ≤ 0 при оборот < 30 д.",
+      "linkage": {
+        "weight": 0.02,
+        "basis": [
+          "A_io_monetary"
+        ],
+        "summary_bg": "I55: покупки 4.8% (2020–22), 5.4% (2022)",
+        "reference_period": "2020–2022",
+        "source_ids": [
+          "eurostat-naio_10_cp16",
+          "eurostat-env_ac_pefasu",
+          "eurostat-env_ac_ainah_r2"
+        ]
+      }
+    },
+    {
+      "id": "retail_warehousing",
+      "dataset_scope": "LIVE",
+      "sector_id": "retail",
+      "neighbor_id": "warehousing",
+      "rank": 1,
+      "code": "SEC-02",
+      "title": "Разпределителни складове",
+      "scope": "Доставчик · складов сектор",
+      "direction": "upstream",
+      "spill": {
+        "energy": 91,
+        "cost": 122,
+        "co2": 52
+      },
+      "benefit": {
+        "energy": -20,
+        "cost": -27,
+        "co2": -11
+      },
+      "good_footer": "Ритмично зареждане на магазините",
+      "bad_footer": "Спешни доставки от склада",
+      "formula": "ΔDC(E, C, CO₂) ≤ 0 при обединени заявки",
+      "linkage": {
+        "weight": 0.2212,
+        "basis": [
+          "A_io_monetary"
+        ],
+        "summary_bg": "G47: покупки 22.1% (2020–22), 21.6% (2022)",
+        "reference_period": "2020–2022",
+        "source_ids": [
+          "eurostat-naio_10_cp16",
+          "eurostat-env_ac_pefasu",
+          "eurostat-env_ac_ainah_r2"
+        ]
+      }
+    },
+    {
+      "id": "retail_real_estate",
+      "dataset_scope": "LIVE",
+      "sector_id": "retail",
+      "neighbor_id": "real_estate",
+      "rank": 2,
+      "code": "NACE L68",
+      "title": "Наем на търговски площи",
+      "scope": "Доставчик · сектор недвижими имоти",
+      "direction": "upstream",
+      "spill": {
+        "energy": 44,
+        "cost": 58,
+        "co2": 25
+      },
+      "benefit": {
+        "energy": -10,
+        "cost": -13,
+        "co2": -6
+      },
+      "good_footer": "Ефективно използвана търговска площ",
+      "bad_footer": "Разширени площи за буферни запаси",
+      "formula": "ΔSpace(E, C, CO₂) ≤ 0 без допълнителни площи",
+      "linkage": {
+        "weight": 0.1054,
+        "basis": [
+          "A_io_monetary"
+        ],
+        "summary_bg": "G47: покупки 10.5% (2020–22), 9.6% (2022)",
+        "reference_period": "2020–2022",
+        "source_ids": [
+          "eurostat-naio_10_cp16",
+          "eurostat-env_ac_pefasu",
+          "eurostat-env_ac_ainah_r2"
+        ]
+      }
+    },
+    {
+      "id": "retail_energy_grid",
+      "dataset_scope": "LIVE",
+      "sector_id": "retail",
+      "neighbor_id": "energy_grid",
+      "rank": 3,
+      "code": "NACE D35",
+      "title": "Сградна климатизация и електромрежа",
+      "scope": "Доставчик · енергиен сектор",
+      "direction": "upstream",
+      "spill": {
+        "energy": 109,
+        "cost": 36,
+        "co2": 56
+      },
+      "benefit": {
+        "energy": -24,
+        "cost": -8,
+        "co2": -12
+      },
+      "good_footer": "Изолирани витрини облекчават ОВК",
+      "bad_footer": "Сградната климатизация поема загубите",
+      "formula": "ΔHVAC(E, C, CO₂) ≤ 0 при затворени врати",
+      "linkage": {
+        "weight": 0.0658,
+        "basis": [
+          "A_io_monetary",
+          "B_pefa_physical"
+        ],
+        "summary_bg": "G47: покупки 6.6% (2020–22), 9.9% (2022); ел. + топлоенергия 62.4% от енергийното потребление (2023)",
+        "reference_period": "2020–2022",
+        "source_ids": [
+          "eurostat-naio_10_cp16",
+          "eurostat-env_ac_pefasu",
+          "eurostat-env_ac_ainah_r2"
+        ]
+      }
+    },
+    {
+      "id": "retail_land_transport",
+      "dataset_scope": "LIVE",
+      "sector_id": "retail",
+      "neighbor_id": "land_transport",
+      "rank": 4,
+      "code": "SEC-07",
+      "title": "Градска логистика и хладилни бусове",
+      "scope": "Доставчик · транспортен сектор",
+      "direction": "upstream",
+      "spill": {
+        "energy": 58,
+        "cost": 29,
+        "co2": 34
+      },
+      "benefit": {
+        "energy": -13,
+        "cost": -6,
+        "co2": -7
+      },
+      "good_footer": "Консолидирани нощни/ранни доставки",
+      "bad_footer": "Ежедневни полупразни бусове в пика",
+      "formula": "ΔLogistics(E, C, CO₂) ≤ 0 при обед. заявки",
+      "linkage": {
+        "weight": 0.0521,
+        "basis": [
+          "A_io_monetary"
+        ],
+        "summary_bg": "G47: покупки 5.2% (2020–22), 6.0% (2022)",
+        "reference_period": "2020–2022",
+        "source_ids": [
+          "eurostat-naio_10_cp16",
+          "eurostat-env_ac_pefasu",
+          "eurostat-env_ac_ainah_r2"
+        ]
+      }
+    },
+    {
+      "id": "transport_vehicles",
+      "dataset_scope": "LIVE",
+      "sector_id": "transport",
+      "neighbor_id": "vehicles",
+      "rank": 1,
+      "code": "NACE C29-30",
+      "title": "Превозни средства и резервни части",
+      "scope": "Доставчик · автомобилна индустрия",
+      "direction": "upstream",
+      "spill": {
+        "energy": 42,
+        "cost": 71,
+        "co2": 21
+      },
+      "benefit": {
+        "energy": -9,
+        "cost": -16,
+        "co2": -5
+      },
+      "good_footer": "Удължен живот на батериите",
+      "bad_footer": "Ускорена подмяна на гуми и батерии",
+      "formula": "ΔFleet(E, C, CO₂) ≤ 0 при плавно ускорение",
+      "linkage": {
+        "weight": 0.1742,
+        "basis": [
+          "A_io_monetary"
+        ],
+        "summary_bg": "H49: покупки 18.8% (2020–22), 18.8% (2022)",
+        "reference_period": "2020–2022",
+        "source_ids": [
+          "eurostat-naio_10_cp16",
+          "eurostat-env_ac_pefasu",
+          "eurostat-env_ac_ainah_r2"
+        ]
+      }
+    },
+    {
+      "id": "transport_fuels",
+      "dataset_scope": "LIVE",
+      "sector_id": "transport",
+      "neighbor_id": "fuels",
+      "rank": 2,
+      "code": "NACE C19",
+      "title": "Горива за смесения автопарк",
+      "scope": "Доставчик · горивен сектор",
+      "direction": "upstream",
+      "spill": {
+        "energy": 154,
+        "cost": 70,
+        "co2": 84
+      },
+      "benefit": {
+        "energy": -34,
+        "cost": -15,
+        "co2": -18
+      },
+      "good_footer": "Електрически курсове вместо дизел",
+      "bad_footer": "Дизелови резервни превозни средства",
+      "formula": "ΔFuel(E, C, CO₂) ≤ 0 при ел. покритие > 90%",
+      "linkage": {
+        "weight": 0.1704,
+        "basis": [
+          "A_io_monetary",
+          "B_pefa_physical"
+        ],
+        "summary_bg": "H49: покупки 18.4% (2020–22), 13.6% (2022); дизел и газьол 81.5% от енергийното потребление (2023)",
+        "reference_period": "2020–2022",
+        "source_ids": [
+          "eurostat-naio_10_cp16",
+          "eurostat-env_ac_pefasu",
+          "eurostat-env_ac_ainah_r2"
+        ]
+      }
+    },
+    {
+      "id": "transport_construction",
+      "dataset_scope": "LIVE",
+      "sector_id": "transport",
+      "neighbor_id": "construction",
+      "rank": 3,
+      "code": "SEC-04",
+      "title": "Пътна и зарядна инфраструктура",
+      "scope": "Доставчик · строителен сектор",
+      "direction": "upstream",
+      "spill": {
+        "energy": 51,
+        "cost": 46,
+        "co2": 28
+      },
+      "benefit": {
+        "energy": -11,
+        "cost": -10,
+        "co2": -6
+      },
+      "good_footer": "Зарядни в съществуващи депа",
+      "bad_footer": "Нови зарядни станции и подсилване на мрежата",
+      "formula": "ΔInfra(E, C, CO₂) ≤ 0 при заряд в депото",
+      "linkage": {
+        "weight": 0.1111,
+        "basis": [
+          "A_io_monetary"
+        ],
+        "summary_bg": "H49: покупки 12.0% (2020–22), 12.6% (2022); H49: продажби 3.4% (2020–22), 3.2% (2022)",
+        "reference_period": "2020–2022",
+        "source_ids": [
+          "eurostat-naio_10_cp16",
+          "eurostat-env_ac_pefasu",
+          "eurostat-env_ac_ainah_r2"
+        ]
+      }
+    },
+    {
+      "id": "transport_warehousing",
+      "dataset_scope": "LIVE",
+      "sector_id": "transport",
+      "neighbor_id": "warehousing",
+      "rank": 4,
+      "code": "SEC-02",
+      "title": "Складове и товарни терминали",
+      "scope": "Клиент · складов сектор",
+      "direction": "downstream",
+      "spill": {
+        "energy": 41,
+        "cost": 45,
+        "co2": 17
+      },
+      "benefit": {
+        "energy": -9,
+        "cost": -10,
+        "co2": -4
+      },
+      "good_footer": "Пристигане в определения слот",
+      "bad_footer": "Престой и повторно претоварване",
+      "formula": "ΔTerminal(E, C, CO₂) ≤ 0 при спазен слот",
+      "linkage": {
+        "weight": 0.1098,
+        "basis": [
+          "A_io_monetary"
+        ],
+        "summary_bg": "H49: продажби 12.2% (2020–22), 12.7% (2022)",
+        "reference_period": "2020–2022",
+        "source_ids": [
+          "eurostat-naio_10_cp16",
+          "eurostat-env_ac_pefasu",
+          "eurostat-env_ac_ainah_r2"
+        ]
+      }
+    },
+    {
+      "id": "transport_wholesale",
+      "dataset_scope": "LIVE",
+      "sector_id": "transport",
+      "neighbor_id": "wholesale",
+      "rank": 5,
+      "code": "NACE G46",
+      "title": "Търговия на едро и дистрибуция",
+      "scope": "Клиент · търговски сектор",
+      "direction": "downstream",
+      "spill": {
+        "energy": 39,
+        "cost": 38,
+        "co2": 23
+      },
+      "benefit": {
+        "energy": -9,
+        "cost": -8,
+        "co2": -5
+      },
+      "good_footer": "Доставки в договорения прозорец",
+      "bad_footer": "Извънредни курсове към дистрибуторите",
+      "formula": "ΔWholesale(E, C, CO₂) ≤ 0 без извънредни курсове",
+      "linkage": {
+        "weight": 0.0919,
+        "basis": [
+          "A_io_monetary"
+        ],
+        "summary_bg": "H49: продажби 9.8% (2020–22), 11.1% (2022); H53: продажби 4.1% (2020–22), 4.5% (2022)",
+        "reference_period": "2020–2022",
+        "source_ids": [
+          "eurostat-naio_10_cp16",
+          "eurostat-env_ac_pefasu",
+          "eurostat-env_ac_ainah_r2"
+        ]
+      }
+    },
+    {
+      "id": "transport_energy_grid",
+      "dataset_scope": "LIVE",
+      "sector_id": "transport",
+      "neighbor_id": "energy_grid",
+      "rank": 6,
+      "code": "NACE D35",
+      "title": "Градска електроразпределителна мрежа",
+      "scope": "Доставчик · енергиен сектор",
+      "direction": "upstream",
+      "spill": {
+        "energy": 59,
+        "cost": 27,
+        "co2": 32
+      },
+      "benefit": {
+        "energy": -13,
+        "cost": -6,
+        "co2": -7
+      },
+      "good_footer": "Нощен/обеден заряд без вечерен пик",
+      "bad_footer": "Пиково натоварване от 150kW зарядни",
+      "formula": "ΔGrid(E, C, CO₂) ≤ 0 извън 18:00–21:00 ч.",
+      "linkage": {
+        "weight": 0.0651,
+        "basis": [
+          "A_io_monetary"
+        ],
+        "summary_bg": "H49: покупки 6.9% (2020–22), 10.9% (2022)",
+        "reference_period": "2020–2022",
+        "source_ids": [
+          "eurostat-naio_10_cp16",
+          "eurostat-env_ac_pefasu",
+          "eurostat-env_ac_ainah_r2"
+        ]
+      }
+    },
+    {
+      "id": "transport_retail",
+      "dataset_scope": "LIVE",
+      "sector_id": "transport",
+      "neighbor_id": "retail",
+      "rank": 7,
+      "code": "SEC-06",
+      "title": "Търговски и куриерски хъбове",
+      "scope": "Клиент · търговски сектор",
+      "direction": "downstream",
+      "spill": {
+        "energy": 11,
+        "cost": 10,
+        "co2": 5
+      },
+      "benefit": {
+        "energy": -2,
+        "cost": -2,
+        "co2": -1
+      },
+      "good_footer": "Навременни доставки без престой",
+      "bad_footer": "Опашки на станции и закъснения в хъба",
+      "formula": "ΔHubs(E, C, CO₂) ≤ 0 без престой на водачи",
+      "linkage": {
+        "weight": 0.0233,
+        "basis": [
+          "A_io_monetary"
+        ],
+        "summary_bg": "H53: продажби 4.7% (2020–22), 4.7% (2022)",
+        "reference_period": "2020–2022",
+        "source_ids": [
+          "eurostat-naio_10_cp16",
+          "eurostat-env_ac_pefasu",
+          "eurostat-env_ac_ainah_r2"
+        ]
+      }
+    },
+    {
+      "id": "manufacturing_mining",
+      "dataset_scope": "LIVE",
+      "sector_id": "manufacturing",
+      "neighbor_id": "mining",
+      "rank": 1,
+      "code": "NACE B",
+      "title": "Добив на суровини и енергийни ресурси",
+      "scope": "Доставчик · добивен сектор",
+      "direction": "upstream",
+      "spill": {
+        "energy": 159,
+        "cost": 119,
+        "co2": 73
+      },
+      "benefit": {
+        "energy": -35,
+        "cost": -26,
+        "co2": -16
+      },
+      "good_footer": "Оптимизиран разход на суровини",
+      "bad_footer": "Преразход на суровини при нощни серии",
+      "formula": "ΔRaw(E, C, CO₂) ≤ 0 при брак < 1.2%",
+      "linkage": {
+        "weight": 0.1393,
+        "basis": [
+          "A_io_monetary"
+        ],
+        "summary_bg": "C: покупки 13.9% (2020–22), 15.2% (2022)",
+        "reference_period": "2020–2022",
+        "source_ids": [
+          "eurostat-naio_10_cp16",
+          "eurostat-env_ac_pefasu",
+          "eurostat-env_ac_ainah_r2"
+        ]
+      }
+    },
+    {
+      "id": "manufacturing_agri",
+      "dataset_scope": "LIVE",
+      "sector_id": "manufacturing",
+      "neighbor_id": "agri",
+      "rank": 2,
+      "code": "SEC-01",
+      "title": "Селскостопански суровини",
+      "scope": "Доставчик · аграрен сектор",
+      "direction": "upstream",
+      "spill": {
+        "energy": 39,
+        "cost": 56,
+        "co2": 36
+      },
+      "benefit": {
+        "energy": -9,
+        "cost": -12,
+        "co2": -8
+      },
+      "good_footer": "Договорени доставки по сезон",
+      "bad_footer": "Спешно изкупуване и съхранение на суровини",
+      "formula": "ΔAgri(E, C, CO₂) ≤ 0 при сезонни договори",
+      "linkage": {
+        "weight": 0.0661,
+        "basis": [
+          "A_io_monetary"
+        ],
+        "summary_bg": "C: покупки 6.6% (2020–22), 5.3% (2022)",
+        "reference_period": "2020–2022",
+        "source_ids": [
+          "eurostat-naio_10_cp16",
+          "eurostat-env_ac_pefasu",
+          "eurostat-env_ac_ainah_r2"
+        ]
+      }
+    },
+    {
+      "id": "manufacturing_energy_grid",
+      "dataset_scope": "LIVE",
+      "sector_id": "manufacturing",
+      "neighbor_id": "energy_grid",
+      "rank": 3,
+      "code": "NACE D35",
+      "title": "Енергийна и топлопреносна мрежа",
+      "scope": "Доставчик · енергиен сектор",
+      "direction": "upstream",
+      "spill": {
+        "energy": 110,
+        "cost": 51,
+        "co2": 64
+      },
+      "benefit": {
+        "energy": -24,
+        "cost": -11,
+        "co2": -14
+      },
+      "good_footer": "Дневно ВЕИ потребление + рекуперация",
+      "bad_footer": "Нощно отопление и висок въглероден микс",
+      "formula": "ΔGrid(E, C, CO₂) ≤ 0 при дневен ВЕИ прозорец",
+      "linkage": {
+        "weight": 0.0601,
+        "basis": [
+          "A_io_monetary"
+        ],
+        "summary_bg": "C: покупки 6.0% (2020–22), 6.7% (2022)",
+        "reference_period": "2020–2022",
+        "source_ids": [
+          "eurostat-naio_10_cp16",
+          "eurostat-env_ac_pefasu",
+          "eurostat-env_ac_ainah_r2"
+        ]
+      }
+    },
+    {
+      "id": "manufacturing_construction",
+      "dataset_scope": "LIVE",
+      "sector_id": "manufacturing",
+      "neighbor_id": "construction",
+      "rank": 4,
+      "code": "SEC-04",
+      "title": "Строителни обекти (клиенти)",
+      "scope": "Клиент · строителен сектор",
+      "direction": "downstream",
+      "spill": {
+        "energy": 19,
+        "cost": 28,
+        "co2": 13
+      },
+      "benefit": {
+        "energy": -4,
+        "cost": -6,
+        "co2": -3
+      },
+      "good_footer": "Доставки по графика на обектите",
+      "bad_footer": "Натрупани запаси от материали",
+      "formula": "ΔSite(E, C, CO₂) ≤ 0 при доставка по график",
+      "linkage": {
+        "weight": 0.0327,
+        "basis": [
+          "A_io_monetary"
+        ],
+        "summary_bg": "C: продажби 3.3% (2020–22), 2.6% (2022)",
+        "reference_period": "2020–2022",
+        "source_ids": [
+          "eurostat-naio_10_cp16",
+          "eurostat-env_ac_pefasu",
+          "eurostat-env_ac_ainah_r2"
+        ]
+      }
+    }
+  ]
+}

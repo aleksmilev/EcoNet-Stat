@@ -32,7 +32,7 @@ def _quarantine(
             "reason": reason.value,
             "detail": detail,
             "candidate": candidate,
-            "dataset_scope": candidate.get("dataset_scope", "DEMO"),
+            "dataset_scope": candidate.get("dataset_scope", "LIVE"),
         },
     )
     return qid
@@ -59,8 +59,6 @@ def ingest_simulation_candidate(db: Database, candidate: SimulationCandidate) ->
         return IngestOutcome.QUARANTINED
     try:
         if isinstance(candidate, SimulationProfileCandidate):
-            if candidate.dataset_scope != "DEMO":
-                raise ValueError("simulation profiles currently DEMO-only")
             doc = {
                 "id": candidate.sector_id,
                 "dataset_scope": candidate.dataset_scope,
@@ -91,8 +89,6 @@ def ingest_simulation_candidate(db: Database, candidate: SimulationCandidate) ->
             return IngestOutcome.VALIDATED
 
         if isinstance(candidate, NeighborEffectCandidate):
-            if candidate.dataset_scope != "DEMO":
-                raise ValueError("neighbor effects currently DEMO-only")
             # Reject inventing national hourly meters is elsewhere; here reject empty evidence when from AI
             if candidate.source_id.startswith("simulation-gemini") and not (
                 candidate.evidence_excerpt or (candidate.evidence_locator and candidate.evidence_locator.excerpt)
@@ -104,9 +100,12 @@ def ingest_simulation_candidate(db: Database, candidate: SimulationCandidate) ->
                 "dataset_scope": candidate.dataset_scope,
                 "sector_id": candidate.sector_id,
                 "neighbor_id": candidate.neighbor_id,
+                "rank": candidate.rank,
                 "code": candidate.code,
                 "title": candidate.title,
                 "scope": candidate.scope,
+                "direction": candidate.direction,
+                "linkage": candidate.linkage.model_dump() if candidate.linkage else None,
                 "spill": candidate.spill.model_dump(),
                 "benefit": candidate.benefit.model_dump(),
                 "good_footer": candidate.good_footer,
@@ -122,12 +121,9 @@ def ingest_simulation_candidate(db: Database, candidate: SimulationCandidate) ->
                 doc,
                 upsert=True,
             )
-            # Optional relationships alignment: upsert soft presentation link metadata (MVP: skip edges)
             return IngestOutcome.VALIDATED
 
         if isinstance(candidate, PresetCandidate):
-            if candidate.dataset_scope != "DEMO":
-                raise ValueError("presets currently DEMO-only")
             doc = {
                 "id": candidate.id,
                 "dataset_scope": candidate.dataset_scope,
@@ -153,8 +149,6 @@ def ingest_simulation_candidate(db: Database, candidate: SimulationCandidate) ->
         if isinstance(candidate, HourlyTemplateCandidate):
             if candidate.kind != "presentation_template":
                 raise ValueError("only presentation_template hourly shapes are allowed")
-            if candidate.dataset_scope != "DEMO":
-                raise ValueError("hourly templates currently DEMO-only")
             doc = {
                 "id": f"hourly_{candidate.sector_id}",
                 "dataset_scope": candidate.dataset_scope,

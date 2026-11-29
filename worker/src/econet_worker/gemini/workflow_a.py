@@ -137,7 +137,7 @@ def extract_candidates(
         )
         raise
 
-    scope = source.get("default_dataset_scope", "DEMO")
+    scope = source.get("default_dataset_scope", "LIVE")
     candidates: list[ObservationCandidate] = []
     mapping = source["indicator_mappings"][0]
     expected_geo = source.get("geo", "BG")

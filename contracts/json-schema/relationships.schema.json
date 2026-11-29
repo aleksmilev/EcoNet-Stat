@@ -50,7 +50,7 @@
       "additionalProperties": false,
       "properties": {
         "id": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
-        "dataset_scope": { "type": "string", "enum": ["LIVE", "DEMO"] },
+        "dataset_scope": { "type": "string", "enum": ["LIVE"] },
         "type": {
           "type": "string",
           "enum": [
@@ -87,7 +87,7 @@
       "properties": {
         "id": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
         "relationship_id": { "type": "string" },
-        "dataset_scope": { "type": "string", "enum": ["LIVE", "DEMO"] },
+        "dataset_scope": { "type": "string", "enum": ["LIVE"] },
         "stance": {
           "type": "string",
           "enum": ["supports", "contradicts", "qualifies"]
@@ -112,7 +112,7 @@
       "properties": {
         "id": { "type": "string" },
         "relationship_id": { "type": "string" },
-        "dataset_scope": { "type": "string", "enum": ["LIVE", "DEMO"] },
+        "dataset_scope": { "type": "string", "enum": ["LIVE"] },
         "label_en": { "type": "string" },
         "label_bg": { "type": "string" },
         "formula_note_en": { "type": "string" },

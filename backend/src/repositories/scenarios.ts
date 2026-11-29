@@ -4,9 +4,9 @@ import type { Db } from "mongodb";
 
 import { evaluateApprovedModel, getApprovedModel } from "@/repositories/models";
 import { queryPublishedObservations } from "@/repositories/observations";
-import { listRelationships, type RelationshipDoc } from "@/repositories/relationships";
+import { type RelationshipDoc } from "@/repositories/relationships";
 
-export type DatasetScope = "LIVE" | "DEMO";
+export type DatasetScope = "LIVE";
 
 export type ScenarioTemplate = {
   id: string;
@@ -41,7 +41,7 @@ type BaselineResolution = {
 
 const FIXTURE_E = 1000;
 const FIXTURE_P = 150;
-const DEMO_RELATIONSHIP_ID = "demo_accounting_identity_note";
+const IDENTITY_RELATIONSHIP_ID = "accounting_identity_expenditure";
 
 function manifestHash(payload: Record<string, unknown>): string {
   return createHash("sha256").update(JSON.stringify(payload)).digest("hex").slice(0, 32);
@@ -101,22 +101,13 @@ export async function listScenarioTemplates(
   db: Db,
   params: { datasetScope: DatasetScope; sectorId: string },
 ): Promise<{ templates: ScenarioTemplate[]; reason?: string }> {
-  if (params.datasetScope === "LIVE") {
-    const rels = await listRelationships(db, { datasetScope: "LIVE", sectorId: params.sectorId });
-    const eligible = rels.filter((r) => r.scenario_supported && (r as RelationshipDoc & { active_model_id?: string }).active_model_id);
-    if (eligible.length === 0) {
-      return { templates: [], reason: "No LIVE scenario-eligible models" };
-    }
-    return { templates: [], reason: "LIVE scenario templates not yet published" };
-  }
-
   if (params.sectorId !== "manufacturing") {
     return { templates: [], reason: "Няма сценарии за този сектор" };
   }
 
   const rel = await db.collection("relationships").findOne({
-    id: DEMO_RELATIONSHIP_ID,
-    dataset_scope: "DEMO",
+    id: IDENTITY_RELATIONSHIP_ID,
+    dataset_scope: params.datasetScope,
     scenario_supported: true,
   });
   if (!rel?.active_model_id) {
@@ -126,12 +117,12 @@ export async function listScenarioTemplates(
   return {
     templates: [
       {
-        id: "demo_efficiency_consumption",
+        id: "efficiency_consumption",
         label_bg: "Ефективност при постоянен изход",
         label_en: "Efficiency at constant output",
         intervention_type: "efficiency_constant_output",
         indicator_id: "electricity_consumption",
-        relationship_id: DEMO_RELATIONSHIP_ID,
+        relationship_id: IDENTITY_RELATIONSHIP_ID,
         model_id: String(rel.active_model_id),
         change_pct_min: -50,
         change_pct_max: 0,
@@ -158,7 +149,7 @@ export async function evaluateScenario(db: Db, input: ScenarioEvaluateInput) {
   const rel = await db
     .collection<RelationshipDoc & { active_model_id?: string }>("relationships")
     .findOne({
-    id: DEMO_RELATIONSHIP_ID,
+    id: IDENTITY_RELATIONSHIP_ID,
     dataset_scope: input.dataset_scope,
     scenario_supported: true,
   });
@@ -262,7 +253,7 @@ export async function evaluateScenario(db: Db, input: ScenarioEvaluateInput) {
         ...(model.assumptions_en ?? []),
       ],
       limitations: [
-        "Accounting identity demonstration only; not causal policy impact.",
+        "Accounting identity; not a causal policy impact.",
         ...(model.limitations_en ?? []),
       ],
       manifest: {

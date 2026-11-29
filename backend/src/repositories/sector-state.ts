@@ -12,7 +12,7 @@ export type SectorStateEntry = {
 export async function getSectorState(
   db: Db,
   sectorId: string,
-  scope: "LIVE" | "DEMO",
+  scope: "LIVE",
 ): Promise<{ sector_id: string; mapped_activities: string[]; entries: SectorStateEntry[] }> {
   const mappings = await listMappingsForSector(db, sectorId);
   const activityIds = [...new Set(mappings.map((m) => m.economic_activity_id))];

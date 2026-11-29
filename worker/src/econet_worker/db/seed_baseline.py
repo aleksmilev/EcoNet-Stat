@@ -56,7 +56,7 @@ def _base_candidate(
         locator["cell"] = cell
     return ObservationCandidate.model_validate(
         {
-            "dataset_scope": "DEMO",
+            "dataset_scope": "LIVE",
             "activity_id": activity_id,
             "indicator_id": indicator_id,
             "geo": "BG",
@@ -77,7 +77,7 @@ def _base_candidate(
     )
 
 
-def _expand_presentation_catalog(path: Path) -> list[ObservationCandidate]:
+def _expand_baseline_catalog(path: Path) -> list[ObservationCandidate]:
     catalog = json.loads(path.read_text(encoding="utf-8"))
     source_id = catalog["source_id"]
     retrieved_at = catalog["retrieved_at"]
@@ -101,12 +101,12 @@ def _expand_presentation_catalog(path: Path) -> list[ObservationCandidate]:
                 dimensions=price_dims,
                 value=round(price, 1),
                 unit="EUR_per_MWh",
-                dataset_id="DEMO_PRESENTATION_PRICE",
-                source_document_id="demo-presentation-price",
+                dataset_id="BASELINE_ELECTRICITY_PRICE",
+                source_document_id="baseline-electricity-price",
                 source_id=source_id,
                 retrieved_at=retrieved_at,
                 locator_url="https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_205",
-                cell=f"DEMO/BG/{label}/I_TAX",
+                cell=f"BG/{label}/I_TAX",
             ),
         )
 
@@ -118,10 +118,10 @@ def _expand_presentation_catalog(path: Path) -> list[ObservationCandidate]:
             consumption = round(base * yf * season, 1)
             expenditure = round(consumption * price, 2)
             sector = series["presentation_sector_id"]
-            dataset_cons = f"DEMO_PRESENTATION_CONS_{activity_id.upper()}"
-            dataset_exp = f"DEMO_PRESENTATION_EXP_{activity_id.upper()}"
-            doc_cons = f"demo-presentation-cons-{sector}"
-            doc_exp = f"demo-presentation-exp-{sector}"
+            dataset_cons = f"BASELINE_CONS_{activity_id.upper()}"
+            dataset_exp = f"BASELINE_EXP_{activity_id.upper()}"
+            doc_cons = f"baseline-cons-{sector}"
+            doc_exp = f"baseline-exp-{sector}"
 
             annual_mwh.setdefault(activity_id, {})
             annual_mwh[activity_id][year] = annual_mwh[activity_id].get(year, 0.0) + consumption
@@ -138,8 +138,8 @@ def _expand_presentation_catalog(path: Path) -> list[ObservationCandidate]:
                     source_document_id=doc_cons,
                     source_id=source_id,
                     retrieved_at=retrieved_at,
-                    locator_url="file://contracts/fixtures/demo_presentation_catalog.json",
-                    cell=f"DEMO/{sector}/{activity_id}/{label}/consumption",
+                    locator_url="file://contracts/fixtures/sector_baseline_catalog.json",
+                    cell=f"{sector}/{activity_id}/{label}/consumption",
                 ),
             )
             candidates.append(
@@ -154,12 +154,12 @@ def _expand_presentation_catalog(path: Path) -> list[ObservationCandidate]:
                     source_document_id=doc_exp,
                     source_id=source_id,
                     retrieved_at=retrieved_at,
-                    locator_url="file://contracts/fixtures/demo_presentation_catalog.json",
-                    cell=f"DEMO/{sector}/{activity_id}/{label}/expenditure",
+                    locator_url="file://contracts/fixtures/sector_baseline_catalog.json",
+                    cell=f"{sector}/{activity_id}/{label}/expenditure",
                 ),
             )
 
-    # Annual CO₂ = annual MWh × kg/MWh / 1000 → t_CO2 (presentation-scale)
+    # Annual CO₂ = annual MWh × kg/MWh / 1000 → t_CO2
     sector_by_activity = {
         s["activity_id"]: s["presentation_sector_id"] for s in catalog["consumption_series"]
     }
@@ -182,44 +182,29 @@ def _expand_presentation_catalog(path: Path) -> list[ObservationCandidate]:
                     dimensions={},
                     value=co2_t,
                     unit="t_CO2",
-                    dataset_id=f"DEMO_PRESENTATION_CO2_{activity_id.upper()}",
-                    source_document_id=f"demo-presentation-co2-{sector}",
+                    dataset_id=f"BASELINE_CO2_{activity_id.upper()}",
+                    source_document_id=f"baseline-co2-{sector}",
                     source_id=source_id,
                     retrieved_at=retrieved_at,
-                    locator_url="file://contracts/fixtures/demo_presentation_catalog.json",
-                    cell=f"DEMO/{sector}/{activity_id}/{year}/co2_direct",
+                    locator_url="file://contracts/fixtures/sector_baseline_catalog.json",
+                    cell=f"{sector}/{activity_id}/{year}/co2_direct",
                 ),
             )
 
     return candidates
 
 
-def _load_loose_fixture_candidates() -> list[ObservationCandidate]:
-    directory = _fixtures_dir()
-    paths = sorted(directory.glob("candidate_demo_*.json"))
-    candidates: list[ObservationCandidate] = []
-    for path in paths:
-        raw = json.loads(path.read_text(encoding="utf-8"))
-        if raw.get("dataset_scope") != "DEMO":
-            msg = f"{path.name} must use dataset_scope DEMO"
-            raise ValueError(msg)
-        candidates.append(ObservationCandidate.model_validate(raw))
-    return candidates
+def _load_baseline_candidates() -> list[ObservationCandidate]:
+    catalog_path = _fixtures_dir() / "sector_baseline_catalog.json"
+    if not catalog_path.is_file():
+        msg = f"missing {catalog_path}"
+        raise FileNotFoundError(msg)
+    return _expand_baseline_catalog(catalog_path)
 
 
-def _load_demo_candidates() -> list[ObservationCandidate]:
-    directory = _fixtures_dir()
-    catalog_path = directory / "demo_presentation_catalog.json"
-    candidates: list[ObservationCandidate] = []
-    if catalog_path.is_file():
-        candidates.extend(_expand_presentation_catalog(catalog_path))
-    candidates.extend(_load_loose_fixture_candidates())
-    return candidates
-
-
-def seed_demo_observations(db: Database) -> dict[str, int]:
+def seed_baseline_observations(db: Database) -> dict[str, int]:
     counts = {"ingested": 0, "unchanged": 0, "quarantined": 0}
-    for candidate in _load_demo_candidates():
+    for candidate in _load_baseline_candidates():
         result = ingest_candidate(db, candidate)
         if result.outcome in (IngestOutcome.VALIDATED, IngestOutcome.VALIDATED_WITH_WARNING):
             counts["ingested"] += 1
@@ -227,5 +212,5 @@ def seed_demo_observations(db: Database) -> dict[str, int]:
             counts["unchanged"] += 1
         elif result.outcome == IngestOutcome.QUARANTINED:
             counts["quarantined"] += 1
-    log("info", "seed-demo complete", **counts)
+    log("info", "seed-baseline complete", **counts)
     return counts

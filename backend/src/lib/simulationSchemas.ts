@@ -1,7 +1,7 @@
 import { z } from "zod";
 
-/** Simulation collections are DEMO-only; reject LIVE explicitly. */
-export const demoScopeSchema = z.literal("DEMO");
+/** The product serves a single dataset scope. */
+export const liveScopeSchema = z.literal("LIVE");
 
 /**
  * Bounds mirror the UI sliders (SectorWorkspace SLIDERS). Out-of-range values make the
@@ -15,13 +15,13 @@ export const sectorParamsSchema = z.object({
 });
 
 export const simulationEvaluateBodySchema = z.object({
-  dataset_scope: demoScopeSchema,
+  dataset_scope: liveScopeSchema.default("LIVE"),
   sector_id: z.string().min(1),
   params: sectorParamsSchema,
 });
 
-export function parseDemoScopeParam(raw: string | null): { ok: true; scope: "DEMO" } | { ok: false } {
-  const parsed = demoScopeSchema.safeParse(raw ?? "DEMO");
+export function parseScopeParam(raw: string | null): { ok: true; scope: "LIVE" } | { ok: false } {
+  const parsed = liveScopeSchema.safeParse(raw ?? "LIVE");
   if (!parsed.success) {
     return { ok: false };
   }

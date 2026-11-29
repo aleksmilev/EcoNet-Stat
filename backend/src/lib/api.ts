@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 
-export type DatasetScope = "LIVE" | "DEMO";
+export type DatasetScope = "LIVE";
 
 export type ApiMeta = {
   dataset_scope: DatasetScope;

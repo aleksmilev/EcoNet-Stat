@@ -14,9 +14,12 @@ type ApiMetric = { energy: number; cost: number; co2: number };
 type ApiNeighbor = {
   id: string;
   neighbor_id: string;
+  rank?: number;
   code: string;
   title: string;
   scope: string;
+  direction?: NeighborView["direction"];
+  linkage?: { weight: number; summary_bg: string } | null;
   spill: ApiMetric;
   benefit: ApiMetric;
   good_footer: string;
@@ -63,12 +66,16 @@ async function readEnvelope<T>(res: Response): Promise<ApiEnvelope<T>> {
   return body as ApiEnvelope<T>;
 }
 
-function mapNeighbor(n: ApiNeighbor): NeighborView {
+function mapNeighbor(n: ApiNeighbor, idx: number): NeighborView {
   return {
     id: n.neighbor_id,
+    rank: n.rank ?? idx + 1,
     code: n.code,
     title: n.title,
     scope: n.scope,
+    direction: n.direction ?? null,
+    weight: n.linkage?.weight ?? null,
+    basis: n.linkage?.summary_bg ?? null,
     spill: n.spill,
     benefit: n.benefit,
     goodFooter: n.good_footer,
@@ -112,19 +119,19 @@ function mapPreset(p: ApiPreset): PresetView {
 }
 
 export async function fetchSimulationSectors(): Promise<ApiEnvelope<SectorView[]>> {
-  const res = await fetch("/api/v1/simulation/sectors?scope=DEMO");
+  const res = await fetch("/api/v1/simulation/sectors");
   const env = await readEnvelope<ApiSectorPack[]>(res);
   return { ...env, data: env.data.map(mapSectorPack) };
 }
 
 export async function fetchSimulationSector(id: string): Promise<ApiEnvelope<SectorView>> {
-  const res = await fetch(`/api/v1/simulation/sectors/${encodeURIComponent(id)}?scope=DEMO`);
+  const res = await fetch(`/api/v1/simulation/sectors/${encodeURIComponent(id)}`);
   const env = await readEnvelope<ApiSectorPack>(res);
   return { ...env, data: mapSectorPack(env.data) };
 }
 
 export async function fetchSimulationPresets(sectorId?: string): Promise<ApiEnvelope<PresetView[]>> {
-  const q = new URLSearchParams({ scope: "DEMO" });
+  const q = new URLSearchParams();
   if (sectorId) q.set("sector_id", sectorId);
   const res = await fetch(`/api/v1/simulation/presets?${q}`);
   const env = await readEnvelope<ApiPreset[]>(res);
@@ -139,7 +146,7 @@ export async function postSimulationEvaluate(
   const res = await fetch("/api/v1/simulation/evaluate", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ dataset_scope: "DEMO", sector_id: sectorId, params }),
+    body: JSON.stringify({ sector_id: sectorId, params }),
     signal,
   });
   return readEnvelope<EvaluationResult>(res);
@@ -153,7 +160,7 @@ export async function postSimulationEvaluateAnnual(
   const res = await fetch("/api/v1/simulation/evaluate-annual", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ dataset_scope: "DEMO", sector_id: sectorId, params }),
+    body: JSON.stringify({ sector_id: sectorId, params }),
     signal,
   });
   return readEnvelope<AnnualMonthlyResult>(res);
@@ -165,7 +172,6 @@ export async function fetchSimulationHourly(
   signal?: AbortSignal,
 ): Promise<ApiEnvelope<HourlyPoint[]>> {
   const q = new URLSearchParams({
-    scope: "DEMO",
     sector_id: sectorId,
     energyCut: String(params.energyCut),
     costCut: String(params.costCut),

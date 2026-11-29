@@ -43,7 +43,7 @@ export function formatSigned(val: number, unit: string): string {
   return `${sign}${val} ${unit}`;
 }
 
-/** Port of frontend/src/demo/engine.js evaluateSector — keep formulas identical. */
+/** Scenario engine: focal reduction plus per-link spill/benefit; formulas are covered by golden tests. */
 export function evaluateSector(
   sector: Pick<SectorProfile, "code" | "full_name" | "short_name" | "base">,
   neighbors: NeighborEffect[],
@@ -89,6 +89,9 @@ export function evaluateSector(
       cost: costVal,
       co2: co2Val,
       formula: nb.formula,
+      direction: nb.direction ?? null,
+      weight: nb.linkage?.weight ?? null,
+      basis: nb.linkage?.summary_bg ?? null,
     };
   });
 
@@ -113,6 +116,7 @@ export function evaluateSector(
         transferredCount === 0
           ? `Без прехвърляне: енергията (${formatSigned(eR, "kWh")}), разходите (${formatSigned(cR, "€")}) и емисиите (${formatSigned(gR, "kg CO₂")}) не нарастват в ${rel.title}.`
           : `Открито прехвърляне по ${transferredCount} от 3 показателя към ${rel.title}.`,
+      basis: rel.basis,
     };
   });
 

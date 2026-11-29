@@ -70,30 +70,30 @@ if command -v ss >/dev/null 2>&1; then
 fi
 green "No host Mongo listener (compose + ss check)"
 
-step "DEMO simulation sectors"
-SIM_SECTORS="$(curl -fsS "${BASE}/api/v1/simulation/sectors?scope=DEMO")"
+step "Simulation sectors"
+SIM_SECTORS="$(curl -fsS "${BASE}/api/v1/simulation/sectors")"
 echo "$SIM_SECTORS" | grep -q 'manufacturing' || {
-  red "Expected DEMO simulation manufacturing sector — run ./scripts/seed-all.sh (incl. seed-simulation)"
+  red "Expected simulation manufacturing sector — run ./scripts/seed-all.sh (incl. seed-simulation)"
   exit 1
 }
 
-step "DEMO simulation evaluate (manufacturing)"
-SIM_EVAL_BODY='{"dataset_scope":"DEMO","sector_id":"manufacturing","params":{"energyCut":10,"costCut":0,"co2Cut":0,"sync":50}}'
+step "Simulation evaluate (manufacturing)"
+SIM_EVAL_BODY='{"dataset_scope":"LIVE","sector_id":"manufacturing","params":{"energyCut":10,"costCut":0,"co2Cut":0,"sync":50}}'
 SIM_EVAL="$(curl -fsS -H 'Content-Type: application/json' -d "$SIM_EVAL_BODY" "${BASE}/api/v1/simulation/evaluate")"
 echo "$SIM_EVAL" | grep -q '"focal"' || {
   red "Simulation evaluate did not return focal KPIs"
   exit 1
 }
 
-step "DEMO scenario templates (legacy API)"
-TEMPLATES="$(curl -fsS "${BASE}/api/v1/scenarios/templates?scope=DEMO&sector_id=manufacturing")"
-echo "$TEMPLATES" | grep -q 'demo_efficiency_consumption' || {
-  red "Expected DEMO manufacturing template — run seed chain (see docs/local-ops-runbook.md)"
+step "Scenario templates (legacy API)"
+TEMPLATES="$(curl -fsS "${BASE}/api/v1/scenarios/templates?scope=LIVE&sector_id=manufacturing")"
+echo "$TEMPLATES" | grep -q 'efficiency_consumption' || {
+  red "Expected manufacturing template — run seed chain (see docs/local-ops-runbook.md)"
   exit 1
 }
 
-step "DEMO scenario evaluate −10% (legacy API)"
-EVAL_BODY='{"dataset_scope":"DEMO","geo":"BG","sector_id":"manufacturing","indicator_id":"electricity_consumption","baseline_period":"2025","intervention_type":"efficiency_constant_output","change_pct":-10}'
+step "Scenario evaluate −10% (legacy API)"
+EVAL_BODY='{"dataset_scope":"LIVE","geo":"BG","sector_id":"manufacturing","indicator_id":"electricity_consumption","baseline_period":"2025","intervention_type":"efficiency_constant_output","change_pct":-10}'
 EVAL_JSON="$(curl -fsS -H 'Content-Type: application/json' -d "$EVAL_BODY" "${BASE}/api/v1/scenarios/evaluate")"
 echo "$EVAL_JSON" | grep -q '"coverage_status":"SUPPORTED"' || {
   red "Scenario evaluate did not return SUPPORTED"
@@ -109,7 +109,7 @@ green "Smoke passed."
 cat <<'EOF'
 
 Presentation checklist (localhost):
-  1. Open http://127.0.0.1:5173/ (product UI is fixed DEMO; no LIVE/DEMO toggle)
+  1. Open http://127.0.0.1:5173/
   2. Catalog → manufacturing (or a catalog preset) → workspace KPIs and topology
   3. Optional: annual panel + hourly load chart
   4. Do not open demo-v1.html as the product UI (repo reference only)

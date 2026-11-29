@@ -14,7 +14,7 @@ export async function GET(request: Request, { params }: Params) {
   const url = new URL(request.url);
   const scopeResult = scopeSchema.safeParse(url.searchParams.get("scope") ?? undefined);
   if (!scopeResult.success) {
-    return apiError("INVALID_INPUT", "Invalid scope; use LIVE or DEMO", 400, requestTraceId);
+    return apiError("INVALID_INPUT", "Invalid scope; use LIVE", 400, requestTraceId);
   }
   const db = await requireMongo(requestTraceId);
   if (db instanceof Response) {

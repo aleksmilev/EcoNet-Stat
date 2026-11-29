@@ -2,7 +2,7 @@ import type { Db } from "mongodb";
 
 export type AnalysisRun = {
   id: string;
-  dataset_scope: "LIVE" | "DEMO";
+  dataset_scope: "LIVE";
   geo: string;
   method: "descriptive" | "pearson" | "spearman";
   series_a: { entity_kind: string; entity_id: string; indicator_id: string };
@@ -26,7 +26,7 @@ export type AnalysisRun = {
 
 export async function listAnalysisRuns(
   db: Db,
-  params: { datasetScope: "LIVE" | "DEMO"; method?: string; limit: number },
+  params: { datasetScope: "LIVE"; method?: string; limit: number },
 ): Promise<AnalysisRun[]> {
   const filter: Record<string, unknown> = { dataset_scope: params.datasetScope };
   if (params.method) {
@@ -45,7 +45,7 @@ export async function listAnalysisRuns(
 export async function getAnalysisRunById(
   db: Db,
   id: string,
-  datasetScope: "LIVE" | "DEMO",
+  datasetScope: "LIVE",
 ): Promise<AnalysisRun | null> {
   return db.collection<AnalysisRun>("analysis_runs").findOne(
     { id, dataset_scope: datasetScope },

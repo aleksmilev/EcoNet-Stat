@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "cases": [
     {
       "sector_id": "agri",
@@ -16,56 +16,98 @@
           "cost": -240,
           "co2": -170
         },
-        "neighborsEnergy": -51,
-        "neighborsCost": -46,
-        "neighborsCo2": -38,
-        "totalEnergy": -361,
-        "totalCost": -286,
-        "totalCo2": -208,
+        "neighborsEnergy": -41,
+        "neighborsCost": -33,
+        "neighborsCo2": -24,
+        "totalEnergy": -351,
+        "totalCost": -273,
+        "totalCo2": -194,
         "allClean": true,
         "related": [
           {
-            "id": "rel-1",
-            "energy": -18.068911044500204,
-            "cost": -16.032055532208666,
-            "co2": -14.836221081446105,
-            "footer": "Равномерно сутрешно потребление"
+            "id": "chemicals",
+            "energy": -21.319341677015984,
+            "cost": -12.391330171535952,
+            "co2": -11.802283280885513,
+            "footer": "Прецизно торене без излишни дози"
           },
           {
-            "id": "rel-2",
-            "energy": -14.481407692212528,
-            "cost": -13.374276588758367,
-            "co2": -9.964179931087479,
-            "footer": "Стабилна температура на продукцията"
+            "id": "food_mfg",
+            "energy": -10.070623947857552,
+            "cost": -11.213236390235073,
+            "co2": -6.195665085767976,
+            "footer": "Равномерни доставки към преработвателите"
           },
           {
-            "id": "rel-3",
-            "energy": -18.821228758720796,
-            "cost": -16.429559857195677,
-            "co2": -13.108166546833186,
-            "footer": "Консолидирани курсове извън пика"
+            "id": "fuels",
+            "energy": -6.160183746844619,
+            "cost": -3.339133979824172,
+            "co2": -3.3568746492858508,
+            "footer": "Електрически помпи в сутрешния прозорец"
+          },
+          {
+            "id": "rubber_plastic",
+            "energy": -1.6606966551812468,
+            "cost": -2.249743545831686,
+            "co2": -1.1603531118392008,
+            "footer": "Дълготрайни поливни системи и фолио"
+          },
+          {
+            "id": "wholesale",
+            "energy": -1.0893904339924856,
+            "cost": -1.6606966551812468,
+            "co2": -1.1603531118392008,
+            "footer": "Директни договори без междинно складиране"
+          },
+          {
+            "id": "real_estate",
+            "energy": -1.1071311034541644,
+            "cost": -1.6784373246429254,
+            "co2": -0.5890468906504397,
+            "footer": "Стабилни арендни договори"
           }
         ],
         "edges": [
           {
             "id": "edge-1",
-            "energy": -18,
-            "cost": -16,
-            "co2": -15,
+            "energy": -21,
+            "cost": -12,
+            "co2": -12,
             "transferredCount": 0
           },
           {
             "id": "edge-2",
-            "energy": -14,
-            "cost": -13,
-            "co2": -10,
+            "energy": -10,
+            "cost": -11,
+            "co2": -6,
             "transferredCount": 0
           },
           {
             "id": "edge-3",
-            "energy": -19,
-            "cost": -16,
-            "co2": -13,
+            "energy": -6,
+            "cost": -3,
+            "co2": -3,
+            "transferredCount": 0
+          },
+          {
+            "id": "edge-4",
+            "energy": -2,
+            "cost": -2,
+            "co2": -1,
+            "transferredCount": 0
+          },
+          {
+            "id": "edge-5",
+            "energy": -1,
+            "cost": -2,
+            "co2": -1,
+            "transferredCount": 0
+          },
+          {
+            "id": "edge-6",
+            "energy": -1,
+            "cost": -2,
+            "co2": -1,
             "transferredCount": 0
           }
         ]
@@ -77,14 +119,14 @@
           "co2": -25499
         },
         "annualNeighbors": {
-          "energy": -7707,
-          "cost": -6872,
-          "co2": -5685
+          "energy": -6213,
+          "cost": -4879,
+          "co2": -3641
         },
         "annualTotal": {
-          "energy": -54204,
-          "cost": -42872,
-          "co2": -31184
+          "energy": -52710,
+          "cost": -40879,
+          "co2": -29140
         },
         "allClean": true,
         "month0": {
@@ -94,14 +136,14 @@
             "co2": -1169
           },
           "neighbors": {
-            "energy": -353,
-            "cost": -315,
-            "co2": -261
+            "energy": -284,
+            "cost": -223,
+            "co2": -167
           },
           "total": {
-            "energy": -2484,
-            "cost": -1965,
-            "co2": -1430
+            "energy": -2415,
+            "cost": -1873,
+            "co2": -1336
           },
           "isClean": true
         }
@@ -244,56 +286,98 @@
           "cost": -288,
           "co2": -170
         },
-        "neighborsEnergy": 198,
-        "neighborsCost": 175,
-        "neighborsCo2": 123,
-        "totalEnergy": -174,
-        "totalCost": -113,
-        "totalCo2": -47,
+        "neighborsEnergy": 157,
+        "neighborsCost": 121,
+        "neighborsCo2": 71,
+        "totalEnergy": -215,
+        "totalCost": -167,
+        "totalCo2": -99,
         "allClean": false,
         "related": [
           {
-            "id": "rel-1",
-            "energy": 63.61408567846853,
-            "cost": 49.73691088112615,
-            "co2": 39.24307502993466,
-            "footer": "Вечерен пик на натоварване"
+            "id": "chemicals",
+            "energy": 79.21548347745234,
+            "cost": 44.56424187620185,
+            "co2": 35.722572737502254,
+            "footer": "Компенсиране на добива с повече азотни торове"
           },
           {
-            "id": "rel-2",
-            "energy": 57.01931729253612,
-            "cost": 52.45089552887846,
-            "co2": 34.0052989678784,
-            "footer": "Топлинно натоварване при прием"
+            "id": "food_mfg",
+            "energy": 38.27159711090275,
+            "cost": 41.891952620555,
+            "co2": 18.410850400912164,
+            "footer": "Пикови доставки и охлаждане в цеховете"
           },
           {
-            "id": "rel-3",
-            "energy": 77.66316998218032,
-            "cost": 73.26665772489203,
-            "co2": 49.29067468219375,
-            "footer": "Извънредни вечерни курсове"
+            "id": "fuels",
+            "energy": 23.230187192106335,
+            "cost": 13.23123216397029,
+            "co2": 10.545044444288292,
+            "footer": "Дизелови помпи и агрегати на полето"
+          },
+          {
+            "id": "rubber_plastic",
+            "energy": 6.852632645486499,
+            "cost": 8.188777273309919,
+            "co2": 2.593283734479725,
+            "footer": "Подмяна на фолио и тръби след прегряване"
+          },
+          {
+            "id": "wholesale",
+            "energy": 5.042454890660371,
+            "cost": 6.852632645486499,
+            "co2": 2.593283734479725,
+            "footer": "Изкупуване на едро с допълнително съхранение"
+          },
+          {
+            "id": "real_estate",
+            "energy": 4.568421763657665,
+            "cost": 6.378599518483793,
+            "co2": 1.0991280643220684,
+            "footer": "Наемане на допълнителни площи и помещения"
           }
         ],
         "edges": [
           {
             "id": "edge-1",
-            "energy": 64,
-            "cost": 50,
-            "co2": 39,
+            "energy": 79,
+            "cost": 45,
+            "co2": 36,
             "transferredCount": 3
           },
           {
             "id": "edge-2",
-            "energy": 57,
-            "cost": 52,
-            "co2": 34,
+            "energy": 38,
+            "cost": 42,
+            "co2": 18,
             "transferredCount": 3
           },
           {
             "id": "edge-3",
-            "energy": 78,
-            "cost": 73,
-            "co2": 49,
+            "energy": 23,
+            "cost": 13,
+            "co2": 11,
+            "transferredCount": 3
+          },
+          {
+            "id": "edge-4",
+            "energy": 7,
+            "cost": 8,
+            "co2": 3,
+            "transferredCount": 3
+          },
+          {
+            "id": "edge-5",
+            "energy": 5,
+            "cost": 7,
+            "co2": 3,
+            "transferredCount": 3
+          },
+          {
+            "id": "edge-6",
+            "energy": 5,
+            "cost": 6,
+            "co2": 1,
             "transferredCount": 3
           }
         ]
@@ -305,14 +389,14 @@
           "co2": -25499
         },
         "annualNeighbors": {
-          "energy": 29744,
-          "cost": 26319,
-          "co2": 18384
+          "energy": 23577,
+          "cost": 18167,
+          "co2": 10648
         },
         "annualTotal": {
-          "energy": -26054,
-          "cost": -16881,
-          "co2": -7115
+          "energy": -32221,
+          "cost": -25033,
+          "co2": -14851
         },
         "allClean": false,
         "month0": {
@@ -322,14 +406,14 @@
             "co2": -1169
           },
           "neighbors": {
-            "energy": 1363,
-            "cost": 1207,
-            "co2": 843
+            "energy": 1081,
+            "cost": 832,
+            "co2": 489
           },
           "total": {
-            "energy": -1194,
-            "cost": -773,
-            "co2": -326
+            "energy": -1476,
+            "cost": -1148,
+            "co2": -680
           },
           "isClean": false
         }
@@ -472,56 +556,98 @@
           "cost": -240,
           "co2": -170
         },
-        "neighborsEnergy": -51,
-        "neighborsCost": -46,
-        "neighborsCo2": -38,
-        "totalEnergy": -361,
-        "totalCost": -286,
-        "totalCo2": -208,
+        "neighborsEnergy": -41,
+        "neighborsCost": -33,
+        "neighborsCo2": -24,
+        "totalEnergy": -351,
+        "totalCost": -273,
+        "totalCo2": -194,
         "allClean": true,
         "related": [
           {
-            "id": "rel-1",
-            "energy": -18.068911044500204,
-            "cost": -16.032055532208666,
-            "co2": -14.836221081446105,
-            "footer": "Равномерно сутрешно потребление"
+            "id": "chemicals",
+            "energy": -21.319341677015984,
+            "cost": -12.391330171535952,
+            "co2": -11.802283280885513,
+            "footer": "Прецизно торене без излишни дози"
           },
           {
-            "id": "rel-2",
-            "energy": -14.481407692212528,
-            "cost": -13.374276588758367,
-            "co2": -9.964179931087479,
-            "footer": "Стабилна температура на продукцията"
+            "id": "food_mfg",
+            "energy": -10.070623947857552,
+            "cost": -11.213236390235073,
+            "co2": -6.195665085767976,
+            "footer": "Равномерни доставки към преработвателите"
           },
           {
-            "id": "rel-3",
-            "energy": -18.821228758720796,
-            "cost": -16.429559857195677,
-            "co2": -13.108166546833186,
-            "footer": "Консолидирани курсове извън пика"
+            "id": "fuels",
+            "energy": -6.160183746844619,
+            "cost": -3.339133979824172,
+            "co2": -3.3568746492858508,
+            "footer": "Електрически помпи в сутрешния прозорец"
+          },
+          {
+            "id": "rubber_plastic",
+            "energy": -1.6606966551812468,
+            "cost": -2.249743545831686,
+            "co2": -1.1603531118392008,
+            "footer": "Дълготрайни поливни системи и фолио"
+          },
+          {
+            "id": "wholesale",
+            "energy": -1.0893904339924856,
+            "cost": -1.6606966551812468,
+            "co2": -1.1603531118392008,
+            "footer": "Директни договори без междинно складиране"
+          },
+          {
+            "id": "real_estate",
+            "energy": -1.1071311034541644,
+            "cost": -1.6784373246429254,
+            "co2": -0.5890468906504397,
+            "footer": "Стабилни арендни договори"
           }
         ],
         "edges": [
           {
             "id": "edge-1",
-            "energy": -18,
-            "cost": -16,
-            "co2": -15,
+            "energy": -21,
+            "cost": -12,
+            "co2": -12,
             "transferredCount": 0
           },
           {
             "id": "edge-2",
-            "energy": -14,
-            "cost": -13,
-            "co2": -10,
+            "energy": -10,
+            "cost": -11,
+            "co2": -6,
             "transferredCount": 0
           },
           {
             "id": "edge-3",
-            "energy": -19,
-            "cost": -16,
-            "co2": -13,
+            "energy": -6,
+            "cost": -3,
+            "co2": -3,
+            "transferredCount": 0
+          },
+          {
+            "id": "edge-4",
+            "energy": -2,
+            "cost": -2,
+            "co2": -1,
+            "transferredCount": 0
+          },
+          {
+            "id": "edge-5",
+            "energy": -1,
+            "cost": -2,
+            "co2": -1,
+            "transferredCount": 0
+          },
+          {
+            "id": "edge-6",
+            "energy": -1,
+            "cost": -2,
+            "co2": -1,
             "transferredCount": 0
           }
         ]
@@ -533,14 +659,14 @@
           "co2": -25499
         },
         "annualNeighbors": {
-          "energy": -7707,
-          "cost": -6872,
-          "co2": -5685
+          "energy": -6213,
+          "cost": -4879,
+          "co2": -3641
         },
         "annualTotal": {
-          "energy": -54204,
-          "cost": -42872,
-          "co2": -31184
+          "energy": -52710,
+          "cost": -40879,
+          "co2": -29140
         },
         "allClean": true,
         "month0": {
@@ -550,14 +676,14 @@
             "co2": -1169
           },
           "neighbors": {
-            "energy": -353,
-            "cost": -315,
-            "co2": -261
+            "energy": -284,
+            "cost": -223,
+            "co2": -167
           },
           "total": {
-            "energy": -2484,
-            "cost": -1965,
-            "co2": -1430
+            "energy": -2415,
+            "cost": -1873,
+            "co2": -1336
           },
           "isClean": true
         }
@@ -700,56 +826,126 @@
           "cost": -260,
           "co2": -180
         },
-        "neighborsEnergy": -48,
-        "neighborsCost": -48,
-        "neighborsCo2": -45,
-        "totalEnergy": -388,
-        "totalCost": -308,
-        "totalCo2": -225,
+        "neighborsEnergy": -59,
+        "neighborsCost": -46,
+        "neighborsCo2": -32,
+        "totalEnergy": -399,
+        "totalCost": -306,
+        "totalCo2": -212,
         "allClean": true,
         "related": [
           {
-            "id": "rel-1",
-            "energy": -15.854648837591878,
-            "cost": -13.640386630683548,
-            "co2": -13.729089977991942,
-            "footer": "Висок КПД в нощния прозорец"
+            "id": "wholesale",
+            "energy": -12.355848832612594,
+            "cost": -14.641073717367638,
+            "co2": -7.30279618922214,
+            "footer": "Синхронизиран прием на палети"
           },
           {
-            "id": "rel-2",
-            "energy": -14.215297650287347,
-            "cost": -18.643822064104008,
-            "co2": -16.606966551812462,
+            "id": "land_transport",
+            "energy": -28.06857231451104,
+            "cost": -14.641073717367638,
+            "co2": -14.570111039520924,
+            "footer": "Консолидирани курсове по график"
+          },
+          {
+            "id": "retail",
+            "energy": -6.160183746844619,
+            "cost": -6.73148996803338,
+            "co2": -2.8033090975587682,
             "footer": "Запазен срок на годност на рафта"
           },
           {
-            "id": "rel-3",
-            "energy": -17.802801002575023,
-            "cost": -15.411132101049908,
-            "co2": -14.304000997595741,
-            "footer": "Консолидирани курсове по график"
+            "id": "energy_grid",
+            "energy": -5.624358864579215,
+            "cost": -2.8033090975587682,
+            "co2": -2.7855684280970894,
+            "footer": "Висок КПД в нощния прозорец"
+          },
+          {
+            "id": "rubber_plastic",
+            "energy": -2.285224884755044,
+            "cost": -2.285224884755044,
+            "co2": -1.1603531118392008,
+            "footer": "Многократни опаковки и палети"
+          },
+          {
+            "id": "construction",
+            "energy": -1.6961779941046042,
+            "cost": -1.6784373246429254,
+            "co2": -1.1603531118392008,
+            "footer": "Планова поддръжка на изолацията"
+          },
+          {
+            "id": "real_estate",
+            "energy": -1.1071311034541644,
+            "cost": -1.7139186635662829,
+            "co2": -0.5890468906504397,
+            "footer": "Плътно използване на наетата площ"
+          },
+          {
+            "id": "metals",
+            "energy": -1.6961779941046042,
+            "cost": -1.7139186635662829,
+            "co2": -1.142612442377522,
+            "footer": "Планирано складиране на метални продукти"
           }
         ],
         "edges": [
           {
             "id": "edge-1",
-            "energy": -16,
-            "cost": -14,
-            "co2": -14,
+            "energy": -12,
+            "cost": -15,
+            "co2": -7,
             "transferredCount": 0
           },
           {
             "id": "edge-2",
-            "energy": -14,
-            "cost": -19,
-            "co2": -17,
+            "energy": -28,
+            "cost": -15,
+            "co2": -15,
             "transferredCount": 0
           },
           {
             "id": "edge-3",
-            "energy": -18,
-            "cost": -15,
-            "co2": -14,
+            "energy": -6,
+            "cost": -7,
+            "co2": -3,
+            "transferredCount": 0
+          },
+          {
+            "id": "edge-4",
+            "energy": -6,
+            "cost": -3,
+            "co2": -3,
+            "transferredCount": 0
+          },
+          {
+            "id": "edge-5",
+            "energy": -2,
+            "cost": -2,
+            "co2": -1,
+            "transferredCount": 0
+          },
+          {
+            "id": "edge-6",
+            "energy": -2,
+            "cost": -2,
+            "co2": -1,
+            "transferredCount": 0
+          },
+          {
+            "id": "edge-7",
+            "energy": -1,
+            "cost": -2,
+            "co2": -1,
+            "transferredCount": 0
+          },
+          {
+            "id": "edge-8",
+            "energy": -2,
+            "cost": -2,
+            "co2": -1,
             "transferredCount": 0
           }
         ]
@@ -761,14 +957,14 @@
           "co2": -26999
         },
         "annualNeighbors": {
-          "energy": -7182,
-          "cost": -7153,
-          "co2": -6692
+          "energy": -8851,
+          "cost": -6930,
+          "co2": -4724
         },
         "annualTotal": {
-          "energy": -58181,
-          "cost": -46152,
-          "co2": -33691
+          "energy": -59850,
+          "cost": -45929,
+          "co2": -31723
         },
         "allClean": true,
         "month0": {
@@ -778,14 +974,14 @@
             "co2": -1755
           },
           "neighbors": {
-            "energy": -468,
-            "cost": -465,
-            "co2": -435
+            "energy": -576,
+            "cost": -451,
+            "co2": -306
           },
           "total": {
-            "energy": -3783,
-            "cost": -3000,
-            "co2": -2190
+            "energy": -3891,
+            "cost": -2986,
+            "co2": -2061
           },
           "isClean": true
         }
@@ -928,56 +1124,126 @@
           "cost": -364,
           "co2": -216
         },
-        "neighborsEnergy": 222,
-        "neighborsCost": 227,
-        "neighborsCo2": 173,
-        "totalEnergy": -254,
-        "totalCost": -137,
-        "totalCo2": -43,
+        "neighborsEnergy": 254,
+        "neighborsCost": 194,
+        "neighborsCo2": 114,
+        "totalEnergy": -222,
+        "totalCost": -170,
+        "totalCo2": -102,
         "allClean": false,
         "related": [
           {
-            "id": "rel-1",
-            "energy": 63.784114336847004,
-            "cost": 53.09198757966937,
-            "co2": 42.821269827944086,
+            "id": "wholesale",
+            "energy": 53.276310682778785,
+            "cost": 61.75628284727712,
+            "co2": 26.769854322948447,
+            "footer": "Престой на камиони пред рампите"
+          },
+          {
+            "id": "land_transport",
+            "energy": 121.48473420498439,
+            "cost": 61.75628284727712,
+            "co2": 54.48777489990231,
+            "footer": "Полупразни експресни курсове"
+          },
+          {
+            "id": "retail",
+            "energy": 27.191193989559213,
+            "cost": 29.3111870306838,
+            "co2": 10.441954163288697,
+            "footer": "Брак и загуба на стока в магазините"
+          },
+          {
+            "id": "energy_grid",
+            "energy": 23.96512365209498,
+            "cost": 12.2590811501324,
+            "co2": 10.915987290291403,
             "footer": "Спад в КПД при наваксване"
           },
           {
-            "id": "rel-2",
-            "energy": 75.02921040335289,
-            "cost": 96.41346391770816,
-            "co2": 68.34012250376465,
-            "footer": "+4.2% брак и загуба на стока"
+            "id": "rubber_plastic",
+            "energy": 8.479972164498346,
+            "cost": 8.479972164498346,
+            "co2": 3.1339087859095267,
+            "footer": "Допълнително фолио и еднократни опаковки"
           },
           {
-            "id": "rel-3",
-            "energy": 82.771820816572,
-            "cost": 77.6100805410926,
-            "co2": 61.5982718049429,
-            "footer": "Полупразни експресни бусове"
+            "id": "construction",
+            "energy": 6.913017771543583,
+            "cost": 7.466056419713405,
+            "co2": 3.1339087859095267,
+            "footer": "Аварийни ремонти на хладилни камери"
+          },
+          {
+            "id": "real_estate",
+            "energy": 5.34606337858882,
+            "cost": 6.359979123373758,
+            "co2": 1.3299378294534105,
+            "footer": "Допълнителни наети площи за буфер"
+          },
+          {
+            "id": "metals",
+            "energy": 6.913017771543583,
+            "cost": 6.359979123373758,
+            "co2": 3.6079419129122323,
+            "footer": "Задържане на продукция в складовете"
           }
         ],
         "edges": [
           {
             "id": "edge-1",
-            "energy": 64,
-            "cost": 53,
-            "co2": 43,
+            "energy": 53,
+            "cost": 62,
+            "co2": 27,
             "transferredCount": 3
           },
           {
             "id": "edge-2",
-            "energy": 75,
-            "cost": 96,
-            "co2": 68,
+            "energy": 121,
+            "cost": 62,
+            "co2": 54,
             "transferredCount": 3
           },
           {
             "id": "edge-3",
-            "energy": 83,
-            "cost": 78,
-            "co2": 62,
+            "energy": 27,
+            "cost": 29,
+            "co2": 10,
+            "transferredCount": 3
+          },
+          {
+            "id": "edge-4",
+            "energy": 24,
+            "cost": 12,
+            "co2": 11,
+            "transferredCount": 3
+          },
+          {
+            "id": "edge-5",
+            "energy": 8,
+            "cost": 8,
+            "co2": 3,
+            "transferredCount": 3
+          },
+          {
+            "id": "edge-6",
+            "energy": 7,
+            "cost": 7,
+            "co2": 3,
+            "transferredCount": 3
+          },
+          {
+            "id": "edge-7",
+            "energy": 5,
+            "cost": 6,
+            "co2": 1,
+            "transferredCount": 3
+          },
+          {
+            "id": "edge-8",
+            "energy": 7,
+            "cost": 6,
+            "co2": 4,
             "transferredCount": 3
           }
         ]
@@ -989,14 +1255,14 @@
           "co2": -32400
         },
         "annualNeighbors": {
-          "energy": 33238,
-          "cost": 34068,
-          "co2": 25913
+          "energy": 38038,
+          "cost": 29064,
+          "co2": 17075
         },
         "annualTotal": {
-          "energy": -38161,
-          "cost": -20531,
-          "co2": -6487
+          "energy": -33361,
+          "cost": -25535,
+          "co2": -15325
         },
         "allClean": false,
         "month0": {
@@ -1006,14 +1272,14 @@
             "co2": -2106
           },
           "neighbors": {
-            "energy": 2161,
-            "cost": 2215,
-            "co2": 1685
+            "energy": 2471,
+            "cost": 1890,
+            "co2": 1110
           },
           "total": {
-            "energy": -2480,
-            "cost": -1334,
-            "co2": -421
+            "energy": -2170,
+            "cost": -1659,
+            "co2": -996
           },
           "isClean": false
         }
@@ -1156,56 +1422,126 @@
           "cost": -260,
           "co2": -180
         },
-        "neighborsEnergy": -48,
-        "neighborsCost": -48,
-        "neighborsCo2": -45,
-        "totalEnergy": -388,
-        "totalCost": -308,
-        "totalCo2": -225,
+        "neighborsEnergy": -59,
+        "neighborsCost": -46,
+        "neighborsCo2": -32,
+        "totalEnergy": -399,
+        "totalCost": -306,
+        "totalCo2": -212,
         "allClean": true,
         "related": [
           {
-            "id": "rel-1",
-            "energy": -15.854648837591878,
-            "cost": -13.640386630683548,
-            "co2": -13.729089977991942,
-            "footer": "Висок КПД в нощния прозорец"
+            "id": "wholesale",
+            "energy": -12.355848832612594,
+            "cost": -14.641073717367638,
+            "co2": -7.30279618922214,
+            "footer": "Синхронизиран прием на палети"
           },
           {
-            "id": "rel-2",
-            "energy": -14.215297650287347,
-            "cost": -18.643822064104008,
-            "co2": -16.606966551812462,
+            "id": "land_transport",
+            "energy": -28.06857231451104,
+            "cost": -14.641073717367638,
+            "co2": -14.570111039520924,
+            "footer": "Консолидирани курсове по график"
+          },
+          {
+            "id": "retail",
+            "energy": -6.160183746844619,
+            "cost": -6.73148996803338,
+            "co2": -2.8033090975587682,
             "footer": "Запазен срок на годност на рафта"
           },
           {
-            "id": "rel-3",
-            "energy": -17.802801002575023,
-            "cost": -15.411132101049908,
-            "co2": -14.304000997595741,
-            "footer": "Консолидирани курсове по график"
+            "id": "energy_grid",
+            "energy": -5.624358864579215,
+            "cost": -2.8033090975587682,
+            "co2": -2.7855684280970894,
+            "footer": "Висок КПД в нощния прозорец"
+          },
+          {
+            "id": "rubber_plastic",
+            "energy": -2.285224884755044,
+            "cost": -2.285224884755044,
+            "co2": -1.1603531118392008,
+            "footer": "Многократни опаковки и палети"
+          },
+          {
+            "id": "construction",
+            "energy": -1.6961779941046042,
+            "cost": -1.6784373246429254,
+            "co2": -1.1603531118392008,
+            "footer": "Планова поддръжка на изолацията"
+          },
+          {
+            "id": "real_estate",
+            "energy": -1.1071311034541644,
+            "cost": -1.7139186635662829,
+            "co2": -0.5890468906504397,
+            "footer": "Плътно използване на наетата площ"
+          },
+          {
+            "id": "metals",
+            "energy": -1.6961779941046042,
+            "cost": -1.7139186635662829,
+            "co2": -1.142612442377522,
+            "footer": "Планирано складиране на метални продукти"
           }
         ],
         "edges": [
           {
             "id": "edge-1",
-            "energy": -16,
-            "cost": -14,
-            "co2": -14,
+            "energy": -12,
+            "cost": -15,
+            "co2": -7,
             "transferredCount": 0
           },
           {
             "id": "edge-2",
-            "energy": -14,
-            "cost": -19,
-            "co2": -17,
+            "energy": -28,
+            "cost": -15,
+            "co2": -15,
             "transferredCount": 0
           },
           {
             "id": "edge-3",
-            "energy": -18,
-            "cost": -15,
-            "co2": -14,
+            "energy": -6,
+            "cost": -7,
+            "co2": -3,
+            "transferredCount": 0
+          },
+          {
+            "id": "edge-4",
+            "energy": -6,
+            "cost": -3,
+            "co2": -3,
+            "transferredCount": 0
+          },
+          {
+            "id": "edge-5",
+            "energy": -2,
+            "cost": -2,
+            "co2": -1,
+            "transferredCount": 0
+          },
+          {
+            "id": "edge-6",
+            "energy": -2,
+            "cost": -2,
+            "co2": -1,
+            "transferredCount": 0
+          },
+          {
+            "id": "edge-7",
+            "energy": -1,
+            "cost": -2,
+            "co2": -1,
+            "transferredCount": 0
+          },
+          {
+            "id": "edge-8",
+            "energy": -2,
+            "cost": -2,
+            "co2": -1,
             "transferredCount": 0
           }
         ]
@@ -1217,14 +1553,14 @@
           "co2": -26999
         },
         "annualNeighbors": {
-          "energy": -7182,
-          "cost": -7153,
-          "co2": -6692
+          "energy": -8851,
+          "cost": -6930,
+          "co2": -4724
         },
         "annualTotal": {
-          "energy": -58181,
-          "cost": -46152,
-          "co2": -33691
+          "energy": -59850,
+          "cost": -45929,
+          "co2": -31723
         },
         "allClean": true,
         "month0": {
@@ -1234,14 +1570,14 @@
             "co2": -1755
           },
           "neighbors": {
-            "energy": -468,
-            "cost": -465,
-            "co2": -435
+            "energy": -576,
+            "cost": -451,
+            "co2": -306
           },
           "total": {
-            "energy": -3783,
-            "cost": -3000,
-            "co2": -2190
+            "energy": -3891,
+            "cost": -2986,
+            "co2": -2061
           },
           "isClean": true
         }
@@ -1384,56 +1720,84 @@
           "cost": -230,
           "co2": -160
         },
-        "neighborsEnergy": -41,
-        "neighborsCost": -45,
-        "neighborsCo2": -37,
-        "totalEnergy": -331,
-        "totalCost": -275,
-        "totalCo2": -197,
+        "neighborsEnergy": -37,
+        "neighborsCost": -29,
+        "neighborsCo2": -21,
+        "totalEnergy": -327,
+        "totalCost": -259,
+        "totalCo2": -181,
         "allClean": true,
         "related": [
           {
-            "id": "rel-1",
-            "energy": -18.90993210602919,
-            "cost": -17.71409765526663,
-            "co2": -16.69566989912086,
-            "footer": "Плавно подгряване без сутрешен пик"
-          },
-          {
-            "id": "rel-2",
-            "energy": -12.178442137995807,
-            "cost": -15.4998354483583,
-            "co2": -11.24871772915843,
+            "id": "construction",
+            "energy": -11.766801941962155,
+            "cost": -17.373420137079695,
+            "co2": -8.427667962137983,
             "footer": "Липса на конденз и амортизация"
           },
           {
-            "id": "rel-3",
-            "energy": -9.964179931087479,
-            "cost": -12.267145485304201,
-            "co2": -8.945752174941708,
-            "footer": "Нормативна температура 20°C в 08:00"
+            "id": "energy_grid",
+            "energy": -12.944895723263036,
+            "cost": -4.4640057527400145,
+            "co2": -6.213405755229655,
+            "footer": "Плавно подгряване без сутрешен пик"
+          },
+          {
+            "id": "fuels",
+            "energy": -7.8563617409492235,
+            "cost": -2.7855684280970894,
+            "co2": -3.9636622093979694,
+            "footer": "Котелни в оптимален режим"
+          },
+          {
+            "id": "paper",
+            "energy": -2.838790436482126,
+            "cost": -2.285224884755044,
+            "co2": -1.1071311034541644,
+            "footer": "Електронен документооборот"
+          },
+          {
+            "id": "food_mfg",
+            "energy": -1.1071311034541644,
+            "cost": -1.6784373246429254,
+            "co2": -1.142612442377522,
+            "footer": "Планирано меню без излишъци"
           }
         ],
         "edges": [
           {
             "id": "edge-1",
-            "energy": -19,
-            "cost": -18,
-            "co2": -17,
+            "energy": -12,
+            "cost": -17,
+            "co2": -8,
             "transferredCount": 0
           },
           {
             "id": "edge-2",
-            "energy": -12,
-            "cost": -15,
-            "co2": -11,
+            "energy": -13,
+            "cost": -4,
+            "co2": -6,
             "transferredCount": 0
           },
           {
             "id": "edge-3",
-            "energy": -10,
-            "cost": -12,
-            "co2": -9,
+            "energy": -8,
+            "cost": -3,
+            "co2": -4,
+            "transferredCount": 0
+          },
+          {
+            "id": "edge-4",
+            "energy": -3,
+            "cost": -2,
+            "co2": -1,
+            "transferredCount": 0
+          },
+          {
+            "id": "edge-5",
+            "energy": -1,
+            "cost": -2,
+            "co2": -1,
             "transferredCount": 0
           }
         ]
@@ -1445,14 +1809,14 @@
           "co2": -24000
         },
         "annualNeighbors": {
-          "energy": -6160,
-          "cost": -6821,
-          "co2": -5534
+          "energy": -5479,
+          "cost": -4288,
+          "co2": -3130
         },
         "annualTotal": {
-          "energy": -49658,
-          "cost": -41320,
-          "co2": -29534
+          "energy": -48977,
+          "cost": -38787,
+          "co2": -27130
         },
         "allClean": true,
         "month0": {
@@ -1462,14 +1826,14 @@
             "co2": -2900
           },
           "neighbors": {
-            "energy": -745,
-            "cost": -824,
-            "co2": -669
+            "energy": -661,
+            "cost": -517,
+            "co2": -379
           },
           "total": {
-            "energy": -6001,
-            "cost": -4993,
-            "co2": -3569
+            "energy": -5917,
+            "cost": -4686,
+            "co2": -3279
           },
           "isClean": true
         }
@@ -1612,56 +1976,84 @@
           "cost": -276,
           "co2": -160
         },
-        "neighborsEnergy": 167,
-        "neighborsCost": 185,
-        "neighborsCo2": 117,
-        "totalEnergy": -181,
-        "totalCost": -91,
-        "totalCo2": -43,
+        "neighborsEnergy": 134,
+        "neighborsCost": 107,
+        "neighborsCo2": 62,
+        "totalEnergy": -214,
+        "totalCost": -169,
+        "totalCo2": -98,
         "allClean": false,
         "related": [
           {
-            "id": "rel-1",
-            "energy": 75.29300434716679,
-            "cost": 73.09474821852264,
-            "co2": 54.7003602506194,
-            "footer": "Пиков удар в понеделник 06:00–09:00"
-          },
-          {
-            "id": "rel-2",
-            "energy": 50.25263940023432,
-            "cost": 63.95790469120731,
-            "co2": 33.83338946150901,
+            "id": "construction",
+            "energy": 44.17616350238384,
+            "cost": 65.12213981266135,
+            "co2": 25.57255589904955,
             "footer": "Конденз и разходи за ремонти"
           },
           {
-            "id": "rel-3",
-            "energy": 41.115795872918994,
-            "cost": 47.882473765220794,
-            "co2": 28.251794386713975,
-            "footer": "Включване на локални духалки"
+            "id": "energy_grid",
+            "energy": 46.84845275803068,
+            "cost": 17.325620800625252,
+            "co2": 18.015822795076573,
+            "footer": "Пиков удар в понеделник 06:00–09:00"
+          },
+          {
+            "id": "fuels",
+            "energy": 29.134753583587422,
+            "cost": 10.947021282141456,
+            "co2": 11.249144902774773,
+            "footer": "Догряване с котли на течно гориво"
+          },
+          {
+            "id": "paper",
+            "energy": 9.52492190113334,
+            "cost": 7.2407110193045074,
+            "co2": 3.7783665519864895,
+            "footer": "Ръст на печат при изнесени процеси"
+          },
+          {
+            "id": "food_mfg",
+            "energy": 4.568421763657665,
+            "cost": 6.378599518483793,
+            "co2": 2.988311340315313,
+            "footer": "Излишна храна и допълнително охлаждане"
           }
         ],
         "edges": [
           {
             "id": "edge-1",
-            "energy": 75,
-            "cost": 73,
-            "co2": 55,
+            "energy": 44,
+            "cost": 65,
+            "co2": 26,
             "transferredCount": 3
           },
           {
             "id": "edge-2",
-            "energy": 50,
-            "cost": 64,
-            "co2": 34,
+            "energy": 47,
+            "cost": 17,
+            "co2": 18,
             "transferredCount": 3
           },
           {
             "id": "edge-3",
-            "energy": 41,
-            "cost": 48,
-            "co2": 28,
+            "energy": 29,
+            "cost": 11,
+            "co2": 11,
+            "transferredCount": 3
+          },
+          {
+            "id": "edge-4",
+            "energy": 10,
+            "cost": 7,
+            "co2": 4,
+            "transferredCount": 3
+          },
+          {
+            "id": "edge-5",
+            "energy": 5,
+            "cost": 6,
+            "co2": 3,
             "transferredCount": 3
           }
         ]
@@ -1673,14 +2065,14 @@
           "co2": -24000
         },
         "annualNeighbors": {
-          "energy": 25000,
-          "cost": 27741,
-          "co2": 17516
+          "energy": 20138,
+          "cost": 16050,
+          "co2": 9240
         },
         "annualTotal": {
-          "energy": -27197,
-          "cost": -13656,
-          "co2": -6484
+          "energy": -32059,
+          "cost": -25347,
+          "co2": -14760
         },
         "allClean": false,
         "month0": {
@@ -1690,14 +2082,14 @@
             "co2": -2900
           },
           "neighbors": {
-            "energy": 3021,
-            "cost": 3352,
-            "co2": 2116
+            "energy": 2434,
+            "cost": 1939,
+            "co2": 1117
           },
           "total": {
-            "energy": -3286,
-            "cost": -1650,
-            "co2": -784
+            "energy": -3873,
+            "cost": -3063,
+            "co2": -1783
           },
           "isClean": false
         }
@@ -1840,56 +2232,84 @@
           "cost": -230,
           "co2": -160
         },
-        "neighborsEnergy": -41,
-        "neighborsCost": -45,
-        "neighborsCo2": -37,
-        "totalEnergy": -331,
-        "totalCost": -275,
-        "totalCo2": -197,
+        "neighborsEnergy": -37,
+        "neighborsCost": -29,
+        "neighborsCo2": -21,
+        "totalEnergy": -327,
+        "totalCost": -259,
+        "totalCo2": -181,
         "allClean": true,
         "related": [
           {
-            "id": "rel-1",
-            "energy": -18.90993210602919,
-            "cost": -17.71409765526663,
-            "co2": -16.69566989912086,
-            "footer": "Плавно подгряване без сутрешен пик"
-          },
-          {
-            "id": "rel-2",
-            "energy": -12.178442137995807,
-            "cost": -15.4998354483583,
-            "co2": -11.24871772915843,
+            "id": "construction",
+            "energy": -11.766801941962155,
+            "cost": -17.373420137079695,
+            "co2": -8.427667962137983,
             "footer": "Липса на конденз и амортизация"
           },
           {
-            "id": "rel-3",
-            "energy": -9.964179931087479,
-            "cost": -12.267145485304201,
-            "co2": -8.945752174941708,
-            "footer": "Нормативна температура 20°C в 08:00"
+            "id": "energy_grid",
+            "energy": -12.944895723263036,
+            "cost": -4.4640057527400145,
+            "co2": -6.213405755229655,
+            "footer": "Плавно подгряване без сутрешен пик"
+          },
+          {
+            "id": "fuels",
+            "energy": -7.8563617409492235,
+            "cost": -2.7855684280970894,
+            "co2": -3.9636622093979694,
+            "footer": "Котелни в оптимален режим"
+          },
+          {
+            "id": "paper",
+            "energy": -2.838790436482126,
+            "cost": -2.285224884755044,
+            "co2": -1.1071311034541644,
+            "footer": "Електронен документооборот"
+          },
+          {
+            "id": "food_mfg",
+            "energy": -1.1071311034541644,
+            "cost": -1.6784373246429254,
+            "co2": -1.142612442377522,
+            "footer": "Планирано меню без излишъци"
           }
         ],
         "edges": [
           {
             "id": "edge-1",
-            "energy": -19,
-            "cost": -18,
-            "co2": -17,
+            "energy": -12,
+            "cost": -17,
+            "co2": -8,
             "transferredCount": 0
           },
           {
             "id": "edge-2",
-            "energy": -12,
-            "cost": -15,
-            "co2": -11,
+            "energy": -13,
+            "cost": -4,
+            "co2": -6,
             "transferredCount": 0
           },
           {
             "id": "edge-3",
-            "energy": -10,
-            "cost": -12,
-            "co2": -9,
+            "energy": -8,
+            "cost": -3,
+            "co2": -4,
+            "transferredCount": 0
+          },
+          {
+            "id": "edge-4",
+            "energy": -3,
+            "cost": -2,
+            "co2": -1,
+            "transferredCount": 0
+          },
+          {
+            "id": "edge-5",
+            "energy": -1,
+            "cost": -2,
+            "co2": -1,
             "transferredCount": 0
           }
         ]
@@ -1901,14 +2321,14 @@
           "co2": -24000
         },
         "annualNeighbors": {
-          "energy": -6160,
-          "cost": -6821,
-          "co2": -5534
+          "energy": -5479,
+          "cost": -4288,
+          "co2": -3130
         },
         "annualTotal": {
-          "energy": -49658,
-          "cost": -41320,
-          "co2": -29534
+          "energy": -48977,
+          "cost": -38787,
+          "co2": -27130
         },
         "allClean": true,
         "month0": {
@@ -1918,14 +2338,14 @@
             "co2": -2900
           },
           "neighbors": {
-            "energy": -745,
-            "cost": -824,
-            "co2": -669
+            "energy": -661,
+            "cost": -517,
+            "co2": -379
           },
           "total": {
-            "energy": -6001,
-            "cost": -4993,
-            "co2": -3569
+            "energy": -5917,
+            "cost": -4686,
+            "co2": -3279
           },
           "isClean": true
         }
@@ -2068,56 +2488,84 @@
           "cost": -270,
           "co2": -195
         },
-        "neighborsEnergy": -50,
-        "neighborsCost": -48,
-        "neighborsCo2": -48,
-        "totalEnergy": -370,
-        "totalCost": -318,
-        "totalCo2": -243,
+        "neighborsEnergy": -37,
+        "neighborsCost": -31,
+        "neighborsCo2": -22,
+        "totalEnergy": -357,
+        "totalCost": -301,
+        "totalCo2": -217,
         "allClean": true,
         "related": [
           {
-            "id": "rel-1",
-            "energy": -15.67724214297509,
-            "cost": -13.46297993606676,
-            "co2": -14.658814386829317,
+            "id": "minerals",
+            "energy": -19.658645021834737,
+            "cost": -11.802283280885513,
+            "co2": -12.373589502074275,
             "footer": "Рециклирани добавки без енергиен пик"
           },
           {
-            "id": "rel-2",
-            "energy": -19.928359862174958,
-            "cost": -18.821228758720796,
-            "co2": -17.71409765526663,
-            "footer": "Регионален радиус < 45 км"
+            "id": "metals",
+            "energy": -5.642099534040894,
+            "cost": -6.766971306956738,
+            "co2": -3.3568746492858508,
+            "footer": "Точно оразмерена арматура"
           },
           {
-            "id": "rel-3",
-            "energy": -14.570111039520924,
-            "cost": -15.588538795666695,
-            "co2": -15.67724214297509,
-            "footer": "82% разделно рециклиране на обекта"
+            "id": "public_admin",
+            "energy": -2.7855684280970894,
+            "cost": -4.4640057527400145,
+            "co2": -1.7139186635662829,
+            "footer": "Обекти по график без анекси"
+          },
+          {
+            "id": "machinery",
+            "energy": -2.2320028763700073,
+            "cost": -4.517227761125051,
+            "co2": -1.1071311034541644,
+            "footer": "Споделено ползване на техниката"
+          },
+          {
+            "id": "land_transport",
+            "energy": -6.749230637495059,
+            "cost": -3.9281808704746117,
+            "co2": -3.892699531551254,
+            "footer": "Регионални доставки в радиус < 45 км"
           }
         ],
         "edges": [
           {
             "id": "edge-1",
-            "energy": -16,
-            "cost": -13,
-            "co2": -15,
+            "energy": -20,
+            "cost": -12,
+            "co2": -12,
             "transferredCount": 0
           },
           {
             "id": "edge-2",
-            "energy": -20,
-            "cost": -19,
-            "co2": -18,
+            "energy": -6,
+            "cost": -7,
+            "co2": -3,
             "transferredCount": 0
           },
           {
             "id": "edge-3",
-            "energy": -15,
-            "cost": -16,
-            "co2": -16,
+            "energy": -3,
+            "cost": -4,
+            "co2": -2,
+            "transferredCount": 0
+          },
+          {
+            "id": "edge-4",
+            "energy": -2,
+            "cost": -5,
+            "co2": -1,
+            "transferredCount": 0
+          },
+          {
+            "id": "edge-5",
+            "energy": -7,
+            "cost": -4,
+            "co2": -4,
             "transferredCount": 0
           }
         ]
@@ -2129,14 +2577,14 @@
           "co2": -29250
         },
         "annualNeighbors": {
-          "energy": -7523,
-          "cost": -7181,
-          "co2": -7207
+          "energy": -5564,
+          "cost": -4721,
+          "co2": -3366
         },
         "annualTotal": {
-          "energy": -55523,
-          "cost": -47679,
-          "co2": -36457
+          "energy": -53564,
+          "cost": -45219,
+          "co2": -32616
         },
         "allClean": true,
         "month0": {
@@ -2146,14 +2594,14 @@
             "co2": -1658
           },
           "neighbors": {
-            "energy": -426,
-            "cost": -407,
-            "co2": -409
+            "energy": -315,
+            "cost": -267,
+            "co2": -191
           },
           "total": {
-            "energy": -3146,
-            "cost": -2702,
-            "co2": -2067
+            "energy": -3035,
+            "cost": -2562,
+            "co2": -1849
           },
           "isClean": true
         }
@@ -2296,56 +2744,84 @@
           "cost": -216,
           "co2": -273
         },
-        "neighborsEnergy": 162,
-        "neighborsCost": 124,
-        "neighborsCo2": 217,
-        "totalEnergy": -158,
-        "totalCost": -92,
-        "totalCo2": -56,
+        "neighborsEnergy": 113,
+        "neighborsCost": 75,
+        "neighborsCo2": 98,
+        "totalEnergy": -207,
+        "totalCost": -141,
+        "totalCo2": -175,
         "allClean": false,
         "related": [
           {
-            "id": "rel-1",
-            "energy": 49.00478578757507,
-            "cost": 32.74916962405914,
-            "co2": 61.41841320926768,
-            "footer": "Енергоемък синтез на добавки"
+            "id": "minerals",
+            "energy": 59.87338561404428,
+            "cost": 28.26049581521616,
+            "co2": 52.90533812012928,
+            "footer": "Енергоемък клинкер и допълнителни добавки"
           },
           {
-            "id": "rel-2",
-            "energy": 68.08507951619693,
-            "cost": 50.87163650022045,
-            "co2": 85.80183745454157,
-            "footer": "+240 км курсове с тежки камиони"
+            "id": "metals",
+            "energy": 16.542356452818954,
+            "cost": 15.74254064269263,
+            "co2": 14.981767226386898,
+            "footer": "Преразход на стомана и отпадъчен метал"
           },
           {
-            "id": "rel-3",
-            "energy": 45.222281370008574,
-            "cost": 40.314178459192135,
-            "co2": 69.54622129102566,
-            "footer": "Смесени отпадъци за депониране"
+            "id": "public_admin",
+            "energy": 9.061233438080652,
+            "cost": 11.337752654244342,
+            "co2": 6.384806316853802,
+            "footer": "Удължени срокове и допълнителни разходи"
+          },
+          {
+            "id": "machinery",
+            "energy": 7.169981229297405,
+            "cost": 10.38968640023893,
+            "co2": 5.362614840908848,
+            "footer": "Допълнителни агрегати на обекта"
+          },
+          {
+            "id": "land_transport",
+            "energy": 20.324860870385454,
+            "cost": 9.525505966628211,
+            "co2": 18.216113295011148,
+            "footer": "Дълги курсове с тежкотоварни камиони"
           }
         ],
         "edges": [
           {
             "id": "edge-1",
-            "energy": 49,
-            "cost": 33,
-            "co2": 61,
+            "energy": 60,
+            "cost": 28,
+            "co2": 53,
             "transferredCount": 3
           },
           {
             "id": "edge-2",
-            "energy": 68,
-            "cost": 51,
-            "co2": 86,
+            "energy": 17,
+            "cost": 16,
+            "co2": 15,
             "transferredCount": 3
           },
           {
             "id": "edge-3",
-            "energy": 45,
-            "cost": 40,
-            "co2": 70,
+            "energy": 9,
+            "cost": 11,
+            "co2": 6,
+            "transferredCount": 3
+          },
+          {
+            "id": "edge-4",
+            "energy": 7,
+            "cost": 10,
+            "co2": 5,
+            "transferredCount": 3
+          },
+          {
+            "id": "edge-5",
+            "energy": 20,
+            "cost": 10,
+            "co2": 18,
             "transferredCount": 3
           }
         ]
@@ -2357,14 +2833,14 @@
           "co2": -40950
         },
         "annualNeighbors": {
-          "energy": 24348,
-          "cost": 18592,
-          "co2": 32516
+          "energy": 16951,
+          "cost": 11288,
+          "co2": 14678
         },
         "annualTotal": {
-          "energy": -23652,
-          "cost": -13808,
-          "co2": -8434
+          "energy": -31049,
+          "cost": -21112,
+          "co2": -26272
         },
         "allClean": false,
         "month0": {
@@ -2374,14 +2850,14 @@
             "co2": -2320
           },
           "neighbors": {
-            "energy": 1380,
-            "cost": 1053,
-            "co2": 1842
+            "energy": 961,
+            "cost": 639,
+            "co2": 832
           },
           "total": {
-            "energy": -1340,
-            "cost": -783,
-            "co2": -478
+            "energy": -1759,
+            "cost": -1197,
+            "co2": -1488
           },
           "isClean": false
         }
@@ -2524,56 +3000,84 @@
           "cost": -270,
           "co2": -234
         },
-        "neighborsEnergy": -52,
-        "neighborsCost": -49,
-        "neighborsCo2": -48,
-        "totalEnergy": -372,
-        "totalCost": -319,
-        "totalCo2": -282,
+        "neighborsEnergy": -38,
+        "neighborsCost": -32,
+        "neighborsCo2": -22,
+        "totalEnergy": -358,
+        "totalCost": -302,
+        "totalCo2": -256,
         "allClean": true,
         "related": [
           {
-            "id": "rel-1",
-            "energy": -16.13199805309676,
-            "cost": -13.852770716171047,
-            "co2": -14.673052334323685,
+            "id": "minerals",
+            "energy": -20.22708990948682,
+            "cost": -12.143350213476765,
+            "co2": -12.379632461828631,
             "footer": "Рециклирани добавки без енергиен пик"
           },
           {
-            "id": "rel-2",
-            "energy": -20.51304603233139,
-            "cost": -19.373432363868535,
-            "co2": -17.666117272631958,
-            "footer": "Регионален радиус < 45 км"
+            "id": "metals",
+            "energy": -5.804512359084347,
+            "cost": -6.961866697008881,
+            "co2": -3.3549745953265213,
+            "footer": "Точно оразмерена арматура"
           },
           {
-            "id": "rel-3",
-            "energy": -14.992384384633905,
-            "cost": -16.043294705788362,
-            "co2": -15.67074064709311,
-            "footer": "82% разделно рециклиране на обекта"
+            "id": "public_admin",
+            "energy": -2.866774840618816,
+            "cost": -4.593936012774777,
+            "co2": -1.7200649043712897,
+            "footer": "Обекти по график без анекси"
+          },
+          {
+            "id": "machinery",
+            "energy": -2.2969680063873885,
+            "cost": -4.647158021159814,
+            "co2": -1.1041323295394974,
+            "footer": "Споделено ползване на техниката"
+          },
+          {
+            "id": "land_transport",
+            "energy": -6.9441260275472025,
+            "cost": -4.041869848005029,
+            "co2": -3.885751956742256,
+            "footer": "Регионални доставки в радиус < 45 км"
           }
         ],
         "edges": [
           {
             "id": "edge-1",
-            "energy": -16,
-            "cost": -14,
-            "co2": -15,
+            "energy": -20,
+            "cost": -12,
+            "co2": -12,
             "transferredCount": 0
           },
           {
             "id": "edge-2",
-            "energy": -21,
-            "cost": -19,
-            "co2": -18,
+            "energy": -6,
+            "cost": -7,
+            "co2": -3,
             "transferredCount": 0
           },
           {
             "id": "edge-3",
-            "energy": -15,
-            "cost": -16,
-            "co2": -16,
+            "energy": -3,
+            "cost": -5,
+            "co2": -2,
+            "transferredCount": 0
+          },
+          {
+            "id": "edge-4",
+            "energy": -2,
+            "cost": -5,
+            "co2": -1,
+            "transferredCount": 0
+          },
+          {
+            "id": "edge-5",
+            "energy": -7,
+            "cost": -4,
+            "co2": -4,
             "transferredCount": 0
           }
         ]
@@ -2585,14 +3089,14 @@
           "co2": -35098
         },
         "annualNeighbors": {
-          "energy": -7746,
-          "cost": -7391,
-          "co2": -7201
+          "energy": -5720,
+          "cost": -4860,
+          "co2": -3365
         },
         "annualTotal": {
-          "energy": -55746,
-          "cost": -47889,
-          "co2": -42299
+          "energy": -53720,
+          "cost": -45358,
+          "co2": -38463
         },
         "allClean": true,
         "month0": {
@@ -2602,14 +3106,14 @@
             "co2": -1989
           },
           "neighbors": {
-            "energy": -438,
-            "cost": -419,
-            "co2": -408
+            "energy": -324,
+            "cost": -275,
+            "co2": -191
           },
           "total": {
-            "energy": -3158,
-            "cost": -2714,
-            "co2": -2397
+            "energy": -3044,
+            "cost": -2570,
+            "co2": -2180
           },
           "isClean": true
         }
@@ -2752,56 +3256,84 @@
           "cost": -225,
           "co2": -155
         },
-        "neighborsEnergy": -48,
-        "neighborsCost": -47,
-        "neighborsCo2": -44,
-        "totalEnergy": -328,
-        "totalCost": -272,
-        "totalCo2": -199,
+        "neighborsEnergy": -29,
+        "neighborsCost": -23,
+        "neighborsCo2": -16,
+        "totalEnergy": -309,
+        "totalCost": -248,
+        "totalCo2": -171,
         "allClean": true,
         "related": [
           {
-            "id": "rel-1",
-            "energy": -16.78437324642925,
-            "cost": -15.67724214297509,
-            "co2": -13.46297993606676,
-            "footer": "-28% разход на вода чрез рециркулация"
+            "id": "energy_grid",
+            "energy": -15.176898599633045,
+            "cost": -8.981233513865066,
+            "co2": -8.427667962137983,
+            "footer": "Рекуперация на топлина от прането"
           },
           {
-            "id": "rel-2",
-            "energy": -13.374276588758367,
-            "cost": -14.481407692212528,
-            "co2": -15.67724214297509,
-            "footer": "Стандартна доза биоразградими препарати"
+            "id": "food_mfg",
+            "energy": -3.910440201012933,
+            "cost": -5.0885339823138125,
+            "co2": -2.2320028763700073,
+            "footer": "Поръчки според прогнозната заетост"
           },
           {
-            "id": "rel-3",
-            "energy": -17.891504349883416,
-            "cost": -16.69566989912086,
-            "co2": -14.481407692212528,
-            "footer": "< 2% повторен цикъл при еднократен курс"
+            "id": "land_transport",
+            "energy": -5.6066181951175365,
+            "cost": -3.3568746492858508,
+            "co2": -3.3923559882092085,
+            "footer": "Еднократен курс за чисто пране"
+          },
+          {
+            "id": "construction",
+            "energy": -2.285224884755044,
+            "cost": -2.8033090975587682,
+            "co2": -1.124871772915843,
+            "footer": "Планова поддръжка на ВиК и котли"
+          },
+          {
+            "id": "warehousing",
+            "energy": -1.6961779941046042,
+            "cost": -2.821049767020447,
+            "co2": -0.5358248822654034,
+            "footer": "Запаси според заетостта"
           }
         ],
         "edges": [
           {
             "id": "edge-1",
-            "energy": -17,
-            "cost": -16,
-            "co2": -13,
+            "energy": -15,
+            "cost": -9,
+            "co2": -8,
             "transferredCount": 0
           },
           {
             "id": "edge-2",
-            "energy": -13,
-            "cost": -14,
-            "co2": -16,
+            "energy": -4,
+            "cost": -5,
+            "co2": -2,
             "transferredCount": 0
           },
           {
             "id": "edge-3",
-            "energy": -18,
-            "cost": -17,
-            "co2": -14,
+            "energy": -6,
+            "cost": -3,
+            "co2": -3,
+            "transferredCount": 0
+          },
+          {
+            "id": "edge-4",
+            "energy": -2,
+            "cost": -3,
+            "co2": -1,
+            "transferredCount": 0
+          },
+          {
+            "id": "edge-5",
+            "energy": -2,
+            "cost": -3,
+            "co2": -1,
             "transferredCount": 0
           }
         ]
@@ -2813,14 +3345,14 @@
           "co2": -23250
         },
         "annualNeighbors": {
-          "energy": -7209,
-          "cost": -7027,
-          "co2": -6544
+          "energy": -4305,
+          "cost": -3460,
+          "co2": -2358
         },
         "annualTotal": {
-          "energy": -49209,
-          "cost": -40775,
-          "co2": -29794
+          "energy": -46305,
+          "cost": -37208,
+          "co2": -25608
         },
         "allClean": true,
         "month0": {
@@ -2830,14 +3362,14 @@
             "co2": -1647
           },
           "neighbors": {
-            "energy": -510,
-            "cost": -498,
-            "co2": -464
+            "energy": -305,
+            "cost": -245,
+            "co2": -168
           },
           "total": {
-            "energy": -3485,
-            "cost": -2889,
-            "co2": -2111
+            "energy": -3280,
+            "cost": -2636,
+            "co2": -1815
           },
           "isClean": true
         }
@@ -2980,56 +3512,84 @@
           "cost": -270,
           "co2": -186
         },
-        "neighborsEnergy": 216,
-        "neighborsCost": 182,
-        "neighborsCo2": 166,
-        "totalEnergy": -176,
-        "totalCost": -88,
-        "totalCo2": -20,
+        "neighborsEnergy": 123,
+        "neighborsCost": 84,
+        "neighborsCo2": 58,
+        "totalEnergy": -269,
+        "totalCost": -186,
+        "totalCo2": -128,
         "allClean": false,
         "related": [
           {
-            "id": "rel-1",
-            "energy": 74.72263218083418,
-            "cost": 59.10171318494006,
-            "co2": 49.981421119944756,
-            "footer": "Допълнително изплакване и пречистване"
+            "id": "energy_grid",
+            "energy": 65.03821437007146,
+            "cost": 33.162936370962264,
+            "co2": 30.88286335471344,
+            "footer": "Електрически бойлери във върховия час"
           },
           {
-            "id": "rel-2",
-            "energy": 61.43722168917681,
-            "cost": 56.91173278745594,
-            "co2": 59.10171318494006,
-            "footer": "+45% агресивна химия за студена вода"
+            "id": "food_mfg",
+            "energy": 17.619627058251247,
+            "cost": 17.676458384223192,
+            "co2": 8.646258937992597,
+            "footer": "Изхвърлена храна и спешни доставки"
           },
           {
-            "id": "rel-3",
-            "energy": 80.072833425003,
-            "cost": 66.03202485245124,
-            "co2": 56.91173278745594,
-            "footer": "22% неизпрани партиди и повторни курсове"
+            "id": "land_transport",
+            "energy": 24.53885162816484,
+            "cost": 12.732371843487542,
+            "co2": 11.784305589482129,
+            "footer": "Повторни курсове за неизпрани партиди"
+          },
+          {
+            "id": "construction",
+            "energy": 8.48824789565836,
+            "cost": 10.452298827238716,
+            "co2": 4.086112905494945,
+            "footer": "Аварийни ремонти от варовик и корозия"
+          },
+          {
+            "id": "warehousing",
+            "energy": 6.9192245699135935,
+            "cost": 9.97826570023601,
+            "co2": 2.754106143251531,
+            "footer": "Свръхзапаси на препарати и бельо"
           }
         ],
         "edges": [
           {
             "id": "edge-1",
-            "energy": 75,
-            "cost": 59,
-            "co2": 50,
+            "energy": 65,
+            "cost": 33,
+            "co2": 31,
             "transferredCount": 3
           },
           {
             "id": "edge-2",
-            "energy": 61,
-            "cost": 57,
-            "co2": 59,
+            "energy": 18,
+            "cost": 18,
+            "co2": 9,
             "transferredCount": 3
           },
           {
             "id": "edge-3",
-            "energy": 80,
-            "cost": 66,
-            "co2": 57,
+            "energy": 25,
+            "cost": 13,
+            "co2": 12,
+            "transferredCount": 3
+          },
+          {
+            "id": "edge-4",
+            "energy": 8,
+            "cost": 10,
+            "co2": 4,
+            "transferredCount": 3
+          },
+          {
+            "id": "edge-5",
+            "energy": 7,
+            "cost": 10,
+            "co2": 3,
             "transferredCount": 3
           }
         ]
@@ -3041,14 +3601,14 @@
           "co2": -27898
         },
         "annualNeighbors": {
-          "energy": 32436,
-          "cost": 27306,
-          "co2": 24899
+          "energy": 18390,
+          "cost": 12600,
+          "co2": 8724
         },
         "annualTotal": {
-          "energy": -26364,
-          "cost": -13192,
-          "co2": -2999
+          "energy": -40410,
+          "cost": -27898,
+          "co2": -19174
         },
         "allClean": false,
         "month0": {
@@ -3058,14 +3618,14 @@
             "co2": -1976
           },
           "neighbors": {
-            "energy": 2298,
-            "cost": 1935,
-            "co2": 1764
+            "energy": 1303,
+            "cost": 892,
+            "co2": 617
           },
           "total": {
-            "energy": -1867,
-            "cost": -934,
-            "co2": -212
+            "energy": -2862,
+            "cost": -1977,
+            "co2": -1359
           },
           "isClean": false
         }
@@ -3208,56 +3768,84 @@
           "cost": -225,
           "co2": -155
         },
-        "neighborsEnergy": -48,
-        "neighborsCost": -47,
-        "neighborsCo2": -44,
-        "totalEnergy": -328,
-        "totalCost": -272,
-        "totalCo2": -199,
+        "neighborsEnergy": -29,
+        "neighborsCost": -23,
+        "neighborsCo2": -16,
+        "totalEnergy": -309,
+        "totalCost": -248,
+        "totalCo2": -171,
         "allClean": true,
         "related": [
           {
-            "id": "rel-1",
-            "energy": -16.78437324642925,
-            "cost": -15.67724214297509,
-            "co2": -13.46297993606676,
-            "footer": "-28% разход на вода чрез рециркулация"
+            "id": "energy_grid",
+            "energy": -15.176898599633045,
+            "cost": -8.981233513865066,
+            "co2": -8.427667962137983,
+            "footer": "Рекуперация на топлина от прането"
           },
           {
-            "id": "rel-2",
-            "energy": -13.374276588758367,
-            "cost": -14.481407692212528,
-            "co2": -15.67724214297509,
-            "footer": "Стандартна доза биоразградими препарати"
+            "id": "food_mfg",
+            "energy": -3.910440201012933,
+            "cost": -5.0885339823138125,
+            "co2": -2.2320028763700073,
+            "footer": "Поръчки според прогнозната заетост"
           },
           {
-            "id": "rel-3",
-            "energy": -17.891504349883416,
-            "cost": -16.69566989912086,
-            "co2": -14.481407692212528,
-            "footer": "< 2% повторен цикъл при еднократен курс"
+            "id": "land_transport",
+            "energy": -5.6066181951175365,
+            "cost": -3.3568746492858508,
+            "co2": -3.3923559882092085,
+            "footer": "Еднократен курс за чисто пране"
+          },
+          {
+            "id": "construction",
+            "energy": -2.285224884755044,
+            "cost": -2.8033090975587682,
+            "co2": -1.124871772915843,
+            "footer": "Планова поддръжка на ВиК и котли"
+          },
+          {
+            "id": "warehousing",
+            "energy": -1.6961779941046042,
+            "cost": -2.821049767020447,
+            "co2": -0.5358248822654034,
+            "footer": "Запаси според заетостта"
           }
         ],
         "edges": [
           {
             "id": "edge-1",
-            "energy": -17,
-            "cost": -16,
-            "co2": -13,
+            "energy": -15,
+            "cost": -9,
+            "co2": -8,
             "transferredCount": 0
           },
           {
             "id": "edge-2",
-            "energy": -13,
-            "cost": -14,
-            "co2": -16,
+            "energy": -4,
+            "cost": -5,
+            "co2": -2,
             "transferredCount": 0
           },
           {
             "id": "edge-3",
-            "energy": -18,
-            "cost": -17,
-            "co2": -14,
+            "energy": -6,
+            "cost": -3,
+            "co2": -3,
+            "transferredCount": 0
+          },
+          {
+            "id": "edge-4",
+            "energy": -2,
+            "cost": -3,
+            "co2": -1,
+            "transferredCount": 0
+          },
+          {
+            "id": "edge-5",
+            "energy": -2,
+            "cost": -3,
+            "co2": -1,
             "transferredCount": 0
           }
         ]
@@ -3269,14 +3857,14 @@
           "co2": -23250
         },
         "annualNeighbors": {
-          "energy": -7209,
-          "cost": -7027,
-          "co2": -6544
+          "energy": -4305,
+          "cost": -3460,
+          "co2": -2358
         },
         "annualTotal": {
-          "energy": -49209,
-          "cost": -40775,
-          "co2": -29794
+          "energy": -46305,
+          "cost": -37208,
+          "co2": -25608
         },
         "allClean": true,
         "month0": {
@@ -3286,14 +3874,14 @@
             "co2": -1647
           },
           "neighbors": {
-            "energy": -510,
-            "cost": -498,
-            "co2": -464
+            "energy": -305,
+            "cost": -245,
+            "co2": -168
           },
           "total": {
-            "energy": -3485,
-            "cost": -2889,
-            "co2": -2111
+            "energy": -3280,
+            "cost": -2636,
+            "co2": -1815
           },
           "isClean": true
         }
@@ -3436,56 +4024,70 @@
           "cost": -245,
           "co2": -165
         },
-        "neighborsEnergy": -47,
-        "neighborsCost": -48,
-        "neighborsCo2": -47,
-        "totalEnergy": -347,
-        "totalCost": -293,
-        "totalCo2": -212,
+        "neighborsEnergy": -38,
+        "neighborsCost": -30,
+        "neighborsCo2": -20,
+        "totalEnergy": -338,
+        "totalCost": -275,
+        "totalCo2": -185,
         "allClean": true,
         "related": [
           {
-            "id": "rel-1",
-            "energy": -18.998635453337585,
-            "cost": -16.78437324642925,
-            "co2": -14.570111039520924,
+            "id": "warehousing",
+            "energy": -11.230977059696752,
+            "cost": -15.176898599633045,
+            "co2": -6.14244307738294,
+            "footer": "Ритмично зареждане на магазините"
+          },
+          {
+            "id": "real_estate",
+            "energy": -5.642099534040894,
+            "cost": -7.320536858683819,
+            "co2": -3.410096657670887,
+            "footer": "Ефективно използвана търговска площ"
+          },
+          {
+            "id": "energy_grid",
+            "energy": -13.48072060552844,
+            "cost": -4.499487091663372,
+            "co2": -6.7137492985717016,
             "footer": "Изолирани витрини облекчават ОВК"
           },
           {
-            "id": "rel-2",
-            "energy": -15.588538795666695,
-            "cost": -17.891504349883416,
-            "co2": -15.67724214297509,
+            "id": "land_transport",
+            "energy": -7.320536858683819,
+            "cost": -3.339133979824172,
+            "co2": -3.892699531551254,
             "footer": "Консолидирани нощни/ранни доставки"
-          },
-          {
-            "id": "rel-3",
-            "energy": -12.267145485304201,
-            "cost": -13.374276588758367,
-            "co2": -16.78437324642925,
-            "footer": "Реализация на място чрез отстъпки"
           }
         ],
         "edges": [
           {
             "id": "edge-1",
-            "energy": -19,
-            "cost": -17,
-            "co2": -15,
+            "energy": -11,
+            "cost": -15,
+            "co2": -6,
             "transferredCount": 0
           },
           {
             "id": "edge-2",
-            "energy": -16,
-            "cost": -18,
-            "co2": -16,
+            "energy": -6,
+            "cost": -7,
+            "co2": -3,
             "transferredCount": 0
           },
           {
             "id": "edge-3",
-            "energy": -12,
-            "cost": -13,
-            "co2": -17,
+            "energy": -13,
+            "cost": -4,
+            "co2": -7,
+            "transferredCount": 0
+          },
+          {
+            "id": "edge-4",
+            "energy": -7,
+            "cost": -3,
+            "co2": -4,
             "transferredCount": 0
           }
         ]
@@ -3497,14 +4099,14 @@
           "co2": -24748
         },
         "annualNeighbors": {
-          "energy": -7027,
-          "cost": -7205,
-          "co2": -7054
+          "energy": -5651,
+          "cost": -4549,
+          "co2": -3023
         },
         "annualTotal": {
-          "energy": -52026,
-          "cost": -43953,
-          "co2": -31802
+          "energy": -50650,
+          "cost": -41297,
+          "co2": -27771
         },
         "allClean": true,
         "month0": {
@@ -3514,14 +4116,14 @@
             "co2": -1774
           },
           "neighbors": {
-            "energy": -504,
-            "cost": -516,
-            "co2": -506
+            "energy": -406,
+            "cost": -326,
+            "co2": -217
           },
           "total": {
-            "energy": -3729,
-            "cost": -3150,
-            "co2": -2280
+            "energy": -3631,
+            "cost": -2960,
+            "co2": -1991
           },
           "isClean": true
         }
@@ -3664,56 +4266,70 @@
           "cost": -245,
           "co2": -165
         },
-        "neighborsEnergy": 183,
-        "neighborsCost": 153,
-        "neighborsCo2": 147,
-        "totalEnergy": -177,
-        "totalCost": -92,
-        "totalCo2": -18,
+        "neighborsEnergy": 138,
+        "neighborsCost": 92,
+        "neighborsCo2": 63,
+        "totalEnergy": -222,
+        "totalCost": -153,
+        "totalCo2": -102,
         "allClean": false,
         "related": [
           {
-            "id": "rel-1",
-            "energy": 72.99318242701337,
-            "cost": 52.787290205141566,
-            "co2": 45.222281370008574,
+            "id": "warehousing",
+            "energy": 41.45929814935238,
+            "cost": 45.928450761285056,
+            "co2": 19.618691479108968,
+            "footer": "Спешни доставки от склада"
+          },
+          {
+            "id": "real_estate",
+            "energy": 20.018599384172127,
+            "cost": 21.821085473333113,
+            "co2": 9.37237522352155,
+            "footer": "Разширени площи за буферни запаси"
+          },
+          {
+            "id": "energy_grid",
+            "energy": 49.65635115382231,
+            "cost": 13.549907246923635,
+            "co2": 21.114916082056627,
             "footer": "Сградната климатизация поема загубите"
           },
           {
-            "id": "rel-2",
-            "energy": 61.64566917431389,
-            "cost": 56.569794622708066,
-            "co2": 49.00478578757507,
+            "id": "land_transport",
+            "energy": 26.40340570102593,
+            "cost": 10.952485646863902,
+            "co2": 12.843737855647149,
             "footer": "Ежедневни полупразни бусове в пика"
-          },
-          {
-            "id": "rel-3",
-            "energy": 47.927990286600874,
-            "cost": 43.41491498162002,
-            "co2": 52.787290205141566,
-            "footer": "Изхвърляне на храна и метанови емисии"
           }
         ],
         "edges": [
           {
             "id": "edge-1",
-            "energy": 73,
-            "cost": 53,
-            "co2": 45,
+            "energy": 41,
+            "cost": 46,
+            "co2": 20,
             "transferredCount": 3
           },
           {
             "id": "edge-2",
-            "energy": 62,
-            "cost": 57,
-            "co2": 49,
+            "energy": 20,
+            "cost": 22,
+            "co2": 9,
             "transferredCount": 3
           },
           {
             "id": "edge-3",
-            "energy": 48,
-            "cost": 43,
-            "co2": 53,
+            "energy": 50,
+            "cost": 14,
+            "co2": 21,
+            "transferredCount": 3
+          },
+          {
+            "id": "edge-4",
+            "energy": 26,
+            "cost": 11,
+            "co2": 13,
             "transferredCount": 3
           }
         ]
@@ -3725,14 +4341,14 @@
           "co2": -24748
         },
         "annualNeighbors": {
-          "energy": 27384,
-          "cost": 22917,
-          "co2": 22055
+          "energy": 20628,
+          "cost": 13837,
+          "co2": 9442
         },
         "annualTotal": {
-          "energy": -26616,
-          "cost": -13831,
-          "co2": -2693
+          "energy": -33372,
+          "cost": -22911,
+          "co2": -15306
         },
         "allClean": false,
         "month0": {
@@ -3742,14 +4358,14 @@
             "co2": -1774
           },
           "neighbors": {
-            "energy": 1963,
-            "cost": 1642,
-            "co2": 1580
+            "energy": 1479,
+            "cost": 993,
+            "co2": 677
           },
           "total": {
-            "energy": -1907,
-            "cost": -992,
-            "co2": -194
+            "energy": -2391,
+            "cost": -1641,
+            "co2": -1097
           },
           "isClean": false
         }
@@ -3892,56 +4508,70 @@
           "cost": -245,
           "co2": -165
         },
-        "neighborsEnergy": -47,
-        "neighborsCost": -48,
-        "neighborsCo2": -47,
-        "totalEnergy": -347,
-        "totalCost": -293,
-        "totalCo2": -212,
+        "neighborsEnergy": -38,
+        "neighborsCost": -30,
+        "neighborsCo2": -20,
+        "totalEnergy": -338,
+        "totalCost": -275,
+        "totalCo2": -185,
         "allClean": true,
         "related": [
           {
-            "id": "rel-1",
-            "energy": -18.998635453337585,
-            "cost": -16.78437324642925,
-            "co2": -14.570111039520924,
+            "id": "warehousing",
+            "energy": -11.230977059696752,
+            "cost": -15.176898599633045,
+            "co2": -6.14244307738294,
+            "footer": "Ритмично зареждане на магазините"
+          },
+          {
+            "id": "real_estate",
+            "energy": -5.642099534040894,
+            "cost": -7.320536858683819,
+            "co2": -3.410096657670887,
+            "footer": "Ефективно използвана търговска площ"
+          },
+          {
+            "id": "energy_grid",
+            "energy": -13.48072060552844,
+            "cost": -4.499487091663372,
+            "co2": -6.7137492985717016,
             "footer": "Изолирани витрини облекчават ОВК"
           },
           {
-            "id": "rel-2",
-            "energy": -15.588538795666695,
-            "cost": -17.891504349883416,
-            "co2": -15.67724214297509,
+            "id": "land_transport",
+            "energy": -7.320536858683819,
+            "cost": -3.339133979824172,
+            "co2": -3.892699531551254,
             "footer": "Консолидирани нощни/ранни доставки"
-          },
-          {
-            "id": "rel-3",
-            "energy": -12.267145485304201,
-            "cost": -13.374276588758367,
-            "co2": -16.78437324642925,
-            "footer": "Реализация на място чрез отстъпки"
           }
         ],
         "edges": [
           {
             "id": "edge-1",
-            "energy": -19,
-            "cost": -17,
-            "co2": -15,
+            "energy": -11,
+            "cost": -15,
+            "co2": -6,
             "transferredCount": 0
           },
           {
             "id": "edge-2",
-            "energy": -16,
-            "cost": -18,
-            "co2": -16,
+            "energy": -6,
+            "cost": -7,
+            "co2": -3,
             "transferredCount": 0
           },
           {
             "id": "edge-3",
-            "energy": -12,
-            "cost": -13,
-            "co2": -17,
+            "energy": -13,
+            "cost": -4,
+            "co2": -7,
+            "transferredCount": 0
+          },
+          {
+            "id": "edge-4",
+            "energy": -7,
+            "cost": -3,
+            "co2": -4,
             "transferredCount": 0
           }
         ]
@@ -3953,14 +4583,14 @@
           "co2": -24748
         },
         "annualNeighbors": {
-          "energy": -7027,
-          "cost": -7205,
-          "co2": -7054
+          "energy": -5651,
+          "cost": -4549,
+          "co2": -3023
         },
         "annualTotal": {
-          "energy": -52026,
-          "cost": -43953,
-          "co2": -31802
+          "energy": -50650,
+          "cost": -41297,
+          "co2": -27771
         },
         "allClean": true,
         "month0": {
@@ -3970,14 +4600,14 @@
             "co2": -1774
           },
           "neighbors": {
-            "energy": -504,
-            "cost": -516,
-            "co2": -506
+            "energy": -406,
+            "cost": -326,
+            "co2": -217
           },
           "total": {
-            "energy": -3729,
-            "cost": -3150,
-            "co2": -2280
+            "energy": -3631,
+            "cost": -2960,
+            "co2": -1991
           },
           "isClean": true
         }
@@ -4120,56 +4750,112 @@
           "cost": -255,
           "co2": -175
         },
-        "neighborsEnergy": -47,
-        "neighborsCost": -49,
-        "neighborsCo2": -43,
-        "totalEnergy": -377,
-        "totalCost": -304,
-        "totalCo2": -218,
+        "neighborsEnergy": -49,
+        "neighborsCost": -38,
+        "neighborsCo2": -26,
+        "totalEnergy": -379,
+        "totalCost": -293,
+        "totalCo2": -201,
         "allClean": true,
         "related": [
           {
-            "id": "rel-1",
-            "energy": -18.998635453337585,
-            "cost": -17.802801002575023,
-            "co2": -16.78437324642925,
+            "id": "vehicles",
+            "energy": -5.035311973928776,
+            "cost": -9.016714852788423,
+            "co2": -2.838790436482126,
+            "footer": "Удължен живот на батериите"
+          },
+          {
+            "id": "fuels",
+            "energy": -19.105079470107654,
+            "cost": -8.392186623214625,
+            "co2": -10.070623947857552,
+            "footer": "Електрически курсове вместо дизел"
+          },
+          {
+            "id": "construction",
+            "energy": -6.160183746844619,
+            "cost": -5.6066181951175365,
+            "co2": -3.3568746492858508,
+            "footer": "Зарядни в съществуващи депа"
+          },
+          {
+            "id": "warehousing",
+            "energy": -5.053052643390455,
+            "cost": -5.624358864579215,
+            "co2": -2.267484215293365,
+            "footer": "Пристигане в определения слот"
+          },
+          {
+            "id": "wholesale",
+            "energy": -5.0885339823138125,
+            "cost": -4.4640057527400145,
+            "co2": -2.8033090975587682,
+            "footer": "Доставки в договорения прозорец"
+          },
+          {
+            "id": "energy_grid",
+            "energy": -7.30279618922214,
+            "cost": -3.3746153187475296,
+            "co2": -3.9281808704746117,
             "footer": "Нощен/обеден заряд без вечерен пик"
           },
           {
-            "id": "rel-2",
-            "energy": -15.4998354483583,
-            "cost": -16.606966551812462,
-            "co2": -15.588538795666695,
-            "footer": "Заряд в депото без празни курсове"
-          },
-          {
-            "id": "rel-3",
-            "energy": -12.267145485304201,
-            "cost": -14.392704344904136,
-            "co2": -11.071311034541644,
-            "footer": "99.2% навременни доставки без престой"
+            "id": "retail",
+            "energy": -1.0893904339924856,
+            "cost": -1.1071311034541644,
+            "co2": -0.5535655517270822,
+            "footer": "Навременни доставки без престой"
           }
         ],
         "edges": [
           {
             "id": "edge-1",
-            "energy": -19,
-            "cost": -18,
-            "co2": -17,
+            "energy": -5,
+            "cost": -9,
+            "co2": -3,
             "transferredCount": 0
           },
           {
             "id": "edge-2",
-            "energy": -15,
-            "cost": -17,
-            "co2": -16,
+            "energy": -19,
+            "cost": -8,
+            "co2": -10,
             "transferredCount": 0
           },
           {
             "id": "edge-3",
-            "energy": -12,
-            "cost": -14,
-            "co2": -11,
+            "energy": -6,
+            "cost": -6,
+            "co2": -3,
+            "transferredCount": 0
+          },
+          {
+            "id": "edge-4",
+            "energy": -5,
+            "cost": -6,
+            "co2": -2,
+            "transferredCount": 0
+          },
+          {
+            "id": "edge-5",
+            "energy": -5,
+            "cost": -4,
+            "co2": -3,
+            "transferredCount": 0
+          },
+          {
+            "id": "edge-6",
+            "energy": -7,
+            "cost": -3,
+            "co2": -4,
+            "transferredCount": 0
+          },
+          {
+            "id": "edge-7",
+            "energy": -1,
+            "cost": -1,
+            "co2": -1,
             "transferredCount": 0
           }
         ]
@@ -4181,14 +4867,14 @@
           "co2": -26248
         },
         "annualNeighbors": {
-          "energy": -7009,
-          "cost": -7324,
-          "co2": -6517
+          "energy": -7325,
+          "cost": -5635,
+          "co2": -3869
         },
         "annualTotal": {
-          "energy": -56507,
-          "cost": -45572,
-          "co2": -32765
+          "energy": -56823,
+          "cost": -43883,
+          "co2": -30117
         },
         "allClean": true,
         "month0": {
@@ -4198,14 +4884,14 @@
             "co2": -2100
           },
           "neighbors": {
-            "energy": -561,
-            "cost": -586,
-            "co2": -521
+            "energy": -586,
+            "cost": -450,
+            "co2": -310
           },
           "total": {
-            "energy": -4521,
-            "cost": -3646,
-            "co2": -2621
+            "energy": -4546,
+            "cost": -3510,
+            "co2": -2410
           },
           "isClean": true
         }
@@ -4348,56 +5034,112 @@
           "cost": -357,
           "co2": -175
         },
-        "neighborsEnergy": 121,
-        "neighborsCost": 233,
-        "neighborsCo2": 142,
-        "totalEnergy": -143,
-        "totalCost": -124,
-        "totalCo2": -33,
+        "neighborsEnergy": 118,
+        "neighborsCost": 164,
+        "neighborsCo2": 79,
+        "totalEnergy": -146,
+        "totalCost": -193,
+        "totalCo2": -96,
         "allClean": false,
         "related": [
           {
-            "id": "rel-1",
-            "energy": 47.711415653535745,
-            "cost": 83.03664421369245,
-            "co2": 52.787290205141566,
+            "id": "vehicles",
+            "energy": 12.517955172523532,
+            "cost": 37.92357089374237,
+            "co2": 7.876150620573888,
+            "footer": "Ускорена подмяна на гуми и батерии"
+          },
+          {
+            "id": "fuels",
+            "energy": 45.81528314552492,
+            "cost": 37.45441806596725,
+            "co2": 31.67237412308494,
+            "footer": "Дизелови резервни превозни средства"
+          },
+          {
+            "id": "construction",
+            "energy": 15.194382293750383,
+            "cost": 24.600919611864946,
+            "co2": 10.557458041028314,
+            "footer": "Нови зарядни станции и подсилване на мрежата"
+          },
+          {
+            "id": "warehousing",
+            "energy": 12.201933087855062,
+            "cost": 24.047880963695125,
+            "co2": 6.379926017626229,
+            "footer": "Престой и повторно претоварване"
+          },
+          {
+            "id": "wholesale",
+            "energy": 11.56988891851812,
+            "cost": 20.344382067295744,
+            "co2": 8.666205832245065,
+            "footer": "Извънредни курсове към дистрибуторите"
+          },
+          {
+            "id": "energy_grid",
+            "energy": 17.554787330308763,
+            "cost": 14.428728578217076,
+            "co2": 12.053682643975973,
             "footer": "Пиково натоварване от 150kW зарядни"
           },
           {
-            "id": "rel-2",
-            "energy": 41.89428888253448,
-            "cost": 80.43922261363274,
-            "co2": 50.97992381675301,
-            "footer": "+14% празен пробег до евтини станции"
-          },
-          {
-            "id": "rel-3",
-            "energy": 31.33683084150617,
-            "cost": 69.71399293181504,
-            "co2": 37.825044175664964,
+            "id": "retail",
+            "energy": 3.308471290563791,
+            "cost": 5.362614840908848,
+            "co2": 1.8912522087832484,
             "footer": "Опашки на станции и закъснения в хъба"
           }
         ],
         "edges": [
           {
             "id": "edge-1",
-            "energy": 48,
-            "cost": 83,
-            "co2": 53,
+            "energy": 13,
+            "cost": 38,
+            "co2": 8,
             "transferredCount": 3
           },
           {
             "id": "edge-2",
-            "energy": 42,
-            "cost": 80,
-            "co2": 51,
+            "energy": 46,
+            "cost": 37,
+            "co2": 32,
             "transferredCount": 3
           },
           {
             "id": "edge-3",
-            "energy": 31,
-            "cost": 70,
-            "co2": 38,
+            "energy": 15,
+            "cost": 25,
+            "co2": 11,
+            "transferredCount": 3
+          },
+          {
+            "id": "edge-4",
+            "energy": 12,
+            "cost": 24,
+            "co2": 6,
+            "transferredCount": 3
+          },
+          {
+            "id": "edge-5",
+            "energy": 12,
+            "cost": 20,
+            "co2": 9,
+            "transferredCount": 3
+          },
+          {
+            "id": "edge-6",
+            "energy": 18,
+            "cost": 14,
+            "co2": 12,
+            "transferredCount": 3
+          },
+          {
+            "id": "edge-7",
+            "energy": 3,
+            "cost": 5,
+            "co2": 2,
             "transferredCount": 3
           }
         ]
@@ -4409,14 +5151,14 @@
           "co2": -26248
         },
         "annualNeighbors": {
-          "energy": 18142,
-          "cost": 34977,
-          "co2": 21239
+          "energy": 17731,
+          "cost": 24630,
+          "co2": 11869
         },
         "annualTotal": {
-          "energy": -21458,
-          "cost": -18572,
-          "co2": -5009
+          "energy": -21869,
+          "cost": -28919,
+          "co2": -14379
         },
         "allClean": false,
         "month0": {
@@ -4426,14 +5168,14 @@
             "co2": -2100
           },
           "neighbors": {
-            "energy": 1452,
-            "cost": 2798,
-            "co2": 1699
+            "energy": 1418,
+            "cost": 1969,
+            "co2": 951
           },
           "total": {
-            "energy": -1716,
-            "cost": -1486,
-            "co2": -401
+            "energy": -1750,
+            "cost": -2315,
+            "co2": -1149
           },
           "isClean": false
         }
@@ -4576,56 +5318,112 @@
           "cost": -306,
           "co2": -175
         },
-        "neighborsEnergy": -48,
-        "neighborsCost": -49,
-        "neighborsCo2": -45,
-        "totalEnergy": -378,
-        "totalCost": -355,
-        "totalCo2": -220,
+        "neighborsEnergy": -50,
+        "neighborsCost": -38,
+        "neighborsCo2": -27,
+        "totalEnergy": -380,
+        "totalCost": -344,
+        "totalCo2": -202,
         "allClean": true,
         "related": [
           {
-            "id": "rel-1",
-            "energy": -19.550839058485323,
-            "cost": -17.77256128940203,
-            "co2": -17.271611721559612,
+            "id": "vehicles",
+            "energy": -5.181483516467884,
+            "cost": -9.02465786650211,
+            "co2": -2.9199968490038524,
+            "footer": "Удължен живот на батериите"
+          },
+          {
+            "id": "fuels",
+            "energy": -19.657283075255393,
+            "cost": -8.387436488316304,
+            "co2": -10.362967032935767,
+            "footer": "Електрически курсове вместо дизел"
+          },
+          {
+            "id": "construction",
+            "energy": -6.338837854392418,
+            "cost": -5.605816861113545,
+            "co2": -3.4543223443119224,
+            "footer": "Зарядни в съществуващи депа"
+          },
+          {
+            "id": "warehousing",
+            "energy": -5.1992241859295625,
+            "cost": -5.627105664467559,
+            "co2": -2.332449345310746,
+            "footer": "Пристигане в определения слот"
+          },
+          {
+            "id": "wholesale",
+            "energy": -5.23470552485292,
+            "cost": -4.459106924866019,
+            "co2": -2.8845155100804947,
+            "footer": "Доставки в договорения прозорец"
+          },
+          {
+            "id": "energy_grid",
+            "energy": -7.51393286177863,
+            "cost": -3.376263398680536,
+            "co2": -4.041869848005029,
             "footer": "Нощен/обеден заряд без вечерен пик"
           },
           {
-            "id": "rel-2",
-            "energy": -15.95459135847997,
-            "cost": -16.56198494309246,
-            "co2": -16.043294705788362,
-            "footer": "Заряд в депото без празни курсове"
-          },
-          {
-            "id": "rel-3",
-            "energy": -12.6244537003998,
-            "cost": -14.353720284013468,
-            "co2": -11.396136684628548,
-            "footer": "99.2% навременни доставки без престой"
+            "id": "retail",
+            "energy": -1.1218729990011762,
+            "cost": -1.1041323295394974,
+            "co2": -0.5698068342314275,
+            "footer": "Навременни доставки без престой"
           }
         ],
         "edges": [
           {
             "id": "edge-1",
-            "energy": -20,
-            "cost": -18,
-            "co2": -17,
+            "energy": -5,
+            "cost": -9,
+            "co2": -3,
             "transferredCount": 0
           },
           {
             "id": "edge-2",
-            "energy": -16,
-            "cost": -17,
-            "co2": -16,
+            "energy": -20,
+            "cost": -8,
+            "co2": -10,
             "transferredCount": 0
           },
           {
             "id": "edge-3",
-            "energy": -13,
-            "cost": -14,
-            "co2": -11,
+            "energy": -6,
+            "cost": -6,
+            "co2": -3,
+            "transferredCount": 0
+          },
+          {
+            "id": "edge-4",
+            "energy": -5,
+            "cost": -6,
+            "co2": -2,
+            "transferredCount": 0
+          },
+          {
+            "id": "edge-5",
+            "energy": -5,
+            "cost": -4,
+            "co2": -3,
+            "transferredCount": 0
+          },
+          {
+            "id": "edge-6",
+            "energy": -8,
+            "cost": -3,
+            "co2": -4,
+            "transferredCount": 0
+          },
+          {
+            "id": "edge-7",
+            "energy": -1,
+            "cost": -1,
+            "co2": -1,
             "transferredCount": 0
           }
         ]
@@ -4637,14 +5435,14 @@
           "co2": -26248
         },
         "annualNeighbors": {
-          "energy": -7212,
-          "cost": -7302,
-          "co2": -6711
+          "energy": -7539,
+          "cost": -5639,
+          "co2": -3986
         },
         "annualTotal": {
-          "energy": -56710,
-          "cost": -53200,
-          "co2": -32959
+          "energy": -57037,
+          "cost": -51537,
+          "co2": -30234
         },
         "allClean": true,
         "month0": {
@@ -4654,14 +5452,14 @@
             "co2": -2100
           },
           "neighbors": {
-            "energy": -577,
-            "cost": -584,
-            "co2": -537
+            "energy": -602,
+            "cost": -452,
+            "co2": -319
           },
           "total": {
-            "energy": -4537,
-            "cost": -4256,
-            "co2": -2637
+            "energy": -4562,
+            "cost": -4124,
+            "co2": -2419
           },
           "isClean": true
         }
@@ -4804,56 +5602,70 @@
           "cost": -280,
           "co2": -205
         },
-        "neighborsEnergy": -51,
-        "neighborsCost": -51,
-        "neighborsCo2": -44,
-        "totalEnergy": -411,
-        "totalCost": -331,
-        "totalCo2": -249,
+        "neighborsEnergy": -40,
+        "neighborsCost": -31,
+        "neighborsCo2": -23,
+        "totalEnergy": -400,
+        "totalCost": -311,
+        "totalCo2": -228,
         "allClean": true,
         "related": [
           {
-            "id": "rel-1",
-            "energy": -20.105766556791746,
-            "cost": -17.891504349883416,
-            "co2": -18.90993210602919,
+            "id": "mining",
+            "energy": -19.658645021834737,
+            "cost": -14.587851708982601,
+            "co2": -8.981233513865066,
+            "footer": "Оптимизиран разход на суровини"
+          },
+          {
+            "id": "agri",
+            "energy": -5.0885339823138125,
+            "cost": -6.7137492985717016,
+            "co2": -4.499487091663372,
+            "footer": "Договорени доставки по сезон"
+          },
+          {
+            "id": "energy_grid",
+            "energy": -13.46297993606676,
+            "cost": -6.160183746844619,
+            "co2": -7.8563617409492235,
             "footer": "Дневно ВЕИ потребление + рекуперация"
           },
           {
-            "id": "rel-2",
-            "energy": -16.606966551812462,
-            "cost": -17.71409765526663,
-            "co2": -13.196869894141578,
-            "footer": "Синхронизирани партиди без препълване"
-          },
-          {
-            "id": "rel-3",
-            "energy": -14.570111039520924,
-            "cost": -15.67724214297509,
-            "co2": -12.178442137995807,
-            "footer": "Ритмично зареждане с минимален брак"
+            "id": "construction",
+            "energy": -2.2320028763700073,
+            "cost": -3.3568746492858508,
+            "co2": -1.6961779941046042,
+            "footer": "Доставки по графика на обектите"
           }
         ],
         "edges": [
           {
             "id": "edge-1",
             "energy": -20,
-            "cost": -18,
-            "co2": -19,
+            "cost": -15,
+            "co2": -9,
             "transferredCount": 0
           },
           {
             "id": "edge-2",
-            "energy": -17,
-            "cost": -18,
-            "co2": -13,
+            "energy": -5,
+            "cost": -7,
+            "co2": -4,
             "transferredCount": 0
           },
           {
             "id": "edge-3",
-            "energy": -15,
-            "cost": -16,
-            "co2": -12,
+            "energy": -13,
+            "cost": -6,
+            "co2": -8,
+            "transferredCount": 0
+          },
+          {
+            "id": "edge-4",
+            "energy": -2,
+            "cost": -3,
+            "co2": -2,
             "transferredCount": 0
           }
         ]
@@ -4865,14 +5677,14 @@
           "co2": -30748
         },
         "annualNeighbors": {
-          "energy": -7689,
-          "cost": -7695,
-          "co2": -6641
+          "energy": -6067,
+          "cost": -4626,
+          "co2": -3454
         },
         "annualTotal": {
-          "energy": -61689,
-          "cost": -49695,
-          "co2": -37389
+          "energy": -60067,
+          "cost": -46626,
+          "co2": -34202
         },
         "allClean": true,
         "month0": {
@@ -4882,14 +5694,14 @@
             "co2": -2357
           },
           "neighbors": {
-            "energy": -590,
-            "cost": -590,
-            "co2": -509
+            "energy": -466,
+            "cost": -355,
+            "co2": -265
           },
           "total": {
-            "energy": -4730,
-            "cost": -3810,
-            "co2": -2866
+            "energy": -4606,
+            "cost": -3575,
+            "co2": -2622
           },
           "isClean": true
         }
@@ -5032,56 +5844,70 @@
           "cost": -392,
           "co2": -205
         },
-        "neighborsEnergy": 200,
-        "neighborsCost": 235,
-        "neighborsCo2": 151,
-        "totalEnergy": -232,
-        "totalCost": -157,
-        "totalCo2": -54,
+        "neighborsEnergy": 149,
+        "neighborsCost": 136,
+        "neighborsCo2": 70,
+        "totalEnergy": -283,
+        "totalCost": -256,
+        "totalCo2": -135,
         "allClean": false,
         "related": [
           {
-            "id": "rel-1",
-            "energy": 77.4167788953708,
-            "cost": 80.13903927428312,
-            "co2": 62.18674963973226,
+            "id": "mining",
+            "energy": 72.29043818431573,
+            "cost": 63.52298329686679,
+            "co2": 27.42863625040274,
+            "footer": "Преразход на суровини при нощни серии"
+          },
+          {
+            "id": "agri",
+            "energy": 17.695078779333226,
+            "cost": 29.913880065813707,
+            "co2": 13.516804322283576,
+            "footer": "Спешно изкупуване и съхранение на суровини"
+          },
+          {
+            "id": "energy_grid",
+            "energy": 50.03107550690484,
+            "cost": 27.236710510939293,
+            "co2": 24.049435169831845,
             "footer": "Нощно отопление и висок въглероден микс"
           },
           {
-            "id": "rel-2",
-            "energy": 68.46425847116487,
-            "cost": 85.66942575598135,
-            "co2": 47.26588226605572,
-            "footer": "Климатизация на свръхголеми серии"
-          },
-          {
-            "id": "rel-3",
-            "energy": 54.5953594049825,
-            "cost": 69.43036105478545,
-            "co2": 41.516515550471304,
-            "footer": "Нощен брак и извънредни доставки"
+            "id": "construction",
+            "energy": 8.654534669152612,
+            "cost": 14.956940032906854,
+            "co2": 4.871287817938547,
+            "footer": "Натрупани запаси от материали"
           }
         ],
         "edges": [
           {
             "id": "edge-1",
-            "energy": 77,
-            "cost": 80,
-            "co2": 62,
+            "energy": 72,
+            "cost": 64,
+            "co2": 27,
             "transferredCount": 3
           },
           {
             "id": "edge-2",
-            "energy": 68,
-            "cost": 86,
-            "co2": 47,
+            "energy": 18,
+            "cost": 30,
+            "co2": 14,
             "transferredCount": 3
           },
           {
             "id": "edge-3",
-            "energy": 55,
-            "cost": 69,
-            "co2": 42,
+            "energy": 50,
+            "cost": 27,
+            "co2": 24,
+            "transferredCount": 3
+          },
+          {
+            "id": "edge-4",
+            "energy": 9,
+            "cost": 15,
+            "co2": 5,
             "transferredCount": 3
           }
         ]
@@ -5093,14 +5919,14 @@
           "co2": -30748
         },
         "annualNeighbors": {
-          "energy": 30069,
-          "cost": 35288,
-          "co2": 22644
+          "energy": 22300,
+          "cost": 20344,
+          "co2": 10483
         },
         "annualTotal": {
-          "energy": -34731,
-          "cost": -23512,
-          "co2": -8104
+          "energy": -42500,
+          "cost": -38456,
+          "co2": -20265
         },
         "allClean": false,
         "month0": {
@@ -5110,14 +5936,14 @@
             "co2": -2357
           },
           "neighbors": {
-            "energy": 2305,
-            "cost": 2705,
-            "co2": 1736
+            "energy": 1709,
+            "cost": 1560,
+            "co2": 803
           },
           "total": {
-            "energy": -2663,
-            "cost": -1803,
-            "co2": -621
+            "energy": -3259,
+            "cost": -2948,
+            "co2": -1554
           },
           "isClean": false
         }
@@ -5260,56 +6086,70 @@
           "cost": -280,
           "co2": -246
         },
-        "neighborsEnergy": -53,
-        "neighborsCost": -53,
-        "neighborsCo2": -44,
-        "totalEnergy": -413,
-        "totalCost": -333,
-        "totalCo2": -290,
+        "neighborsEnergy": -42,
+        "neighborsCost": -32,
+        "neighborsCo2": -23,
+        "totalEnergy": -402,
+        "totalCost": -312,
+        "totalCo2": -269,
         "allClean": true,
         "related": [
           {
-            "id": "rel-1",
-            "energy": -20.690452726948177,
-            "cost": -18.411225390022466,
-            "co2": -18.87669361894153,
+            "id": "mining",
+            "energy": -20.22708990948682,
+            "cost": -15.010125054095582,
+            "co2": -8.982080259794081,
+            "footer": "Оптимизиран разход на суровини"
+          },
+          {
+            "id": "agri",
+            "energy": -5.23470552485292,
+            "cost": -6.908644688623845,
+            "co2": -4.501684531574048,
+            "footer": "Договорени доставки по сезон"
+          },
+          {
+            "id": "energy_grid",
+            "energy": -13.852770716171047,
+            "cost": -6.338837854392418,
+            "co2": -7.85665912690057,
             "footer": "Дневно ВЕИ потребление + рекуперация"
           },
           {
-            "id": "rel-2",
-            "energy": -17.094205026942824,
-            "cost": -18.23381869540568,
-            "co2": -13.143143937703897,
-            "footer": "Синхронизирани партиди без препълване"
-          },
-          {
-            "id": "rel-3",
-            "energy": -14.992384384633905,
-            "cost": -16.13199805309676,
-            "co2": -12.145455624934472,
-            "footer": "Ритмично зареждане с минимален брак"
+            "id": "construction",
+            "energy": -2.2969680063873885,
+            "cost": -3.4543223443119224,
+            "co2": -1.6987761010172753,
+            "footer": "Доставки по графика на обектите"
           }
         ],
         "edges": [
           {
             "id": "edge-1",
-            "energy": -21,
-            "cost": -18,
-            "co2": -19,
+            "energy": -20,
+            "cost": -15,
+            "co2": -9,
             "transferredCount": 0
           },
           {
             "id": "edge-2",
-            "energy": -17,
-            "cost": -18,
-            "co2": -13,
+            "energy": -5,
+            "cost": -7,
+            "co2": -5,
             "transferredCount": 0
           },
           {
             "id": "edge-3",
-            "energy": -15,
-            "cost": -16,
-            "co2": -12,
+            "energy": -14,
+            "cost": -6,
+            "co2": -8,
+            "transferredCount": 0
+          },
+          {
+            "id": "edge-4",
+            "energy": -2,
+            "cost": -3,
+            "co2": -2,
             "transferredCount": 0
           }
         ]
@@ -5321,14 +6161,14 @@
           "co2": -36897
         },
         "annualNeighbors": {
-          "energy": -7915,
-          "cost": -7921,
-          "co2": -6627
+          "energy": -6243,
+          "cost": -4759,
+          "co2": -3458
         },
         "annualTotal": {
-          "energy": -61915,
-          "cost": -49921,
-          "co2": -43524
+          "energy": -60243,
+          "cost": -46759,
+          "co2": -40355
         },
         "allClean": true,
         "month0": {
@@ -5338,14 +6178,14 @@
             "co2": -2829
           },
           "neighbors": {
-            "energy": -607,
-            "cost": -608,
-            "co2": -508
+            "energy": -478,
+            "cost": -365,
+            "co2": -265
           },
           "total": {
-            "energy": -4747,
-            "cost": -3828,
-            "co2": -3337
+            "energy": -4618,
+            "cost": -3585,
+            "co2": -3094
           },
           "isClean": true
         }

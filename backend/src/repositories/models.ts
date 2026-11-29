@@ -5,7 +5,7 @@ import { evaluateAst, validateAst, type AstNode } from "@/lib/formula";
 export type RelationshipModel = {
   id: string;
   version: number;
-  dataset_scope: "LIVE" | "DEMO";
+  dataset_scope: "LIVE";
   relationship_id: string;
   status: string;
   expression: AstNode;
@@ -19,7 +19,7 @@ export type RelationshipModel = {
 export async function getApprovedModel(
   db: Db,
   modelId: string,
-  datasetScope: "LIVE" | "DEMO",
+  datasetScope: "LIVE",
 ): Promise<RelationshipModel | null> {
   const doc = await db
     .collection<RelationshipModel>("relationship_models")

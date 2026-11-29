@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "dataset_scope": "DEMO",
+  "dataset_scope": "LIVE",
   "templates": [
     {
       "id": "hourly_agri",
       "sector_id": "agri",
-      "dataset_scope": "DEMO",
+      "dataset_scope": "LIVE",
       "kind": "presentation_template",
       "min_load": 12,
       "hours": [
@@ -182,7 +182,7 @@
     {
       "id": "hourly_logistics",
       "sector_id": "logistics",
-      "dataset_scope": "DEMO",
+      "dataset_scope": "LIVE",
       "kind": "presentation_template",
       "min_load": 12,
       "hours": [
@@ -359,7 +359,7 @@
     {
       "id": "hourly_buildings",
       "sector_id": "buildings",
-      "dataset_scope": "DEMO",
+      "dataset_scope": "LIVE",
       "kind": "presentation_template",
       "min_load": 12,
       "hours": [
@@ -536,7 +536,7 @@
     {
       "id": "hourly_construction",
       "sector_id": "construction",
-      "dataset_scope": "DEMO",
+      "dataset_scope": "LIVE",
       "kind": "presentation_template",
       "min_load": 12,
       "hours": [
@@ -713,7 +713,7 @@
     {
       "id": "hourly_hospitality",
       "sector_id": "hospitality",
-      "dataset_scope": "DEMO",
+      "dataset_scope": "LIVE",
       "kind": "presentation_template",
       "min_load": 12,
       "hours": [
@@ -890,7 +890,7 @@
     {
       "id": "hourly_retail",
       "sector_id": "retail",
-      "dataset_scope": "DEMO",
+      "dataset_scope": "LIVE",
       "kind": "presentation_template",
       "min_load": 12,
       "hours": [
@@ -1067,7 +1067,7 @@
     {
       "id": "hourly_transport",
       "sector_id": "transport",
-      "dataset_scope": "DEMO",
+      "dataset_scope": "LIVE",
       "kind": "presentation_template",
       "min_load": 12,
       "hours": [
@@ -1244,7 +1244,7 @@
     {
       "id": "hourly_manufacturing",
       "sector_id": "manufacturing",
-      "dataset_scope": "DEMO",
+      "dataset_scope": "LIVE",
       "kind": "presentation_template",
       "min_load": 12,
       "hours": [

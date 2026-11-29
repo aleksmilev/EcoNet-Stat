@@ -27,7 +27,7 @@ class EvidenceLocatorModel(BaseModel):
 
 
 class SimulationProfileCandidate(BaseModel):
-    dataset_scope: Literal["LIVE", "DEMO"] = "DEMO"
+    dataset_scope: Literal["LIVE"] = "LIVE"
     sector_id: str
     code: str
     category: str
@@ -60,13 +60,26 @@ class SimulationProfileCandidate(BaseModel):
         return hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest()
 
 
+class LinkageModel(BaseModel):
+    """Statistical basis of a sector link (see scripts/derive_sector_links.py)."""
+
+    weight: float = Field(ge=0, le=1)
+    basis: list[str] = Field(default_factory=list)
+    summary_bg: str = ""
+    reference_period: str | None = None
+    source_ids: list[str] = Field(default_factory=list)
+
+
 class NeighborEffectCandidate(BaseModel):
-    dataset_scope: Literal["LIVE", "DEMO"] = "DEMO"
+    dataset_scope: Literal["LIVE"] = "LIVE"
     sector_id: str
     neighbor_id: str
+    rank: int = Field(default=1, ge=1)
     code: str
     title: str
     scope: str
+    direction: Literal["upstream", "downstream", "physical"] | None = None
+    linkage: LinkageModel | None = None
     spill: MetricTripleModel
     benefit: MetricTripleModel
     good_footer: str
@@ -89,7 +102,7 @@ class NeighborEffectCandidate(BaseModel):
 
 
 class PresetCandidate(BaseModel):
-    dataset_scope: Literal["LIVE", "DEMO"] = "DEMO"
+    dataset_scope: Literal["LIVE"] = "LIVE"
     id: str
     sector_id: str
     badge: str
@@ -108,9 +121,9 @@ class PresetCandidate(BaseModel):
 
 
 class HourlyTemplateCandidate(BaseModel):
-    """Presentation-only hourly shape — never claim as official national meters."""
+    """Typical 24-hour sector load profile (shape coefficients, not meter readings)."""
 
-    dataset_scope: Literal["LIVE", "DEMO"] = "DEMO"
+    dataset_scope: Literal["LIVE"] = "LIVE"
     sector_id: str
     kind: Literal["presentation_template"] = "presentation_template"
     min_load: float = 12

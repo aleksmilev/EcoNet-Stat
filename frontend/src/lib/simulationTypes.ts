@@ -7,11 +7,17 @@ export type SectorParams = {
 
 export type MetricTriple = { energy: number; cost: number; co2: number };
 
+export type LinkDirection = "upstream" | "downstream" | "physical";
+
 export type NeighborView = {
   id: string;
+  rank: number;
   code: string;
   title: string;
   scope: string;
+  direction: LinkDirection | null;
+  weight: number | null;
+  basis: string | null;
   spill: MetricTriple;
   benefit: MetricTriple;
   goodFooter: string;
@@ -62,6 +68,9 @@ export type SimNode = {
   cost: number;
   co2: number;
   formula?: string;
+  direction?: LinkDirection | null;
+  weight?: number | null;
+  basis?: string | null;
 };
 
 export type SimEdge = {
@@ -76,6 +85,7 @@ export type SimEdge = {
   formula: string;
   title: string;
   desc: string;
+  basis?: string | null;
 };
 
 export type EvaluationResult = {

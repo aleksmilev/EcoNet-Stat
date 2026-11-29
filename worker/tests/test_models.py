@@ -43,16 +43,16 @@ def test_seed_and_cas(mongo_db) -> None:
     counts = seed_models(mongo_db)
     assert counts["models"] >= 1
     rel = mongo_db["relationships"].find_one(
-        {"id": "demo_accounting_identity_note", "dataset_scope": "DEMO"},
+        {"id": "accounting_identity_expenditure", "dataset_scope": "LIVE"},
     )
-    assert rel["active_model_id"] == "demo_expenditure_identity_v1"
+    assert rel["active_model_id"] == "expenditure_identity_v1"
     assert rel["scenario_supported"] is True
 
     ok = activate_model_pointer(
         mongo_db,
-        relationship_id="demo_accounting_identity_note",
-        dataset_scope="DEMO",
-        model_id="demo_expenditure_identity_v1",
+        relationship_id="accounting_identity_expenditure",
+        dataset_scope="LIVE",
+        model_id="expenditure_identity_v1",
         version=1,
         expected_previous="wrong",
     )
@@ -60,27 +60,27 @@ def test_seed_and_cas(mongo_db) -> None:
 
     mongo_db["relationship_models"].insert_one(
         {
-            "id": "demo_expenditure_identity_v1",
+            "id": "expenditure_identity_v1",
             "version": 2,
-            "dataset_scope": "DEMO",
-            "relationship_id": "demo_accounting_identity_note",
+            "dataset_scope": "LIVE",
+            "relationship_id": "accounting_identity_expenditure",
             "status": "approved",
             "expression": {"op": "multiply", "args": [{"var": "E"}, {"var": "P"}]},
             "inputs": [{"id": "E"}, {"id": "P"}],
         },
     )
     mongo_db["relationships"].update_one(
-        {"id": "demo_accounting_identity_note", "dataset_scope": "DEMO"},
-        {"$set": {"active_model_id": "demo_expenditure_identity_v1", "active_model_version": 2}},
+        {"id": "accounting_identity_expenditure", "dataset_scope": "LIVE"},
+        {"$set": {"active_model_id": "expenditure_identity_v1", "active_model_version": 2}},
     )
     rollback_model_pointer(
         mongo_db,
-        relationship_id="demo_accounting_identity_note",
-        dataset_scope="DEMO",
-        model_id="demo_expenditure_identity_v1",
+        relationship_id="accounting_identity_expenditure",
+        dataset_scope="LIVE",
+        model_id="expenditure_identity_v1",
         version=1,
     )
     rel2 = mongo_db["relationships"].find_one(
-        {"id": "demo_accounting_identity_note", "dataset_scope": "DEMO"},
+        {"id": "accounting_identity_expenditure", "dataset_scope": "LIVE"},
     )
     assert rel2["active_model_version"] == 1

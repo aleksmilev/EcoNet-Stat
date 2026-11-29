@@ -33,7 +33,7 @@ export function ImpactBarChart({ sim, metric }: Props) {
     }));
 
     const width = container.clientWidth || 500;
-    const height = 220;
+    const height = Math.max(220, 38 + items.length * 34);
     const margin = { top: 14, right: 62, bottom: 24, left: 165 };
     const innerW = Math.max(150, width - margin.left - margin.right);
     const innerH = height - margin.top - margin.bottom;

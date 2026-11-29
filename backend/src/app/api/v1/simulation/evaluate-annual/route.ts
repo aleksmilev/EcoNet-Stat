@@ -18,7 +18,7 @@ export async function POST(request: Request) {
   if (!parsed.success) {
     return apiError(
       "INVALID_INPUT",
-      "Invalid simulation evaluate-annual payload (DEMO scope + sector_id + params required)",
+      "Invalid simulation evaluate-annual payload (sector_id + params required)",
       400,
       traceId,
     );

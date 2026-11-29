@@ -1,8 +1,6 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { useQuery } from "@tanstack/react-query";
 
-import { fetchSectors } from "@/api/client";
 import { PresetGallery } from "@/components/PresetGallery";
 import { SectorIcon } from "@/components/SectorIcon";
 import { useSimulation } from "@/context/SimulationContext";
@@ -20,11 +18,6 @@ export function SectorCatalog() {
   const [query, setQuery] = useState("");
   const { sectors, sectorsLoading, sectorsError } = useSimulation();
 
-  const apiSectors = useQuery({
-    queryKey: ["sectors"],
-    queryFn: () => fetchSectors(),
-  });
-
   const visible = useMemo(() => {
     const q = query.trim().toLowerCase();
     return sectors.filter((sec) => {
@@ -40,8 +33,6 @@ export function SectorCatalog() {
     });
   }, [sectors, category, query]);
 
-  const apiCount = apiSectors.data?.data?.length;
-
   return (
     <div className="mx-auto w-full max-w-[1360px] flex-grow space-y-7 px-4 py-7 sm:px-6 sm:py-10 lg:px-8">
       <section className="flex flex-col justify-between gap-6 rounded-xl border border-zinc-200 bg-white p-6 sm:p-7 lg:flex-row lg:items-center">
@@ -49,11 +40,6 @@ export function SectorCatalog() {
           <div className="inline-flex items-center gap-2 font-code text-xs text-zinc-500">
             <span className="rounded bg-zinc-100 px-2 py-0.5 font-semibold text-zinc-700">TEMA 7</span>
             <span>Устойчив и икономичен софтуер · Междусекторен баланс</span>
-            {apiCount != null ? (
-              <span className="rounded border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[10px] font-medium text-emerald-800">
-                API · {apiCount} сектора
-              </span>
-            ) : null}
           </div>
           <h1 className="text-2xl font-bold tracking-tight text-zinc-950 sm:text-3xl">
             Сектори и междусекторни зависимости

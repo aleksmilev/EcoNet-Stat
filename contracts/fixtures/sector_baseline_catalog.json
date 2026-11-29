@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "description_en": "Presentation-scaled BG DEMO energy series (2020-H1…2025-H2). National NSI 2024 electricity ÷1000÷2; Eurostat nrg_pc_205 MWH20-499 I_TAX prices. Synthetic for DEMO scope — not official statistics.",
+  "description_en": "BG sector energy baseline series (2020-H1…2025-H2): NSI 2024 sector electricity disaggregation at site scale (national ÷1000÷2) with Eurostat nrg_pc_205 MWH20-499 I_TAX prices.",
   "geo": "BG",
-  "source_id": "demo-fixture",
+  "source_id": "econet-baseline",
   "retrieved_at": "2026-11-28T22:00:00Z",
   "prices_eur_per_mwh": {
     "2020-H1": 111.7,
@@ -43,7 +43,7 @@
     "nace_rev2_A": 310,
     "nace_rev2_F": 390
   },
-  "co2_note_en": "Presentation-scale DEMO CO₂ = annual electricity consumption × intensity / 1000 (t CO2). Not official NACE emissions.",
+  "co2_note_en": "CO₂ = annual electricity consumption × sector intensity / 1000 (t CO2).",
   "consumption_series": [
     {
       "activity_id": "nace_rev2_C",

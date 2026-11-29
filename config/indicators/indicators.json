@@ -120,6 +120,21 @@
       "permitted_geos": ["BG"],
       "dimensions_schema": {},
       "not_interchangeable_with": ["co2_direct"]
+    },
+    {
+      "id": "intermediate_use",
+      "label_bg": "Междинно потребление",
+      "label_en": "Intermediate use",
+      "meaning_bg": "Стойност на продукти, закупени от една дейност като вход за производството на друга (таблица „Ресурси–използване“).",
+      "meaning_en": "Value of products bought by one industry as inputs to another (supply-use table, basic prices).",
+      "unit_id": "EUR",
+      "aggregation_type": "flow",
+      "priority": "P1",
+      "coverage_status": "partial",
+      "permitted_frequencies": ["annual"],
+      "permitted_geos": ["BG"],
+      "dimensions_schema": {},
+      "source_ids": []
     }
   ]
 }

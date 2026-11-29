@@ -53,7 +53,7 @@ type GoldenCase = {
 };
 
 function loadConfig() {
-  const root = join(process.cwd(), "..", "config", "demo");
+  const root = join(process.cwd(), "..", "config", "simulation");
   const profiles = JSON.parse(readFileSync(join(root, "sector_profiles.json"), "utf-8")) as {
     profiles: SectorProfile[];
   };
@@ -86,7 +86,7 @@ describe("simulation evaluate golden parity", () => {
       expect(profile).toBeTruthy();
       const neighbors = cfg.neighbors
         .filter((n) => n.sector_id === c.sector_id)
-        .sort((a, b) => a.neighbor_id.localeCompare(b.neighbor_id));
+        .sort((a, b) => (a.rank ?? 0) - (b.rank ?? 0) || a.neighbor_id.localeCompare(b.neighbor_id));
       const template = cfg.hourly.find((t) => t.sector_id === c.sector_id);
       expect(template).toBeTruthy();
 

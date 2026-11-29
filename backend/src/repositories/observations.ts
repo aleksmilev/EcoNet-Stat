@@ -27,7 +27,7 @@ export type ObservationDoc = {
 };
 
 export type ObservationQuery = {
-  datasetScope: "LIVE" | "DEMO";
+  datasetScope: "LIVE";
   limit: number;
   geo?: string;
   indicatorId?: string;

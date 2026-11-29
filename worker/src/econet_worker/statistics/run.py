@@ -34,7 +34,7 @@ def _series_doc(ref: SeriesRef) -> dict[str, str]:
 def analyze_association(
     db: Database,
     *,
-    dataset_scope: Literal["LIVE", "DEMO"],
+    dataset_scope: Literal["LIVE"],
     geo: str,
     series_a: SeriesRef,
     series_b: SeriesRef,

@@ -7,7 +7,7 @@ import { queryPublishedObservations } from "@/repositories/observations";
 export async function getSectorIndicatorDefinitions(
   db: Db,
   sectorId: string,
-  scope: "LIVE" | "DEMO",
+  scope: "LIVE",
 ) {
   const mappings = await listMappingsForSector(db, sectorId);
   const activityIds = [...new Set(mappings.map((m) => m.economic_activity_id))];
