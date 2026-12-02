@@ -2,7 +2,7 @@
 
 Informational economic intelligence platform for **intersectoral dependencies in Bulgaria**.
 
-The product explores how energy, cost and emissions move within a sector and across linked sectors when demand changes — including cases where lower energy use still raises costs or emissions, or shifts burdens onto neighbours. It is a hackathon demonstration on local Docker Compose, not a production launch or a policy decision engine..
+The product explores how energy, cost and emissions move within a sector and across linked sectors when demand changes — including cases where lower energy use still raises costs or emissions, or shifts burdens onto neighbours. It is a hackathon demonstration on local Docker Compose, not a production launch or a policy decision engine.
 
 | | |
 |---|---|
